@@ -26,6 +26,8 @@ model User {
   major            String?           // NEW, e.g. "BS ICS"
   expectedGrad     String?           // NEW, e.g. "Spring 2028"
   schedules        SavedSchedule[]   // a user has many saved schedules
+  chatUsage        ChatUsage[]       // other side of the ChatUsage relation: one user has many usage rows (no DB column, Prisma just requires both sides)
+  completedCourses CompletedCourse[] // other side of the CompletedCourse relation: one user has many completed courses (no DB column)
 }
 
 model Course {
@@ -85,5 +87,31 @@ model SavedSchedule {
   pos Int  // used to store a schedule's place; 0 = top of list, 1 = next, etc
   plannedTerm String   // e.g. "spring-2027" or "fall-2027"; please keep spelling consistent
 
+}
+
+// One row per chat message a signed-in user sends.
+// /api/chat counts a user's recent rows to rate-limit them (e.g. "max 20 messages per hour").
+model ChatUsage {
+  id        Int      @id @default(autoincrement()) // primary key; Postgres assigns 1, 2, 3... automatically
+  userId    Int                                    // REAL column: the id of the User who sent the message (Int because User.id is Int)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade) // VIRTUAL field (no column): tells Prisma userId points to User.id; Cascade = deleting the user deletes these rows too
+  createdAt DateTime @default(now())               // timestamp filled in automatically when the row is created; the rate limiter filters on this
+
+  @@index([userId, createdAt]) // @@ = rule for the whole model; makes "this user's rows since X time" fast instead of scanning every row
+}
+
+// A course a user has already completed.
+// Used by: the profile checklist (Issue 27), AI chat context (Issue 28), and Schedule Builder's "hide completed courses".
+model CompletedCourse {
+  id         Int      @id @default(autoincrement()) // primary key, same pattern as every other model
+  userId     Int                                    // REAL column: which User completed this course
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade) // VIRTUAL field: links userId to User.id; Cascade = deleting the user deletes their completed courses
+  courseCode String                                 // e.g. "ICS 311" or "MATH 241"; a plain string (NOT a link to Course) so non-ICS courses work too. Match Course.code format: uppercase, one space
+  grade      String?                                // optional ("?" = can be null); e.g. "A", "B+", "CR". Null when the user just ticks a checkbox
+  term       String?                                // optional; when it was taken, e.g. "fall-2025" (same format as SavedSchedule.plannedTerm)
+  source     String   @default("manual")            // how the row got here: "manual" (profile checklist) now, "transcript" feature will be added later in M3
+  createdAt  DateTime @default(now())               // when the row was added, filled in automatically
+
+  @@unique([userId, courseCode]) // a user can't have the same course twice; also acts as an index, so "all courses for user 5" is fast to grab
 }
 
