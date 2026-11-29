@@ -3,6 +3,8 @@
 import { GoogleGenAI } from '@google/genai'
 import type { AssistantReply, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
+import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
+import { buildCourseContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
 
 
 //process.env reads variables from .env. this only works on the server which is why the call is here and not in the widget
@@ -38,14 +40,28 @@ const isValidMessage = (m: unknown): m is IncomingMessage => { //this return typ
 
 
 
-const SYS_INSTRUCTIONS = 'You are EBICSA, a friendly academic advising assistant for Information and Computer Sciences (ICS) ' +
-  'students at the University of Hawaiʻi at Mānoa. Keep answers short and clear. ' +
-  'If you are not sure about a requirement, say so and suggest confirming with an ICS advisor.';
+// the assistant's rules, sent with every chat message/request from the user
+const SYS_INSTRUCTIONS = [
+  'You are EBICSA, a friendly academic advising assistant for Information and Computer Sciences (ICS) students at the University of Hawaiʻi at Mānoa.',
+  'Keep answers short and clear.',
+    // the chat bubble shows plain text, so Markdown symbols like ** and * would show up literally
+  'Reply in plain text only: no Markdown (no *, **, #, or backticks). For a list, put each item on its own line starting with "- ".',
+  // a strict rule: course facts may ONLY come from the COURSE DATA we attach below, preferably not from Gemini's training
+  'For facts about specific courses (titles, credits, prerequisites, sections, meeting times, instructors), use ONLY the COURSE DATA given below unless otherwise unavailable. You may use outside knowledge for these when it is necessary and strictly helpful.',
+  // the "not in database" rule from the acceptance criteria
+  'If a course is listed under NOT IN DATABASE, or is not in the COURSE DATA, say "I don\'t have that information" about that course, however. . .', // \' = an apostrophe inside a single-quoted string
+  'If a course has no sections listed, say no sections are listed this term. Never invent meeting times.',
+  'When listing sections, include the days, times, location, and instructor for each one.',
+  // matches what extractCourseMentions does, so Gemini and our lookup agree on what "314" means
+  'If the student gives only a course number like "314" and other such similar course numbers, treat it as an ICS course.',
+  'If the student asks about a course without naming its code, ask which course code they mean and list out a few possible matches',
+  'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
+].join('\n'); // join turns the array into one string with a newline between rules
 
 //next.js calls this function for POST requests to /api/chat
 export async function POST(request: Request) {
   try {
-        // .catch(() => null): if the body isn't valid JSON, use null instead of crashing into the 500 catch below
+    // .catch(() => null): if the body isn't valid JSON, use null instead of crashing into the 500 catch below
     const body: unknown = await request.json().catch(() => null);
 
     // check the shape before touching it: must be an object that has a "history" array
@@ -79,12 +95,24 @@ export async function POST(request: Request) {
     // so findIndex always finds one and can never return -1 anymore
     const firstUser = recent.findIndex((m) => m.role === 'user');
 
+    // all of the student's recent messages, NEWEST first, so a follow-up like "when does it meet?" still finds
+    // "ICS 311" from the previous question, and if there are more than 5 codes, the newest ones win the cap
+    const userText = recent
+      .filter((m) => m.role === 'user')   // only the student's messages (not Gemini's replies)
+      .map((m) => m.text)                 // just the text
+      .reverse()                          // newest first
+      .join('\n');                        // one big string for the regex to search
+
+    const mentions = extractCourseMentions(userText);                              // e.g. [{ code: 'ICS 314', guessed: true }, { code: 'MATH 241', guessed: false }]
+    const courses = await getCoursesByCodes(mentions.map((mention) => mention.code)); // DB rows for the ones we have; .map pulls out just the codes
+    const courseContext = buildCourseContext(mentions, courses);                     // course details + "NOT IN DATABASE: MATH 241"
+
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
       : { type: 'model_output' as const, content: [{ type: 'text' as const, text: m.text }] },
     );
     const interaction = await ai.interactions.create({ // the REAL API call
       model: MODEL,
-      system_instruction: SYS_INSTRUCTIONS, // assistant's personality and rules sent with every request
+            system_instruction: `${SYS_INSTRUCTIONS}\n\n${courseContext}`, // rules + this question's course data; remaking every request so it stays consistent
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
   });
