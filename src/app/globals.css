@@ -20,6 +20,11 @@ body {
   background-color: #024731 !important;
 }
 
+.navbar .nav-icon {
+  margin-right: 0.7rem;
+  vertical-align: -0.125em;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: #1c1c1a;
@@ -263,4 +268,48 @@ body {
 .signin-link {
   color: #024731;
   font-weight: 600;
+}
+
+/* ---------- Navbar login dropdown ---------- */
+.login-dropdown > .dropdown-toggle {
+  border: 1px solid #fff;
+  border-radius: 999px;
+  padding-inline: 1.1rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.login-dropdown > .dropdown-toggle:hover,
+.login-dropdown > .dropdown-toggle.show {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.login-dropdown .dropdown-menu {
+  --bs-dropdown-bg: #fff;
+  --bs-dropdown-link-color: #1c1c1a;
+  --bs-dropdown-link-hover-bg: #e3efe8;
+  --bs-dropdown-link-hover-color: #024731;
+  --bs-dropdown-link-active-bg: #024731;
+  --bs-dropdown-border-radius: 14px;
+  --bs-dropdown-min-width: 13rem;
+  border: 0;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.login-dropdown .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: calc(100% - 1rem);
+  margin: 0 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.login-dropdown .dropdown-item svg {
+  color: #1f5c3f;
 }
