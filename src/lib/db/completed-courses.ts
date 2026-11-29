@@ -21,7 +21,7 @@ export async function getMyCompletedCourses() {                  // 'use server'
   return prisma.completedCourse.findMany({
     where: { userId },                                           // only THIS user's rows
     select: { courseCode: true, grade: true, term: true, source: true }, // just what the page needs (no ids, no userId)
-    orderBy: { courseCode: 'asc' },                              // A-Z, so the list doesn't jump around
+    orderBy: { courseCode: 'asc' },                              // A-Z, so the list makes sense in the way its ordered
   });
 }
 
@@ -66,8 +66,8 @@ export async function getIcsCoursesForChecklist() {
   });
 }
 
-// the non-ICS courses that ICS prerequisites mention (found by scanning Course.prereqText in our DB).
-// These become a second group of checkboxes, so students never have to TYPE a course code.
+// the non-ICS courses that ICS prerequisites mention (found by scanning Course.prereqText in our DB)
+// These become a second group of checkboxes, so students never have to type a course code
 // Not exported: a 'use server' file can only export async functions, so the page gets it through the function below
 const OTHER_PREREQ_COURSES = [
   'MATH 203', 'MATH 215', 'MATH 241', 'MATH 251A', 'MATH 301', 'MATH 307', 'MATH 311', 'MATH 372', // calculus / math track
@@ -77,7 +77,7 @@ const OTHER_PREREQ_COURSES = [
 ];
 
 // the second checkbox group on the profile page ("Math & other prerequisites").
-// Same { code } shape as the ICS list; no titles, because these courses aren't in our Course table
+// Same { code } structure as the ICS list; no titles, because these courses aren't in our Course table
 export async function getOtherPrereqCoursesForChecklist() {
   return OTHER_PREREQ_COURSES.map((code) => ({ code })); // ({ code }) = return an object; the extra () stop JS reading { as a function body
 }
