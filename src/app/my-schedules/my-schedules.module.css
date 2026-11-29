@@ -69,6 +69,7 @@
 .savedList button, .compare { border: 0; background: transparent; padding: 0.3rem; }
 .savedList button[aria-pressed="true"] { color: var(--green); }
 .scheduleName { flex: 1; text-align: left; text-decoration: underline; overflow-wrap: anywhere; }
+.scheduleTerm { display: block; color: #555; }
 .actions { position: relative; }
 .actions summary { cursor: pointer; list-style: none; padding: 0.15rem 0.45rem; }
 .actions summary::-webkit-details-marker { display: none; }
@@ -131,7 +132,7 @@
 
 .courseBlock:nth-child(even) { background: #efe4cc; }
 .courseBlock small { display: block; font-size: 0.67rem; }
-.courseList { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; margin: 0; font-size: 0.875rem; }
+.courseList { display: grid; gap: 0.6rem; margin: 0; font-size: 0.875rem; }
 
 @media (max-width: 800px) {
   .panels, .titleBar { grid-template-columns: 1fr; }

@@ -14,7 +14,7 @@ import {
   scheduleTerms,
   searchCourses,
 } from '@/lib/schedule-builder';
-import { saveGeneratedSchedule } from '@/lib/saved-schedules';
+import { saveSchedule } from '../my-schedules/actions';
 import type { CoursePreferences } from '@/lib/schedule-builder';
 import CoursePreferencesModal from './course-preferences';
 import styles from '../my-schedules/my-schedules.module.css';
@@ -99,7 +99,7 @@ export default function ScheduleBuilderPage() {
   const [showSave, setShowSave] = useState(false);
   const [scheduleName, setScheduleName] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const [savedName, setSavedName] = useState('');
+  const [savedSchedule, setSavedSchedule] = useState<{ id: number; name: string } | null>(null);
   const [saveError, setSaveError] = useState('');
 
   const currentMonth = useSyncExternalStore(subscribeToTermMonth, currentScheduleMonth, serverTermMonth);
@@ -164,9 +164,9 @@ function addCourse(code: string) {
     clearResults();
   } 
 
- function openSave() {
+function openSave() {
   setScheduleName('');
-  setSavedName('');
+  setSavedSchedule(null);
   setSaveError('');
   setShowSave(true);
 }
@@ -180,11 +180,11 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
   setIsSaving(true);
 
   try {
-    await new Promise<void>((resolve) => window.setTimeout(resolve, 750));
-    saveGeneratedSchedule(name, classes, result.term);
-    setSavedName(name);
+    const saved = await saveSchedule(name, result.term, classes.map(({ crn }) => crn));
+    if ('error' in saved) setSaveError(saved.error);
+    else setSavedSchedule({ id: saved.id, name });
   } catch {
-    setSaveError('Could not save this schedule. Check that browser storage is allowed and try again.');
+    setSaveError('Could not save this schedule. Try again.');
   } finally {
     setIsSaving(false);
   }
@@ -780,12 +780,12 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
   aria-labelledby="schedule-save-title"
   centered
 >
-  <Modal.Header closeButton={!isSaving} className={savedName ? 'border-0' : undefined}>
+  <Modal.Header closeButton={!isSaving} className={savedSchedule ? 'border-0' : undefined}>
     <Modal.Title
       id="schedule-save-title"
-      className={savedName ? 'visually-hidden' : undefined}
+      className={savedSchedule ? 'visually-hidden' : undefined}
     >
-      {savedName ? 'Schedule saved' : 'Save this schedule?'}
+      {savedSchedule ? 'Schedule saved' : 'Save this schedule?'}
     </Modal.Title>
   </Modal.Header>
 
@@ -794,18 +794,18 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
       <Spinner animation="border" variant="success" aria-hidden="true" />
       <p className="mb-0 mt-2">Saving schedule…</p>
     </Modal.Body>
-  ) : savedName ? (
+  ) : savedSchedule ? (
     <>
       <Modal.Body className="text-center py-4" role="status">
         <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
         <p className="h5 mb-2">Saved successfully!</p>
-        <p className="mb-0">“{savedName}” was added to My Schedules in this browser.</p>
+        <p className="mb-0">“{savedSchedule.name}” was added to My Schedules for your account.</p>
       </Modal.Body>
       <Modal.Footer>
         <Button variant="outline-secondary" onClick={() => setShowSave(false)}>
           Back to builder
         </Button>
-        <Link href="/my-schedules" className="btn btn-success">
+        <Link href={`/my-schedules?schedule=${savedSchedule.id}`} className="btn btn-success">
           Open My Schedules
         </Link>
       </Modal.Footer>
