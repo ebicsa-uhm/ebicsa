@@ -313,3 +313,11 @@ body {
 .login-dropdown .dropdown-item svg {
   color: #1f5c3f;
 }
+
+.eyeButton {
+  background: none;
+  border: 1px solid #dee2e6;
+  border-left: 0;
+  cursor: pointer;
+  padding: 0 0.75rem;
+}
