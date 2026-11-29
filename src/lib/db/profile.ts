@@ -15,7 +15,7 @@ export async function getMyProfile(): Promise<Profile> {
   const userId = await requireCurrentUserId();       // ALWAYS from the session, never a parameter
   const user = await prisma.user.findUnique({
     where: { id: userId },                           // id is the @id, so findUnique works
-    select: { name: true, major: true, expectedGrad: true }, // ONLY these 3 columns: never send the password hash or role to the browser
+    select: { name: true, major: true, expectedGrad: true }, // select ONLY these 3 columns: never send the password hash or role to the browser
   });
   // findUnique's type says "could be null". It won't be (requireCurrentUserId just found this user),
   // but ?? gives TypeScript (and us) a safe fallback: an empty profile
