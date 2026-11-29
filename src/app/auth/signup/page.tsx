@@ -17,7 +17,10 @@ type SignUpForm = {
 /** The sign up page. */
 const SignUp = () => {
   const validationSchema = Yup.object().shape({
-    email: Yup.string().required('Email is required').email('Email is invalid'),
+    email: Yup.string() // The email field thing. NEEDS a @hawaii.edu email for it to login.
+      .required('Email is required')
+      .email('Email is invalid')
+      .matches(/^[^\s@]+@hawaii\.edu$/i, 'Please use your UH email (@hawaii.edu)'),
     password: Yup.string()
       .required('Password is required')
       .min(6, 'Password must be at least 6 characters')
