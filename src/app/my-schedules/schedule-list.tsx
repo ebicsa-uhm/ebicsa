@@ -1,7 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { Badge, Button, Modal, Spinner } from 'react-bootstrap';
+import { courseNumber, courseStatus, type CourseStatus } from '@/data/icsCourses';
 import { useState, useTransition } from 'react';
+import { CheckCircleFill, XCircleFill } from 'react-bootstrap-icons';
 import type { CSSProperties } from 'react';
 import type { SavedSchedule, ScheduleChange } from '@/lib/db/schedules';
 import { changeSchedule } from './actions';
@@ -15,7 +18,16 @@ const days = [
   { code: 'F', label: 'Fri' },
 ];
 
-type Meeting = SavedSchedule['sections'][number]['meetings'][number];
+type Section = SavedSchedule['sections'][number];
+type Meeting = Section['meetings'][number];
+type CourseColors = (code: string) => CSSProperties;
+type ViewMode = 'browse' | 'choose' | 'compare';
+type DeleteDialog = {
+  id: number;
+  name: string;
+  stage: 'confirm' | 'deleting' | 'success' | 'error';
+  message?: string;
+};
 
 function formatTime(minutes: number) {
   const hour = Math.floor(minutes / 60) % 24;
@@ -28,21 +40,288 @@ function formatTerm(term: string) {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-function formatMeeting({ days: meetingDays, startMin, endMin, location, online }: Meeting) {
+function formatMeeting(meeting: Meeting) {
+  const { days: meetingDays, startMin, endMin, location, online } = meeting;
+
   if (startMin === null || endMin === null) {
     return online ? 'Online async' : 'Time to be announced';
   }
 
-  const labels = days.filter((day) => meetingDays.includes(day.code)).map((day) => day.label);
-  const time = `${formatTime(startMin)} – ${formatTime(endMin)}`;
-  return [labels.join(', '), time, online ? 'Online sync' : location].filter(Boolean).join(' · ');
+  const dayLabels = days
+    .filter((day) => meetingDays.includes(day.code))
+    .map((day) => day.label);
+
+  return [
+    dayLabels.join(', '),
+    `${formatTime(startMin)} – ${formatTime(endMin)}`,
+    online ? 'Online sync' : location,
+  ].filter(Boolean).join(' · ');
 }
 
 function getScheduleSummary(schedule: SavedSchedule) {
   const values = schedule.sections.map(({ course }) => Number(course.credits));
   if (values.some((value) => !Number.isFinite(value))) return 'Variable credits';
-  const credits = values.reduce((total, value) => total + value, 0);
-  return `${credits} credits`;
+  const total = values.reduce((sum, value) => sum + value, 0);
+  return `${total} credits`;
+}
+
+function scheduleLabel(schedule: SavedSchedule) {
+  return `${schedule.name} · ${formatTerm(schedule.plannedTerm)} · #${schedule.id}`;
+}
+
+function getMeetings(schedule?: SavedSchedule) {
+  return schedule?.sections.flatMap(({ course, meetings }) => (
+    meetings.flatMap(({ id, days: meetingDays, startMin, endMin }) => {
+      if (startMin === null || endMin === null || endMin <= startMin) return [];
+
+      return [{
+        id,
+        days: meetingDays,
+        start: startMin,
+        end: endMin,
+        code: course.code,
+      }];
+    })
+  )) ?? [];
+}
+
+type CalendarMeetings = ReturnType<typeof getMeetings>;
+
+function getCalendarRange(meetings: CalendarMeetings) {
+  const firstHour = Math.min(8, ...meetings.map((m) => Math.floor(m.start / 60)));
+  const lastHour = Math.max(17, ...meetings.map((m) => Math.ceil(m.end / 60)));
+  return { start: firstHour * 60, end: lastHour * 60 };
+}
+
+function Calendar({ meetings, range, colors }: {
+  meetings: CalendarMeetings;
+  range: ReturnType<typeof getCalendarRange>;
+  colors: CourseColors;
+}) {
+  const duration = range.end - range.start;
+  const hours = Array.from(
+    { length: duration / 60 },
+    (_, index) => range.start + index * 60,
+  );
+
+  return (
+    <div className={styles.calendarScroll}>
+      <div
+        className={styles.calendar}
+        style={{ '--hours': hours.length } as CSSProperties}
+      >
+        <div className={styles.calendarColumn}>
+          <strong>Time</strong>
+          <div className={styles.calendarBody}>
+            {hours.map((hour) => <span key={hour}>{formatTime(hour)}</span>)}
+          </div>
+        </div>
+
+        {days.map(({ code, label }) => (
+          <div className={styles.calendarColumn} key={code}>
+            <strong>{label}</strong>
+            <div className={styles.calendarBody}>
+              {meetings.filter((meeting) => meeting.days.includes(code)).map((meeting) => (
+                <div
+                  key={meeting.id}
+                  className={styles.courseBlock}
+                  title={`${meeting.code} · ${formatTime(meeting.start)} – ${formatTime(meeting.end)}`}
+                  style={{
+                    ...colors(meeting.code),
+                    top: `${100 * (meeting.start - range.start) / duration}%`,
+                    height: `${100 * (meeting.end - meeting.start) / duration}%`,
+                  }}
+                >
+                  <b>{meeting.code}</b>
+                  <small>{formatTime(meeting.start)} – {formatTime(meeting.end)}</small>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        <div className={styles.endTime}>{formatTime(range.end)}</div>
+      </div>
+    </div>
+  );
+}
+
+const statusBadge: Record<CourseStatus, string> = {
+  Core: 'success',
+  Undergraduate: 'primary',
+  Graduate: 'info',
+  Noncredit: 'secondary',
+};
+
+function CourseBadges({ code }: { code: string }) {
+  const status = courseStatus(code);
+  const level = courseNumber(code) >= 500 ? 'Graduate' : 'Undergraduate';
+
+  return (
+    <span className="d-flex flex-wrap gap-1 mt-1 mb-1">
+      <Badge bg={statusBadge[status]}>{status}</Badge>
+      {status === 'Core' && <Badge bg={statusBadge[level]}>{level}</Badge>}
+    </span>
+  );
+}
+
+function ClassDetails({ sections, colors }: {
+  sections: Section[];
+  colors: CourseColors;
+}) {
+  return (
+    <ul className={styles.courseList}>
+      {sections.map(({ course, crn, number, meetings }) => (
+        <li key={crn} style={colors(course.code)}>
+          <b>{course.code}</b> · {course.title}
+          <CourseBadges code={course.code} />
+          <div>
+            {number ? `Section-${number} · ` : ''}
+            CRN: {crn} · {course.credits} credits
+          </div>
+          {meetings.map((meeting) => (
+            <div key={meeting.id}>{formatMeeting(meeting)}</div>
+          ))}
+          {meetings.length === 0 && <div>Meeting time to be announced</div>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Comparison({ pair, colors, onExit }: {
+  pair: [SavedSchedule, SavedSchedule];
+  colors: CourseColors;
+  onExit: () => void;
+}) {
+  const blocks = pair.map((schedule) => getMeetings(schedule));
+  const range = getCalendarRange(blocks.flat());
+  const [differencesOnly, setDifferencesOnly] = useState(false);
+
+const courseCodes = [...new Set(
+  pair.flatMap((schedule) => schedule.sections.map(({ course }) => course.code)),
+)].sort();
+
+const rows = courseCodes.map((code) => {
+  const left = pair[0].sections.filter(({ course }) => course.code === code);
+  const right = pair[1].sections.filter(({ course }) => course.code === code);
+
+  const rightCrns = new Set(right.map((section) => section.crn));
+  const sameSections = left.length === right.length
+    && left.every((section) => rightCrns.has(section.crn));
+
+  let difference = '';
+  if (left.length === 0) {
+    difference = 'Only in right schedule';
+  } else if (right.length === 0) {
+    difference = 'Only in left schedule';
+  } else if (!sameSections) {
+    difference = 'Different section';
+  }
+
+  return { code, left, right, difference };
+});
+
+const visibleRows = differencesOnly ? rows.filter((row) => row.difference) : rows;
+
+  return (
+    <section className={styles.card} aria-label="Schedule comparison">
+      <div className={styles.compareHeader}>
+        <h2>Compare schedules</h2>
+        <button type="button" className="btn btn-outline-secondary" onClick={onExit}>
+          Leave comparison
+        </button>
+      </div>
+
+      <div
+        className={styles.compareScroll}
+        role="region"
+        tabIndex={0}
+        aria-label="Side-by-side calendars and course comparison"
+      >
+        <div className={styles.compareContent}>
+          <div className={styles.pair}>
+            {pair.map((schedule) => (
+              <h3 key={schedule.id}>{scheduleLabel(schedule)}</h3>
+            ))}
+            {pair.map((schedule, index) => (
+              <Calendar
+                key={`calendar-${schedule.id}`}
+                meetings={blocks[index]}
+                range={range}
+                colors={colors}
+              />
+            ))}
+          </div>
+
+          <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 my-3">
+            <h3 className="m-0">Comparison summary</h3>
+
+            <div className="form-check form-switch mb-0">
+                <input
+                id="differences-only"
+                className={`form-check-input ${styles.differenceSwitch}`}
+                type="checkbox"
+                role="switch"
+                checked={differencesOnly}
+                onChange={(event) => setDifferencesOnly(event.target.checked)}
+                />
+                <label className="form-check-label" htmlFor="differences-only">
+                Show differences only
+                </label>
+            </div>
+            </div>
+          <table className={styles.summary}>
+            <thead>
+              <tr>
+                <th scope="col">Course</th>
+                {pair.map((schedule) => (
+                  <th key={schedule.id} scope="col">{scheduleLabel(schedule)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Total credits</th>
+                {pair.map((schedule) => (
+                  <td key={schedule.id}>{getScheduleSummary(schedule)}</td>
+                ))}
+              </tr>
+
+              {visibleRows.map(({ code, left, right, difference }) => (
+            <tr key={code}>
+                <th scope="row">
+                {code}
+                {difference && (
+                    <span className="d-block small fw-normal text-secondary mt-1">
+                    {difference}
+                    </span>
+                )}
+                </th>
+
+                {[left, right].map((sections, index) => (
+                <td key={pair[index].id}>
+                    {sections.length > 0
+                    ? <ClassDetails sections={sections} colors={colors} />
+                    : 'Not in this schedule'}
+                </td>
+                ))}
+            </tr>
+            ))}
+
+            {differencesOnly && visibleRows.length === 0 && (
+            <tr>
+                <td colSpan={3} className="text-center text-muted py-3">
+                Both schedules contain the same sections.
+                </td>
+            </tr>
+            )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default function ScheduleList({ schedules, initialSelectedId, loadError }: {
@@ -53,35 +332,50 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError }
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [termFilter, setTermFilter] = useState('');
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
-  const [showComparison, setShowComparison] = useState(false);
+  const [mode, setMode] = useState<ViewMode>('browse');
+  const [pairIds, setPairIds] = useState<[number, number]>([0, 0]);
   const [rename, setRename] = useState<{ id: number; name: string } | null>(null);
   const [error, setError] = useState('');
+  const [deleteDialog, setDeleteDialog] = useState<DeleteDialog | null>(null);
   const [isUpdating, startUpdate] = useTransition();
 
   const terms = [...new Set(schedules.map((schedule) => schedule.plannedTerm))].sort();
   const selectedTerm = terms.includes(termFilter) ? termFilter : '';
+
   const visibleSchedules = schedules.filter((schedule) => (
     (!selectedTerm || schedule.plannedTerm === selectedTerm)
     && (!bookmarkedOnly || schedule.bookmarked)
   ));
+
   const selected = visibleSchedules.find(
     (schedule) => schedule.id === (selectedId ?? initialSelectedId),
   ) ?? visibleSchedules[0];
 
-  const meetings = selected?.sections.flatMap(({ course, meetings: sectionMeetings }) => (
-    sectionMeetings.flatMap(({ id, days: meetingDays, startMin, endMin }) => (
-      startMin !== null && endMin !== null && endMin > startMin
-        ? [{ id, days: meetingDays, start: startMin, end: endMin, code: course.code }]
-        : []
-    ))
-  )) ?? [];
+  const meetings = getMeetings(selected);
+  const courseCodes = [...new Set(
+    schedules.flatMap((schedule) => schedule.sections.map(({ course }) => course.code)),
+  )].sort();
 
-  const gridStart = Math.min(8, ...meetings.map((meeting) => Math.floor(meeting.start / 60))) * 60;
-  const gridEnd = Math.max(16, ...meetings.map((meeting) => Math.ceil(meeting.end / 60))) * 60;
-  const hours = Array.from(
-    { length: (gridEnd - gridStart) / 60 },
-    (_, index) => gridStart + index * 60,
-  );
+  function colors(code: string): CSSProperties {
+    const hue = (148 + courseCodes.indexOf(code) * 137.508) % 360;
+    return {
+      backgroundColor: `hsl(${hue} 45% 91%)`,
+      borderLeft: `4px solid hsl(${hue} 48% 34%)`,
+    };
+  }
+
+  const left = schedules.find((schedule) => schedule.id === pairIds[0]);
+  const right = schedules.find((schedule) => schedule.id === pairIds[1]);
+
+  function beginComparison() {
+    const first = selected ?? schedules[0];
+    const second = schedules.find((schedule) => schedule.id !== first?.id);
+
+    if (!first || !second) return;
+
+    setPairIds([first.id, second.id]);
+    setMode(schedules.length === 2 ? 'compare' : 'choose');
+  }
 
   function saveChanges(id: number, change: ScheduleChange) {
     setError('');
@@ -102,15 +396,42 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError }
   function renameSchedule() {
     if (!rename) return;
     const name = rename.name.trim();
-    if (!name) return;
-
-    saveChanges(rename.id, { type: 'rename', name });
+    if (name) saveChanges(rename.id, { type: 'rename', name });
   }
 
-  function deleteSchedule(schedule: SavedSchedule) {
-    if (!window.confirm(`Delete "${schedule.name}"?`)) return;
-    saveChanges(schedule.id, { type: 'delete' });
+ function deleteSchedule(schedule: SavedSchedule) {
+  setDeleteDialog({
+    id: schedule.id,
+    name: schedule.name,
+    stage: 'confirm',
+  });
+}
+
+async function confirmDelete() {
+  if (!deleteDialog || deleteDialog.stage !== 'confirm') return;
+
+  const target = deleteDialog;
+  setDeleteDialog({ ...target, stage: 'deleting' });
+
+  try {
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 750));
+    const result = await changeSchedule(target.id, { type: 'delete' });
+
+    if (result.error) {
+      setDeleteDialog({ ...target, stage: 'error', message: result.error });
+      return;
+    }
+
+    setRename((current) => (current?.id === target.id ? null : current));
+    setDeleteDialog({ ...target, stage: 'success' });
+  } catch {
+    setDeleteDialog({
+      ...target,
+      stage: 'error',
+      message: 'Could not confirm the deletion. Refresh My Schedules to check whether the schedule is still there.',
+    });
   }
+}
 
   return (
     <main className={styles.page}>
@@ -119,234 +440,334 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError }
         <h1>My Schedules</h1>
       </header>
 
-      <section className={styles.toolbar} aria-label="Schedule filters">
-        <select
-          aria-label="Semester"
-          value={selectedTerm}
-          onChange={(event) => setTermFilter(event.target.value)}
-        >
-          <option value="">All semesters</option>
-          {terms.map((term) => <option key={term} value={term}>{formatTerm(term)}</option>)}
-        </select>
-        <label>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={bookmarkedOnly}
-            onChange={(event) => setBookmarkedOnly(event.target.checked)}
-          />
-          Bookmarked only
-        </label>
-        <Link className={styles.buildLink} href="/schedule-builder">Build a schedule</Link>
-      </section>
-
-      <div className={styles.panels}>
+      {mode === 'compare' && left && right ? (
+        <Comparison pair={[left, right]} colors={colors} onExit={() => setMode('browse')} />
+      ) : mode === 'choose' ? (
         <section className={styles.card}>
-          <h2>Saved schedules</h2>
-          {(loadError || error) && <p role="alert">{loadError || error}</p>}
+          <h2>Which schedules do you want to compare?</h2>
 
-          {!loadError && visibleSchedules.length === 0 && (
-            <p>
-              {bookmarkedOnly
-                ? 'No bookmarked schedules.'
-                : 'Save a schedule from Schedule Builder to see it here.'}
-            </p>
-          )}
+          <div className={styles.picker}>
+            {pairIds.map((id, index) => (
+              <label key={index === 0 ? 'left' : 'right'}>
+                {index === 0 ? 'Left schedule' : 'Right schedule'}
+                <select
+                  className="form-select"
+                  value={id}
+                  onChange={(event) => {
+                    const value = Number(event.target.value);
+                    setPairIds(index === 0 ? [value, pairIds[1]] : [pairIds[0], value]);
+                  }}
+                >
+                  {schedules.map((schedule) => (
+                    <option key={schedule.id} value={schedule.id}>
+                      {scheduleLabel(schedule)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ))}
+          </div>
 
-          <ul className={styles.savedList}>
-            {visibleSchedules.map((schedule) => {
-              const position = schedules.findIndex((item) => item.id === schedule.id);
+          {left && right && left.id === right.id && <p>Choose two different schedules.</p>}
 
-              return (
-                <li key={schedule.id} className={selected?.id === schedule.id ? styles.active : ''}>
-                  <button
-                    type="button"
-                    className={styles.scheduleName}
-                    aria-pressed={selected?.id === schedule.id}
-                    onClick={() => setSelectedId(schedule.id)}
-                  >
-                    {schedule.name}
-                    <small className={styles.scheduleTerm}>{formatTerm(schedule.plannedTerm)}</small>
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-label={`Bookmark ${schedule.name}`}
-                    aria-pressed={schedule.bookmarked}
-                    disabled={isUpdating}
-                    onClick={() => saveChanges(
-                      schedule.id,
-                      { type: 'bookmark', bookmarked: !schedule.bookmarked },
-                    )}
-                  >
-                    <svg width="17" height="20" viewBox="0 0 18 22" aria-hidden="true">
-                      <path
-                        d="M2 1h14v19l-7-5-7 5z"
-                        fill={schedule.bookmarked ? 'currentColor' : 'none'}
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                      />
-                    </svg>
-                  </button>
-
-                  <details className={styles.actions}>
-                    <summary aria-label={`Actions for ${schedule.name}`}>⋯</summary>
-                    <div>
-                      <button
-                        type="button"
-                        disabled={isUpdating}
-                        onClick={(event) => {
-                          event.currentTarget.closest('details')?.removeAttribute('open');
-                          setRename({ id: schedule.id, name: schedule.name });
-                        }}
-                      >
-                        Rename
-                      </button>
-                      <button
-                        type="button"
-                        disabled={isUpdating || position === 0}
-                        onClick={() => saveChanges(schedule.id, { type: 'move', direction: 'up' })}
-                      >
-                        Move up
-                      </button>
-                      <button
-                        type="button"
-                        disabled={isUpdating || position === schedules.length - 1}
-                        onClick={() => saveChanges(schedule.id, { type: 'move', direction: 'down' })}
-                      >
-                        Move down
-                      </button>
-                      <button
-                        type="button"
-                        disabled={isUpdating}
-                        onClick={() => deleteSchedule(schedule)}
-                      >
-                        Delete schedule
-                      </button>
-                    </div>
-                  </details>
-                </li>
-              );
-            })}
-          </ul>
-
-          {rename && (
-            <form
-              className="mb-3"
-              onSubmit={(event) => {
-                event.preventDefault();
-                renameSchedule();
-              }}
+          <div className="d-flex gap-2">
+            <button
+              type="button"
+              className="btn btn-success"
+              disabled={!left || !right || left.id === right.id}
+              onClick={() => setMode('compare')}
             >
-              <label htmlFor="schedule-name" className="form-label">Schedule name</label>
-              <input
-                key={rename.id}
-                id="schedule-name"
-                className="form-control"
-                value={rename.name}
-                onFocus={(event) => event.currentTarget.select()}
-                onChange={(event) => setRename({ ...rename, name: event.target.value })}
-                autoFocus
-                required
-                maxLength={80}
-                readOnly={isUpdating}
-              />
-              <div className="d-flex gap-2 mt-2">
-                <button
-                  type="submit"
-                  className="btn btn-success btn-sm"
-                  disabled={isUpdating || !rename.name.trim()}
-                >
-                  Save name
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-outline-secondary btn-sm"
-                  disabled={isUpdating}
-                  onClick={() => setRename(null)}
-                >
-                  Cancel
-                </button>
-              </div>
-            </form>
-          )}
-
-          <button
-            type="button"
-            className={styles.compare}
-            aria-expanded={showComparison}
-            disabled={visibleSchedules.length < 2}
-            onClick={() => setShowComparison(!showComparison)}
-          >
-            {showComparison ? 'Hide comparison' : 'Compare schedules'}
-          </button>
-
-          {showComparison && visibleSchedules.length >= 2 && (
-            <ul>
-              {visibleSchedules.map((schedule) => (
-                <li key={schedule.id}>{schedule.name} · {getScheduleSummary(schedule)}</li>
-              ))}
-            </ul>
-          )}
+              Compare
+            </button>
+            <button
+              type="button"
+              className="btn btn-outline-secondary"
+              onClick={() => setMode('browse')}
+            >
+              Cancel
+            </button>
+          </div>
         </section>
+      ) : (
+        <>
+          <section className={styles.toolbar} aria-label="Schedule filters">
+            <select
+              aria-label="Semester"
+              value={selectedTerm}
+              onChange={(event) => setTermFilter(event.target.value)}
+            >
+              <option value="">All semesters</option>
+              {terms.map((term) => (
+                <option key={term} value={term}>{formatTerm(term)}</option>
+              ))}
+            </select>
 
-        <section className={styles.card}>
-          {selected ? (
-            <>
-              <h2>{selected.name}</h2>
-              <p className={styles.meta}>
-                {formatTerm(selected.plannedTerm)} · {getScheduleSummary(selected)}
-              </p>
+            <label>
+              <input
+                type="checkbox"
+                role="switch"
+                checked={bookmarkedOnly}
+                onChange={(event) => setBookmarkedOnly(event.target.checked)}
+              />
+              Bookmarked only
+            </label>
 
-              <div className={styles.calendarScroll}>
-                <div className={styles.calendar} style={{ '--hours': hours.length } as CSSProperties}>
-                  <div className={styles.calendarColumn}>
-                    <strong>Time</strong>
-                    <div className={styles.calendarBody}>
-                      {hours.map((hour) => <span key={hour}>{formatTime(hour)}</span>)}
-                    </div>
-                  </div>
+            <Link className={styles.buildLink} href="/schedule-builder">
+              Build a schedule
+            </Link>
+          </section>
 
-                  {days.map(({ code, label }) => (
-                    <div className={styles.calendarColumn} key={code}>
-                      <strong>{label}</strong>
-                      <div className={styles.calendarBody}>
-                        {meetings.filter((meeting) => meeting.days.includes(code)).map((meeting) => (
-                          <div
-                            key={meeting.id}
-                            className={styles.courseBlock}
-                            style={{
-                              top: `${100 * (meeting.start - gridStart) / (gridEnd - gridStart)}%`,
-                              height: `${100 * (meeting.end - meeting.start) / (gridEnd - gridStart)}%`,
+          <div className={styles.panels}>
+            <section className={styles.card}>
+              <h2>Saved schedules</h2>
+              {(loadError || error) && <p role="alert">{loadError || error}</p>}
+
+              {!loadError && visibleSchedules.length === 0 && (
+                <p>
+                  {schedules.length === 0
+                    ? 'You currently have no schedules made. Click Build Schedule to create one!'
+                    : 'No schedules are bookmarked.'}
+                </p>
+              )}
+
+              <ul className={styles.savedList}>
+                {visibleSchedules.map((schedule) => {
+                  const position = schedules.findIndex((item) => item.id === schedule.id);
+
+                  return (
+                    <li
+                      key={schedule.id}
+                      className={selected?.id === schedule.id ? styles.active : ''}
+                    >
+                      <button
+                        type="button"
+                        className={styles.scheduleName}
+                        aria-pressed={selected?.id === schedule.id}
+                        onClick={() => setSelectedId(schedule.id)}
+                      >
+                        {schedule.name}
+                        <small className={styles.scheduleTerm}>
+                          {formatTerm(schedule.plannedTerm)}
+                        </small>
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label={`Bookmark ${schedule.name}`}
+                        aria-pressed={schedule.bookmarked}
+                        disabled={isUpdating}
+                        onClick={() => saveChanges(
+                          schedule.id,
+                          { type: 'bookmark', bookmarked: !schedule.bookmarked },
+                        )}
+                      >
+                        <svg width="17" height="20" viewBox="0 0 18 22" aria-hidden="true">
+                          <path
+                            d="M2 1h14v19l-7-5-7 5z"
+                            fill={schedule.bookmarked ? 'currentColor' : 'none'}
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                          />
+                        </svg>
+                      </button>
+
+                      <details className={styles.actions}>
+                        <summary aria-label={`Actions for ${schedule.name}`}>⋯</summary>
+                        <div>
+                          <button
+                            type="button"
+                            disabled={isUpdating}
+                            onClick={(event) => {
+                              event.currentTarget.closest('details')?.removeAttribute('open');
+                              setRename({ id: schedule.id, name: schedule.name });
                             }}
                           >
-                            <b>{meeting.code}</b>
-                            <small>{formatTime(meeting.start)} – {formatTime(meeting.end)}</small>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                            Rename
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isUpdating || position === 0}
+                            onClick={() => saveChanges(schedule.id, { type: 'move', direction: 'up' })}
+                          >
+                            Move up
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isUpdating || position === schedules.length - 1}
+                            onClick={() => saveChanges(schedule.id, { type: 'move', direction: 'down' })}
+                          >
+                            Move down
+                          </button>
+                          <button
+                            type="button"
+                            disabled={isUpdating}
+                            onClick={() => deleteSchedule(schedule)}
+                          >
+                            Delete schedule
+                          </button>
+                        </div>
+                      </details>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {rename && (
+                <form
+                  className="mb-3"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    renameSchedule();
+                  }}
+                >
+                  <label htmlFor="schedule-name" className="form-label">
+                    Schedule name
+                  </label>
+                  <input
+                    key={rename.id}
+                    id="schedule-name"
+                    className="form-control"
+                    value={rename.name}
+                    onFocus={(event) => event.currentTarget.select()}
+                    onChange={(event) => setRename({ ...rename, name: event.target.value })}
+                    autoFocus
+                    required
+                    maxLength={80}
+                    readOnly={isUpdating}
+                  />
+
+                  <div className="d-flex gap-2 mt-2">
+                    <button
+                      type="submit"
+                      className="btn btn-success btn-sm"
+                      disabled={isUpdating || !rename.name.trim()}
+                    >
+                      Save name
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline-secondary btn-sm"
+                      disabled={isUpdating}
+                      onClick={() => setRename(null)}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </form>
+              )}
+            </section>
+
+            <section className={styles.card}>
+              <h2>{selected?.name ?? 'Schedule preview'}</h2>
+
+              {selected && (
+                <p className={styles.meta}>
+                  {formatTerm(selected.plannedTerm)} · {getScheduleSummary(selected)}
+                </p>
+              )}
+
+              <Calendar meetings={meetings} range={getCalendarRange(meetings)} colors={colors} />
 
               <h3>Classes in this schedule</h3>
-              <ul className={styles.courseList}>
-                {selected.sections.map(({ course, crn, number, meetings: sectionMeetings }) => (
-                  <li key={crn}>
-                    <b>{course.code}</b> · {course.title}
-                    <div>{number ? `Section-${number} · ` : ''}CRN: {crn} · {course.credits} credits</div>
-                    {sectionMeetings.map((meeting) => <div key={meeting.id}>{formatMeeting(meeting)}</div>)}
-                    {sectionMeetings.length === 0 && <div>Meeting time to be announced</div>}
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : (
-            <p>It looks like you don&apos;t have any schedules saved. Go to Schedule Builder to create one!</p>
-          )}
-        </section>
-      </div>
+              {selected?.sections.length
+                ? <ClassDetails sections={selected.sections} colors={colors} />
+                : <p>No classes to display.</p>}
+
+                <footer className={styles.compareFooter}>
+            <button
+              type="button"
+              className="btn btn-success"
+              disabled={schedules.length < 2}
+              onClick={beginComparison}
+            >
+              Compare schedules
+            </button>
+            {schedules.length < 2 && <small>Save at least two schedules to compare them.</small>}
+          </footer>
+            </section>
+          </div>
+
+          
+        </>
+      )}
+      {deleteDialog && (
+  <Modal
+    show
+    centered
+    aria-labelledby="delete-schedule-title"
+    backdrop={deleteDialog.stage === 'deleting' ? 'static' : true}
+    keyboard={deleteDialog.stage !== 'deleting'}
+    onHide={() => {
+      if (deleteDialog.stage !== 'deleting') setDeleteDialog(null);
+    }}
+  >
+    <Modal.Header closeButton={deleteDialog.stage !== 'deleting'}>
+      <Modal.Title id="delete-schedule-title">
+        {{
+          confirm: 'Delete this schedule?',
+          deleting: 'Deleting schedule…',
+          success: 'Schedule succesfully deleted!',
+          error: 'Deletion issue',
+        }[deleteDialog.stage]}
+      </Modal.Title>
+    </Modal.Header>
+
+    <Modal.Body>
+      {deleteDialog.stage === 'confirm' && (
+        <p className="mb-0">
+          Delete <strong>{deleteDialog.name}</strong> from My Schedules?
+          {' '}This cannot be undone.
+        </p>
+      )}
+
+      {deleteDialog.stage === 'deleting' && (
+        <div className="d-flex align-items-center gap-3 py-2" role="status">
+          <Spinner animation="border" variant="danger" aria-hidden="true" />
+          <span>Deleting <strong>{deleteDialog.name}</strong>…</span>
+        </div>
+      )}
+
+      {deleteDialog.stage === 'success' && (
+        <div className="text-center py-2" role="status">
+          <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
+          <p className="mb-0">
+            <strong>{deleteDialog.name}</strong> was removed from My Schedules.
+          </p>
+        </div>
+      )}
+
+      {deleteDialog.stage === 'error' && (
+        <div className="text-center py-2" role="alert">
+          <XCircleFill size={48} className="text-danger mb-3" aria-hidden="true" />
+          <p className="mb-0">{deleteDialog.message}</p>
+        </div>
+      )}
+    </Modal.Body>
+
+    {deleteDialog.stage !== 'deleting' && (
+      <Modal.Footer>
+        {deleteDialog.stage === 'confirm' ? (
+          <>
+            <Button
+              autoFocus
+              variant="outline-secondary"
+              onClick={() => setDeleteDialog(null)}
+            >
+              Keep schedule
+            </Button>
+            <Button variant="danger" onClick={confirmDelete}>
+              Delete schedule
+            </Button>
+          </>
+        ) : (
+          <Button variant="outline-secondary" onClick={() => setDeleteDialog(null)}>
+            {deleteDialog.stage === 'success' ? 'Done' : 'Close'}
+          </Button>
+        )}
+      </Modal.Footer>
+    )}
+  </Modal>
+)}
     </main>
   );
 }
