@@ -58,6 +58,68 @@ const SYS_INSTRUCTIONS = [
   'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
 ].join('\n'); // join turns the array into one string with a newline between rules
 
+const MAX_SUGGESTIONS = 3; // at most 3 chips under a reply, so the chat doesn't get cluttered
+
+// a JSON Schema: a description of the exact JSON structure we want back. Gemini is FORCED to follow this reply structure (see response_format below)
+const REPLY_SCHEMA = {
+  type: 'object', // the reply is one object { ... }
+  properties: {   // the fields inside that object
+    text: {
+      type: 'string', // the chat bubble text
+      description: 'The answer shown to the student, in plain text.', // descriptions act like extra instructions for Gemini
+    },
+    courseCodes: {
+      type: 'array', items: { type: 'string' }, // a list of strings, e.g. ["ICS 314", "ICS 211"]
+      maxItems: 5,                              // Gemini enforces maxItems (it ignores some other limits, so we re-check in code)
+      description: 'Codes like "ICS 314" of courses from COURSE DATA that the answer talks about. Empty list if none.',
+    },
+    suggestions: {
+      type: 'array', items: { type: 'string' },
+      maxItems: MAX_SUGGESTIONS,
+      description: 'Up to 3 short follow-up questions the STUDENT might ask next, written in the student\'s voice.',
+    },
+  },
+  required: ['text', 'courseCodes', 'suggestions'], // all three must always be present (lists can be empty)
+};
+
+// what we expect after parsing Gemini's JSON
+type GeminiReply = { text: string; courseCodes: string[]; suggestions: string[] };
+
+// type guard (same idea as isValidMessage): "is this an array where every item is a string?"
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string');
+
+// returns the checked reply, or null if Gemini sent something unusable. null = "use the fallback message"
+const parseGeminiReply = (raw: string | undefined): GeminiReply | null => {
+  if (!raw) return null;            // no output at all (undefined or '')
+
+  let data: unknown;                // unknown = "we haven't checked what this stuff is yet"
+  try {
+    data = JSON.parse(raw);         // JSON text -> JS object. THROWS if the text isn't valid JSON...
+  } catch {
+    return null;                    // ...so catch it here instead of crashing into the 500 error below
+  }
+
+  // the schema should guarantee this structure, but we never fully trust outside data, so check anyway
+  if (typeof data !== 'object' || data === null) return null;          // must be an object
+  if (!('text' in data) || typeof data.text !== 'string') return null; // must have a string "text"
+  if (data.text.trim() === '') return null;                            // and it can't be blank
+
+  // the lists are optional extras: if one is missing or broken, use an empty list instead of failing the whole reply
+  const courseCodes = 'courseCodes' in data && isStringArray(data.courseCodes) ? data.courseCodes : []; // cond ? a : b = "if cond then a, else b"
+  const suggestions = 'suggestions' in data && isStringArray(data.suggestions) ? data.suggestions : [];
+
+  const cleanSuggestions = suggestions
+    .map((s) => s.trim())                                        // remove stray spaces
+    .filter((s) => s.length > 0 && s.length <= MAX_USER_CHARS);  // a chip gets SENT as a user message, so it must pass isValidMessage too
+
+  return {
+    text: data.text,
+    courseCodes,                                                 // shorthand for courseCodes: courseCodes. Step 4 uses these for cards
+    suggestions: [...new Set(cleanSuggestions)].slice(0, MAX_SUGGESTIONS), // Set removes duplicates (the widget uses each chip's text as its React key, which must be unique)
+  };
+};
+
 //next.js calls this function for POST requests to /api/chat
 export async function POST(request: Request) {
   try {
@@ -115,17 +177,21 @@ export async function POST(request: Request) {
             system_instruction: `${SYS_INSTRUCTIONS}\n\n${courseContext}`, // rules + this question's course data; remaking every request so it stays consistent
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
+      response_format: { type: 'text', mime_type: 'application/json', schema: REPLY_SCHEMA }, // "answer as JSON matching REPLY_SCHEMA", not free text that gemini will generate
   });
 
-      const text = interaction.output_text;
-    if (!text) {
+    const parsed = parseGeminiReply(interaction.output_text); // output_text is now a JSON string, so parse + check it
+    if (!parsed) {
       const fallback: AssistantReply = { text: "Sorry, I couldn't quite come up with an answer. Please try rephrasing your question." };
       return Response.json(fallback);
     }
 
     // normal case: send the reply back to the widget as json
-    // never send back a reply longer than isValidMessage accepts, or the student's NEXT message would be rejected
-    const reply: AssistantReply = { text: text.slice(0, MAX_ASSISTANT_CHARS) };
+    const reply: AssistantReply = {
+      text: parsed.text.slice(0, MAX_ASSISTANT_CHARS), // same cap as before, so the student's NEXT message isn't rejected
+      suggestions: parsed.suggestions,                 // the widget already turns these into clickable chips
+      // courses: comes in Step 4 (built from parsed.courseCodes + our DB rows, NOT from Gemini)
+    };
     return Response.json(reply);
   } catch (error) {
     // anything that failed above (bad key, rate limit, network) goes here

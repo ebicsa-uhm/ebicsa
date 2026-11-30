@@ -187,7 +187,7 @@ const ChatWidget = () => {
       )}
 
       {/*--- Expanded Panel HERE ---*/}
-      <Offcanvas show={view === 'expanded'} onHide={() => setView('closed')} placement="end" className="w-100">
+      <Offcanvas show={view === 'expanded'} onHide={() => setView('closed')} placement="end">
         <Offcanvas.Header className="bg-success text-white d-flex justify-content-between align-items-center">
           <div>
             <Offcanvas.Title className="fw-bold">Ask EBICSA</Offcanvas.Title>
