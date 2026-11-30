@@ -1,7 +1,7 @@
 // Server-side chat endpoint. The widget POSTs the conversation here; we ask Gemini and send back the reply
 // This file runs ONLY on the server, so GEMINI_API_KEY is never sent to the browser
 import { GoogleGenAI } from '@google/genai'
-import type { AssistantReply, Message } from '@/components/chat/types'
+import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
 import { buildCourseContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
@@ -186,11 +186,23 @@ export async function POST(request: Request) {
       return Response.json(fallback);
     }
 
+    // course cards: Gemini only picks WHICH codes; every fact on a card comes from our DB rows
+    const wantedCodes = new Set(parsed.courseCodes.map((code) => code.trim().toUpperCase())); // Set = fast "is it in here?" checks; trim/uppercase so ' ics 314' still matches 'ICS 314'
+    const cards: Course[] = courses                      // the DB rows we already loaded for this question, so no extra database query
+      .filter((course) => wantedCodes.has(course.code))  // keep only the courses this answer is actually about
+      .map((course) => ({                                // copy ONLY the 5 card fields, so sections, ids, etc. never get sent to the browser
+        code: course.code,
+        title: course.title,
+        credits: course.credits,
+        prereqText: course.prereqText,
+        status: course.status,
+      }));
+
     // normal case: send the reply back to the widget as json
     const reply: AssistantReply = {
       text: parsed.text.slice(0, MAX_ASSISTANT_CHARS), // same cap as before, so the student's NEXT message isn't rejected
       suggestions: parsed.suggestions,                 // the widget already turns these into clickable chips
-      // courses: comes in Step 4 (built from parsed.courseCodes + our DB rows, NOT from Gemini)
+      courses: cards, // ChatMessage only draws cards when this list isn't empty
     };
     return Response.json(reply);
   } catch (error) {
