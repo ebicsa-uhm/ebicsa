@@ -1,0 +1,138 @@
+code,subject,number,title,credits,description,gradeMode,attributes,notes,status,prereqText,stub
+ICS 101,ICS,101,Tools for the Info World,3,"Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,,false
+ICS 110P,ICS,110P,Programming: Python,3,"Basic concepts needed to write computer programs. Simple program design and implementation using a specific programming language; (C) C; (D) through animations; (P) Python. Each alpha repeatable unlimited times, but credit earned one time only. ((P) Cross-listed as DATA 110P)","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,,false
+ICS 111,ICS,111,Introduction to Computer Science I,4,"Overview of the fundamentals of computer science emphasizing problem solving, algorithm development, implementation, and debugging/testing using an object-oriented programming language.","Letter Plus/Minus, Credit/No Credit",,,Core,,false
+ICS 141,ICS,141,Discrete Math for CS I,3,"Includes logic, sets, functions, matrices, algorithmic concepts, mathematical reasoning, recursion, counting techniques, and probability theory.","Letter Plus/Minus, Credit/No Credit",FQ,,Core,"MATH 215, 241, or 251A (C or better)",false
+ICS 211,ICS,211,Intro to Computer Science II,4,"(3 Lec, 1 3-hr. Lab) Reinforce and strengthen problem-solving skills using abstract data types and introduce software development practices. Emphasize the use of searching and sorting algorithms and their complexity, recursion, object-oriented programming, and data structures.","Letter Plus/Minus, Credit/No Credit",NI,,Core,ICS 111 (C or better),false
+ICS 212,ICS,212,Program Structure,3,"Program organization paradigms, programming environments, implementation of a module from specifications, the C and C++ programming languages.","Letter Plus/Minus, Credit/No Credit",NI,,Core,ICS 211 (C or better),false
+ICS 241,ICS,241,Discrete Mathematics II,3,"Includes program correctness, recurrence relations and their solutions, relations and their properties, divide and conquer relations, graph theory, trees and their applications, Boolean algebra, introduction to formal languages and automata theory.","Letter Plus/Minus, Credit/No Credit",NI,,Core,ICS 141 (C or better),false
+ICS 311,ICS,311,Algorithms,4,"(4 1-hr Lec) Design and correctness of algorithms, including divide-and-conquer, greedy and dynamic programming methods. Complexity analyses using recurrence relations, probabilistic methods, and NP-completeness. Applications to order statistics, disjoint sets, B-trees and balanced trees, graphs, network flows, and string matching.","Letter Plus/Minus, Credit/No Credit",,,Core,ICS 211 (C or better); see department for additional prerequisites,false
+ICS 312,ICS,312,Machine-Level and Systems Programming,3,"Machine organization, machine instructions, addressing modes, assembler language, subroutine linkage, linking to higher-level languages, interface to operating systems, introduction to assemblers, loaders and compilers.","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,"ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C or concurrent), and ICS 314 (C)",false
+ICS 313,ICS,313,Programming Language Theory,3,"Syntax, semantics, control structures, variable binding and scopes, data and control abstractions. Programming in functional (LISP) and logic (Prolog) programming styles.","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,"ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C), and ICS 314 (C)",false
+ICS 314,ICS,314,Software Engineering I,3,"Problem analysis and design, team-oriented development, quality assurance, configuration management, project planning. These topics are covered in the sequence 314-414.","Letter Plus/Minus, Credit/No Credit",,,Core,"ICS 211 or ECE 205 (C), and ICS 241, ECE 362, or MATH 301 & 372 (C)",false
+ICS 321,ICS,321,Database Systems I,3,"Introduction to relational database systems, data modeling, query processing, transaction processing, storage, and indexing.","Letter Plus/Minus, Credit/No Credit",,,Core,ICS 311 or ECE 367 (C) and ICS 314 (C),false
+ICS 332,ICS,332,Operating Systems,3,"Operating system concepts and structure, processes and threads, CPU scheduling, memory management, scheduling, file systems, inter-process communication, virtualization, popular operating systems. A-F only.",Letter Plus/Minus,,,Core,ICS 311 or ECE 367 (C) and ICS 314 (C),false
+ICS 355,ICS,355,Security and Trust I,3,"Security and trust in computers, networks, and society. Security models. Access and authorization. Availability and Denial-of-Service. Trust processes and network interactions.","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,ICS 241 or MATH 301 & 372 (C or better),false
+ICS 390,ICS,390,Computing Ethics for LAs,3,Lecture/discussion/internship on ethical issues and instructional techniques for students assisting computer sciences classes in various settings. The class uses multiple significant writing and oral presentation activities to help students learn course content.,"Letter Plus/Minus, Credit/No Credit","ETH, OC, WI",,Undergraduate,Consent,false
+ICS 414,ICS,414,Software Engineering II,3,"Continuation of 314. Project management, quality, and productivity control, testing and validation, team management. Team-oriented software-implementation project.",Letter Plus/Minus,,,Undergraduate,ICS 311 or ECE 367 (C) and ICS 314 (C),false
+ICS 425,ICS,425,Computer Security and Ethics,3,"Theoretical results, security policy, encryption, key management, digital signatures, certificates, passwords. Ethics: privacy, computer crime, professional ethics. Effects of the computer revolution on society. A-F only. (Once a year)",Letter Plus/Minus,,,Undergraduate,ICS 355 (C or better),false
+ICS 426,ICS,426,Computer System Security,3,"Information flow, confinement, information assurance, malicious programs, vulnerability analysis, network security, writing secure programs. A-F only. (Once a year)",Letter Plus/Minus,,,Undergraduate,ICS 355 (C or better),false
+ICS 434,ICS,434,Data Science Fundamentals,3,Introduction to critical statistical and probabilistic concepts that underlie data science as well as tools that play a central role in the daily work of a data scientist. A-F only. (Once a year) (Cross-listed as DATA 434),Letter Plus/Minus,,,Undergraduate,ICS 211 (C or better),false
+ICS 435,ICS,435,Machine Learning Fundamentals,3,Introduction to machine learning concepts with a focus on relevant ideas from computational neuroscience. Information processing and learning in the nervous system. Neural networks. Supervised and unsupervised learning. Basics of statistical learning theory. Recommended: MATH 307. (Once a year) (Cross-listed as DATA 435),"Letter Plus/Minus, Credit/No Credit",,,Undergraduate,ICS 235 (C or better),false
+ICS 462,ICS,462,AI for Games,3,"Techniques to stimulate intelligence in video games: movement, pathfinding with A* search, decision/behavior trees, state machines, machine learning, tactics. Extend games with your own AI implementations; experience ""shootout"" contests for the best AI algorithm/implementation. (Alt. years)","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,"ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C), ICS 314 (C), and PHYS 151 or 170 (D- or better)",false
+ICS 464,ICS,464,Human Computer Interaction I,3,"Application of concepts and methodologies of human factors, psychology and software engineering to address ergonomic, cognitive, and social factors in the design and evaluation of human-computer systems.","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,ICS 311 or ECE 367 (C) and ICS 314 (C),false
+ICS 469,ICS,469,Cognitive Science,3,"Introduces basic concepts, central problems, and methods from cognitive science. Identifies contributions from disciplines such as cognitive psychology, linguistics, artificial intelligence, philosophy, and neuroscience. A-F only.","Letter Plus/Minus, Credit/No Credit",WI,,Undergraduate,ICS 311 or ECE 367 (C) and ICS 314 (C),false
+ICS 485,ICS,485,Video Game Design,3,"Students will team design, build, and demonstrate video games or related interactive entertainment environments and applications. Topics will include emerging computer science techniques relevant to the development of these types of environments. Junior standing or higher. (Cross-listed as CINE 487)","Letter Plus/Minus, Credit/No Credit",,,Undergraduate,"ICS 110, ICS 111, or CINE 215 (C or better)",false
+ICS 487,ICS,487,3D Modeling and Animation,3,"Principles, techniques, and history of 3D computer graphics. Modeling and animation techniques will be covered, as well as basic lighting and rendering. A-F only.",Letter Plus/Minus,,,Undergraduate,ICS 369 (C or better),false
+ICS 488,ICS,488,3D Rendering Techniques,3,"Software development within a commercial 3D application with a focus on scripting and plugin development for procedural modeling, animation, and shading. A-F only.",Letter Plus/Minus,,,Undergraduate,ICS 369 (C or better),false
+ICS 491,ICS,491,Special Topics,3,Reflects special interests of faculty. Oriented toward juniors and seniors. Repeatable one time for BS/CS students.,"Letter Plus/Minus, Credit/No Credit",,,Undergraduate,Two 300-level ICS courses (C or better),false
+ICS 496,ICS,496,Capstone Project,3,Project-based course where students work in teams on a software project. Knowledge acquired in the computer science curriculum will be applied to design and implement a software product with potential real-world applicability. Repeatable one time. CS majors only. Senior standing or higher. A-F only.,Letter Plus/Minus,,,Undergraduate,ICS 311 or ECE 367 (C) and ICS 314 (C),false
+ICS 499,ICS,499,Computer Project,1,Individual or small-group projects in system design or application under faculty supervision.,"Letter Plus/Minus, Credit/No Credit",,,Undergraduate,Consent,false
+ICS 621,ICS,621,Analysis of Algorithms,3,"Analysis and design of algorithms: modeling, comparison, measures, applications.","Letter Plus/Minus, Credit/No Credit",,,Graduate,Graduate standing or consent,false
+ICS 623,ICS,623,Advanced Cryptography,3,"Taxonomy of security properties: methods for defining and proving security. Randomness, pseudorandomness, and indistinguishability. Functional encryption and obfuscation. Zero knowledge.","Letter Plus/Minus, Credit/No Credit",,,Graduate,Graduate standing or consent,false
+ICS 635,ICS,635,Machine Learning,3,"Introduction to key theoretical concepts of machine learning. Practical experience with decision free methods, artificial neural networks. Bayesian belief networks and contemporary statistical methods including regression, clustering and classification. (Once a year)","Letter Plus/Minus, Credit/No Credit",,,Graduate,Consent,false
+ICS 664,ICS,664,Adv Human-Computer Interaction,3,"Studies of human performance in designing and using information systems. Emphasizes concepts and methodologies from human factors, psychology, and software engineering relating to human performance.","Letter Plus/Minus, Credit/No Credit",,,Graduate,Graduate standing or consent,false
+ICS 668,ICS,668,Social Informatics,3,"An advanced introduction to the design of human-computer systems and other technological artifacts for supporting human collaboration in learning, work and social contexts, and to theoretical perspectives and empirical studies of collaboration that inform such design. A-F only.",Letter Plus/Minus,,,Graduate,"ICS 464, 465, 664, 665, or 667, or LIS 677; or consent",false
+ICS 682,ICS,682,Numerical Computation,3,"Selected topics in numerical analysis, mathematical software, and scientific computation; examples include sparse matrix methods, finite element methods, mathematical programming.","Letter Plus/Minus, Credit/No Credit",,,Graduate,Consent,false
+ICS 691B,ICS,691B,Topics in CS: Area 1,3,Reflects special interests of faculty in various areas of computer science. (B) area 1; (C) area 2; (D) area 3; (E) area 4; (G) general. Repeatable unlimited times in different topics and different areas.,"Letter Plus/Minus, Credit/No Credit",,,Graduate,Consent,false
+ICS 691E,ICS,691E,Topics in CS: Area 4,3,Reflects special interests of faculty in various areas of computer science. (B) area 1; (C) area 2; (D) area 3; (E) area 4; (G) general. Repeatable unlimited times in different topics and different areas.,"Letter Plus/Minus, Credit/No Credit",,,Graduate,Consent,false
+ICS 692,ICS,692,Topics Seminar,1,Seminar discussing special topics in information and computer science. Topics and number of credits vary. Repeatable unlimited times.,"Letter Plus/Minus, Credit/No Credit",,,Graduate,,false
+ICS 235,ICS,235,Machine Learning Methods,3,"Introduction to contemporary mathematical methods for empirical inference, data modeling, and machine learning.",A-F only,,Fall only - Cross-listed: DATA 235,Undergraduate,"MATH 241, MATH 203, MATH 215, or MATH 251A",false
+ICS 369,ICS,369,Computational Media Systems,3,"Intermediate object-oriented programming within the context of interactive media systems and video game development. Topics: classes, objects, inheritance, polymorphism, abstract classes, interfaces, event-driven programming, vectors, geometric primitives, game mechanics, and relevant design patterns.",A-F only,,"Restricted to EE, CENG, ICS, CM, CSCI, THEA, DNCE, THDN majors - Cross-listed: ECE 369",Undergraduate,"Any ICS 110 (Alpha), ICS 111, or ECE 160, or instructor approval",false
+ICS 481,ICS,481,Introduction to Computer Graphics,3,"Fundamentals of computer graphics including graphics hardware, representation, manipulation, and display of two- and three-dimensional objects, use of commercial software.",,,,Undergraduate,(ICS 369 or ECE 369) and (MATH 307 or MATH 311); or consent,false
+ICS 482,ICS,482,Topics in Computer Graphics,3,"Review of selected graphics literature, with a software development project based on a topic of interest.",A-F only,,,Undergraduate,ICS 369,false
+ICS 484,ICS,484,Data Visualization,3,"Introduction to data visualization through practical techniques for turning data into images to produce insight. Topics include: information visualization, geospatial visualization, scientific visualization, social network visualization, and medical visualization.",,,"Junior standing or higher - Cross-listed: CINE 484, DATA 484",Undergraduate,"Any ICS 110 (Alpha), ICS 111, or CINE 215",false
+ICS 486,ICS,486,Virtual and Augmented Reality Programming,3,Students will learn to develop virtual reality and augmented reality applications with turnkey tools as well as through programming. Prior programming experience is not required for this course.,,,Cross-listed: CINE 419,Undergraduate,"Any ICS 110 (Alpha), ICS 111, or CINE 215",false
+ICS 489,ICS,489,Software Techniques for Computer Visual Effects,3,"Principles, techniques, and history of visual effects and underlying software techniques for computer visual effects. Project-based course involving the merging of computer generated imagery with live action footage.",A-F only,,,Undergraduate,ICS 369,false
+ICS 101A,ICS,101A,Digital Tools for the Information World,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 102,ICS,102,Introduction to Data Science,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 103,ICS,103,Introduction to Computer Science Principles,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 104,ICS,104,Introduction to Generative AI,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 110,ICS,110,Introduction to Computer Programming,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 110C,ICS,110C,Introduction to Computer Programming: C,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 110D,ICS,110D,Introduction to Computer Programming: through animations,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 111A,ICS,111A,Introduction to Computer Science I,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 210,ICS,210,Information Systems in Society,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 211A,ICS,211A,Introduction to Computer Science II,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 215,ICS,215,Introduction to Scripting,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 222,ICS,222,Basic Concepts of Computer Science,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 290,ICS,290,Computer Science Careers: An Exploration of the Specialties of Computer Science,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 296,ICS,296,Sophomore Project,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 331,ICS,331,Logic Design and Microprocessors,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 351,ICS,351,Network Design and Management,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 361,ICS,361,Foundations of Artificial Intelligence,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 396,ICS,396,Junior Project,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 415,ICS,415,Introduction to Programming for the Web,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 419,ICS,419,"The Science, Psychology and Philosophy of Systems Design",—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 421,ICS,421,Database Systems II,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 422,ICS,422,Network Science Methodology,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 423,ICS,423,Data Security and Cryptography I,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 424,ICS,424,Application Frameworks,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 427,ICS,427,Programming Approaches to Software Quality Assurance,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 428,ICS,428,Digital Forensics,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 429,ICS,429,Blockchain and Cryptocurrencies,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 431,ICS,431,Computer Architecture,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 432,ICS,432,Concurrent and High-Performance Programming,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 438,ICS,438,Big Data Analytics,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 441,ICS,441,Theory of Computation,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 442,ICS,442,Analytical Models and Methods,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 443,ICS,443,Parallel Algorithms,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 444,ICS,444,Security Science of Machine Learning and Natural Language Processing,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 451,ICS,451,Data Networks,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 452,ICS,452,Software Design for Robotics,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 455,ICS,455,Security and Trust II: Information Assurance,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 461,ICS,461,Artificial Intelligence,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 465,ICS,465,Introduction to Hypermedia,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 466,ICS,466,Design for Mobile Devices,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 471,ICS,471,"Probability, Statistics, and Queuing",—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 475,ICS,475,Introduction to Bioinformatics Sequences and Genomes Analysis,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 476,ICS,476,Bioinformatics Algorithms and Tool Development,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 483,ICS,483,Computer Vision,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 495,ICS,495,Special Topics in Security,—,,,,Catalog entry - not offered in Spring 2027,Undergraduate,,false
+ICS 601,ICS,601,Applied Computing Industry Seminar,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 602,ICS,602,Practical Problem Solving with Algorithms,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 603,ICS,603,Applied Computing Fundamentals,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 604,ICS,604,Applied Data Science,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 605,ICS,605,Applied Artificial Intelligence,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 606,ICS,606,Intelligent Autonomous Agents,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 609,ICS,609,Practicum / Internship,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 611,ICS,611,Compiler Theory and Construction,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 612,ICS,612,Theory of Operating Systems,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 613,ICS,613,Advanced Software Engineering,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 614,ICS,614,Medical Informatics I,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 615,ICS,615,Software Quality and Maintenance,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 616,ICS,616,Information Architecture and Web Design,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 622,ICS,622,Network Science,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 624,ICS,624,Advanced Data Management,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 632,ICS,632,Principles of High Performance Computing,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 636,ICS,636,Information Theory in Machine Learning,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 637,ICS,637,Deep Learning with Neural Networks,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 639,ICS,639,Human-Centered Artificial Intelligence,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 641,ICS,641,Advanced Theory of Computation,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 643,ICS,643,Advanced Parallel Algorithms,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 644,ICS,644,Advanced Security Science of Machine Learning and Natural Language Processing,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 651,ICS,651,Computer Networks,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 655,ICS,655,Security and Trust III: Cyber Security and Commerce,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 660,ICS,660,Computer Architecture I,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 661,ICS,661,Advanced Artificial Intelligence,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 663,ICS,663,Pattern Recognition,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 665,ICS,665,User Interfaces and Hypermedia,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 667,ICS,667,HCI Design Methods,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 669,ICS,669,Social Computing,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 674,ICS,674,Evolutionary Computation I: Survey of Methods,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 675,ICS,675,Bioinformatics: Sequences Analysis,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 676,ICS,676,Bioinformatics: Microarrays,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 681,ICS,681,Computer Graphics,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 683,ICS,683,Advanced Computer Vision,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 684,ICS,684,Advanced Data Visualization,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 685,ICS,685,Virtual and Augmented Reality,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 686,ICS,686,Digital Video Information,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 690,ICS,690,Seminar in ICS,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 691,ICS,691,Topics in Computer Science,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 691C,ICS,691C,Topics in Computer Science: area 2,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 691D,ICS,691D,Topics in Computer Science: area 3,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 691G,ICS,691G,Topics in Computer Science: general,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 695,ICS,695,Advanced Special Topics in Security,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 699,ICS,699,Directed Reading/Research,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 700,ICS,700,Thesis Research,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false
+ICS 800,ICS,800,Dissertation Research,—,,,,Catalog entry - not offered in Spring 2027,Graduate,,false

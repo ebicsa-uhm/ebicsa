@@ -1,0 +1,128 @@
+[
+  {
+    "pathwayKey": "ba-ics",
+    "order": 0,
+    "title": "Core Courses",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "order": 1,
+    "title": "Required Options",
+    "hint": "One course in each pair: 312/331, 313/361, 351/451 — plus ICS 222 and ICS 355",
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "order": 2,
+    "title": "Concentration",
+    "hint": null,
+    "text": "At least one ICS 400-level+ course and four 300-level+ concentration courses, which may come from any department (min. 12 credits)."
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "order": 0,
+    "title": "Core Courses",
+    "hint": "ICS 212 or ICS 215",
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "order": 1,
+    "title": "Required",
+    "hint": "ICS 351 or ICS 451",
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "order": 2,
+    "title": "Electives (pick 4)",
+    "hint": "ECE 406 also allowed",
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "order": 0,
+    "title": "Core Courses",
+    "hint": "ICS 235 is offered Fall only",
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "order": 1,
+    "title": "Electives",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "order": 2,
+    "title": "Related Courses",
+    "hint": null,
+    "text": "MATH 215/241/251A, MATH 216/242/252A, MATH 301, MATH 307 or 311, and MATH 372 are also required (outside the ICS catalog)."
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "order": 0,
+    "title": "Shared Core",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "order": 1,
+    "title": "Undergraduate Pick (1)",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "order": 2,
+    "title": "Graduate Picks (up to 2)",
+    "hint": "BAM students also take ICS 690 (1 cr)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "order": 0,
+    "title": "Shared Core",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "order": 1,
+    "title": "Undergraduate Pick (1)",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "order": 2,
+    "title": "Graduate Picks (up to 2)",
+    "hint": "BAM students also take ICS 690 (1 cr)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "order": 0,
+    "title": "Shared Core",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "order": 1,
+    "title": "Undergraduate Pick (1)",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "order": 2,
+    "title": "Graduate Picks (up to 2)",
+    "hint": "BAM students also take ICS 690 (1 cr)",
+    "text": null
+  }
+]

@@ -1,0 +1,674 @@
+[
+  {
+    "days": "T",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "54558"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "54558"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "54558"
+  },
+  {
+    "days": "F",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "54562"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "54562"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "54562"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "55342"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "55342"
+  },
+  {
+    "days": "R",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "55342"
+  },
+  {
+    "days": "T",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "69111"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "69111"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "69111"
+  },
+  {
+    "days": "F",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "69112"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "69112"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "69112"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "69113"
+  },
+  {
+    "days": "R",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "69113"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "69113"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "71090"
+  },
+  {
+    "days": "F",
+    "startMin": 900,
+    "endMin": 975,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "71090"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "71090"
+  },
+  {
+    "days": "T",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM ART 132",
+    "online": false,
+    "crn": "71092"
+  },
+  {
+    "days": "W",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "71092"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "71092"
+  },
+  {
+    "days": "MW",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM POST 318B",
+    "online": false,
+    "crn": "55344"
+  },
+  {
+    "days": "TR",
+    "startMin": 990,
+    "endMin": 1065,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "51174"
+  },
+  {
+    "days": "MW",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM SPAL 155",
+    "online": false,
+    "crn": "51174"
+  },
+  {
+    "days": "MW",
+    "startMin": 990,
+    "endMin": 1065,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "51908"
+  },
+  {
+    "days": "MW",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM SPAL 155",
+    "online": false,
+    "crn": "51908"
+  },
+  {
+    "days": "WF",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "52047"
+  },
+  {
+    "days": "MW",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM SPAL 155",
+    "online": false,
+    "crn": "52047"
+  },
+  {
+    "days": "TR",
+    "startMin": 900,
+    "endMin": 975,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "52925"
+  },
+  {
+    "days": "MW",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM SPAL 155",
+    "online": false,
+    "crn": "52925"
+  },
+  {
+    "days": "TRF",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "53961"
+  },
+  {
+    "days": "MW",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM KUY 101",
+    "online": false,
+    "crn": "53785"
+  },
+  {
+    "days": "MW",
+    "startMin": 900,
+    "endMin": 975,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "53785"
+  },
+  {
+    "days": "MW",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM KUY 101",
+    "online": false,
+    "crn": "52203"
+  },
+  {
+    "days": "TR",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "52203"
+  },
+  {
+    "days": "MW",
+    "startMin": 990,
+    "endMin": 1065,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "51653"
+  },
+  {
+    "days": "MW",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM KUY 101",
+    "online": false,
+    "crn": "51653"
+  },
+  {
+    "days": "TR",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM KUY 210",
+    "online": false,
+    "crn": "51775"
+  },
+  {
+    "days": "T",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM KUY 210",
+    "online": false,
+    "crn": "51775"
+  },
+  {
+    "days": "W",
+    "startMin": 1170,
+    "endMin": 1245,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "52926"
+  },
+  {
+    "days": "M",
+    "startMin": 1080,
+    "endMin": 1230,
+    "location": "UHM KUY 210",
+    "online": false,
+    "crn": "52926"
+  },
+  {
+    "days": "F",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM POST 126",
+    "online": false,
+    "crn": "51175"
+  },
+  {
+    "days": "TR",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "51175"
+  },
+  {
+    "days": "MW",
+    "startMin": 840,
+    "endMin": 940,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "52928"
+  },
+  {
+    "days": "MW",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM MSB 114",
+    "online": false,
+    "crn": "57042"
+  },
+  {
+    "days": "TR",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM KUY 306",
+    "online": false,
+    "crn": "70564"
+  },
+  {
+    "days": "TR",
+    "startMin": 540,
+    "endMin": 615,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "56046"
+  },
+  {
+    "days": "MW",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "52204"
+  },
+  {
+    "days": "TR",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "52436"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "52016"
+  },
+  {
+    "days": "R",
+    "startMin": 1080,
+    "endMin": 1230,
+    "location": "UHM POST 127",
+    "online": false,
+    "crn": "53224"
+  },
+  {
+    "days": "MW",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM KUY 306",
+    "online": false,
+    "crn": "53530"
+  },
+  {
+    "days": "T",
+    "startMin": 990,
+    "endMin": 1065,
+    "location": "UHM POST 302",
+    "online": false,
+    "crn": "51654"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "51654"
+  },
+  {
+    "days": "TR",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 325",
+    "online": false,
+    "crn": "69109"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "52048"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "68907"
+  },
+  {
+    "days": "MW",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "55409"
+  },
+  {
+    "days": "TR",
+    "startMin": 540,
+    "endMin": 615,
+    "location": null,
+    "online": true,
+    "crn": "53487"
+  },
+  {
+    "days": "TR",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM KELL 103",
+    "online": false,
+    "crn": "68910"
+  },
+  {
+    "days": "TR",
+    "startMin": 900,
+    "endMin": 975,
+    "location": "UHM POST 318B",
+    "online": false,
+    "crn": "57299"
+  },
+  {
+    "days": "",
+    "startMin": null,
+    "endMin": null,
+    "location": null,
+    "online": true,
+    "crn": "56934"
+  },
+  {
+    "days": "T",
+    "startMin": 810,
+    "endMin": 885,
+    "location": null,
+    "online": true,
+    "crn": "56934"
+  },
+  {
+    "days": "W",
+    "startMin": 900,
+    "endMin": 1050,
+    "location": "UHM KELL 103",
+    "online": false,
+    "crn": "55095"
+  },
+  {
+    "days": "TR",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM POST 325",
+    "online": false,
+    "crn": "68908"
+  },
+  {
+    "days": "MW",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM POST 319",
+    "online": false,
+    "crn": "57927"
+  },
+  {
+    "days": "MW",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM POST 318B",
+    "online": false,
+    "crn": "68909"
+  },
+  {
+    "days": "TR",
+    "startMin": 900,
+    "endMin": 975,
+    "location": "UHM POST 325",
+    "online": false,
+    "crn": "57950"
+  },
+  {
+    "days": "M",
+    "startMin": 540,
+    "endMin": 690,
+    "location": "UHM POST 318A",
+    "online": false,
+    "crn": "55461"
+  },
+  {
+    "days": "TR",
+    "startMin": 630,
+    "endMin": 705,
+    "location": "UHM POST 318B",
+    "online": false,
+    "crn": "57947"
+  },
+  {
+    "days": "MW",
+    "startMin": 900,
+    "endMin": 975,
+    "location": "UHM POST 325",
+    "online": false,
+    "crn": "69108"
+  },
+  {
+    "days": "TR",
+    "startMin": 540,
+    "endMin": 615,
+    "location": null,
+    "online": true,
+    "crn": "69085"
+  },
+  {
+    "days": "T",
+    "startMin": 900,
+    "endMin": 1050,
+    "location": "UHM KELL 103",
+    "online": false,
+    "crn": "68917"
+  },
+  {
+    "days": "TR",
+    "startMin": 1080,
+    "endMin": 1155,
+    "location": "UHM SAKAM D101",
+    "online": false,
+    "crn": "68913"
+  },
+  {
+    "days": "TR",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM POST 318B",
+    "online": false,
+    "crn": "68938"
+  },
+  {
+    "days": "F",
+    "startMin": 810,
+    "endMin": 960,
+    "location": "UHM POST 325",
+    "online": false,
+    "crn": "68916"
+  },
+  {
+    "days": "MW",
+    "startMin": 810,
+    "endMin": 885,
+    "location": "UHM POST 325",
+    "online": false,
+    "crn": "57059"
+  },
+  {
+    "days": "W",
+    "startMin": 900,
+    "endMin": 1050,
+    "location": "UHM KELL 103",
+    "online": false,
+    "crn": "56047"
+  },
+  {
+    "days": "MW",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM POST 325",
+    "online": false,
+    "crn": "68912"
+  },
+  {
+    "days": "F",
+    "startMin": 720,
+    "endMin": 795,
+    "location": "UHM POST 302",
+    "online": false,
+    "crn": "69100"
+  },
+  {
+    "days": "F",
+    "startMin": 540,
+    "endMin": 615,
+    "location": null,
+    "online": true,
+    "crn": "56324"
+  }
+]

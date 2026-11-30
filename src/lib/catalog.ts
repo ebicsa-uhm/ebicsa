@@ -1,0 +1,226 @@
+import {
+  DEGREE_PATHWAYS,
+  courseNumber,
+  courseParticipation,
+  courseStatus,
+  icsCourses,
+} from '../data/icsCourses';
+import type { IcsCourse } from '../data/icsCourses';
+import { parseMeetings } from './parse-meetings';
+import type { MeetingData } from './parse-meetings';
+
+/**
+ * Normalized catalog derived from src/data/icsCourses.ts. This is the single
+ * place that interprets the raw TS data — both the Prisma seed and the
+ * JSON/CSV export (src/export-catalog.ts) consume buildCatalog() so the two
+ * import paths can never drift apart.
+ *
+ * All cross-entity links use natural keys (course code, CRN, pathway key) so
+ * the same artifacts can be loaded into any database without depending on
+ * Prisma-generated ids.
+ */
+
+export type CatalogCourse = {
+  code: string;
+  subject: string;
+  number: string;
+  title: string;
+  credits: string;
+  description: string | null;
+  gradeMode: string | null;
+  attributes: string | null;
+  notes: string | null;
+  status: string;
+  prereqText: string | null;
+  /** True for pathway-required courses missing from the term catalog. */
+  stub: boolean;
+};
+
+export type CatalogSection = {
+  crn: string;
+  number: string;
+  participation: string;
+  instructor: string | null;
+  closed: boolean;
+  notes: string | null;
+  rating: string | null;
+  courseCode: string;
+};
+
+export type CatalogMeeting = MeetingData & { crn: string };
+
+export type CatalogPathway = {
+  key: string;
+  label: string;
+  note: string;
+  description: string | null;
+};
+
+/** Flat pathway -> course list used by the browser's pathway filter. */
+export type CatalogPathwayCourse = {
+  pathwayKey: string;
+  courseCode: string;
+};
+
+export type CatalogRequirementGroup = {
+  pathwayKey: string;
+  order: number;
+  title: string;
+  hint: string | null;
+  text: string | null;
+};
+
+export type CatalogRequirementCourse = {
+  pathwayKey: string;
+  groupOrder: number;
+  courseCode: string;
+};
+
+export type Catalog = {
+  courses: CatalogCourse[];
+  sections: CatalogSection[];
+  meetings: CatalogMeeting[];
+  pathways: CatalogPathway[];
+  pathwayCourses: CatalogPathwayCourse[];
+  requirementGroups: CatalogRequirementGroup[];
+  requirementCourses: CatalogRequirementCourse[];
+};
+
+function buildOfferings() {
+  const byCode = new Map<string, IcsCourse[]>();
+  for (const entry of icsCourses) {
+    byCode.set(entry.code, [...(byCode.get(entry.code) ?? []), entry]);
+  }
+
+  const courses: CatalogCourse[] = [];
+  const sections: CatalogSection[] = [];
+  const meetings: CatalogMeeting[] = [];
+
+  for (const [code, entries] of byCode) {
+    const first = entries[0];
+    const [subject, number] = code.split(' ');
+    courses.push({
+      code,
+      subject,
+      number,
+      title: first.title,
+      credits: first.credits,
+      description: first.description ?? null,
+      gradeMode: first.gradeMode ?? null,
+      attributes: first.attributes ?? null,
+      // Catalog-only entries (no CRN) keep their notes on the course; offered
+      // entries put notes on each section instead.
+      notes: first.crn ? null : first.notes ?? null,
+      status: courseStatus(code),
+      prereqText: first.prerequisites ?? null,
+      stub: false,
+    });
+
+    for (const entry of entries) {
+      if (!entry.crn) continue;
+      sections.push({
+        crn: entry.crn,
+        number: entry.section ?? '',
+        participation: courseParticipation(entry),
+        instructor: entry.faculty ?? null,
+        closed: entry.closed ?? false,
+        notes: entry.notes ?? null,
+        rating: entry.rating ?? null,
+        courseCode: code,
+      });
+      meetings.push(
+        ...parseMeetings(entry.schedule).map((meeting) => ({ ...meeting, crn: entry.crn! })),
+      );
+    }
+  }
+
+  return { courses, sections, meetings };
+}
+
+/**
+ * Pathways reference courses that aren't offered this term (e.g. ICS 235,
+ * ICS 613) and therefore aren't in icsCourses. Each unique code becomes a
+ * stub Course row so pathway -> course links always resolve; stubs have no
+ * sections, which is exactly what "not offered this term" means.
+ */
+function addStubCourses(courses: CatalogCourse[], codes: Set<string>) {
+  const existing = new Set(courses.map((course) => course.code));
+
+  // Mirror pathwayCourseTitle() in courses/page.tsx: a suffix-less code like
+  // "ICS 691" borrows its title from a same-subject catalog entry ("ICS 691B").
+  const stubTitle = (code: string) => {
+    const [subject] = code.split(' ');
+    const num = courseNumber(code);
+    return courses.find(
+      (course) => course.subject === subject && courseNumber(course.code) === num,
+    )?.title ?? code;
+  };
+
+  for (const code of codes) {
+    if (existing.has(code)) continue;
+    existing.add(code);
+    const [subject, number] = code.split(' ');
+    courses.push({
+      code,
+      subject,
+      number,
+      title: stubTitle(code),
+      credits: '',
+      description: null,
+      gradeMode: null,
+      attributes: null,
+      notes: null,
+      status: courseStatus(code),
+      prereqText: null,
+      stub: true,
+    });
+  }
+}
+
+export function buildCatalog(): Catalog {
+  const { courses, sections, meetings } = buildOfferings();
+
+  const pathways = DEGREE_PATHWAYS.map((pathway) => ({
+    key: pathway.key,
+    label: pathway.label,
+    note: pathway.note,
+    description: pathway.description ?? null,
+  }));
+
+  const pathwayCourses: CatalogPathwayCourse[] = [];
+  const requirementGroups: CatalogRequirementGroup[] = [];
+  const requirementCourses: CatalogRequirementCourse[] = [];
+  const referencedCodes = new Set<string>();
+
+  for (const pathway of DEGREE_PATHWAYS) {
+    for (const courseCode of new Set(pathway.courses)) {
+      pathwayCourses.push({ pathwayKey: pathway.key, courseCode });
+      referencedCodes.add(courseCode);
+    }
+    pathway.requirements?.forEach((requirement, order) => {
+      requirementGroups.push({
+        pathwayKey: pathway.key,
+        order,
+        title: requirement.title,
+        hint: requirement.hint ?? null,
+        text: requirement.text ?? null,
+      });
+      for (const courseCode of requirement.courses ?? []) {
+        requirementCourses.push({ pathwayKey: pathway.key, groupOrder: order, courseCode });
+        referencedCodes.add(courseCode);
+      }
+    });
+  }
+
+  addStubCourses(courses, referencedCodes);
+
+  return {
+    courses,
+    sections,
+    meetings,
+    pathways,
+    pathwayCourses,
+    requirementGroups,
+    requirementCourses,
+  };
+}
