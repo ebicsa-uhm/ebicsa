@@ -1,0 +1,66 @@
+.page {
+  padding: 3rem 0;
+}
+
+.card {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  padding: 2rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.levelTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.25rem 1rem;
+}
+
+.addRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.otherList {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.otherItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.25rem 0;
+}
+
+.removeButton {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  padding: 0;
+}
+
+.error {
+  color: #dc3545;
+  margin-top: 0.75rem;
+}
+
+.saved {
+  color: #198754;
+  margin-top: 0.75rem;
+}
+
+.muted {
+  color: #6c757d;
+}
