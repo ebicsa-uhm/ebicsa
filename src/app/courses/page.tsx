@@ -655,9 +655,11 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
                       ))}
                     </div>
                   )}
-                  <div className="text-muted small mt-3">
-                    {activePathway.note}
-                  </div>
+                  {activePathway.note && (
+                    <div className="text-muted small mt-3">
+                      {activePathway.note}
+                    </div>
+                  )}
                 </div>
               </Collapse>
             </Card.Body>
