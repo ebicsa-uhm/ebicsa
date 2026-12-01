@@ -4,7 +4,8 @@ import { GoogleGenAI } from '@google/genai'
 import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
-import { buildCourseContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
+import { buildCourseContext, buildCompletedContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
+import { getMyCompletedCourses } from '@/lib/db/completed-courses';                  // Issue 29: the signed-in student's completed courses
 import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
 import { recordChatMessage } from '@/lib/db/chat-usage'; // Issue 28: rate limit (10 messages/min)
 
@@ -57,6 +58,9 @@ const SYS_INSTRUCTIONS = [
   // matches what extractCourseMentions does, so Gemini and our lookup agree on what "314" means
   'If the student gives only a course number like "314" and other such similar course numbers, treat it as an ICS course.',
   'If the student asks about a course without naming its code, ask which course code they mean and list out a few possible matches',
+  // Issue 28: lets Gemini answer "can I take X?" for THIS student instead of in general
+  'Use STUDENT\'S COMPLETED COURSES to answer whether the student can take a course: compare it with that course\'s prerequisites in COURSE DATA and name any prerequisite they are still missing.',
+  'Never say the student has completed a course that is not in STUDENT\'S COMPLETED COURSES.',
   'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
 ].join('\n'); // join turns the array into one string with a newline between rules
 
@@ -182,13 +186,16 @@ export async function POST(request: Request) {
     const mentions = extractCourseMentions(userText);                              // e.g. [{ code: 'ICS 314', guessed: true }, { code: 'MATH 241', guessed: false }]
     const courses = await getCoursesByCodes(mentions.map((mention) => mention.code)); // DB rows for the ones we have; .map pulls out just the codes
     const courseContext = buildCourseContext(mentions, courses);                     // course details + "NOT IN DATABASE: MATH 241"
+    const completed = await getMyCompletedCourses();                                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]
+    const completedContext = buildCompletedContext(completed.map((row) => row.courseCode)); // keep only the codes, then turn them into text
+
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
       : { type: 'model_output' as const, content: [{ type: 'text' as const, text: m.text }] },
     );
     const interaction = await ai.interactions.create({ // the REAL API call
       model: MODEL,
-            system_instruction: `${SYS_INSTRUCTIONS}\n\n${courseContext}`, // rules + this question's course data; remaking every request so it stays consistent
+      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${courseContext}`, // rules + who this student is + this question's course data
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
       response_format: { type: 'text', mime_type: 'application/json', schema: REPLY_SCHEMA }, // "answer as JSON matching REPLY_SCHEMA", not free text that gemini will generate

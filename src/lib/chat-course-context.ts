@@ -71,3 +71,13 @@ export const buildCourseContext = (mentions: CourseMention[], courses: CourseWit
   }
   return parts.join('\n\n'); // blank line between courses, so they're easy to tell apart
 };
+
+// turns the student's completed course codes into text for Gemini, e.g. "STUDENT'S COMPLETED COURSES (...): ICS 111, ICS 141"
+// safe to put in the prompt as-is: addMyCompletedCourse (Issue 29) only ever stores validated codes like 'ICS 211'
+export const buildCompletedContext = (completedCodes: string[]): string => {
+  if (completedCodes.length === 0) {
+    // say so explicitly, otherwise Gemini might assume they've taken the usual intro courses
+    return "STUDENT'S COMPLETED COURSES: none recorded yet. They can add them on their Profile page."; // double quotes because the text contains an apostrophe
+  }
+  return `STUDENT'S COMPLETED COURSES (from their profile): ${completedCodes.join(', ')}`; // join(', ') = "ICS 111, ICS 141, ICS 211"
+};
