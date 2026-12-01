@@ -5,6 +5,7 @@ import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
 import { buildCourseContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
+import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
 
 
 //process.env reads variables from .env. this only works on the server which is why the call is here and not in the widget
@@ -123,6 +124,12 @@ const parseGeminiReply = (raw: string | undefined): GeminiReply | null => {
 //next.js calls this function for POST requests to /api/chat
 export async function POST(request: Request) {
   try {
+    // Issue 28: only signed-in students can chat. Gemini calls cost money, and the rate limit needs to know WHO is asking
+    const userId = await getCurrentUserId(); // a number if signed in, null if not
+    if (userId === null) {
+      return Response.json({ error: 'Please sign in to use the chat' }, { status: 401 }); // 401 = "Unauthorized": log in first
+    }
+
     // .catch(() => null): if the body isn't valid JSON, use null instead of crashing into the 500 catch below
     const body: unknown = await request.json().catch(() => null);
 
