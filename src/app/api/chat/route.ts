@@ -4,7 +4,10 @@ import { GoogleGenAI } from '@google/genai'
 import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
-import { buildCourseContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
+import { buildCourseContext, buildCompletedContext } from '@/lib/chat-course-context';           // course data + completed courses → text for Gemini
+import { getMyCompletedCourses } from '@/lib/db/completed-courses';                  // Issue 29: the signed-in student's completed courses
+import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
+import { recordChatMessage } from '@/lib/db/chat-usage'; // Issue 28: rate limit (10 messages/min)
 
 
 //process.env reads variables from .env. this only works on the server which is why the call is here and not in the widget
@@ -55,6 +58,12 @@ const SYS_INSTRUCTIONS = [
   // matches what extractCourseMentions does, so Gemini and our lookup agree on what "314" means
   'If the student gives only a course number like "314" and other such similar course numbers, treat it as an ICS course.',
   'If the student asks about a course without naming its code, ask which course code they mean and list out a few possible matches',
+  // Issue 28: lets Gemini answer "can I take X?" for THIS student instead of in general
+  'Use STUDENT\'S COMPLETED COURSES to answer whether the student can take a course: compare it with that course\'s prerequisites in COURSE DATA and name any prerequisite they are still missing.',
+  'Only name prerequisites that are written in that course\'s COURSE DATA, never ones you remember from elsewhere. If it says to see the department for additional prerequisites, tell the student to check with the ICS department.', // rocky's review: Gemini claimed ICS 241 for ICS 311, but our catalog doesn't list it
+  'If a prerequisite needs a minimum grade (like "C or better") and the student\'s grade for it is "not recorded", say they have taken it but the grade still needs to be confirmed.', // Rocky's review: a ticked box doesn't prove a C or better
+  'Never say the student has completed a course that is not in STUDENT\'S COMPLETED COURSES.',
+  'If STUDENT\'S COMPLETED COURSES says none are recorded and the student asks about their progress or whether they can take a course, tell them to add their completed courses on their Profile page (account menu at the top right, then Profile).', // the context already says this, but Gemini only passes it on when a rule tells it to
   'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
 ].join('\n'); // join turns the array into one string with a newline between rules
 
@@ -123,6 +132,18 @@ const parseGeminiReply = (raw: string | undefined): GeminiReply | null => {
 //next.js calls this function for POST requests to /api/chat
 export async function POST(request: Request) {
   try {
+    // Issue 28: only signed-in students can chat. Gemini calls cost money, and the rate limit needs to know WHO is asking
+    const userId = await getCurrentUserId(); // a number if signed in, null if not
+    if (userId === null) {
+      return Response.json({ error: 'Please sign in to use the chat' }, { status: 401 }); // 401 = "Unauthorized": log in first
+    }
+
+    // Issue 28: rate limit. Checked BEFORE reading the body or calling Gemini, so a spammer doesnt mess w us
+    const withinLimit = await recordChatMessage(userId); // TypeScript knows userId is a number here, since the null case returned above
+    if (!withinLimit) {
+      return Response.json({ error: 'Too many messages. Please wait a minute.' }, { status: 429 }); // 429 = "Too Many Requests"
+    }
+
     // .catch(() => null): if the body isn't valid JSON, use null instead of crashing into the 500 catch below
     const body: unknown = await request.json().catch(() => null);
 
@@ -168,13 +189,17 @@ export async function POST(request: Request) {
     const mentions = extractCourseMentions(userText);                              // e.g. [{ code: 'ICS 314', guessed: true }, { code: 'MATH 241', guessed: false }]
     const courses = await getCoursesByCodes(mentions.map((mention) => mention.code)); // DB rows for the ones we have; .map pulls out just the codes
     const courseContext = buildCourseContext(mentions, courses);                     // course details + "NOT IN DATABASE: MATH 241"
+    const completed = await getMyCompletedCourses();                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]
+    const completedCodes = completed.map((row) => row.courseCode);         // keep only the codes: ['ICS 111', 'ICS 141']
+    const completedContext = buildCompletedContext(completed);             // codes + grades → text for Gemini (completedCodes is still used for the cards below)
+
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
       : { type: 'model_output' as const, content: [{ type: 'text' as const, text: m.text }] },
     );
     const interaction = await ai.interactions.create({ // the REAL API call
       model: MODEL,
-            system_instruction: `${SYS_INSTRUCTIONS}\n\n${courseContext}`, // rules + this question's course data; remaking every request so it stays consistent
+      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${courseContext}`, // rules + who this student is + this question's course data
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
       response_format: { type: 'text', mime_type: 'application/json', schema: REPLY_SCHEMA }, // "answer as JSON matching REPLY_SCHEMA", not free text that gemini will generate
@@ -188,14 +213,16 @@ export async function POST(request: Request) {
 
     // course cards: Gemini only picks WHICH codes; every fact on a card comes from our DB rows
     const wantedCodes = new Set(parsed.courseCodes.map((code) => code.trim().toUpperCase())); // Set = fast "is it in here?" checks; trim/uppercase so ' ics 314' still matches 'ICS 314'
+    const takenCodes = new Set(completedCodes); // a Set, for fast "has the student taken this one?" checks
     const cards: Course[] = courses                      // the DB rows we already loaded for this question, so no extra database query
       .filter((course) => wantedCodes.has(course.code))  // keep only the courses this answer is actually about
-      .map((course) => ({                                // copy ONLY the 5 card fields, so sections, ids, etc. never get sent to the browser
+      .map((course) => ({                                // copy ONLY the 6 card fields, so sections, ids, etc. never get sent to the browser
         code: course.code,
         title: course.title,
         credits: course.credits,
         prereqText: course.prereqText,
         status: course.status,
+        taken: takenCodes.has(course.code), // true/false from the DB, never from Gemini
       }));
 
     // normal case: send the reply back to the widget as json

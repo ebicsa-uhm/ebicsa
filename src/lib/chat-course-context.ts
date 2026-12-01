@@ -71,3 +71,17 @@ export const buildCourseContext = (mentions: CourseMention[], courses: CourseWit
   }
   return parts.join('\n\n'); // blank line between courses, so they're easy to tell apart
 };
+
+// one completed course, with only the 2 fields the chat needs. grade is null when the student just ticked a box (no transcript yet)
+type CompletedForChat = { courseCode: string; grade: string | null };
+
+// turns the student's completed courses into text for Gemini, e.g. "... ICS 111 (grade: A), ICS 211 (grade: not recorded)"
+// safe to put in the prompt as-is: addMyCompletedCourse (Issue 29) only ever stores validated codes like 'ICS 211'
+export const buildCompletedContext = (completed: CompletedForChat[]): string => {
+  if (completed.length === 0) {
+    // say so explicitly, otherwise Gemini might assume they've taken the usual intro courses
+    return "STUDENT'S COMPLETED COURSES: none recorded yet. They can add them on their Profile page."; // double quotes because the text contains an apostrophe
+  }
+  const lines = completed.map((row) => `${row.courseCode} (grade: ${row.grade ?? 'not recorded'})`); // ?? = "use the right side if the left is null", so a missing grade becomes 'not recorded'
+  return `STUDENT'S COMPLETED COURSES (from their profile): ${lines.join(', ')}`; // e.g. "ICS 111 (grade: A), ICS 211 (grade: not recorded)"
+};

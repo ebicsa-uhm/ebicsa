@@ -8,12 +8,13 @@ type CourseCardProps = {
 
 
 // format is subject to change, because I want it to look less generic, or if it looks too "AI"-like
-// TODO (Issue 28): show ✓ / ✗ next to the prereq once the chat knows the student's completed courses
+// TODO: show ✗ next to the prereq once the chat knows the student's completed courses
 const CourseCard = ({ course }: CourseCardProps) => (
   <div className="d-flex justify-content-between align-items-center border rounded-3 bg-white px-3 py-2 mb-2">
     <div>
       <div>
         <span className="fw-bold">{course.code}</span> · {course.title}
+        {course.taken && <span className="badge bg-success ms-2">✓ Taken</span>} {/* && = only draw the badge when taken is true; ms-2 = small space on its left */}
       </div>
       <small className="text-muted">
         {course.credits} credits · {course.prereqText ? `Prereq: ${course.prereqText}` : 'No prerequisites'} · {course.status} {/* cond ? a : b, because prereqText can be null */}
