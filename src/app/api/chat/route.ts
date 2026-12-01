@@ -61,6 +61,7 @@ const SYS_INSTRUCTIONS = [
   // Issue 28: lets Gemini answer "can I take X?" for THIS student instead of in general
   'Use STUDENT\'S COMPLETED COURSES to answer whether the student can take a course: compare it with that course\'s prerequisites in COURSE DATA and name any prerequisite they are still missing.',
   'Only name prerequisites that are written in that course\'s COURSE DATA, never ones you remember from elsewhere. If it says to see the department for additional prerequisites, tell the student to check with the ICS department.', // rocky's review: Gemini claimed ICS 241 for ICS 311, but our catalog doesn't list it
+  'If a prerequisite needs a minimum grade (like "C or better") and the student\'s grade for it is "not recorded", say they have taken it but the grade still needs to be confirmed.', // Rocky's review: a ticked box doesn't prove a C or better
   'Never say the student has completed a course that is not in STUDENT\'S COMPLETED COURSES.',
   'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
 ].join('\n'); // join turns the array into one string with a newline between rules
@@ -189,7 +190,7 @@ export async function POST(request: Request) {
     const courseContext = buildCourseContext(mentions, courses);                     // course details + "NOT IN DATABASE: MATH 241"
     const completed = await getMyCompletedCourses();                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]
     const completedCodes = completed.map((row) => row.courseCode);         // keep only the codes: ['ICS 111', 'ICS 141']
-    const completedContext = buildCompletedContext(completedCodes);        // codes → text for Gemini (completedCodes is reused for the cards below)
+    const completedContext = buildCompletedContext(completed);             // codes + grades → text for Gemini (completedCodes is still used for the cards below)
 
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
