@@ -1,6 +1,7 @@
 'use client';
 
-import { memo, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { memo, Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import {
   Badge,
   Breadcrumb,
@@ -14,6 +15,7 @@ import {
   Table,
 } from 'react-bootstrap';
 import { GridFill, List } from 'react-bootstrap-icons';
+import { parseMeetings } from '@/lib/parse-meetings';
 import {
   icsCourses,
   courseLevel,
@@ -88,9 +90,8 @@ const matchField = (c: IcsCourse, field: string, q: string): boolean => {
     case 'weekday': {
       const letters = weekdayLetters(q);
       if (!letters) return includes(c.schedule);
-      const days = (c.schedule ?? '')
-        .split(' + ')
-        .map((part) => /^[MTWRF]+/.exec(part)?.[0] ?? '')
+      const days = parseMeetings(c.schedule)
+        .map((m) => m.days)
         .join('');
       return [...letters].every((l) => days.includes(l));
     }
@@ -351,9 +352,9 @@ const SortableTh = ({
 );
 
 /** The ICS course browser page, styled after the Harvard DCE course catalog. */
-const CourseBrowser = () => {
+const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
   // Filters apply live; the search query is deferred so typing stays smooth.
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [filters, setFilters] = useState<Filters>({ ...DEFAULT_FILTERS, query: initialQuery });
   const [page, setPage] = useState(1);
   const [sortKey, setSortKey] = useState<SortKey>('code');
   const [sortDir, setSortDir] = useState<1 | -1>(1);
@@ -418,7 +419,10 @@ const CourseBrowser = () => {
         return false;
       if (!q) return true;
       if (searchField === 'all') {
-        return SEARCH_FIELDS.some(([key]) => key !== 'all' && matchField(c, key, q));
+        return (
+          c.code.toLowerCase().includes(q)
+          || SEARCH_FIELDS.some(([key]) => key !== 'all' && matchField(c, key, q))
+        );
       }
       return matchField(c, searchField, q);
     });
@@ -766,4 +770,20 @@ const CourseBrowser = () => {
   );
 };
 
-export default CourseBrowser;
+/** Reads ?q= and remounts the browser when it changes, so deep links like
+ *  /courses?q=ICS%20314 (and clicking View on another chat card while
+ *  already on this page) load the term into the search box. */
+const CourseBrowserGate = () => {
+  const q = useSearchParams().get('q') ?? '';
+  return <CourseBrowser key={q} initialQuery={q} />;
+};
+
+const CoursesPage = () => (
+  // useSearchParams() needs a Suspense boundary for prerendering, or
+  // `next build` fails.
+  <Suspense fallback={null}>
+    <CourseBrowserGate />
+  </Suspense>
+);
+
+export default CoursesPage;

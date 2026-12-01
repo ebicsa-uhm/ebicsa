@@ -1,0 +1,517 @@
+[
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 321"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 0,
+    "courseCode": "ICS 332"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 312"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 331"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 313"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 361"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 351"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 451"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 222"
+  },
+  {
+    "pathwayKey": "ba-ics",
+    "groupOrder": 1,
+    "courseCode": "ICS 355"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 215"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 321"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 332"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 222"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 355"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 351"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 451"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 423"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 425"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 426"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 428"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 455"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 495"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 235"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 321"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 355"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 369"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 481"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 487"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 464"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 482"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 484"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 485"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 486"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 488"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 489"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 496"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 414"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 435"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 451"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 466"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 2,
+    "courseCode": "ICS 613"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 2,
+    "courseCode": "ICS 621"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 2,
+    "courseCode": "ICS 632"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 2,
+    "courseCode": "ICS 664"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "groupOrder": 2,
+    "courseCode": "ICS 691"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 451"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 466"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 483"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 491"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "ICS 613"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "ICS 621"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "ICS 622"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "ICS 664"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "ICS 691"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 423"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 426"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 455"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 495"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 621"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 623"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 655"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 691"
+  }
+]

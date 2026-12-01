@@ -1,0 +1,572 @@
+[
+  {
+    "crn": "54558",
+    "number": "001",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "54562",
+    "number": "006",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "55342",
+    "number": "004",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "69111",
+    "number": "002",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "69112",
+    "number": "003",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "69113",
+    "number": "005",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "71090",
+    "number": "008",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "71092",
+    "number": "007",
+    "participation": "Hybrid",
+    "instructor": "Michael-Brian Ogawa",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 101"
+  },
+  {
+    "crn": "55344",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kyungim Baek",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 110P"
+  },
+  {
+    "crn": "51174",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": "Computer experience recommended",
+    "rating": null,
+    "courseCode": "ICS 111"
+  },
+  {
+    "crn": "51908",
+    "number": "003",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": "Computer experience recommended",
+    "rating": null,
+    "courseCode": "ICS 111"
+  },
+  {
+    "crn": "52047",
+    "number": "004",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": "Computer experience recommended",
+    "rating": null,
+    "courseCode": "ICS 111"
+  },
+  {
+    "crn": "52925",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": "Computer experience recommended",
+    "rating": null,
+    "courseCode": "ICS 111"
+  },
+  {
+    "crn": "53961",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 141"
+  },
+  {
+    "crn": "53785",
+    "number": "003",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 211"
+  },
+  {
+    "crn": "52203",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 211"
+  },
+  {
+    "crn": "51653",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 211"
+  },
+  {
+    "crn": "51775",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Katy Tarrit Mirakhorli",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 212"
+  },
+  {
+    "crn": "52926",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Ravi Narayan",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 212"
+  },
+  {
+    "crn": "51175",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Andrey Popov",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 241"
+  },
+  {
+    "crn": "52928",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Kyle Berney",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 311"
+  },
+  {
+    "crn": "57042",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Peter-Michael Seidel",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 312"
+  },
+  {
+    "crn": "70564",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kimberly Binsted",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 313"
+  },
+  {
+    "crn": "56046",
+    "number": "003",
+    "participation": "In-Person",
+    "instructor": "David Conner",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 314"
+  },
+  {
+    "crn": "52204",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Anthony Peruma",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 314"
+  },
+  {
+    "crn": "52436",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "David Conner",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 314"
+  },
+  {
+    "crn": "52016",
+    "number": "001",
+    "participation": "Online",
+    "instructor": "Depeng Li",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 321"
+  },
+  {
+    "crn": "53224",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Ravi Narayan",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 332"
+  },
+  {
+    "crn": "53530",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Peter-Michael Seidel",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 355"
+  },
+  {
+    "crn": "51654",
+    "number": "001",
+    "participation": "Hybrid",
+    "instructor": "Martha Crosby",
+    "closed": false,
+    "notes": "Instructor approval required",
+    "rating": null,
+    "courseCode": "ICS 390"
+  },
+  {
+    "crn": "69109",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Anthony Peruma",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 414"
+  },
+  {
+    "crn": "52048",
+    "number": "001",
+    "participation": "Online",
+    "instructor": "David Conner",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 425"
+  },
+  {
+    "crn": "68907",
+    "number": "001",
+    "participation": "Online",
+    "instructor": "David Conner",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 426"
+  },
+  {
+    "crn": "55409",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kyungim Baek",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 434"
+  },
+  {
+    "crn": "53487",
+    "number": "001",
+    "participation": "Online",
+    "instructor": "Peter Sadowski",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 435"
+  },
+  {
+    "crn": "68910",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Nurit Kirshenbaum",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 462"
+  },
+  {
+    "crn": "57299",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Daniel Suthers",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 464"
+  },
+  {
+    "crn": "56934",
+    "number": "001",
+    "participation": "Online",
+    "instructor": "Martha Crosby",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 469"
+  },
+  {
+    "crn": "55095",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Jason Leigh",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 485"
+  },
+  {
+    "crn": "68908",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kaveh Kardan",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 487"
+  },
+  {
+    "crn": "57927",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kaveh Kardan",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 488"
+  },
+  {
+    "crn": "68909",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Katy Tarrit Mirakhorli",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 491"
+  },
+  {
+    "crn": "57950",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Kaveh Kardan",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 491"
+  },
+  {
+    "crn": "55461",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Italo De Oliveira Santos",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 496"
+  },
+  {
+    "crn": "56284",
+    "number": "016",
+    "participation": "In-Person",
+    "instructor": "Peter Sadowski",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 499"
+  },
+  {
+    "crn": "57947",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Nodar Sitchinava",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 621"
+  },
+  {
+    "crn": "69108",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Depeng Li",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 623"
+  },
+  {
+    "crn": "69085",
+    "number": "001",
+    "participation": "Online",
+    "instructor": "Peter Sadowski",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 635"
+  },
+  {
+    "crn": "68917",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Nurit Kirshenbaum",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 664"
+  },
+  {
+    "crn": "68913",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Daniel Suthers",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 668"
+  },
+  {
+    "crn": "68938",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Andrey Popov",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 682"
+  },
+  {
+    "crn": "68916",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Dusko Pavlovic",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 691B"
+  },
+  {
+    "crn": "57059",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Yifan Wang",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 691B"
+  },
+  {
+    "crn": "56047",
+    "number": "001",
+    "participation": "In-Person",
+    "instructor": "Jason Leigh",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 691E"
+  },
+  {
+    "crn": "68912",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Mehdi Tarrit Mirakhorli",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 691E"
+  },
+  {
+    "crn": "69100",
+    "number": "002",
+    "participation": "In-Person",
+    "instructor": "Peter Sadowski",
+    "closed": false,
+    "notes": null,
+    "rating": null,
+    "courseCode": "ICS 692"
+  },
+  {
+    "crn": "56324",
+    "number": "001",
+    "participation": "Online",
+    "instructor": "Guylaine Poisson",
+    "closed": false,
+    "notes": "Waitlist only",
+    "rating": null,
+    "courseCode": "ICS 692"
+  }
+]

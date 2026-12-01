@@ -1,0 +1,19 @@
+pathwayKey,order,title,hint,text
+ba-ics,0,Core Courses,,
+ba-ics,1,Required Options,"One course in each pair: 312/331, 313/361, 351/451 — plus ICS 222 and ICS 355",
+ba-ics,2,Concentration,,"At least one ICS 400-level+ course and four 300-level+ concentration courses, which may come from any department (min. 12 credits)."
+ba-ics-sec,0,Core Courses,ICS 212 or ICS 215,
+ba-ics-sec,1,Required,ICS 351 or ICS 451,
+ba-ics-sec,2,Electives (pick 4),ECE 406 also allowed,
+ba-ics-ccm,0,Core Courses,ICS 235 is offered Fall only,
+ba-ics-ccm,1,Electives,,
+ba-ics-ccm,2,Related Courses,,"MATH 215/241/251A, MATH 216/242/252A, MATH 301, MATH 307 or 311, and MATH 372 are also required (outside the ICS catalog)."
+bs-ms-cs,0,Shared Core,,
+bs-ms-cs,1,Undergraduate Pick (1),,
+bs-ms-cs,2,Graduate Picks (up to 2),BAM students also take ICS 690 (1 cr),
+bs-ms-cs-ds,0,Shared Core,,
+bs-ms-cs-ds,1,Undergraduate Pick (1),,
+bs-ms-cs-ds,2,Graduate Picks (up to 2),BAM students also take ICS 690 (1 cr),
+bs-ms-cs-sec,0,Shared Core,,
+bs-ms-cs-sec,1,Undergraduate Pick (1),,
+bs-ms-cs-sec,2,Graduate Picks (up to 2),BAM students also take ICS 690 (1 cr),

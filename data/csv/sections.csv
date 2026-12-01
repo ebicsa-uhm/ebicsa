@@ -1,0 +1,58 @@
+crn,number,participation,instructor,closed,notes,rating,courseCode
+54558,001,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+54562,006,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+55342,004,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+69111,002,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+69112,003,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+69113,005,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+71090,008,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+71092,007,Hybrid,Michael-Brian Ogawa,false,,,ICS 101
+55344,001,In-Person,Kyungim Baek,false,,,ICS 110P
+51174,001,In-Person,Kyle Berney,false,Computer experience recommended,,ICS 111
+51908,003,In-Person,Kyle Berney,false,Computer experience recommended,,ICS 111
+52047,004,In-Person,Kyle Berney,false,Computer experience recommended,,ICS 111
+52925,002,In-Person,Kyle Berney,false,Computer experience recommended,,ICS 111
+53961,001,In-Person,Kyle Berney,false,,,ICS 141
+53785,003,In-Person,Kyle Berney,false,,,ICS 211
+52203,002,In-Person,Kyle Berney,false,,,ICS 211
+51653,001,In-Person,Kyle Berney,false,,,ICS 211
+51775,001,In-Person,Katy Tarrit Mirakhorli,false,,,ICS 212
+52926,002,In-Person,Ravi Narayan,false,,,ICS 212
+51175,001,In-Person,Andrey Popov,false,,,ICS 241
+52928,002,In-Person,Kyle Berney,false,,,ICS 311
+57042,001,In-Person,Peter-Michael Seidel,false,,,ICS 312
+70564,001,In-Person,Kimberly Binsted,false,,,ICS 313
+56046,003,In-Person,David Conner,false,,,ICS 314
+52204,001,In-Person,Anthony Peruma,false,,,ICS 314
+52436,002,In-Person,David Conner,false,,,ICS 314
+52016,001,Online,Depeng Li,false,,,ICS 321
+53224,001,In-Person,Ravi Narayan,false,,,ICS 332
+53530,001,In-Person,Peter-Michael Seidel,false,,,ICS 355
+51654,001,Hybrid,Martha Crosby,false,Instructor approval required,,ICS 390
+69109,001,In-Person,Anthony Peruma,false,,,ICS 414
+52048,001,Online,David Conner,false,,,ICS 425
+68907,001,Online,David Conner,false,,,ICS 426
+55409,001,In-Person,Kyungim Baek,false,,,ICS 434
+53487,001,Online,Peter Sadowski,false,,,ICS 435
+68910,001,In-Person,Nurit Kirshenbaum,false,,,ICS 462
+57299,001,In-Person,Daniel Suthers,false,,,ICS 464
+56934,001,Online,Martha Crosby,false,,,ICS 469
+55095,001,In-Person,Jason Leigh,false,,,ICS 485
+68908,001,In-Person,Kaveh Kardan,false,,,ICS 487
+57927,001,In-Person,Kaveh Kardan,false,,,ICS 488
+68909,002,In-Person,Katy Tarrit Mirakhorli,false,,,ICS 491
+57950,001,In-Person,Kaveh Kardan,false,,,ICS 491
+55461,001,In-Person,Italo De Oliveira Santos,false,,,ICS 496
+56284,016,In-Person,Peter Sadowski,false,,,ICS 499
+57947,001,In-Person,Nodar Sitchinava,false,,,ICS 621
+69108,001,In-Person,Depeng Li,false,,,ICS 623
+69085,001,Online,Peter Sadowski,false,,,ICS 635
+68917,001,In-Person,Nurit Kirshenbaum,false,,,ICS 664
+68913,001,In-Person,Daniel Suthers,false,,,ICS 668
+68938,001,In-Person,Andrey Popov,false,,,ICS 682
+68916,002,In-Person,Dusko Pavlovic,false,,,ICS 691B
+57059,001,In-Person,Yifan Wang,false,,,ICS 691B
+56047,001,In-Person,Jason Leigh,false,,,ICS 691E
+68912,002,In-Person,Mehdi Tarrit Mirakhorli,false,,,ICS 691E
+69100,002,In-Person,Peter Sadowski,false,,,ICS 692
+56324,001,Online,Guylaine Poisson,false,Waitlist only,,ICS 692
