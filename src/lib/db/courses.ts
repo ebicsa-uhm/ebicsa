@@ -1,0 +1,62 @@
+// The idea is that if a student asks, "Can I take ICS 311 after ics212?" We pull the codes out of that sentence 
+// (ICS 311, ICS 212), load only those courses and their sections and meetings, and later hand just those to Gemini. 
+// We don't send all 200+ courses with every message. That would be slower and cost more, and Gemini would be more 
+// likely to mix courses up.
+
+
+
+// All database reads for courses will be here (team rule: DB code goes in src/lib/db/<feature>.ts).
+// Used by /api/chat now; other features (course browser, schedule builder) can reuse these functions later.
+import { prisma } from '@/lib/prisma'; // the one shared Prisma client; '@/' is a shortcut for 'src/' (set in tsconfig.json)
+
+// most course codes we'll look up for one question, so a pasted list of 50 codes can't make a giant DB query / Gemini prompt
+const MAX_COURSES_PER_QUESTION = 5;
+
+// one course the student mentioned. guessed = true when they only typed a number ("314") and WE assumed ICS
+export type CourseMention = { code: string; guessed: boolean };
+
+// subjects that appear anywhere in our course data (Course.subject, prerequisites, notes). Short list, known in advance,
+// unlike a list of English words to ignore, which would never be complete. Add a subject here if the data ever gains one
+const KNOWN_SUBJECTS = new Set(['ICS', 'ECE', 'MATH', 'CINE', 'DATA', 'PHYS', 'LIS']);
+
+// two patterns joined by | ("OR"); each match fills in the groups of whichever side matched:
+//   \b([A-Za-z]{2,4})\s?-?(\d{3}[A-Za-z]?)\b  = a word + number, like "ICS 311" or "take 311"  (groups 1 and 2)
+//   \b(\d{3}[A-Za-z]?)\b                      = a number on its own, like "314"               (group 3)
+// \d{3} plus the \b's means exactly 3 digits, so "2026" and CRNs like "52928" don't match
+const COURSE_CODE_PATTERN = /\b([A-Za-z]{2,4})\s?-?(\d{3}[A-Za-z]?)\b|\b(\d{3}[A-Za-z]?)\b/g;
+
+// finds course mentions in text, e.g. "can i take 311 or MATH 241?" -> [{ code: 'ICS 311', guessed: true }, { code: 'MATH 241', guessed: false }]
+export const extractCourseMentions = (text: string): CourseMention[] => {
+  const mentions = [...text.matchAll(COURSE_CODE_PATTERN)].map(([, word, numberAfterWord, bareNumber]): CourseMention => {
+    const number = (numberAfterWord ?? bareNumber).toUpperCase(); // only ONE side of the | matched, so one of these is undefined; ?? picks the other
+    const typed = word ?? '';                       // the word exactly as the student typed it ('' when it was a bare number)
+    const subject = typed.toUpperCase();
+    // a real subject = one we know ("math 241"), OR typed in ALL CAPS ("HIST 151"). typed === subject is only true when it was already uppercase
+    const isSubject = KNOWN_SUBJECTS.has(subject) || (typed !== '' && typed === subject);
+    if (isSubject) {
+      return { code: `${subject} ${number}`, guessed: false };  // the student named a subject: "MATH 241", "HIST 151"
+    }
+    return { code: `ICS ${number}`, guessed: true };  // bare number, or an everyday word like "take": assume ICS
+  });
+
+  // a Map keyed by code keeps only the FIRST mention of each code (the text is newest-first, so the newest one is prioritized)
+  const unique = new Map<string, CourseMention>();
+  for (const mention of mentions) {
+    if (!unique.has(mention.code)) unique.set(mention.code, mention);
+  }
+  return [...unique.values()].slice(0, MAX_COURSES_PER_QUESTION); // .values() = the mentions; [...] makes it an array; slice caps it
+};
+// loads the given courses with their sections and each section's meeting times, in ONE database query
+export const getCoursesByCodes = async (codes: string[]) => {
+  if (codes.length === 0) return []; // nothing to look up, so skip the database query entirely
+
+  return prisma.course.findMany({
+    where: { code: { in: codes } },                     // SQL: WHERE code IN ('ICS 311', 'ICS 212')
+    include: { sections: { include: { meetings: true } } }, // also grab Section rows, and each section's Meeting rows (nested include)
+    orderBy: { code: 'asc' },                           // a stable order, so replies don't shuffle the cards around
+  });
+};
+
+// the TYPE of one course returned above (course + sections + meetings), so other files can use it without retyping it.
+// ReturnType<typeof fn> = what fn returns (a Promise of an array), Awaited<...> unwraps the Promise, [number] = "one item of that array"
+export type CourseWithSections = Awaited<ReturnType<typeof getCoursesByCodes>>[number];

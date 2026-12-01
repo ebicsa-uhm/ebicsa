@@ -18,7 +18,7 @@ const ChatMessage = ({ role, text, courses }: ChatMessageProps) => {
     <div className={`d-flex mb-2 ${isUser ? 'justify-content-end' : 'justify-content-start'}`}>  
       <div
         className={`px-3 py-2 rounded-3 ${isUser ? 'bg-success text-white' : 'bg-white border'}`}
-        style={{maxWidth: '80%'}}>
+        style={{maxWidth: '80%', whiteSpace: 'pre-line'}}>
           {text}
       </div>
     </div>

@@ -58,9 +58,19 @@ export const getAssistantReply = async (history: Message[]): Promise<AssistantRe
     method: 'POST', // POST = "here's data for you", which matches the POST function exported in route.ts
     headers: { 'Content-Type': 'application/json' }, // tells the server the body below is json
     
-      // only send the recent part of the chat; the server ignores older messages anyway, so this keeps requests small
+    // only send the recent part of the chat; the server ignores older messages anyway, so this keeps requests small
     body: JSON.stringify({ history: history.slice(-MAX_HISTORY_MESSAGES) }), // request bodies are plain text, so stringify turns our object into a json string
   });
+
+  // 401 = the route says "not signed in" (Issue 28) not a crash, so answer with a normal chat message instead of throwing
+  if (response.status === 401) {
+    return { text: 'Please sign in to use the chat. You can sign in from the menu at the top right.' }; // a normal AssistantReply, so the widget shows it like any answer
+  }
+
+  // 429 = the rate limit (10 messages per minute). Also not a crash, so tell the student to slow down
+  if (response.status === 429) {
+    return { text: "You're sending messages a little fast. Please wait a minute, then try again." }; // shown as a normal answer, not the error bubble
+  }
 
   // response.ok is true for success codes (200-299) and false for errors like 500 from the route's catch
   if (!response.ok) {

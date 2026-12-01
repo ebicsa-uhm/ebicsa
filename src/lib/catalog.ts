@@ -52,7 +52,7 @@ export type CatalogMeeting = MeetingData & { crn: string };
 export type CatalogPathway = {
   key: string;
   label: string;
-  note: string | null;
+  note: string;
   description: string | null;
 };
 
@@ -183,7 +183,7 @@ export function buildCatalog(): Catalog {
   const pathways = DEGREE_PATHWAYS.map((pathway) => ({
     key: pathway.key,
     label: pathway.label,
-    note: pathway.note ?? null,
+    note: pathway.note,
     description: pathway.description ?? null,
   }));
 

@@ -57,6 +57,10 @@ const NavBar: React.FC = () => {
                   <Lock />
                   Change Password
                 </NavDropdown.Item>
+                <NavDropdown.Item id="login-dropdown-profile" href="/profile">
+                  <PersonFill />
+                  Profile
+                </NavDropdown.Item>
               </NavDropdown>
             ) : (
               <NavDropdown id="login-dropdown" className="login-dropdown" title={dropdownTitle('Login')} align="end">
