@@ -3,7 +3,7 @@
 import { useSession } from 'next-auth/react'; // v5 compatible
 import { usePathname } from 'next/navigation';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
-import { BoxArrowRight, Lock, PersonFill, PersonPlusFill } from 'react-bootstrap-icons';
+import { BoxArrowRight, Lock, PersonFill, PersonPlusFill, Search, Bookmark, Calendar } from 'react-bootstrap-icons';
 
 const NavBar: React.FC = () => {
   const { data: session, status } = useSession();
@@ -11,31 +11,44 @@ const NavBar: React.FC = () => {
   if (status === 'loading') return null;
   const currentUser = session?.user?.email;
   const role = session?.user?.role;
+
+  const dropdownTitle = (label?: string | null) => (
+    <>
+      <span>{label}</span>
+      <span className="login-avatar">
+        <PersonFill />
+      </span>
+    </>
+  );
+
   return (
     <Navbar bg="dark" data-bs-theme="dark" expand="lg">
       <Container>
         <Navbar.Brand href="/">EBICSA</Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto align-items-lg-center">
+          <Nav className="ms-auto align-items-lg-center gap-lg-4">
             {currentUser && (
               <>
-                 {/* Navbar Items, link later  */}
+                {/* Navbar Items, link later  */}
                 <Nav.Link id="add-stuff-nav" href="/courses" active={pathName === '/courses'}>
+                  <Search className="nav-icon" />
                   Courses
                 </Nav.Link>
                 <Nav.Link id="list-stuff-nav" href="/schedule-builder" active={pathName === '/schedule-builder'}>
+                  <Calendar className="nav-icon" />
                   Schedule Builder
                 </Nav.Link>
                 <Nav.Link id="list-stuff-nav" href="/my-schedules" active={pathName === '/my-schedules'}>
+                  <Bookmark className="nav-icon" />
                   My Schedules
                 </Nav.Link>
               </>
             )}
           </Nav>
-          <Nav>
+          <Nav className="ms-lg-4">
             {session ? (
-              <NavDropdown id="login-dropdown" title={currentUser}>
+              <NavDropdown id="login-dropdown" className="login-dropdown" title={dropdownTitle(currentUser)} align="end">
                 <NavDropdown.Item id="login-dropdown-sign-out" href="/api/auth/signout">
                   <BoxArrowRight />
                   Sign Out
@@ -46,7 +59,7 @@ const NavBar: React.FC = () => {
                 </NavDropdown.Item>
               </NavDropdown>
             ) : (
-              <NavDropdown id="login-dropdown" title="Login">
+              <NavDropdown id="login-dropdown" className="login-dropdown" title={dropdownTitle('Login')} align="end">
                 <NavDropdown.Item id="login-dropdown-sign-in" href="/auth/signin">
                   <PersonFill />
                   Sign in
