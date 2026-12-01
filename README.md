@@ -1,15 +1,21 @@
-[![ci-nextjs-application-template](https://github.com/ics-software-engineering/nextjs-application-template/actions/workflows/ci.yml/badge.svg)](https://github.com/ics-software-engineering/nextjs-application-template/actions/workflows/ci.yml)
+[![ci](https://github.com/ebicsa-uhm/ebicsa/actions/workflows/ci.yml/badge.svg)](https://github.com/ebicsa-uhm/ebicsa/actions/workflows/ci.yml)
 
-For details, please see http://ics-software-engineering.github.io/nextjs-application-template/.
+# Even Better ICS Advising (EBICSA)
+
+For the user guide, full developer guide, and project history, please see https://ebicsa-uhm.github.io/.
 
 ## Installation
 
-1. **Install PostgreSQL** and create a database for your app:
+1. **Install Node.js and PostgreSQL**, then create a database for the app:
 	```bash
-	createdb nextjs-application-template
+	createdb ebicsa
 	```
 
-2. **Clone this template** (or use the "Use this template" button on GitHub to create your own repo).
+2. **Clone this repo:**
+	```bash
+	git clone https://github.com/ebicsa-uhm/ebicsa.git
+	cd ebicsa
+	```
 
 3. **Install dependencies:**
 	```bash
@@ -17,7 +23,7 @@ For details, please see http://ics-software-engineering.github.io/nextjs-applica
 	```
 
 4. **Create your .env file:**
-	- Copy `sample.env` to `.env` and update the `DATABASE_URL` to match your PostgreSQL setup.
+	- Copy `sample.env` to `.env`, put your PostgreSQL password in `DATABASE_URL`, set `AUTH_SECRET` to any long random string, and add a `GEMINI_API_KEY` for the chat assistant.
 
 5. **Run database migrations:**
 	```bash
@@ -39,6 +45,6 @@ For details, please see http://ics-software-engineering.github.io/nextjs-applica
 	npm run dev
 	```
 
-The app will be available at [http://localhost:3000](http://localhost:3000).
+The app will be available at [http://localhost:3000](http://localhost:3000). Sign in with `john@foo.com` / `changeme`.
 
-See the [template documentation](http://ics-software-engineering.github.io/nextjs-application-template/) for more details and walkthroughs.
+See the [Developer Guide](https://ebicsa-uhm.github.io/#developer-guide) for the data model, testing, and continuous integration.
