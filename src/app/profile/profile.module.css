@@ -2,8 +2,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  flex: 1 0 auto;
   min-height: calc(100vh - 56px);
-  padding: 3rem 0;
+  padding: 3rem 0 6rem;
 }
 
 /* the blurred photo */
@@ -88,3 +89,4 @@
 .muted {
   color: #6c757d;
 }
+

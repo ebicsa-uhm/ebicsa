@@ -4,6 +4,9 @@ import { getCurrentUserId } from '@/lib/db/current-user';
 import styles from './profile.module.css';
 import { DEGREE_PATHWAYS } from '@/data/icsCourses'; // static pathway list (not a database call)
 import ProfileForm from './profileform';
+import CompletedCourses from './completedcourses';
+import { getMyProfile } from '@/lib/db/profile';
+import { getIcsCoursesForChecklist, getMyCompletedCourses } from '@/lib/db/completed-courses';
 
 const TERM_NAMES = ['Spring', 'Summer', 'Fall'];
 
@@ -31,16 +34,25 @@ const ProfilePage = async () => {
   const userId = await getCurrentUserId();
   if (userId === null) redirect('/auth/signin');
 
-  // TODO(BACKEND): replace this placeholder with getMyProfile() from '@/lib/db/profile'
-  //   -> { name, major, expectedGrad } (each string | null).
-  // `major` is a pathway key like "ba-ics". if it isn't a known key, the dropdown shows "Choose your major"
-  const profile = { name: '', major: '', expectedGrad: '' };
+  const [profileData, icsCourses, completedRows] = await Promise.all([
+    getMyProfile(),
+    getIcsCoursesForChecklist(),
+    getMyCompletedCourses(),
+  ]);
+
+  const profile = {
+    name: profileData?.name ?? '',
+    major: profileData?.major ?? '',
+    expectedGrad: profileData?.expectedGrad ?? '',
+  };
 
   const initialMajor = MAJOR_OPTIONS.find((m) => m.key === profile.major)?.key ?? '';
 
   // keep a saved term that's already in the past selectable
   const terms = buildTermOptions();
   if (profile.expectedGrad && !terms.includes(profile.expectedGrad)) terms.unshift(profile.expectedGrad);
+
+  const initialCompleted = completedRows.map((c) => c.courseCode);
 
   return (
     <main className={styles.page}>
@@ -54,6 +66,15 @@ const ProfilePage = async () => {
             initialExpectedGrad={profile.expectedGrad}
             majors={MAJOR_OPTIONS}
             terms={terms}
+          />
+        </Card>
+
+        <Card className={styles.card}>
+          <h2 className={styles.sectionTitle}>Completed Courses</h2>
+          <p className="subText1">Check off completed ICS courses or add prerequisite courses by code.</p>
+          <CompletedCourses
+            icsCourses={icsCourses}
+            initialCompleted={initialCompleted}
           />
         </Card>
 

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Button, Form } from 'react-bootstrap';
 import styles from './profile.module.css';
+import { updateMyProfile } from '@/lib/db/profile';
 
 type MajorOption = { key: string; label: string };
 type Props = {
@@ -69,7 +70,7 @@ const ProfileForm = ({ initialName, initialMajor, initialExpectedGrad, majors, t
 
     setSaving(true);
     try {
-      // save stuff here (use payload)
+      await updateMyProfile(payload);
       setSaved(payload);
       setName(payload.name);
       const changedLabels = [
