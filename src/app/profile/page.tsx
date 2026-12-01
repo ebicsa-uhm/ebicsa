@@ -1,12 +1,46 @@
 import { redirect } from 'next/navigation';
-import { Card, Container } from 'react-bootstrap';
+import { Button, Card, Container } from 'react-bootstrap';
 import { getCurrentUserId } from '@/lib/db/current-user';
 import styles from './profile.module.css';
+import { DEGREE_PATHWAYS } from '@/data/icsCourses'; // static pathway list (not a database call)
+import ProfileForm from './profileform';
+
+const TERM_NAMES = ['Spring', 'Summer', 'Fall'];
+
+// dropdown menu for the majors
+const MAJOR_OPTIONS = DEGREE_PATHWAYS.map((p) => ({ key: p.key, label: p.label }));
+
+// term dropdown (same as onboarding options)
+const buildTermOptions = (): string[] => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const currentTerm = month < 5 ? 0 : month < 8 ? 1 : 2;
+  const options: string[] = [];
+  for (let y = year; y <= year + 5; y += 1) {
+    for (let t = 0; t < 3; t += 1) {
+      if (y === year && t < currentTerm) continue;
+      options.push(`${TERM_NAMES[t]} ${y}`);
+    }
+  }
+  return options;
+};
 
 const ProfilePage = async () => {
-  // for signed in users only, redirects to 
+  // for signed in users only, redirects to the sign in page
   const userId = await getCurrentUserId();
   if (userId === null) redirect('/auth/signin');
+
+  // TODO(BACKEND): replace this placeholder with getMyProfile() from '@/lib/db/profile'
+  //   -> { name, major, expectedGrad } (each string | null).
+  // `major` is a pathway key like "ba-ics". if it isn't a known key, the dropdown shows "Choose your major"
+  const profile = { name: '', major: '', expectedGrad: '' };
+
+  const initialMajor = MAJOR_OPTIONS.find((m) => m.key === profile.major)?.key ?? '';
+
+  // keep a saved term that's already in the past selectable
+  const terms = buildTermOptions();
+  if (profile.expectedGrad && !terms.includes(profile.expectedGrad)) terms.unshift(profile.expectedGrad);
 
   return (
     <main className={styles.page}>
@@ -14,6 +48,21 @@ const ProfilePage = async () => {
         <Card className={styles.card}>
           <h1 className="signin-title">My Profile</h1>
           <p className="subText1">Keep your info up to date so we can plan your ICS path.</p>
+          <ProfileForm
+            initialName={profile.name}
+            initialMajor={initialMajor}
+            initialExpectedGrad={profile.expectedGrad}
+            majors={MAJOR_OPTIONS}
+            terms={terms}
+          />
+        </Card>
+
+        <Card className={styles.card}>
+          <h2 className={styles.sectionTitle}>Password</h2>
+          <p className="subText1">Want to update your password?</p>
+          <Button href="/auth/change-password" className="signin-submit">
+            Change password
+          </Button>
         </Card>
       </Container>
     </main>
