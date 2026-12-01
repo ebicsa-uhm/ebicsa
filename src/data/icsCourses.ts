@@ -1764,7 +1764,7 @@ export interface DegreePathway {
   /** Every course code eligible for this pathway (shared core + options). */
   courses: string[];
   /** One-line summary of the double-count rules shown when filter is active. */
-  note: string;
+  note?: string;
   /** Longer description of the degree track shown in the pathway card. */
   description?: string;
   /** Structured requirement groups rendered as columns in the pathway card. */
@@ -1822,7 +1822,6 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 355',
       'ICS 451',
     ],
-    note: 'BA ICS General Track: core ICS 111/141/211/212/241/311/314/321/332, plus one course in two of (312/331, 313/361, 351/451, 222+355). Also requires one 400-level+ ICS course and four 300-level+ concentration courses.',
     description:
       'The B.A. ICS General Track combines the ICS core sequence with an approved concentration in a second field. Students submit a short degree proposal describing their plan of study.',
     requirements: [
@@ -1872,7 +1871,6 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 455',
       'ICS 495',
     ],
-    note: 'BA ICS Security Science: core ICS 111/141/211/212(or 215)/241/311/314/321/332, plus ICS 222, ICS 355, and ICS 351(or 451). Four electives from ICS 423/425/426/428/455/495 (ECE 406 also allowed).',
     description:
       'The B.A. ICS Security Science track layers security and trust coursework on top of the ICS core, preparing students for security-focused careers or graduate study.',
     requirements: [
@@ -1928,7 +1926,6 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 489',
       'ICS 496',
     ],
-    note: 'BA ICS Creative Computational Media: ICS core 111/211/212/235(Fall only)/311/314/321/355/369/481/487 plus ICS 110D animations (excluded - shares number with ICS 110P) and MATH 301/307/372; electives from 464/482/484/485/486/488/489/496.',
     description:
       'The B.A. ICS Creative Computational Media track blends the ICS core with electives in computer graphics, games, and digital content creation.',
     requirements: [
@@ -1983,7 +1980,6 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 664',
       'ICS 691',
     ],
-    note: 'Double-count: one of ICS 414/435/451/466, plus up to two of ICS 613/621/632/664/691. Min grade B (not B-). BAM students add ICS 690 (1 cr).',
     description:
       'Double-count pathway: approved courses count toward both the B.S. and M.S. in Computer Science. Minimum grade of B (not B-) is required in all double-counted courses.',
     requirements: [
@@ -2014,7 +2010,6 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 664',
       'ICS 691',
     ],
-    note: 'Double-count: one of ICS 451/466/483/491, plus up to two of ICS 613/621/622/664/691. Min grade B (not B-). BAM students add ICS 690 (1 cr).',
     description:
       'Double-count pathway for the CS/Data Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.',
     requirements: [
@@ -2044,7 +2039,6 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 655',
       'ICS 691',
     ],
-    note: 'Double-count: one of ICS 423/426/455/495, plus up to two of ICS 621/623/655/691. Min grade B (not B-). BAM students add ICS 690 (1 cr).',
     description:
       'Double-count pathway for the CS/Security Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.',
     requirements: [
