@@ -1,5 +1,5 @@
 // Suggesterd by AI to include as a course viewer within widget; may remove this before M2/M3
-import { Button } from 'react-bootstrap';
+import Link from 'next/link'; // Next.js's <a>: navigates inside the app without a full page reload (the chat widget stays open)
 import type { Course } from './types';
 
 type CourseCardProps = {
@@ -8,7 +8,7 @@ type CourseCardProps = {
 
 
 // format is subject to change, because I want it to look less generic, or if it looks too "AI"-like
-// TODO: change line 19 (with the checkmark) to be an X or ✓ depending on whether you have that as a prerequisite from your transcript
+// TODO (Issue 28): show ✓ / ✗ next to the prereq once the chat knows the student's completed courses
 const CourseCard = ({ course }: CourseCardProps) => (
   <div className="d-flex justify-content-between align-items-center border rounded-3 bg-white px-3 py-2 mb-2">
     <div>
@@ -16,13 +16,13 @@ const CourseCard = ({ course }: CourseCardProps) => (
         <span className="fw-bold">{course.code}</span> · {course.title}
       </div>
       <small className="text-muted">
-        {course.credits} credits · <span className="text-success">✓ {course.prerequisite}</span> · {course.pathway} 
+        {course.credits} credits · {course.prereqText ? `Prereq: ${course.prereqText}` : 'No prerequisites'} · {course.status} {/* cond ? a : b, because prereqText can be null */}
       </small>
     </div>
-    {/* doesn't go anywhere yet- later it can link to the course page we're still building */}
-    <Button variant="link" size="sm" className="text-success">
+    {/* opens the course browser searched to this course. encodeURIComponent turns 'ICS 314' into 'ICS%20314', because URLs can't contain raw spaces */}
+    <Link href={`/courses?q=${encodeURIComponent(course.code)}`} className="btn btn-link btn-sm text-success">
       View
-    </Button>
+    </Link>
   </div>
 );
 

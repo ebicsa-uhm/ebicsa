@@ -1,8 +1,10 @@
 // Server-side chat endpoint. The widget POSTs the conversation here; we ask Gemini and send back the reply
 // This file runs ONLY on the server, so GEMINI_API_KEY is never sent to the browser
 import { GoogleGenAI } from '@google/genai'
-import type { AssistantReply, Message } from '@/components/chat/types'
+import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
+import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
+import { buildCourseContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
 
 
 //process.env reads variables from .env. this only works on the server which is why the call is here and not in the widget
@@ -38,14 +40,90 @@ const isValidMessage = (m: unknown): m is IncomingMessage => { //this return typ
 
 
 
-const SYS_INSTRUCTIONS = 'You are EBICSA, a friendly academic advising assistant for Information and Computer Sciences (ICS) ' +
-  'students at the University of Hawaiʻi at Mānoa. Keep answers short and clear. ' +
-  'If you are not sure about a requirement, say so and suggest confirming with an ICS advisor.';
+// the assistant's rules, sent with every chat message/request from the user
+const SYS_INSTRUCTIONS = [
+  'You are EBICSA, a friendly academic advising assistant for Information and Computer Sciences (ICS) students at the University of Hawaiʻi at Mānoa.',
+  'Keep answers short and clear.',
+    // the chat bubble shows plain text, so Markdown symbols like ** and * would show up literally
+  'Reply in plain text only: no Markdown (no *, **, #, or backticks). For a list, put each item on its own line starting with "- ".',
+  // a strict rule: course facts may ONLY come from the COURSE DATA we attach below, preferably not from Gemini's training
+  'For facts about specific courses (titles, credits, prerequisites, sections, meeting times, instructors), use ONLY the COURSE DATA given below unless otherwise unavailable. You may use outside knowledge for these when it is necessary and strictly helpful.',
+  // the "not in database" rule from the acceptance criteria
+  'If a course is listed under NOT IN DATABASE, or is not in the COURSE DATA, say "I don\'t have that information" about that course, however. . .', // \' = an apostrophe inside a single-quoted string
+  'If a course has no sections listed, say no sections are listed this term. Never invent meeting times.',
+  'When listing sections, include the days, times, location, and instructor for each one.',
+  // matches what extractCourseMentions does, so Gemini and our lookup agree on what "314" means
+  'If the student gives only a course number like "314" and other such similar course numbers, treat it as an ICS course.',
+  'If the student asks about a course without naming its code, ask which course code they mean and list out a few possible matches',
+  'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
+].join('\n'); // join turns the array into one string with a newline between rules
+
+const MAX_SUGGESTIONS = 3; // at most 3 chips under a reply, so the chat doesn't get cluttered
+
+// a JSON Schema: a description of the exact JSON structure we want back. Gemini is FORCED to follow this reply structure (see response_format below)
+const REPLY_SCHEMA = {
+  type: 'object', // the reply is one object { ... }
+  properties: {   // the fields inside that object
+    text: {
+      type: 'string', // the chat bubble text
+      description: 'The answer shown to the student, in plain text.', // descriptions act like extra instructions for Gemini
+    },
+    courseCodes: {
+      type: 'array', items: { type: 'string' }, // a list of strings, e.g. ["ICS 314", "ICS 211"]
+      maxItems: 5,                              // Gemini enforces maxItems (it ignores some other limits, so we re-check in code)
+      description: 'Codes like "ICS 314" of courses from COURSE DATA that the answer talks about. Empty list if none.',
+    },
+    suggestions: {
+      type: 'array', items: { type: 'string' },
+      maxItems: MAX_SUGGESTIONS,
+      description: 'Up to 3 short follow-up questions the STUDENT might ask next, written in the student\'s voice.',
+    },
+  },
+  required: ['text', 'courseCodes', 'suggestions'], // all three must always be present (lists can be empty)
+};
+
+// what we expect after parsing Gemini's JSON
+type GeminiReply = { text: string; courseCodes: string[]; suggestions: string[] };
+
+// type guard (same idea as isValidMessage): "is this an array where every item is a string?"
+const isStringArray = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === 'string');
+
+// returns the checked reply, or null if Gemini sent something unusable. null = "use the fallback message"
+const parseGeminiReply = (raw: string | undefined): GeminiReply | null => {
+  if (!raw) return null;            // no output at all (undefined or '')
+
+  let data: unknown;                // unknown = "we haven't checked what this stuff is yet"
+  try {
+    data = JSON.parse(raw);         // JSON text -> JS object. THROWS if the text isn't valid JSON...
+  } catch {
+    return null;                    // ...so catch it here instead of crashing into the 500 error below
+  }
+
+  // the schema should guarantee this structure, but we never fully trust outside data, so check anyway
+  if (typeof data !== 'object' || data === null) return null;          // must be an object
+  if (!('text' in data) || typeof data.text !== 'string') return null; // must have a string "text"
+  if (data.text.trim() === '') return null;                            // and it can't be blank
+
+  // the lists are optional extras: if one is missing or broken, use an empty list instead of failing the whole reply
+  const courseCodes = 'courseCodes' in data && isStringArray(data.courseCodes) ? data.courseCodes : []; // cond ? a : b = "if cond then a, else b"
+  const suggestions = 'suggestions' in data && isStringArray(data.suggestions) ? data.suggestions : [];
+
+  const cleanSuggestions = suggestions
+    .map((s) => s.trim())                                        // remove stray spaces
+    .filter((s) => s.length > 0 && s.length <= MAX_USER_CHARS);  // a chip gets SENT as a user message, so it must pass isValidMessage too
+
+  return {
+    text: data.text,
+    courseCodes,                                                 // shorthand for courseCodes: courseCodes. Step 4 uses these for cards
+    suggestions: [...new Set(cleanSuggestions)].slice(0, MAX_SUGGESTIONS), // Set removes duplicates (the widget uses each chip's text as its React key, which must be unique)
+  };
+};
 
 //next.js calls this function for POST requests to /api/chat
 export async function POST(request: Request) {
   try {
-        // .catch(() => null): if the body isn't valid JSON, use null instead of crashing into the 500 catch below
+    // .catch(() => null): if the body isn't valid JSON, use null instead of crashing into the 500 catch below
     const body: unknown = await request.json().catch(() => null);
 
     // check the shape before touching it: must be an object that has a "history" array
@@ -79,25 +157,53 @@ export async function POST(request: Request) {
     // so findIndex always finds one and can never return -1 anymore
     const firstUser = recent.findIndex((m) => m.role === 'user');
 
+    // all of the student's recent messages, NEWEST first, so a follow-up like "when does it meet?" still finds
+    // "ICS 311" from the previous question, and if there are more than 5 codes, the newest ones win the cap
+    const userText = recent
+      .filter((m) => m.role === 'user')   // only the student's messages (not Gemini's replies)
+      .map((m) => m.text)                 // just the text
+      .reverse()                          // newest first
+      .join('\n');                        // one big string for the regex to search
+
+    const mentions = extractCourseMentions(userText);                              // e.g. [{ code: 'ICS 314', guessed: true }, { code: 'MATH 241', guessed: false }]
+    const courses = await getCoursesByCodes(mentions.map((mention) => mention.code)); // DB rows for the ones we have; .map pulls out just the codes
+    const courseContext = buildCourseContext(mentions, courses);                     // course details + "NOT IN DATABASE: MATH 241"
+
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
       : { type: 'model_output' as const, content: [{ type: 'text' as const, text: m.text }] },
     );
     const interaction = await ai.interactions.create({ // the REAL API call
       model: MODEL,
-      system_instruction: SYS_INSTRUCTIONS, // assistant's personality and rules sent with every request
+            system_instruction: `${SYS_INSTRUCTIONS}\n\n${courseContext}`, // rules + this question's course data; remaking every request so it stays consistent
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
+      response_format: { type: 'text', mime_type: 'application/json', schema: REPLY_SCHEMA }, // "answer as JSON matching REPLY_SCHEMA", not free text that gemini will generate
   });
 
-      const text = interaction.output_text;
-    if (!text) {
+    const parsed = parseGeminiReply(interaction.output_text); // output_text is now a JSON string, so parse + check it
+    if (!parsed) {
       const fallback: AssistantReply = { text: "Sorry, I couldn't quite come up with an answer. Please try rephrasing your question." };
       return Response.json(fallback);
     }
 
+    // course cards: Gemini only picks WHICH codes; every fact on a card comes from our DB rows
+    const wantedCodes = new Set(parsed.courseCodes.map((code) => code.trim().toUpperCase())); // Set = fast "is it in here?" checks; trim/uppercase so ' ics 314' still matches 'ICS 314'
+    const cards: Course[] = courses                      // the DB rows we already loaded for this question, so no extra database query
+      .filter((course) => wantedCodes.has(course.code))  // keep only the courses this answer is actually about
+      .map((course) => ({                                // copy ONLY the 5 card fields, so sections, ids, etc. never get sent to the browser
+        code: course.code,
+        title: course.title,
+        credits: course.credits,
+        prereqText: course.prereqText,
+        status: course.status,
+      }));
+
     // normal case: send the reply back to the widget as json
-    // never send back a reply longer than isValidMessage accepts, or the student's NEXT message would be rejected
-    const reply: AssistantReply = { text: text.slice(0, MAX_ASSISTANT_CHARS) };
+    const reply: AssistantReply = {
+      text: parsed.text.slice(0, MAX_ASSISTANT_CHARS), // same cap as before, so the student's NEXT message isn't rejected
+      suggestions: parsed.suggestions,                 // the widget already turns these into clickable chips
+      courses: cards, // ChatMessage only draws cards when this list isn't empty
+    };
     return Response.json(reply);
   } catch (error) {
     // anything that failed above (bad key, rate limit, network) goes here
