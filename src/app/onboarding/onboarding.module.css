@@ -1,0 +1,14 @@
+.page {
+  padding: 3rem 0;
+}
+
+.card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.error {
+  color: #dc3545;
+  margin-top: 0.75rem;
+}
