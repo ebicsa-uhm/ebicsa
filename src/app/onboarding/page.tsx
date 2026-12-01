@@ -8,9 +8,9 @@ import styles from './onboarding.module.css';
 
 const TERM_NAMES = ['Spring', 'Summer', 'Fall'];
 
-// Major options come from Jonathan's pathways list, so both pages always agree.
-// "Other / not listed" covers students whose major isn't one of the pathways.
-const MAJOR_OPTIONS: string[] = [...DEGREE_PATHWAYS.map((p) => p.label), 'Other / not listed'];
+// Major options come straight from Jonathan's DEGREE_PATHWAYS: we SAVE the key and SHOW the label.
+// Only key + label are passed on, so the form never receives the big course lists.
+const MAJOR_OPTIONS = DEGREE_PATHWAYS.map((p) => ({ key: p.key, label: p.label }));
 
 // Terms from the current one through 5 years ahead, like "Spring 2028". Built fresh each time so it never goes stale.
 const buildTermOptions = (): string[] => {
@@ -35,7 +35,7 @@ const OnboardingPage = async () => {
 
   // 2. already filled in? then there's nothing to onboard
   const profile = await getMyProfile();
-  if (profile.major && profile.expectedGrad) redirect('/');
+  if (profile.name && profile.major && profile.expectedGrad) redirect('/');
 
   return (
     <main className={styles.page}>
