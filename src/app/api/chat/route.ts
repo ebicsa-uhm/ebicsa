@@ -63,6 +63,7 @@ const SYS_INSTRUCTIONS = [
   'Only name prerequisites that are written in that course\'s COURSE DATA, never ones you remember from elsewhere. If it says to see the department for additional prerequisites, tell the student to check with the ICS department.', // rocky's review: Gemini claimed ICS 241 for ICS 311, but our catalog doesn't list it
   'If a prerequisite needs a minimum grade (like "C or better") and the student\'s grade for it is "not recorded", say they have taken it but the grade still needs to be confirmed.', // Rocky's review: a ticked box doesn't prove a C or better
   'Never say the student has completed a course that is not in STUDENT\'S COMPLETED COURSES.',
+  'If STUDENT\'S COMPLETED COURSES says none are recorded and the student asks about their progress or whether they can take a course, tell them to add their completed courses on their Profile page (account menu at the top right, then Profile).', // the context already says this, but Gemini only passes it on when a rule tells it to
   'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
 ].join('\n'); // join turns the array into one string with a newline between rules
 
