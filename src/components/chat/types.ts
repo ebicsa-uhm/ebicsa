@@ -7,6 +7,7 @@ export type Course = {
   credits: string;           // string, not number: the DB allows ranges like '1-3'
   prereqText: string | null; // e.g. 'ICS 211 (C or better)'; null = no prerequisites listed
   status: string;            // 'Core' | 'Undergraduate' | 'Graduate' | 'Noncredit'
+  taken: boolean;            // true = it's in the student's CompletedCourse rows (Issue 28)
 };
 
 export type Message = {

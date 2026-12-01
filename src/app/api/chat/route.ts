@@ -4,7 +4,7 @@ import { GoogleGenAI } from '@google/genai'
 import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
-import { buildCourseContext, buildCompletedContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
+import { buildCourseContext, buildCompletedContext } from '@/lib/chat-course-context';           // course data + completed courses → text for Gemini
 import { getMyCompletedCourses } from '@/lib/db/completed-courses';                  // Issue 29: the signed-in student's completed courses
 import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
 import { recordChatMessage } from '@/lib/db/chat-usage'; // Issue 28: rate limit (10 messages/min)
@@ -186,8 +186,9 @@ export async function POST(request: Request) {
     const mentions = extractCourseMentions(userText);                              // e.g. [{ code: 'ICS 314', guessed: true }, { code: 'MATH 241', guessed: false }]
     const courses = await getCoursesByCodes(mentions.map((mention) => mention.code)); // DB rows for the ones we have; .map pulls out just the codes
     const courseContext = buildCourseContext(mentions, courses);                     // course details + "NOT IN DATABASE: MATH 241"
-    const completed = await getMyCompletedCourses();                                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]
-    const completedContext = buildCompletedContext(completed.map((row) => row.courseCode)); // keep only the codes, then turn them into text
+    const completed = await getMyCompletedCourses();                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]
+    const completedCodes = completed.map((row) => row.courseCode);         // keep only the codes: ['ICS 111', 'ICS 141']
+    const completedContext = buildCompletedContext(completedCodes);        // codes → text for Gemini (completedCodes is reused for the cards below)
 
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
@@ -209,14 +210,16 @@ export async function POST(request: Request) {
 
     // course cards: Gemini only picks WHICH codes; every fact on a card comes from our DB rows
     const wantedCodes = new Set(parsed.courseCodes.map((code) => code.trim().toUpperCase())); // Set = fast "is it in here?" checks; trim/uppercase so ' ics 314' still matches 'ICS 314'
+    const takenCodes = new Set(completedCodes); // a Set, for fast "has the student taken this one?" checks
     const cards: Course[] = courses                      // the DB rows we already loaded for this question, so no extra database query
       .filter((course) => wantedCodes.has(course.code))  // keep only the courses this answer is actually about
-      .map((course) => ({                                // copy ONLY the 5 card fields, so sections, ids, etc. never get sent to the browser
+      .map((course) => ({                                // copy ONLY the 6 card fields, so sections, ids, etc. never get sent to the browser
         code: course.code,
         title: course.title,
         credits: course.credits,
         prereqText: course.prereqText,
         status: course.status,
+        taken: takenCodes.has(course.code), // true/false from the DB, never from Gemini
       }));
 
     // normal case: send the reply back to the widget as json
