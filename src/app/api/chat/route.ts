@@ -6,6 +6,7 @@ import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
 import { buildCourseContext } from '@/lib/chat-course-context';           // Step 2a: turn those rows into text for Gemini
 import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
+import { recordChatMessage } from '@/lib/db/chat-usage'; // Issue 28: rate limit (10 messages/min)
 
 
 //process.env reads variables from .env. this only works on the server which is why the call is here and not in the widget
@@ -128,6 +129,12 @@ export async function POST(request: Request) {
     const userId = await getCurrentUserId(); // a number if signed in, null if not
     if (userId === null) {
       return Response.json({ error: 'Please sign in to use the chat' }, { status: 401 }); // 401 = "Unauthorized": log in first
+    }
+
+    // Issue 28: rate limit. Checked BEFORE reading the body or calling Gemini, so a spammer doesnt mess w us
+    const withinLimit = await recordChatMessage(userId); // TypeScript knows userId is a number here, since the null case returned above
+    if (!withinLimit) {
+      return Response.json({ error: 'Too many messages. Please wait a minute.' }, { status: 429 }); // 429 = "Too Many Requests"
     }
 
     // .catch(() => null): if the body isn't valid JSON, use null instead of crashing into the 500 catch below
