@@ -10,6 +10,7 @@ const SIGNED_IN_PAGES = [
   { name: 'My Schedules', path: '/my-schedules', heading: 'My Schedules' },
   { name: 'Change Password', path: '/auth/change-password', heading: 'Change Password' },
   { name: 'Sign Out', path: '/auth/signout', heading: 'Sign out?' }, // only OPENS the page; never clicks "Sign out", so john stays signed in for other tests
+  { name: 'Profile', path: '/profile', heading: 'My Profile' }, // the Profile page's <h1> (src/app/profile/page.tsx)
 ];
 
 for (const { name, path, heading } of SIGNED_IN_PAGES) {
