@@ -68,6 +68,17 @@ body {
 }
 
 /* ---------- Hero ---------- */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .heroText {
   position: absolute;
   top: 10rem;
@@ -75,6 +86,11 @@ body {
   right: 10%;
   color: white;
   z-index: 2;
+  animation: heroFadeUp 0.65s ease-out both;
+}
+
+.heroText0 {
+  animation: heroFadeUp 0.65s ease-out both;
 }
 
 .smallStuff1 {
@@ -144,14 +160,59 @@ body {
   white-space: nowrap;
 }
 
-.bigText1{
+.bigText1 {
   font-size: 45px;
   font-weight: bold;
 }
 
-.subText1{
+.subText1 {
   font-size: 15px;
   color: rgb(100, 100, 100);
+}
+
+@keyframes cardRiseUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feature-card {
+  --bs-card-bg: #eeececb8;
+  background-color: #eeececb8 !important;
+  animation: cardRiseUp 0.6s ease-out both;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Stagger each card slightly using its parent .col */
+.row > .col:nth-child(2) .feature-card {
+  animation-delay: 0.1s;
+}
+
+.row > .col:nth-child(3) .feature-card {
+  animation-delay: 0.2s;
+}
+
+.row > .col:nth-child(4) .feature-card {
+  animation-delay: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12) !important;
+}
+
+.feature-card:hover .icon-box {
+  transform: scale(1.08) rotate(-2deg);
+  background-color: #d6e8de;
+}
+
+.feature-card .card-body {
+  background-color: transparent;
 }
 
 .icon-box {
@@ -163,17 +224,32 @@ body {
   border-radius: 10px;
   background-color: #e3efe8;
   color: #1f5c3f;
+  transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
 .card a.card-link {
+  display: inline-block;
   color: #1f5c3f;
   font-weight: 600;
   text-decoration: none;
+  transition: transform 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 .card a.card-link:hover {
+  transform: translateX(4px);
   text-decoration: underline;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .heroText,
+  .feature-card,
+  .card a.card-link {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
 /* ---------- signin page ---------- */
 .signin-page .container {
   display: flex;
@@ -182,7 +258,6 @@ body {
   min-height: 100vh;
   padding: 3rem 0;
   align-items: center;
-  justify-content: center;
 }
 
 .signin-card {
@@ -312,4 +387,48 @@ body {
 
 .login-dropdown .dropdown-item svg {
   color: #1f5c3f;
+}
+
+.reveal-card {
+  height: 100%;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Downward Arrow ---------- */
+@keyframes arrowBobDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+.scroll-arrow-down {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #024731;
+  animation: arrowBobDown 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow-down {
+    animation: none !important;
+  }
 }
