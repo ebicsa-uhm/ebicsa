@@ -89,6 +89,10 @@ body {
   animation: heroFadeUp 0.65s ease-out both;
 }
 
+.heroText0 {
+  animation: heroFadeUp 0.65s ease-out both;
+}
+
 .smallStuff1 {
   font-size: 12px;
   font-weight: bold;
@@ -402,5 +406,29 @@ body {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* ---------- Downward Arrow ---------- */
+@keyframes arrowBobDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+.scroll-arrow-down {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #024731;
+  animation: arrowBobDown 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-arrow-down {
+    animation: none !important;
   }
 }
