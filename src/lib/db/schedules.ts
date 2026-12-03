@@ -45,6 +45,12 @@ export type ScheduleChange =
 
 export class ScheduleError extends Error {}
 
+export class DuplicateScheduleError extends ScheduleError {
+  constructor(readonly scheduleId: number) {
+    super('You\u2019ve already saved this schedule');
+  }
+}
+
 function scheduleName(value: unknown) {
   const name = typeof value === 'string' ? value.trim() : '';
   if (!name || name.length > 80) {
@@ -75,15 +81,29 @@ export function listSavedSchedules(email: string) {
   });
 }
 
+const publishedTermKey = ICS_COURSE_TERM.toLowerCase().replace(' ', '-');
+
+export async function suggestScheduleName(email: string, db: Prisma.TransactionClient = prisma) {
+  const schedules = await db.savedSchedule.findMany({
+    where: { user: { email }, plannedTerm: publishedTermKey },
+    select: { name: true },
+  });
+  const names = new Set(schedules.map(({ name }) => name));
+  const prefix = `${ICS_COURSE_TERM} Schedule `;
+  let number = 1;
+  while (names.has(prefix + number)) number += 1;
+  return prefix + number;
+}
+
 export function createSavedSchedule(
   email: string,
   input: { name: string; term: string; crns: string[] },
 ) {
-  const name = scheduleName(input.name);
+  const customName = input.name === '' ? null : scheduleName(input.name);
   if (input.term !== ICS_COURSE_TERM) {
     throw new ScheduleError('Choose a term with published sections before saving a schedule.');
   }
-  const plannedTerm = input.term.toLowerCase().replace(' ', '-');
+
 
   const { crns } = input;
   if (
@@ -96,6 +116,17 @@ export function createSavedSchedule(
   }
 
   return withOwnerLock(email, async (tx, userId) => {
+    const duplicate = await tx.savedSchedule.findFirst({
+      where: {
+        userId,
+        plannedTerm: publishedTermKey,
+        sections: { every: { crn: { in: crns } } },
+        AND: crns.map((crn) => ({ sections: { some: { crn } } })),
+      },
+      select: { id: true },
+    });
+    if (duplicate) throw new DuplicateScheduleError(duplicate.id);
+
     const sections = await tx.section.findMany({
       where: { crn: { in: crns }, closed: false },
       select: { id: true, courseId: true },
@@ -116,13 +147,13 @@ export function createSavedSchedule(
 
     return tx.savedSchedule.create({
       data: {
-        name,
+        name: customName ?? await suggestScheduleName(email, tx),
         userId,
         pos: 0,
-        plannedTerm,
+        plannedTerm: publishedTermKey,
         sections: { connect: sections.map(({ id }) => ({ id })) },
       },
-      select: { id: true },
+      select: { id: true, name: true },
     });
   });
 }

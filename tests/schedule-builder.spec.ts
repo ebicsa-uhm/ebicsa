@@ -1,47 +1,68 @@
-// Tests the Schedule Builder's save form with legal inputs: pick a course, generate, save,
-// then check the schedule shows up in My Schedules (which proves it was written to the database).
-import { test, expect } from './auth-utils'; // OUR version of test, which adds the getUserPage sign-in helper
+import { randomUUID } from 'node:crypto';
+import { hash } from 'bcrypt';
+import type { Page } from '@playwright/test';
+import { prisma } from '../src/lib/prisma';
+import { test, expect } from './auth-utils';
 
-test.slow(); // dev mode compiles pages on first visit, so give the test extra time
+class ScheduleBuilder {
+  constructor(readonly page: Page) {}
 
-test('signed-in user can build and save a schedule', async ({ getUserPage }) => {
-  const page = await getUserPage('john@foo.com', 'changeme'); // saving needs an account
-  // unique name so we can find THIS run's schedule later (john gets one new schedule per run in your local DB)
-  const scheduleName = `Playwright ${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  async generate(codes: string[]) {
+    await this.page.goto('http://localhost:3000/schedule-builder');
+    await this.page.waitForLoadState('networkidle');
+    for (const code of codes) {
+      await this.page.getByLabel('Find a course').fill(code);
+      await this.page.getByLabel('Course suggestions').getByRole('button', { name: new RegExp(code) }).click();
+      await this.page.getByRole('button', { name: 'No, keep default' }).click();
+    }
+    await this.page.getByRole('button', { name: 'Generate Schedule' }).click();
+    await this.page.getByRole('button', { name: 'View schedules' }).click();
+  }
 
-  await page.goto('http://localhost:3000/schedule-builder');
-  // same fix as onboarding: wait for React to attach to the page before typing or clicking,
-  // otherwise "Generate Schedule" could do a plain browser form submit and reload the page
-  await page.waitForLoadState('networkidle');
+  async openSave(number: number) {
+    await this.page.getByRole('button', { name: 'Save Schedule' }).click();
+    await expect(this.page.getByLabel('Schedule name (optional)')).toHaveAttribute(
+      'placeholder', `Spring 2027 Schedule ${number}`,
+    );
+  }
 
-  // 1. search for ICS 311 (one open section, MW 2:00 PM, which fits the default 8 AM to 9 PM window)
-  await page.getByLabel('Find a course').fill('ICS 311');
-  // the suggestions list only appears once React is running, so this also double-checks that the page is ready
-  const suggestion = page.getByLabel('Course suggestions').getByRole('button', { name: /ICS 311/ });
-  await expect(suggestion).toBeVisible();
-  await suggestion.click();
+  confirm() {
+    return this.page.getByRole('button', { name: 'Confirm Save' }).click();
+  }
+}
 
-  // 2. a popup asks about per-course preferences; keep the defaults
-  await page.getByRole('button', { name: 'No, keep default' }).click();
-  // ICS 311 should now be listed as a selected course (each one gets a "Remove ICS 311" button)
-  await expect(page.getByRole('button', { name: 'Remove ICS 311' })).toBeVisible();
+test('numbered defaults, duplicate sections, and custom names survive a reload', async ({ getUserPage }) => {
+  test.slow();
+  const email = `builder-${randomUUID()}@example.test`;
+  const password = randomUUID();
+  const user = await prisma.user.create({ data: { email, password: await hash(password, 10) } });
+  try {
+    const page = await getUserPage(email, password);
+    const builder = new ScheduleBuilder(page);
+    await builder.generate(['ICS 311']);
+    await builder.openSave(1);
+    await builder.confirm();
+    await expect(page.getByRole('status').getByText('Saved successfully!')).toBeVisible();
+    await page.getByRole('button', { name: 'Back to builder' }).click();
+    await builder.openSave(2);
+    await page.getByLabel('Schedule name (optional)').fill('Same sections');
+    await builder.confirm();
+    const duplicate = page.getByRole('dialog', { name: 'You\u2019ve already saved this schedule' });
+    await expect(duplicate.getByRole('alert')).toContainText('Check My Schedules');
+    await duplicate.getByRole('link', { name: 'Open My Schedules' }).click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Spring 2027 Schedule 1' })).toBeVisible();
+    await expect(prisma.savedSchedule.count({ where: { userId: user.id } })).resolves.toBe(1);
 
-  // 3. generate, then close the "Schedules loaded" popup
-  await page.getByRole('button', { name: 'Generate Schedule' }).click();
-  await expect(page.getByText('Schedules loaded')).toBeVisible(); // waits through the short loading spinner
-  await page.getByRole('button', { name: 'View schedules' }).click();
-
-  // 4. save it with our unique name
-  await page.getByRole('button', { name: 'Save Schedule' }).click();
-  const nameBox = page.getByLabel('Schedule name (optional)');
-  await nameBox.fill(scheduleName);
-  await expect(nameBox).toHaveValue(scheduleName); // make sure the name stuck before confirming
-  await page.getByRole('button', { name: 'Confirm Save' }).click();
-  await expect(page.getByText('Saved successfully!')).toBeVisible();
-
-  // 5. open My Schedules. The link opens THIS schedule, and its name becomes the preview's <h2>.
-  // (level: 2 matters: the name also appears as a button in the saved list, but only once as a heading)
-  await page.getByRole('link', { name: 'Open My Schedules' }).click();
-  await expect(page).toHaveURL(/\/my-schedules/);
-  await expect(page.getByRole('heading', { name: scheduleName, level: 2 })).toBeVisible();
+    await builder.generate(['ICS 314']);
+    await builder.openSave(2);
+    await page.getByLabel('Schedule name (optional)').fill('MWF classes');
+    await builder.confirm();
+    await page.getByRole('link', { name: 'Open My Schedules' }).click();
+    await expect(page).toHaveURL(/\/my-schedules\?schedule=\d+/);
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'MWF classes', level: 2 })).toBeVisible();
+  } finally {
+    await prisma.savedSchedule.deleteMany({ where: { userId: user.id } });
+    await prisma.user.delete({ where: { id: user.id } });
+  }
 });
