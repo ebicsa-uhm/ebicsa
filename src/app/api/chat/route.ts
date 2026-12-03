@@ -3,8 +3,9 @@
 import { GoogleGenAI } from '@google/genai'
 import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
-import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
-import { buildCourseContext, buildCompletedContext } from '@/lib/chat-course-context';           // course data + completed courses → text for Gemini
+import { extractCourseMentions, getCoursesByCodes, getPathwayCourses } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB (+ Issue 37: the pathway's courses)
+import { buildCourseContext, buildCompletedContext, buildPathwayContext, findPathway } from '@/lib/chat-course-context'; // course data + completed courses + degree pathway → text for Gemini
+import { getMyProfile } from '@/lib/db/profile';                                     // Issue 37: the signed-in student's saved major (a pathway key like 'ba-ics')
 import { getMyCompletedCourses } from '@/lib/db/completed-courses';                  // Issue 29: the signed-in student's completed courses
 import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
 import { recordChatMessage } from '@/lib/db/chat-usage'; // Issue 28: rate limit (10 messages/min)
@@ -50,7 +51,7 @@ const SYS_INSTRUCTIONS = [
     // the chat bubble shows plain text, so Markdown symbols like ** and * would show up literally
   'Reply in plain text only: no Markdown (no *, **, #, or backticks). For a list, put each item on its own line starting with "- ".',
   // a strict rule: course facts may ONLY come from the COURSE DATA we attach below, preferably not from Gemini's training
-  'For facts about specific courses (titles, credits, prerequisites, sections, meeting times, instructors), use ONLY the COURSE DATA given below unless otherwise unavailable. You may use outside knowledge for these when it is necessary and strictly helpful.',
+  'For facts about specific courses (titles, credits, prerequisites, sections, meeting times, instructors), use ONLY the COURSE DATA and STUDENT\'S DEGREE PATHWAY given below unless otherwise unavailable. You may use outside knowledge for these when it is necessary and strictly helpful.',
   // the "not in database" rule from the acceptance criteria
   'If a course is listed under NOT IN DATABASE, or is not in the COURSE DATA, say "I don\'t have that information" about that course, however. . .', // \' = an apostrophe inside a single-quoted string
   'If a course has no sections listed, say no sections are listed this term. Never invent meeting times.',
@@ -60,11 +61,17 @@ const SYS_INSTRUCTIONS = [
   'If the student asks about a course without naming its code, ask which course code they mean and list out a few possible matches',
   // Issue 28: lets Gemini answer "can I take X?" for THIS student instead of in general
   'Use STUDENT\'S COMPLETED COURSES to answer whether the student can take a course: compare it with that course\'s prerequisites in COURSE DATA and name any prerequisite they are still missing.',
-  'Only name prerequisites that are written in that course\'s COURSE DATA, never ones you remember from elsewhere. If it says to see the department for additional prerequisites, tell the student to check with the ICS department.', // rocky's review: Gemini claimed ICS 241 for ICS 311, but our catalog doesn't list it
+  'Only name prerequisites that are written for that course in COURSE DATA or STUDENT\'S DEGREE PATHWAY, never ones you remember from elsewhere. If it says to see the department for additional prerequisites, tell the student to check with the ICS department.', // rocky's review: Gemini claimed ICS 241 for ICS 311, but our catalog doesn't list it
   'If a prerequisite needs a minimum grade (like "C or better") and the student\'s grade for it is "not recorded", say they have taken it but the grade still needs to be confirmed.', // Rocky's review: a ticked box doesn't prove a C or better
   'Never say the student has completed a course that is not in STUDENT\'S COMPLETED COURSES.',
   'If STUDENT\'S COMPLETED COURSES says none are recorded and the student asks about their progress or whether they can take a course, tell them to add their completed courses on their Profile page (account menu at the top right, then Profile).', // the context already says this, but Gemini only passes it on when a rule tells it to
   'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
+  // Issue 37: degree pathway rules, so "what do I have left?" / "what should I take next?" are about THIS student's major
+  'To answer what the student has left, compare each requirement group in STUDENT\'S DEGREE PATHWAY with STUDENT\'S COMPLETED COURSES and list what is still missing, grouped the same way.',
+  'When a requirement group has a rule (like "one course in each pair", "ICS 212 or ICS 215", "pick 4", or "up to 2"), its courses are CHOICES, not all required: say how many the student still needs to pick and from which courses. A choice is done once enough of its options are completed.',
+  'Suggest a course to take next only if every prerequisite listed for it (in STUDENT\'S DEGREE PATHWAY or COURSE DATA) is in STUDENT\'S COMPLETED COURSES. If nothing qualifies yet, say which prerequisites to finish first.',
+  'Never say the student is ready to graduate or has finished their degree, even if nothing is left on the pathway, because the pathway does not cover every requirement. Suggest confirming their degree progress with an ICS advisor through STAR.',
+  'If STUDENT\'S DEGREE PATHWAY says it is not set and the student asks about their degree, what they have left, or what to take next, tell them to choose their major on their Profile page (account menu at the top right, then Profile).',
 ].join('\n'); // join turns the array into one string with a newline between rules
 
 const MAX_SUGGESTIONS = 3; // at most 3 chips under a reply, so the chat doesn't get cluttered
@@ -192,6 +199,11 @@ export async function POST(request: Request) {
     const completed = await getMyCompletedCourses();                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]
     const completedCodes = completed.map((row) => row.courseCode);         // keep only the codes: ['ICS 111', 'ICS 141']
     const completedContext = buildCompletedContext(completed);             // codes + grades → text for Gemini (completedCodes is still used for the cards below)
+    // Issue 37: read the major on EVERY message (no caching), so changing it on the Profile page changes the very next answer
+    const profile = await getMyProfile();                                  // { name, major, expectedGrad }; major is a key like 'ba-ics', or null
+    const pathway = findPathway(profile.major);                            // the matching DEGREE_PATHWAYS entry, or undefined
+    const pathwayCourses = await getPathwayCourses(pathway?.courses ?? []); // ?. + ?? = "no pathway -> empty list", which skips the DB query
+    const pathwayContext = buildPathwayContext(pathway, pathwayCourses);   // requirement groups + prerequisites, or "not set"
 
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
@@ -199,7 +211,7 @@ export async function POST(request: Request) {
     );
     const interaction = await ai.interactions.create({ // the REAL API call
       model: MODEL,
-      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${courseContext}`, // rules + who this student is + this question's course data
+      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${pathwayContext}\n\n${courseContext}`, // rules + who this student is + their degree pathway + this question's course data
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
       response_format: { type: 'text', mime_type: 'application/json', schema: REPLY_SCHEMA }, // "answer as JSON matching REPLY_SCHEMA", not free text that gemini will generate
