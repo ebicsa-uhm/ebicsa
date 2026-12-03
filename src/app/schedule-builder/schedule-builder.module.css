@@ -2,6 +2,10 @@
 form.header {
   background-color: #e8e5df;
 }
+.scheduleCheckbox {
+  accent-color: var(--green, #064b38);
+}
+
 .preferencesHeading {
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;

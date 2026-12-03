@@ -1,10 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { Badge, Button, Modal, Spinner } from 'react-bootstrap';
-import { CheckCircleFill, XCircleFill } from 'react-bootstrap-icons';
+import { CheckCircleFill, InfoCircle, XCircleFill } from 'react-bootstrap-icons';
 import { courseNumber, courseStatus, type CourseStatus } from '@/data/icsCourses';
 import {
   currentScheduleMonth,
@@ -59,6 +59,36 @@ function serverTermMonth() {
   return null;
 }
 
+function CategoryButtons({ value, onChange }: {
+  value: CourseStatus | '';
+  onChange: (value: CourseStatus | '') => void;
+}) {
+  return (
+    <fieldset className="mt-2">
+      <legend className="small fw-semibold mb-1">Course category</legend>
+      <div className="d-flex flex-wrap gap-2">
+        {(['Core', 'Undergraduate', 'Graduate'] as const).map((status) => {
+          const color = statusBadge[status];
+          const active = status === value;
+          return (
+            <Badge
+              as="button"
+              bg={color}
+              key={status}
+              type="button"
+              aria-pressed={active}
+              className={`border-0 ${active ? '' : `bg-opacity-25 text-${color}-emphasis`}`}
+              onClick={() => onChange(active ? '' : status)}
+            >
+              {status}
+            </Badge>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
 function CourseBadges({ code }: { code: string }) {
   const status = courseStatus(code);
   const level = courseNumber(code) >= 500 ? 'Graduate' : 'Undergraduate';
@@ -83,7 +113,23 @@ type GenerationStatus =
 
 export default function ScheduleBuilderPage() {
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<CourseStatus | ''>('');
+  const [termOnly, setTermOnly] = useState(true);
+  const [unavailableQuery, setUnavailableQuery] = useState('');
+  const [unavailableCategory, setUnavailableCategory] = useState<CourseStatus | ''>('');
+  const [showUnavailable, setShowUnavailable] = useState(false);
   const [showCourses, setShowCourses] = useState(false);
+  const pickerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!showCourses) return;
+    function dismissOutside(event: PointerEvent) {
+      if (event.target instanceof Node && !pickerRef.current?.contains(event.target)) {
+        setShowCourses(false);
+      }
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    return () => document.removeEventListener('pointerdown', dismissOutside);
+  }, [showCourses]);
   const [chosenTerm, setChosenTerm] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
   const [editingCourse, setEditingCourse] = useState<string | null>(null);
@@ -108,7 +154,12 @@ export default function ScheduleBuilderPage() {
   const dataTerm = hasScheduleData(term) ? term : ICS_COURSE_TERM;
   const referenceOnly = dataTerm !== term && hasScheduleData(dataTerm);
   const isGenerating = generation?.phase === 'loading';
-  const suggestions = searchCourses(query, selected);
+  const suggestions = searchCourses(query, selected, term, category, !termOnly);
+  const unavailableCourses = searchCourses('', [], term, '', true)
+    .filter((course) => course.unavailable);
+  const modalCourses = showUnavailable
+    ? searchCourses(unavailableQuery, [], term, unavailableCategory, true).filter((course) => course.unavailable)
+    : [];
   const classes = result?.schedules[scheduleIndex] ?? [];
   const defaultScheduleName = result ? `${result.term} Schedule ${scheduleIndex + 1}` : '';
   const totalCredits = classes.reduce((total, item) => total + Number(item.credits), 0);
@@ -293,6 +344,7 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
                 onChange={(event) => {
                   const nextTerm = event.target.value;
                   setChosenTerm(nextTerm);
+                  setTermOnly(true);
                   setShowTermNotice(!hasScheduleData(nextTerm) && hasScheduleData(ICS_COURSE_TERM));
                 }}
               >
@@ -304,21 +356,37 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
               </select>
 
               <div
+  ref={pickerRef}
   onBlur={(event) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
       setShowCourses(false);
     }
   }}
   onKeyDown={(event) => {
     if (event.key !== 'Escape' || !showCourses) return;
     event.preventDefault();
-    event.currentTarget.querySelector('input')?.focus();
+    event.currentTarget.querySelector<HTMLInputElement>('#course-search')?.focus();
     setShowCourses(false);
   }}
 >
               <label htmlFor="course-search" className="form-label fw-semibold">
                 Find a course
               </label>
+              {unavailableCourses.length > 0 && (
+                <button
+                  type="button"
+                  className="btn btn-link btn-sm align-baseline ms-1 p-1"
+                  aria-label={`View courses unavailable in ${term}`}
+                  aria-haspopup="dialog"
+                  onClick={() => {
+                    setUnavailableQuery('');
+                    setUnavailableCategory('');
+                    setShowUnavailable(true);
+                  }}
+                >
+                  <InfoCircle aria-hidden="true" />
+                </button>
+              )}
               <input
                 id="course-search"
                 className="form-control rounded-pill"
@@ -336,13 +404,26 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
                 onKeyDown={(event) => {
                   if (event.key !== 'Enter' || !showCourses) return;
                   event.preventDefault();
-                  if (query.trim() && suggestions.length === 1) {
+                  if (query.trim() && suggestions.length === 1 && !suggestions[0].unavailable) {
                     addCourse(suggestions[0].code);
                   }
                 }}
               />
 
               {showCourses && (
+                <>
+                  <CategoryButtons value={category} onChange={setCategory} />
+                  {hasScheduleData(term) && (
+                    <label className="d-flex align-items-baseline gap-2 mt-2">
+                      <input
+                        type="checkbox"
+                        className={builderStyles.scheduleCheckbox}
+                        checked={termOnly}
+                        onChange={(event) => setTermOnly(event.target.checked)}
+                      />
+                      Show classes only in {term}
+                    </label>
+                  )}
                 <ul
                   id="course-suggestions"
                   className="list-group mt-2 overflow-auto"
@@ -350,23 +431,26 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
                   aria-label="Course suggestions"
                   tabIndex={0}
                 >
-                  {suggestions.map(({ code, title }) => (
+                  {suggestions.map(({ code, title, unavailable }) => (
                     <li key={code} className="list-group-item p-0">
                       <button
                         type="button"
                         className="btn btn-light w-100 text-start"
                         aria-haspopup="dialog"
+                        disabled={unavailable}
                         onClick={() => addCourse(code)}
                       >
                         <strong>{code}</strong> · {title}
+                        {unavailable && <span className="d-block small">Not available in {term}</span>}
                         <CourseBadges code={code} />
                       </button>
                     </li>
                   ))}
                   {suggestions.length === 0 && (
-                    <li className="list-group-item small">No courses to add match your search.</li>
+                    <li className="list-group-item small">No courses match your search and filters.</li>
                   )}
                 </ul>
+                </>
               )}
             </div>
 
@@ -421,7 +505,7 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
                   {weekdays.map((day) => (
                     <label key={day} className="small">
                       <input
-                        className="form-check-input me-1"
+                        className={`${builderStyles.scheduleCheckbox} me-1`}
                         type="checkbox"
                         name="days"
                         value={day}
@@ -677,6 +761,7 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
         <CoursePreferencesModal
           key={editingCourse}
           code={editingCourse}
+          dataTerm={dataTerm}
           weekdays={weekdays}
           preferences={byCourse[editingCourse] ?? courseDefaults[editingCourse]}
           onClose={() => setEditingCourse(null)}
@@ -752,6 +837,36 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
             </Button>
           </Modal.Footer>
         )}
+      </Modal>
+
+      <Modal show={showUnavailable} onHide={() => setShowUnavailable(false)} scrollable centered aria-labelledby="unavailable-courses-title">
+        <Modal.Header closeButton>
+          <Modal.Title id="unavailable-courses-title">Courses unavailable in {term}</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p className="mb-0">Missing classes? Check here for unavailable courses in {term}.</p>
+          <p></p>
+          <p>There are {unavailableCourses.length} catalog courses with no open sections listed for {term}.</p>
+          <label className="form-label" htmlFor="unavailable-search">Search by course code or title:</label>
+          <input
+            id="unavailable-search" className="form-control" type="search"
+            value={unavailableQuery} onChange={(event) => setUnavailableQuery(event.target.value)}
+          />
+          <CategoryButtons value={unavailableCategory} onChange={setUnavailableCategory} />
+          {modalCourses.length ? (
+            <ul className="list-group list-group-flush mt-2">
+              {modalCourses.map(({ code, title }) => (
+                <li key={code} className="list-group-item">
+                  <strong>{code}</strong> · {title}
+                  <CourseBadges code={code} />
+                </li>
+              ))}
+            </ul>
+          ) : <p role="status" className="mt-3">No unavailable courses match your search and category.</p>}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="outline-secondary" onClick={() => setShowUnavailable(false)}>Close</Button>
+        </Modal.Footer>
       </Modal>
 
       <Modal

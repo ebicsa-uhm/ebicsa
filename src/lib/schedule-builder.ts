@@ -1,5 +1,5 @@
-import { courseParticipation, icsCourses } from '../data/icsCourses';
-import type { IcsCourse } from '../data/icsCourses';
+import { courseParticipation, courseStatus, icsCourses } from '../data/icsCourses';
+import type { CourseStatus, IcsCourse } from '../data/icsCourses';
 
 const dayNames = { M: 'Mon', T: 'Tue', W: 'Wed', R: 'Thu', F: 'Fri' } as const;
 const resultLimit = 50;
@@ -54,13 +54,21 @@ function normalizeSearch(value: string) {
   return value.toLowerCase().replace(/\s+/g, '');
 }
 
-export function searchCourses(query: string, selected: string[]) {
-  const term = normalizeSearch(query);
+export function searchCourses(
+  query: string, selected: string[], semester: string, category: CourseStatus | '', includeUnavailable: boolean,
+) {
+  const search = normalizeSearch(query);
+  const sections = sectionsByTerm.get(semester);
+  const offered = sections && new Set(openSections(sections).map(({ code }) => code));
 
-  return courseOptions.filter(({ code, title }) => (
-    !selected.includes(code)
-    && (normalizeSearch(code).includes(term) || normalizeSearch(title).includes(term))
-  ));
+  return courseOptions.flatMap(({ code, title }) => {
+    const unavailable = offered !== undefined && !offered.has(code);
+    const status = courseStatus(code);
+    const matchesCategory = !category || category === status || (category === 'Undergraduate' && status === 'Core');
+    if (selected.includes(code) || !matchesCategory || (unavailable && !includeUnavailable)) return [];
+    if (!normalizeSearch(code).includes(search) && !normalizeSearch(title).includes(search)) return [];
+    return [{ code, title, unavailable }];
+  });
 }
 
 function minutes(time: string, period: string) {
@@ -97,6 +105,26 @@ export function parseSection(course: IcsCourse): Section | null {
 const sectionsByTerm = new Map<string, IcsCourse[]>([
   [ICS_COURSE_TERM, icsCourses],
 ]);
+
+function openSections(sections: IcsCourse[]) {
+  return sections.filter((section) => !section.closed && section.crn);
+}
+
+export function coursePreferenceOptions(code: string, term: string) {
+  const listed = (sectionsByTerm.get(term) ?? []).filter((section) => section.code === code);
+  const daysByFormat = new Map<string, Set<string>>();
+  for (const course of openSections(listed)) {
+    const section = parseSection(course);
+    if (!section) continue;
+    const format = courseParticipation(course);
+    const days = daysByFormat.get(format) ?? new Set<string>();
+    for (const meeting of section.meetings) {
+      for (const day of meeting.days) days.add(day);
+    }
+    daysByFormat.set(format, days);
+  }
+  return daysByFormat;
+}
 
 export function hasScheduleData(term: string) {
   return Boolean(sectionsByTerm.get(term)?.some((course) => !course.closed && course.crn));
@@ -137,7 +165,7 @@ const choices = courses.map((code) => {
   }
 
   const listed = termSections.filter((section) => section.code === code);
-  const offered = listed.filter((section) => !section.closed && section.crn);
+  const offered = openSections(listed);
 
   if (offered.length === 0) {
     if (listed.some((section) => section.closed)) {
