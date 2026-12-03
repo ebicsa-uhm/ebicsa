@@ -9,6 +9,7 @@ class ScheduleBuilder {
 
   async generate(codes: string[]) {
     await this.page.goto('http://localhost:3000/schedule-builder');
+    // Wait for the Builder to hydrate before interacting with its search form.
     await this.page.waitForLoadState('networkidle');
     for (const code of codes) {
       await this.page.getByLabel('Find a course').fill(code);
@@ -33,6 +34,7 @@ class ScheduleBuilder {
 
 test('numbered defaults, duplicate sections, and custom names survive a reload', async ({ getUserPage }) => {
   test.slow();
+  // Each browser gets a fresh account so numbering starts at 1 on every run.
   const email = `builder-${randomUUID()}@example.test`;
   const password = randomUUID();
   const user = await prisma.user.create({ data: { email, password: await hash(password, 10) } });
@@ -48,7 +50,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await page.getByLabel('Schedule name (optional)').fill('Same sections');
     await builder.confirm();
     const duplicate = page.getByRole('dialog', { name: 'You\u2019ve already saved this schedule' });
-    await expect(duplicate.getByRole('alert')).toContainText('Check My Schedules');
+    await expect(duplicate.getByRole('alert')).toContainText('Saved as “Spring 2027 Schedule 1” in My Schedules.');
     await duplicate.getByRole('link', { name: 'Open My Schedules' }).click();
     await expect(page.getByRole('heading', { level: 2, name: 'Spring 2027 Schedule 1' })).toBeVisible();
     await expect(prisma.savedSchedule.count({ where: { userId: user.id } })).resolves.toBe(1);
@@ -61,6 +63,12 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(page).toHaveURL(/\/my-schedules\?schedule=\d+/);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'MWF classes', level: 2 })).toBeVisible();
+
+    // A blank retry suggests number 2, but the duplicate message must use the stored custom name.
+    await builder.generate(['ICS 314']);
+    await builder.openSave(2);
+    await builder.confirm();
+    await expect(duplicate.getByRole('alert')).toContainText('Saved as “MWF classes” in My Schedules.');
   } finally {
     await prisma.savedSchedule.deleteMany({ where: { userId: user.id } });
     await prisma.user.delete({ where: { id: user.id } });

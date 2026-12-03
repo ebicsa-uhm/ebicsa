@@ -15,7 +15,7 @@ export async function saveSchedule(
   name: string,
   term: string,
   crns: string[],
-): Promise<{ id: number; name: string } | { duplicateId: number; message: string } | { error: string }> {
+): Promise<{ id: number; name: string } | { duplicateId: number; name: string; message: string } | { error: string }> {
   const session = await auth();
   const email = session?.user?.email;
   if (!email) return { error: 'Sign in to save schedules to your account.' };
@@ -25,7 +25,9 @@ export async function saveSchedule(
     revalidatePath('/my-schedules');
     return saved;
   } catch (error) {
-    if (error instanceof DuplicateScheduleError) return { duplicateId: error.scheduleId, message: error.message };
+    if (error instanceof DuplicateScheduleError) {
+      return { duplicateId: error.scheduleId, name: error.scheduleName, message: error.message };
+    }
     if (error instanceof ScheduleError) return { error: error.message };
     console.error('Could not save schedule', error);
     return { error: 'Could not save this schedule. Try again.' };

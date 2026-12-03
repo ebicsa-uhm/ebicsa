@@ -200,7 +200,10 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
     if ('error' in saved) setSaveError(saved.error);
     else if ('duplicateId' in saved) {
       setSaveOutcome({
-        id: saved.duplicateId, title: saved.message, detail: 'Check My Schedules to view your saved schedule.', duplicate: true,
+        id: saved.duplicateId,
+        title: saved.message,
+        detail: `Saved as “${saved.name}” in My Schedules.`,
+        duplicate: true,
       });
     } else {
       setSaveOutcome({

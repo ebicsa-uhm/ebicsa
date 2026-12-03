@@ -46,7 +46,7 @@ export type ScheduleChange =
 export class ScheduleError extends Error {}
 
 export class DuplicateScheduleError extends ScheduleError {
-  constructor(readonly scheduleId: number) {
+  constructor(readonly scheduleId: number, readonly scheduleName: string) {
     super('You\u2019ve already saved this schedule');
   }
 }
@@ -123,9 +123,9 @@ export function createSavedSchedule(
         sections: { every: { crn: { in: crns } } },
         AND: crns.map((crn) => ({ sections: { some: { crn } } })),
       },
-      select: { id: true },
+      select: { id: true, name: true },
     });
-    if (duplicate) throw new DuplicateScheduleError(duplicate.id);
+    if (duplicate) throw new DuplicateScheduleError(duplicate.id, duplicate.name);
 
     const sections = await tx.section.findMany({
       where: { crn: { in: crns }, closed: false },
