@@ -6,8 +6,8 @@ import { Button, Modal } from 'react-bootstrap';
 import styles from './profile.module.css';
 
 type Props = {
-  initialPicture: string; // e.g. "/pfp/cat.png", or '' if none
-  presets: string[];      // e.g. ["/pfp/cat.png", ...]
+  initialPicture: string;
+  presets: string[];      
 };
 
 const ProfilePicture = ({ initialPicture, presets }: Props) => {
