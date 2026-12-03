@@ -57,16 +57,27 @@ const ProfilePage = async () => {
   return (
     <main className={styles.page}>
       <Container>
-        <Card className={styles.card}>
-          <h1 className="signin-title">My Profile</h1>
-          <p className="subText1">Keep your info up to date so we can plan your ICS path.</p>
-          <ProfileForm
-            initialName={profile.name}
-            initialMajor={initialMajor}
-            initialExpectedGrad={profile.expectedGrad}
-            majors={MAJOR_OPTIONS}
-            terms={terms}
-          />
+       <Card className={styles.card}>
+          <div className={styles.profileLayout}>
+            <div className={styles.avatarColumn}>
+              <div className={styles.avatarPlaceholder} aria-label="Profile picture placeholder">
+                <span>Photo</span>
+              </div>
+              <small className={styles.muted}>Profile picture coming soon</small>
+            </div>
+
+            <div className={styles.formColumn}>
+              <h1 className="signin-title">My Profile</h1>
+              <p className="subText1">You can change the details about you here!</p>
+              <ProfileForm
+                initialName={profile.name}
+                initialMajor={initialMajor}
+                initialExpectedGrad={profile.expectedGrad}
+                majors={MAJOR_OPTIONS}
+                terms={terms}
+              />
+            </div>
+          </div>
         </Card>
 
         <Card className={styles.card}>
