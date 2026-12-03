@@ -14,7 +14,7 @@ import {
   scheduleTerms,
   searchCourses,
 } from '@/lib/schedule-builder';
-import { saveSchedule } from '../my-schedules/actions';
+import { getSuggestedScheduleName, saveSchedule } from '../my-schedules/actions';
 import type { CoursePreferences } from '@/lib/schedule-builder';
 import CoursePreferencesModal from './course-preferences';
 import styles from '../my-schedules/my-schedules.module.css';
@@ -145,7 +145,12 @@ export default function ScheduleBuilderPage() {
   const [showSave, setShowSave] = useState(false);
   const [scheduleName, setScheduleName] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const [savedSchedule, setSavedSchedule] = useState<{ id: number; name: string } | null>(null);
+  const [saveOutcome, setSaveOutcome] = useState<{
+    id: number;
+    title: string;
+    detail: string;
+    duplicate: boolean;
+  } | null>(null);
   const [saveError, setSaveError] = useState('');
 
   const currentMonth = useSyncExternalStore(subscribeToTermMonth, currentScheduleMonth, serverTermMonth);
@@ -161,7 +166,17 @@ export default function ScheduleBuilderPage() {
     ? searchCourses(unavailableQuery, [], term, unavailableCategory, true).filter((course) => course.unavailable)
     : [];
   const classes = result?.schedules[scheduleIndex] ?? [];
-  const defaultScheduleName = result ? `${result.term} Schedule ${scheduleIndex + 1}` : '';
+  const [defaultScheduleName, setDefaultScheduleName] = useState('');
+  useEffect(() => {
+    if (!showSave) return;
+    let active = true;
+    getSuggestedScheduleName().then((name) => {
+      if (active && name) setDefaultScheduleName(name);
+    }).catch(() => {
+      if (active) setSaveError('Could not load the suggested name. Leave it blank to use automatic numbering.');
+    });
+    return () => { active = false; };
+  }, [showSave]);
   const totalCredits = classes.reduce((total, item) => total + Number(item.credits), 0);
   const blocks = classes.flatMap((section, index) => section.meetings.map((meeting) => ({
     ...meeting,
@@ -216,8 +231,9 @@ function addCourse(code: string) {
   } 
 
 function openSave() {
+  setDefaultScheduleName('');
   setScheduleName('');
-  setSavedSchedule(null);
+  setSaveOutcome(null);
   setSaveError('');
   setShowSave(true);
 }
@@ -226,14 +242,25 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
   if (!result || classes.length === 0 || isSaving || referenceOnly) return;
 
-  const name = scheduleName.trim() || defaultScheduleName;
+  const name = scheduleName.trim();
   setSaveError('');
   setIsSaving(true);
 
   try {
     const saved = await saveSchedule(name, result.term, classes.map(({ crn }) => crn));
     if ('error' in saved) setSaveError(saved.error);
-    else setSavedSchedule({ id: saved.id, name });
+    else if ('duplicateId' in saved) {
+      setSaveOutcome({
+        id: saved.duplicateId,
+        title: saved.message,
+        detail: `Saved as “${saved.name}” in My Schedules.`,
+        duplicate: true,
+      });
+    } else {
+      setSaveOutcome({
+        id: saved.id, title: 'Saved successfully!', detail: `“${saved.name}” was added to My Schedules for your account.`, duplicate: false,
+      });
+    }
   } catch {
     setSaveError('Could not save this schedule. Try again.');
   } finally {
@@ -895,12 +922,12 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
   aria-labelledby="schedule-save-title"
   centered
 >
-  <Modal.Header closeButton={!isSaving} className={savedSchedule ? 'border-0' : undefined}>
+  <Modal.Header closeButton={!isSaving} className={saveOutcome ? 'border-0' : undefined}>
     <Modal.Title
       id="schedule-save-title"
-      className={savedSchedule ? 'visually-hidden' : undefined}
+      className={saveOutcome ? 'visually-hidden' : undefined}
     >
-      {savedSchedule ? 'Schedule saved' : 'Save this schedule?'}
+      {saveOutcome?.title ?? 'Save this schedule?'}
     </Modal.Title>
   </Modal.Header>
 
@@ -909,18 +936,22 @@ async function confirmSave(event: FormEvent<HTMLFormElement>) {
       <Spinner animation="border" variant="success" aria-hidden="true" />
       <p className="mb-0 mt-2">Saving schedule…</p>
     </Modal.Body>
-  ) : savedSchedule ? (
+  ) : saveOutcome ? (
     <>
-      <Modal.Body className="text-center py-4" role="status">
-        <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
-        <p className="h5 mb-2">Saved successfully!</p>
-        <p className="mb-0">“{savedSchedule.name}” was added to My Schedules for your account.</p>
+      <Modal.Body className="text-center py-4" role={saveOutcome.duplicate ? 'alert' : 'status'}>
+        {saveOutcome.duplicate ? (
+          <XCircleFill size={48} className="text-danger mb-3" aria-hidden="true" />
+        ) : (
+          <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
+        )}
+        <p className="h5 mb-2">{saveOutcome.title}</p>
+        <p className="mb-0">{saveOutcome.detail}</p>
       </Modal.Body>
       <Modal.Footer>
         <Button variant="outline-secondary" onClick={() => setShowSave(false)}>
           Back to builder
         </Button>
-        <Link href={`/my-schedules?schedule=${savedSchedule.id}`} className="btn btn-success">
+        <Link href={`/my-schedules?schedule=${saveOutcome.id}`} className="btn btn-success">
           Open My Schedules
         </Link>
       </Modal.Footer>

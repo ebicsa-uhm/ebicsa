@@ -2,23 +2,32 @@
 
 import { revalidatePath } from 'next/cache';
 import { auth } from '@/lib/auth';
-import { createSavedSchedule, ScheduleError, updateSavedSchedule } from '@/lib/db/schedules';
+import { createSavedSchedule, DuplicateScheduleError, ScheduleError, suggestScheduleName, updateSavedSchedule } from '@/lib/db/schedules';
 import type { ScheduleChange } from '@/lib/db/schedules';
+
+export async function getSuggestedScheduleName() {
+  const session = await auth();
+  if (!session?.user?.email) return null;
+  return suggestScheduleName(session.user.email);
+}
 
 export async function saveSchedule(
   name: string,
   term: string,
   crns: string[],
-): Promise<{ id: number } | { error: string }> {
+): Promise<{ id: number; name: string } | { duplicateId: number; name: string; message: string } | { error: string }> {
   const session = await auth();
   const email = session?.user?.email;
   if (!email) return { error: 'Sign in to save schedules to your account.' };
 
   try {
-    const { id } = await createSavedSchedule(email, { name, term, crns });
+    const saved = await createSavedSchedule(email, { name, term, crns });
     revalidatePath('/my-schedules');
-    return { id };
+    return saved;
   } catch (error) {
+    if (error instanceof DuplicateScheduleError) {
+      return { duplicateId: error.scheduleId, name: error.scheduleName, message: error.message };
+    }
     if (error instanceof ScheduleError) return { error: error.message };
     console.error('Could not save schedule', error);
     return { error: 'Could not save this schedule. Try again.' };
