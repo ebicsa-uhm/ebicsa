@@ -5,6 +5,7 @@ import CardTitle from 'react-bootstrap/CardTitle';
 import CardText from 'react-bootstrap/CardText';
 import CardLink from 'react-bootstrap/CardLink';
 import { auth } from '@/lib/auth';
+import RevealCard from './revealcard';
 
 /* FOR THE CARD */
 const features = [
@@ -64,7 +65,7 @@ const Home = async () => {
         src="uh-manoa-campus-center.jpg"
         alt="Top banner"
         className="w-100 object-fit-cover mx-auto"
-        style={{ height: '865px', filter: 'blur(3px)' }}
+        style={{ height: '580px', filter: 'blur(3px)' }}
       />
       <div
         style={{
@@ -113,16 +114,18 @@ const Home = async () => {
 
     <Container className="py-5 px-4" style={{ maxWidth: '800px' }}>
       <Row xs={1} md={2} className="g-4">
-        {features.map((f) => (
+        {features.map((f, index) => (
           <Col key={f.title}>
-            <Card className="h-100 border-0 shadow-sm rounded-4">
-              <CardBody className="p-4">
-                <div className="icon-box mb-3">{f.icon}</div>
-                <CardTitle className="fw-bold">{f.title}</CardTitle>
-                <CardText className="text-muted">{f.description}</CardText>
+            <RevealCard delayMs={index * 100}>
+              <Card className="h-100 border-0 shadow-sm rounded-4 feature-card">
+                <CardBody className="p-4">
+                  <div className="icon-box mb-3">{f.icon}</div>
+                  <CardTitle className="fw-bold">{f.title}</CardTitle>
+                  <CardText className="text-muted">{f.description}</CardText>
                   <CardLink href={linkFor(f.href)}>{f.linkText} →</CardLink>
-              </CardBody>
-            </Card>
+                </CardBody>
+              </Card>
+            </RevealCard>
           </Col>
         ))}
       </Row>
