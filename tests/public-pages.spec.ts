@@ -10,7 +10,7 @@ const PUBLIC_PAGES = [
   { name: 'Landing', path: '/', heading: /Plan your ICS degree/ },     // regex, because this h1 is split up by <br> and <span> tags
   { name: 'Sign In', path: '/auth/signin', heading: 'Welcome back' },
   { name: 'Sign Up', path: '/auth/signup', heading: 'Create your account' },
-  { name: 'Courses', path: '/courses', heading: 'Search ICS Courses' },
+  { name: 'Courses', path: '/courses', heading: 'Search Courses' },
 ];
 
 // for...of runs the block once per page, so we get 4 separate tests from one piece of code
