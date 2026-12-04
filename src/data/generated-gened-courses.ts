@@ -6,120 +6,6 @@ import type { IcsCourse } from './icsCourses';
 
 export const genEdCourses: IcsCourse[] = [
   {
-    "code": "ACC 418",
-    "title": "Auditing",
-    "crn": "52053",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "WF 10:30 AM - 11:45 AM, UHM BUSAD C103",
-    "faculty": "Jian Zhou",
-    "description": "Auditing concepts including standards, objectives and ethics for external auditors. Emphasis on reporting standards, internal control, evidence, statistical sampling, IT audits and assurance. Development of professional writing skills is an integral part of this course. Pre: 323 and 409, both with C- or better.",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
-    "code": "ACC 418",
-    "title": "Auditing",
-    "crn": "53190",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "WF 9:00 AM - 10:15 AM, UHM BUSAD C103",
-    "faculty": "Jian Zhou",
-    "description": "Auditing concepts including standards, objectives and ethics for external auditors. Emphasis on reporting standards, internal control, evidence, statistical sampling, IT audits and assurance. Development of professional writing skills is an integral part of this course. Pre: 323 and 409, both with C- or better.",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ACC 418",
-    "title": "Auditing",
-    "crn": "57590",
-    "section": "004",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 3:00 PM - 5:45 PM, UHM BUSAD E203",
-    "faculty": "Gary Nishikawa",
-    "description": "Auditing concepts including standards, objectives and ethics for external auditors. Emphasis on reporting standards, internal control, evidence, statistical sampling, IT audits and assurance. Development of professional writing skills is an integral part of this course. Pre: 323 and 409, both with C- or better.",
-    "seatsOpen": 0,
-    "waitlistOpen": 2,
-    "closed": false
-  },
-  {
-    "code": "ACC 465B",
-    "title": "Acc Capstone: Manag-Tax-Ethics",
-    "crn": "56773",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 9:00 AM - 10:45 AM, UHM BUSAD G201",
-    "faculty": "Abhishek Ramchandani",
-    "description": "Integration of numerous elements of the accounting program. Current accounting issues discussed. Lectures, discussions, case analysis. (B) managerial-tax-ethics; emphasis on instruction in writing; (C) financial-auditing-accounting information systems. ACC majors only. A-F only. Pre: 401 (or concurrent) and 418 (or concurrent) for (B); 418 (or concurrent) for (C).",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "ACC 465B",
-    "title": "Acc Capstone: Manag-Tax-Ethics",
-    "crn": "56774",
-    "section": "002",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 11:00 AM - 12:45 PM, UHM BUSAD G201",
-    "faculty": "Abhishek Ramchandani",
-    "description": "Integration of numerous elements of the accounting program. Current accounting issues discussed. Lectures, discussions, case analysis. (B) managerial-tax-ethics; emphasis on instruction in writing; (C) financial-auditing-accounting information systems. ACC majors only. A-F only. Pre: 401 (or concurrent) and 418 (or concurrent) for (B); 418 (or concurrent) for (C).",
-    "seatsOpen": 0,
-    "waitlistOpen": -1,
-    "closed": false
-  },
-  {
-    "code": "ACC 465B",
-    "title": "Acc Capstone: Manag-Tax-Ethics",
-    "crn": "56775",
-    "section": "003",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:00 PM - 2:45 PM, UHM BUSAD G201",
-    "faculty": "Abhishek Ramchandani",
-    "description": "Integration of numerous elements of the accounting program. Current accounting issues discussed. Lectures, discussions, case analysis. (B) managerial-tax-ethics; emphasis on instruction in writing; (C) financial-auditing-accounting information systems. ACC majors only. A-F only. Pre: 401 (or concurrent) and 418 (or concurrent) for (B); 418 (or concurrent) for (C).",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
     "code": "AMST 111",
     "title": "Intro American Studies Writing",
     "crn": "56104",
@@ -326,7 +212,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM BIOMD B103 + F 10:30 AM - 11:20 AM, UHM BIOMD T211",
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 8,
     "closed": false
   },
@@ -386,7 +272,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM BIOMD B103 + F 10:30 AM - 11:20 AM, UHM MOORE 117",
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -466,7 +352,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM SAUND 242",
     "faculty": "Noelle Iati",
     "description": "Emergence and transformation of laws, ideologies, institutions, and social movements from the 17th-21st centuries. Emphasis on relationships among structures of power, representational practices, belief systems, and social action. Writing emphasis, interdisciplinary perspectives. DH",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -586,8 +472,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM SAUND 242",
     "faculty": "Scott Muhlestein",
     "description": "Current debates in the U.S. over individual rights and nationalism; civil rights, citizenship, and sovereignty; sexuality, law, and religion; economic, racial, and gender equality; public health and environmental justice. Writing emphasis, interdisciplinary perspectives. DS",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "seatsOpen": 1,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -726,8 +612,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 1:30 PM - 2:20 PM, UHM SAKAM B104",
     "faculty": "Brian Dawson",
     "description": "Survey tracing hip-hop from its Afro-Carribean musical beginnings to contemporary adaptations and interpretations. Students will analyze various materials and will pay attention to the relationships between hip-hop and contemporary social forms. Pre: sophomore standing or consent. DH",
-    "seatsOpen": 1,
-    "waitlistOpen": 3,
+    "seatsOpen": 0,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -1196,7 +1082,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM HIG 110 + F 9:30 AM - 10:20 AM, UHM DEAN 202",
     "faculty": "Seth Quintus",
     "description": "Introduction to human biological evolution and the archaeology of culture in the world prior to AD 1500. Open to non-majors, recommended for majors. FGA",
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1234,7 +1120,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM HIG 110 + F 11:30 AM - 12:20 PM, UHM DEAN 202",
     "faculty": "Seth Quintus",
     "description": "Introduction to human biological evolution and the archaeology of culture in the world prior to AD 1500. Open to non-majors, recommended for majors. FGA",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1292,7 +1178,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Daniel Cusimano",
     "description": "Introduction to human biological evolution and the archaeology of culture in the world prior to AD 1500. Open to non-majors, recommended for majors. FGA",
     "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -1368,7 +1254,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Guido Pigliasco",
     "description": "Introduction to cultural anthropology. How humans create, understand, order and modify their natural, social, supernatural and physical environments, and make meaning and order. Open to non-majors, required for ANTH majors. A-F only. FGB",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -1386,7 +1272,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 8:30 AM - 9:20 AM, UHM HIG 110 + F 9:30 AM - 10:20 AM, UHM KUY 302",
     "faculty": "Guido Pigliasco",
     "description": "Introduction to cultural anthropology. How humans create, understand, order and modify their natural, social, supernatural and physical environments, and make meaning and order. Open to non-majors, required for ANTH majors. A-F only. FGB",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1500,7 +1386,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Philip Broadhurst",
     "description": "Introduction to cultural anthropology. How humans create, understand, order and modify their natural, social, supernatural and physical environments, and make meaning and order. Open to non-majors, required for ANTH majors. A-F only. FGB",
-    "seatsOpen": 32,
+    "seatsOpen": 28,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1825,7 +1711,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM GAR 103",
     "faculty": "Patrick Kirch",
     "description": "Analysis of Polynesian cultures from their origins to contemporary states. Pre: junior standing or consent. DS",
-    "seatsOpen": 18,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1987,44 +1873,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ARCH 102",
-    "title": "Design Fdn Studio II",
-    "crn": "54917",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 1:30 PM - 5:30 PM, UHM ARCH 210",
-    "faculty": "Eric Peterson",
-    "description": "Continued exploration of design processes. Introduction to CAD technologies, material exploration, and creative exploration including the relationship between digital, physical, and materials aspects of design. ENVD majors only. A-F only. Pre: 101. DA",
-    "seatsOpen": 11,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ARCH 202",
-    "title": "Beginning Design Studio II",
-    "crn": "54918",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts, Non-introductory",
-    "attrCodes": [
-      "DA",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 1:30 PM - 5:30 PM, UHM ARCH 308",
-    "description": "Development of designs and processes to study precedents and explore solutions responding to human needs in built and natural environments. Analysis and representation of architectonic space and form using hand and computer techniques. ENVD majors only. A-F only. Pre: 201. DA",
-    "seatsOpen": 2,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "ARCH 272",
     "title": "World Architecture & Urbnsm B",
     "crn": "51645",
@@ -2064,25 +1912,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ARCH 433",
-    "title": "Profssnl Practice Law & Ethics",
-    "crn": "52396",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Contemporary Ethical Issues",
-    "attrCodes": [
-      "ETH"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM ARCH 205",
-    "faculty": "Todd Hassler",
-    "description": "Knowledge of professional standards and a broad understanding of the practice of architecture, including professionalism; ethical conduct; public, client, consultant, contractor, and government relations; project administration, contracts, procedures, and compensation; land use and construction law. ENVD majors only. A-F only. Pre: 341.",
-    "seatsOpen": 21,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "ARCH 474",
     "title": "Preservation: Hawaii/Asia/Pac",
     "crn": "52733",
@@ -2099,63 +1928,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Lectures and discussions on historic preservation issues in Hawai‘i, Asia, and the Pacific. Emphasis on indigenous and national expressions. ARCH and ENVD majors only. Pre: junior standing or consent. (Cross-listed as AMST 474) DH",
     "seatsOpen": 14,
     "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ARCH 496",
-    "title": "Sp Topics in Arch & Writing",
-    "crn": "57210",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 1:30 PM - 4:15 PM, UHM ARCH 101A",
-    "faculty": "Laura McGuire",
-    "description": "Reading, research, and work on topics in architecture and design. Includes an intensive writing component. May include specialized research and/or studio experience in architecture, design, and the history and theory of architecture and design. ENVD majors only. Pre: 100 and 101.",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ARCH 496",
-    "title": "Sp Topics in Arch & Writing",
-    "crn": "69170",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "F 9:00 AM - 11:45 AM, UHM ARCH 215",
-    "faculty": "Kevin Nute",
-    "description": "Reading, research, and work on topics in architecture and design. Includes an intensive writing component. May include specialized research and/or studio experience in architecture, design, and the history and theory of architecture and design. ENVD majors only. Pre: 100 and 101.",
-    "seatsOpen": 0,
-    "waitlistOpen": 1,
-    "closed": false
-  },
-  {
-    "code": "ARCH 496",
-    "title": "Sp Topics in Arch & Writing",
-    "crn": "69171",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM ARCH 101A",
-    "faculty": "William Chapman",
-    "description": "Reading, research, and work on topics in architecture and design. Includes an intensive writing component. May include specialized research and/or studio experience in architecture, design, and the history and theory of architecture and design. ENVD majors only. Pre: 100 and 101.",
-    "seatsOpen": 0,
-    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -2515,7 +2287,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM ART 132 + F 11:30 AM - 12:20 PM, UHM ART 214",
     "faculty": "John Szostak",
     "description": "Art produced in Asia, Africa, Native America, Europe, and the Pacific Islands, from the 15th century to the present. Religious and philosophical ideas expressed in architecture, painting, prints, sculpture, applied art, body art, and textiles. Spring only. FGB",
-    "seatsOpen": 17,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2553,7 +2325,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM ART 132 + F 11:30 AM - 12:20 PM, UHM SAKAM A102",
     "faculty": "John Szostak",
     "description": "Art produced in Asia, Africa, Native America, Europe, and the Pacific Islands, from the 15th century to the present. Religious and philosophical ideas expressed in architecture, painting, prints, sculpture, applied art, body art, and textiles. Spring only. FGB",
-    "seatsOpen": 17,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2865,7 +2637,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "James O'Connor",
     "description": "Three-dimensional concepts in clay; hand-building and wheel-throwing techniques. Projects, lectures, and demonstrations. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -3003,25 +2775,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Provides students an opportunity to experiment with new mediums while collaborating with artists from different backgrounds, such as art, theatre, dance, film, and animation. SCA, ART, THEA, DNCE, THDN majors only. Pre: 113 or CINE 216 (or concurrent) or CINE/DNCE/THEA 353 (or concurrent) or CINE/DNCE/THEA 356 (or concurrent). (Cross-listed as CINE 314 and THEA 314) DA",
     "seatsOpen": 11,
     "waitlistOpen": 9,
-    "closed": false
-  },
-  {
-    "code": "ART 318",
-    "title": "Intermediate Printmaking",
-    "crn": "71589",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 3:30 PM - 6:15 PM, UHM ART 302",
-    "faculty": "Charles Cohan",
-    "description": "Intermediate level specialization in either intaglio, lithography, screenprinting, or relief printmaking. Concentration on the techniques and formats of color printing and sequential image development. Repeatable two times. Pre: (with a minimum grade of B) two of 215, 217, 218, or 316. DA",
-    "seatsOpen": 6,
-    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -3431,25 +3184,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "AS 302",
-    "title": "Leading & Effective Com II",
-    "crn": "53730",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM AF1 4A",
-    "faculty": "Jennifer Nuanes",
-    "description": "Continuation of 301. Takes a more in-depth look at leadership, with special emphasis on enhancing communication skills and its relationship to leadership, developing leadership and management techniques in a supervised environment. A-F only. Pre: 301 or instructor approval. Co-requisite: 302L.",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "ASAN 101",
     "title": "Intro to Asian Studies",
     "crn": "54446",
@@ -3718,25 +3452,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ASAN 312",
-    "title": "Contemporary Asia",
-    "crn": "50372",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci",
-    "attrCodes": [
-      "DS"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM KUY 306",
-    "faculty": "Cathryn Clayton",
-    "description": "Multidisciplinary examination of problems and issues affecting peoples and institutions of contemporary Asia: ethnic, language, religious, and cultural differences; population growth; public health; economic development; political and social change; environmental problems; etc. Pre: 201 and 202 are recommended, but not required. DS",
-    "seatsOpen": 40,
-    "waitlistOpen": 15,
-    "closed": false
-  },
-  {
     "code": "ASAN 320O",
     "title": "Asia Past & Present: Okinawa",
     "crn": "52711",
@@ -3751,7 +3466,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, UHM MOORE 423",
     "faculty": "Lonny Carlile",
     "description": "Multidisciplinary examination of major Asian countries; cultural, social, economic, and political lives of their peoples. (C) China; (I) South Asia; (J) Japan; (K) Korea; (O) Okinawa; (P) Philippines; (S) Southeast Asia; (Z) Other. Repeatable three times in different alphas. DS",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -4075,7 +3790,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, UHM SAKAM C101",
     "faculty": "Jonathan Reynolds",
     "description": "Continued development of basic receptive and expressive conversational skills in American Sign Language; linguistic structure introduced inductively through mix of lectures and discussion; discussion of history and culture of Deaf community in the U.S.Pre: 101 (or equivalent). HSL",
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -4170,7 +3885,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Ruizhu Chen",
     "description": "Introduction to the astronomical universe: sky and celestial objects, planetary motion, planets and the Solar System, Sun and stars, the Milky Way and galaxies, cosmology and the universe. DP",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 13,
     "closed": false
   },
@@ -4284,8 +3999,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Peter Englert",
     "description": "An illustrated voyage through the Solar System based on recent scientific results. The class highlights the origin, evolution, and current knowledge of the eight planets, their moons, asteroids, comets, and one star, the Sun. Field trip. (Cross-listed as ERTH 150) DP",
-    "seatsOpen": 33,
-    "waitlistOpen": 9,
+    "seatsOpen": 32,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -4305,26 +4020,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Roberto Mendez",
     "description": "A rigorous overview of modern astronomy: solar system, stellar, galactic and extragalactic astronomy and cosmology. For science and engineering students. Pre: 110; PHYS 151 or PHYS 170. DP",
     "seatsOpen": 19,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ASTR 242",
-    "title": "Foundations of Astrophysics II",
-    "crn": "52403",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Non-introductory",
-    "attrCodes": [
-      "DP",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 1:30 PM - 2:20 PM, UHM WAT 114",
-    "faculty": "Neige Frankel",
-    "description": "Stellar and galactic astrophysics. Stellar magnitudes, colors, distances, and spectra. Galactic structure and evolution, active nuclei, large-scale structure, Big-Bang cosmology. Stellar interiors, nuclear “burning,” main-sequence and evolved stars. Introduces computer programming. A-F only. Pre: 241, PHYS 274 (or concurrent), and MATH 243 (or concurrent) or 253A (or concurrent). (Spring only) DP",
-    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -4370,26 +4065,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ASTR 301",
-    "title": "Observational Astronomy",
-    "crn": "53210",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Oral Communication",
-    "attrCodes": [
-      "DY",
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "F 12:30 PM - 3:30 PM, UHM GAR 101",
-    "faculty": "David Jones",
-    "description": "Astronomical observational research projects. Students use astronomical data and process telescopic observations to produce scientific results, and present these orally and in writing. Students prepare for independent research projects and present research plans orally. A-F only. Pre: 300 and 300L. (Spring only) DY",
-    "seatsOpen": 6,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "ASTR 320",
     "title": "Astronomical Spectroscopy",
     "crn": "53211",
@@ -4405,44 +4080,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Fabio Bresolin",
     "description": "Introduction to astronomical spectroscopy. Stellar atmospheres, line formation, elements of radiative transfer. Phases of interstellar medium. Emission line diagnostics. Doppler shift and kinematics. A-F only. Pre: 210 or 242; PHYS 152 or 274; MATH 216 or 242 or 252A. (Spring only) DP",
     "seatsOpen": 15,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ASTR 423",
-    "title": "Stellar Astrophysics",
-    "crn": "68646",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 1:30 PM - 2:45 PM, UHM KUY 313",
-    "faculty": "Daniel Huber",
-    "description": "Advanced survey of stellar astrophysics, including application of astrometry, photometry, and spectrometry to determine fundamental stellar properties; stellar structure and evolution of single and binary stars; astrophysical distance determination methods; stellar nucleosynthesis. Pre: 242 and 300, and PHYS 480. DP",
-    "seatsOpen": 20,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ASTR 494",
-    "title": "Senior Research Project",
-    "crn": "53486",
-    "section": "001",
-    "credits": "1",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 10:30 AM - 11:20 AM, UHM WAT 417A",
-    "faculty": "Roy Gal",
-    "description": "Seminar focusing on development of professional skills for astronomical research, and on scientific writing as a tool for organizing research. A final paper describing a supervised research project is required. Repeatable one time. A-F only. Pre: 301; 399 (or concurrent) or PHYS 399 (or concurrent).",
-    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -4652,45 +4289,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Giuseppe Torri",
     "description": "Dynamics and structure of the main types of severe weather (tropical cyclones, supercell storms, tornadoes, flash floods, hailstorms, fog, etc.); future changes due to climate change; risk assessment; severe weather in Hawai‘i. ATMO, GES, GG, GEO, GES, NREM, or OCN students only. A-F only. (Alt years: Spring) (Cross-listed as GES 304 and SUST 304) DP",
     "seatsOpen": 15,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ATMO 402",
-    "title": "Applied Atmospheric Dynamics",
-    "crn": "53155",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM HIG 310",
-    "faculty": "Fei-Fei Jin",
-    "description": "Advanced concepts in dynamics: vorticity, cyclogenesis, jet streams, fronts, mesoscale circulations. Pre: 303. DP",
-    "seatsOpen": 19,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "ATMO 416",
-    "title": "Tropical Analysis Lab",
-    "crn": "70879",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Oral Communication, Writing Intensive",
-    "attrCodes": [
-      "OC",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 11:30 AM - 12:20 PM, UHM HIG 309",
-    "faculty": "Yi-Leng Chen",
-    "description": "(2 Lec, 2 3-hr Lab) Techniques of portraying and analyzing atmospheric structure and weather systems in tropical and equatorial regions; forecasting tropical systems. Pre: 303 or concurrent.",
-    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -5433,7 +5031,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark Burgman",
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "seatsOpen": 1,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -5566,7 +5164,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark Burgman",
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "seatsOpen": 0,
-    "waitlistOpen": 4,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -5585,7 +5183,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark Burgman",
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "seatsOpen": 0,
-    "waitlistOpen": 11,
+    "waitlistOpen": 12,
     "closed": false
   },
   {
@@ -5749,7 +5347,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Howard Shen",
     "description": "Integrated cell and molecular biology for life science majors. Modern advances in recombinant DNA technology. A-F only. Pre: C (not C-) or better in 171/171L and CHEM 272. (Cross-listed as MCB 275) DB",
     "seatsOpen": 1,
-    "waitlistOpen": 8,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -5788,7 +5386,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, UHM SPAL 155 + R 12:00 PM - 12:50 PM, UHM SAKAM A104",
     "faculty": "Howard Shen",
     "description": "Integrated cell and molecular biology for life science majors. Modern advances in recombinant DNA technology. A-F only. Pre: C (not C-) or better in 171/171L and CHEM 272. (Cross-listed as MCB 275) DB",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -5948,7 +5546,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 12:15 PM - 4:00 PM, UHM LSB 102",
     "faculty": "Masato Yoshizawa",
     "description": "(1 4-hr Lab) Laboratory for Cell and Molecular Biology. A-F only. Pre: C (not C-) or better in 275 (or concurrent) and CHEM 272. DY",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -6350,7 +5948,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM PHYSCI 217",
     "faculty": "Lisa Vallin",
     "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological science. (Cross-listed as WGSS 350) DB",
-    "seatsOpen": 129,
+    "seatsOpen": 130,
     "waitlistOpen": 30,
     "closed": false
   },
@@ -6370,8 +5968,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Lisa Vallin",
     "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological science. (Cross-listed as WGSS 350) DB",
-    "seatsOpen": 67,
-    "waitlistOpen": 69,
+    "seatsOpen": 66,
+    "waitlistOpen": 70,
     "closed": false
   },
   {
@@ -6447,8 +6045,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM BIL 150 + R 1:30 PM - 2:20 PM, UHM KUY 408",
     "faculty": "Floyd Reed",
     "description": "Genetic concepts at advanced undergraduate level; genetic transmission, recombination, gene action, mutation, population and evolutionary genetics. A-F only. Pre: 275 or consent. DB",
-    "seatsOpen": 1,
-    "waitlistOpen": 3,
+    "seatsOpen": 0,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -6466,7 +6064,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM BIL 150 + F 9:30 AM - 10:20 AM, UHM GAR 102",
     "faculty": "Floyd Reed",
     "description": "Genetic concepts at advanced undergraduate level; genetic transmission, recombination, gene action, mutation, population and evolutionary genetics. A-F only. Pre: 275 or consent. DB",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -6926,7 +6524,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM KUY 301",
     "faculty": "Sherri Bowden",
     "description": "Current themes in marine biology and experience in scientific assessment. Emphasis on teaching writing and oral communication. Repeatable two times. MBIO majors only. A-F only. Pre: C (not C-) or better in 301/301L or consent. DB",
-    "seatsOpen": 0,
+    "seatsOpen": -6,
     "waitlistOpen": 6,
     "closed": false
   },
@@ -6937,10 +6535,11 @@ export const genEdCourses: IcsCourse[] = [
     "section": "002",
     "credits": "3",
     "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc, Oral Communication, Writing Intensive",
+    "attributes": "Diversification: Biological Sc, Oral Communication, Textbook Cost $0, Writing Intensive",
     "attrCodes": [
       "DB",
       "OC",
+      "TXT0",
       "WI"
     ],
     "participation": "In-Person",
@@ -6958,10 +6557,11 @@ export const genEdCourses: IcsCourse[] = [
     "section": "003",
     "credits": "3",
     "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc, Oral Communication, Writing Intensive",
+    "attributes": "Diversification: Biological Sc, Oral Communication, Textbook Cost $0, Writing Intensive",
     "attrCodes": [
       "DB",
       "OC",
+      "TXT0",
       "WI"
     ],
     "participation": "In-Person",
@@ -6988,26 +6588,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Rina Carrillo",
     "description": "Cell structure and function. Structure, chemistry, and functions of organelles and macromolecules. Pre: C (not C-) or better in 407; or consent. (Cross-listed as MBBE 408 and MCB 408) DB",
     "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "BIOL 408L",
-    "title": "Adv Cell-Molecular Biol Lab",
-    "crn": "66294",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Textbook Cost $0",
-    "attrCodes": [
-      "DY",
-      "TXT0"
-    ],
-    "participation": "In-Person",
-    "schedule": "WF 1:30 PM - 4:20 PM, UHM LSB 115B",
-    "faculty": "Rina Carrillo",
-    "description": "(2 3-hr Lab) A laboratory to accompany 407 and 408. Pre: 407 (or concurrent) or 408 (or concurrent). (Cross-listed as MCB 408L) DY",
-    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -7576,8 +7156,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "WF 9:00 AM - 10:15 AM, UHM BUSAD D102",
     "faculty": "Steven Holmes",
     "description": "An interactive writing class stressing persuasive writing in the context of memos, letters, and business reports. A-F only. Pre: ACC 200 or ACC 210, and ENG 100. Students may not earn credit for both BUS 209 and ENG 209.",
-    "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "seatsOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -8259,417 +7839,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "CEE 320",
-    "title": "Fluid Mechanics Fundamentals",
-    "crn": "51141",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 307 + R 12:00 PM - 1:50 PM, UHM HOLM 142",
-    "faculty": "Jonghyun Lee",
-    "description": "Compressible and incompressible fluid properties; fluid statics; kinematics, energy and momentum considerations in steady flows; application of steady flow concepts to various fluid processes; with an emphasis on instruction in writing lab reports. A-F only. Pre: 271. DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 6,
-    "closed": false
-  },
-  {
-    "code": "CEE 320",
-    "title": "Fluid Mechanics Fundamentals",
-    "crn": "55499",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 307 + T 12:00 PM - 1:50 PM, UHM HOLM 142",
-    "faculty": "Jonghyun Lee",
-    "description": "Compressible and incompressible fluid properties; fluid statics; kinematics, energy and momentum considerations in steady flows; application of steady flow concepts to various fluid processes; with an emphasis on instruction in writing lab reports. A-F only. Pre: 271. DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "CEE 330",
-    "title": "Environmental Engineering",
-    "crn": "51140",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 9:30 AM - 10:20 AM, UHM KUY 306 + T 12:00 PM - 1:50 PM, UHM HOLM 286",
-    "faculty": "Juhee Kim",
-    "description": "(3 Lec, 1 2-hr Lab) Parameters and indices of environmental quality; materials balances; chemical kinetics; ideal reactor models; water and air pollution control; solid and hazardous waste management; emphasis on instruction in writing lab reports. A-F only. Pre: 271. DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CEE 330",
-    "title": "Environmental Engineering",
-    "crn": "51964",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 9:30 AM - 10:20 AM, UHM KUY 306 + R 12:00 PM - 1:50 PM, UHM HOLM 286",
-    "faculty": "Juhee Kim",
-    "description": "(3 Lec, 1 2-hr Lab) Parameters and indices of environmental quality; materials balances; chemical kinetics; ideal reactor models; water and air pollution control; solid and hazardous waste management; emphasis on instruction in writing lab reports. A-F only. Pre: 271. DP",
-    "seatsOpen": 7,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CEE 355",
-    "title": "Geotechnical Engineering I",
-    "crn": "51142",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM BIL 152 + W 1:00 PM - 2:50 PM, UHM HOLM 209",
-    "faculty": "Tristan Buckreis",
-    "description": "(3 Lec, 1 3-hr Lab) Introduction to geotechnical engineering: soil characterization, index properties, seepage and flow in soil, stresses in soils, compressibility, consolidation, shear strength. Substantial emphasis on writing lab reports. A-F only. Pre: 320 & 370 with a minimum grade of C or better. DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
-    "code": "CEE 355",
-    "title": "Geotechnical Engineering I",
-    "crn": "53194",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM BIL 152 + M 1:00 PM - 2:50 PM, UHM HOLM 209",
-    "faculty": "Tristan Buckreis",
-    "description": "(3 Lec, 1 3-hr Lab) Introduction to geotechnical engineering: soil characterization, index properties, seepage and flow in soil, stresses in soils, compressibility, consolidation, shear strength. Substantial emphasis on writing lab reports. A-F only. Pre: 320 & 370 with a minimum grade of C or better. DP",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CEE 355",
-    "title": "Geotechnical Engineering I",
-    "crn": "69105",
-    "section": "003",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM BIL 152 + F 12:00 PM - 1:50 PM, UHM HOLM 209",
-    "faculty": "Tristan Buckreis",
-    "description": "(3 Lec, 1 3-hr Lab) Introduction to geotechnical engineering: soil characterization, index properties, seepage and flow in soil, stresses in soils, compressibility, consolidation, shear strength. Substantial emphasis on writing lab reports. A-F only. Pre: 320 & 370 with a minimum grade of C or better. DP",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CEE 370",
-    "title": "Mechanics of Solids",
-    "crn": "51144",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 9:00 AM - 10:15 AM, UHM MSB 114",
-    "faculty": "Do Soo Moon",
-    "description": "Introduction to analysis and design of deformable bodies subject to loading. Stress, strain, constitutive relation, axially loading, torsion, statically indeterminate systems, Mohr’s circle, failure criteria, buckling, defection due to axial, shear, torsional, and flexural loading. Pre: C or better in all of the following: 270; and MATH 244 (or concurrent) or MATH 253A (or concurrent).(Cross-listed as ME 371) DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 6,
-    "closed": false
-  },
-  {
-    "code": "CEE 370L",
-    "title": "Mechanics of Solids Lab",
-    "crn": "51183",
-    "section": "001",
-    "credits": "1",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 12:30 PM - 2:15 PM, UHM HOLM 287",
-    "faculty": "Do Soo Moon",
-    "description": "Tension, compression, and torsion of bars, and bending of beams. Emphasis on writing lab reports. CE and CNST majors only. A-F only. Pre: 370 (or concurrent with a minimum grade of D-). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "CEE 370L",
-    "title": "Mechanics of Solids Lab",
-    "crn": "51184",
-    "section": "002",
-    "credits": "1",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 12:30 PM - 2:15 PM, UHM HOLM 287",
-    "faculty": "Do Soo Moon",
-    "description": "Tension, compression, and torsion of bars, and bending of beams. Emphasis on writing lab reports. CE and CNST majors only. A-F only. Pre: 370 (or concurrent with a minimum grade of D-). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "CEE 375",
-    "title": "Construction Materials",
-    "crn": "50469",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 8:30 AM - 9:20 AM, UHM KUY 209 + M 10:30 AM - 12:20 PM, UHM HOLM 102",
-    "faculty": "Lin Shen",
-    "description": "(2 Lec, 1 2-hr Lab) Concrete properties, role of aggregates, concrete mix design, supplementary cementitious materials, chemical admixtures, behavior of concrete, concrete testing, field practices. Emphasis on writing instruction. A-F only. Pre: 305 & 370 with a minimum grade of C or better. DP",
-    "seatsOpen": -1,
-    "waitlistOpen": 1,
-    "closed": false
-  },
-  {
-    "code": "CEE 375",
-    "title": "Construction Materials",
-    "crn": "50470",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 8:30 AM - 9:20 AM, UHM KUY 209 + W 10:30 AM - 12:20 PM, UHM HOLM 102",
-    "faculty": "Lin Shen",
-    "description": "(2 Lec, 1 2-hr Lab) Concrete properties, role of aggregates, concrete mix design, supplementary cementitious materials, chemical admixtures, behavior of concrete, concrete testing, field practices. Emphasis on writing instruction. A-F only. Pre: 305 & 370 with a minimum grade of C or better. DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 8,
-    "closed": false
-  },
-  {
-    "code": "CEE 375",
-    "title": "Construction Materials",
-    "crn": "69095",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 8:30 AM - 9:20 AM, UHM KUY 209 + M 4:30 PM - 6:20 PM, UHM HOLM 102",
-    "faculty": "Lin Shen",
-    "description": "(2 Lec, 1 2-hr Lab) Concrete properties, role of aggregates, concrete mix design, supplementary cementitious materials, chemical admixtures, behavior of concrete, concrete testing, field practices. Emphasis on writing instruction. A-F only. Pre: 305 & 370 with a minimum grade of C or better. DP",
-    "seatsOpen": 14,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CEE 381",
-    "title": "Structural Analysis",
-    "crn": "50471",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM POST 127",
-    "faculty": "James Bantis",
-    "description": "Analysis of statically determinate plane and space trusses and frames; deflections; introduction to matrix methods; computer applications. A-F only. Pre: 370 with a minimum grade of C or better. DP",
-    "seatsOpen": 1,
-    "waitlistOpen": 16,
-    "closed": false
-  },
-  {
-    "code": "CEE 421",
-    "title": "Engineering Hydraulics",
-    "crn": "50472",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM BIOMD T208",
-    "faculty": "Sayed Bateni",
-    "description": "Hydraulics of closed conduits and open channels with emphasis on engineering applications. Topics also include pump hydraulics, bridge hydraulics, urban drainage engineering, and flood plain management. A-F only. Pre: 320 with a minimum grade of C or better. DP",
-    "seatsOpen": 7,
-    "waitlistOpen": 27,
-    "closed": false
-  },
-  {
-    "code": "CEE 431",
-    "title": "Water & Wastewater Engineering",
-    "crn": "69099",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 4:30 PM - 5:45 PM, UHM POST 127",
-    "faculty": "Zhiyue Wang",
-    "description": "Hydrologic fundamentals of water demand and supply; water and wastewater distribution; collection systems; quality characterization; analytical methods for water quality management. Pre: 330. DP",
-    "seatsOpen": 32,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CEE 455",
-    "title": "Geotechnical Engineering II",
-    "crn": "51145",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 3:00 PM - 4:15 PM, UHM POST 127",
-    "faculty": "Osvaldo Paiva Magalhaes Vitali",
-    "description": "Continuation of 355 field exploration, lateral earth pressures, bearing capacity theory, slope stability, use of geosynthetics. A-F only. Pre: 355. DP",
-    "seatsOpen": 33,
-    "waitlistOpen": 17,
-    "closed": false
-  },
-  {
-    "code": "CEE 486",
-    "title": "Structural Steel Design",
-    "crn": "51823",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 12:00 PM - 1:15 PM, UHM HOLM 244",
-    "faculty": "Jun Wang",
-    "description": "Basic properties of steel; behavior and design of steel beams, columns, and connections; introduction to rigid frames. Pre: 381. DP",
-    "seatsOpen": 3,
-    "waitlistOpen": 11,
-    "closed": false
-  },
-  {
-    "code": "CEE 490",
-    "title": "Senior Design Project",
-    "crn": "50473",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 3:00 PM - 4:15 PM, UHM BIL 150",
-    "faculty": "Roger Chen",
-    "description": "(Lec/Lab) Design problem involving several areas of civil engineering and requiring a team approach for a solution. Oral communication skills will be assessed through multiple presentations to an industry panel. A-F only. Senior standing in CE, CEM, or CNST. Pre: 489. (Spring only)",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "CEE 490",
-    "title": "Senior Design Project",
-    "crn": "53525",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 3:00 PM - 4:15 PM, UHM BIL 150",
-    "faculty": "Roger Chen",
-    "description": "(Lec/Lab) Design problem involving several areas of civil engineering and requiring a team approach for a solution. Oral communication skills will be assessed through multiple presentations to an industry panel. A-F only. Senior standing in CE, CEM, or CNST. Pre: 489. (Spring only)",
-    "seatsOpen": 0,
-    "waitlistOpen": 7,
-    "closed": false
-  },
-  {
-    "code": "CEE 490",
-    "title": "Senior Design Project",
-    "crn": "53526",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 3:00 PM - 4:15 PM, UHM BIL 150",
-    "faculty": "Roger Chen",
-    "description": "(Lec/Lab) Design problem involving several areas of civil engineering and requiring a team approach for a solution. Oral communication skills will be assessed through multiple presentations to an industry panel. A-F only. Senior standing in CE, CEM, or CNST. Pre: 489. (Spring only)",
-    "seatsOpen": 14,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "CHAM 202",
     "title": "Intermediate Chamorro",
     "crn": "66104",
@@ -8741,7 +7910,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM BIL 152",
     "faculty": "Astrid Delorme",
     "description": "Basic principles of chemistry, including stoichiometry. Introduction to solution phase chemistry. Gas phase chemistry. Thermodynamics, including enthalpies of formation and reaction. Atomic structure, periodic trends, chemical bonding, molecular structure. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A without instructor override. Pre: C (not C-) in 131 or C (not C-) in 151 or successful completion of placement exam, or consent. DP",
-    "seatsOpen": 154,
+    "seatsOpen": 153,
     "waitlistOpen": 80,
     "closed": false
   },
@@ -8760,7 +7929,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM BIL 152",
     "faculty": "Tosaporn Sattasathuchana",
     "description": "Basic principles of chemistry, including stoichiometry. Introduction to solution phase chemistry. Gas phase chemistry. Thermodynamics, including enthalpies of formation and reaction. Atomic structure, periodic trends, chemical bonding, molecular structure. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A without instructor override. Pre: C (not C-) in 131 or C (not C-) in 151 or successful completion of placement exam, or consent. DP",
-    "seatsOpen": 255,
+    "seatsOpen": 254,
     "waitlistOpen": 80,
     "closed": false
   },
@@ -8779,7 +7948,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 9:30 AM - 12:00 PM, UHM BILA 105",
     "faculty": "Astrid Delorme",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -9121,7 +8290,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "R 12:00 PM - 2:30 PM, UHM BILA 105",
     "faculty": "Astrid Delorme",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -9312,7 +8481,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kristin Kumashiro",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "seatsOpen": 0,
-    "waitlistOpen": 32,
+    "waitlistOpen": 33,
     "closed": false
   },
   {
@@ -9445,7 +8614,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kristin Kumashiro",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "seatsOpen": 1,
-    "waitlistOpen": 35,
+    "waitlistOpen": 36,
     "closed": false
   },
   {
@@ -9540,7 +8709,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Niloufar Ataie",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "seatsOpen": 0,
-    "waitlistOpen": 28,
+    "waitlistOpen": 29,
     "closed": false
   },
   {
@@ -9559,7 +8728,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Niloufar Ataie",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "seatsOpen": 0,
-    "waitlistOpen": 24,
+    "waitlistOpen": 25,
     "closed": false
   },
   {
@@ -9621,226 +8790,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "50494",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 1:30 PM - 5:20 PM, UHM BILA 202",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 35,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "50496",
-    "section": "005",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 1:30 PM - 5:15 PM, UHM BILA 202",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 40,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "50497",
-    "section": "007",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 1:30 PM - 5:20 PM, UHM BILA 202",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 38,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "50498",
-    "section": "008",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 1:30 PM - 5:20 PM, UHM BILA 206",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 1,
-    "waitlistOpen": 39,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "51606",
-    "section": "009",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 9:00 AM - 12:45 PM, UHM BILA 202",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 40,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "52094",
-    "section": "010",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 9:00 AM - 12:45 PM, UHM BILA 206",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 7,
-    "waitlistOpen": 40,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "52095",
-    "section": "004",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 9:00 AM - 12:45 PM, UHM BILA 206",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 38,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "52440",
-    "section": "002",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 1:30 PM - 5:20 PM, UHM BILA 206",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 36,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "56965",
-    "section": "006",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 1:30 PM - 5:15 PM, UHM BILA 206",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 40,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "57572",
-    "section": "011",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:30 PM - 5:15 PM, UHM BILA 202",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 1,
-    "waitlistOpen": 40,
-    "closed": false
-  },
-  {
-    "code": "CHEM 272L",
-    "title": "Organic Chemistry I Lab",
-    "crn": "57573",
-    "section": "012",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:30 PM - 5:15 PM, UHM BILA 206",
-    "faculty": "Marcus Tius",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 40,
-    "closed": false
-  },
-  {
     "code": "CHEM 273",
     "title": "Organic Chemistry II",
     "crn": "50499",
@@ -9858,126 +8807,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 272. Molecular structure, stereochemistry, spectroscopy, mechanisms, reactions, and synthesis of organic compounds. Pre: C (not C-) or better in 272. DP\n\nFor CHEM 273, a grade of \"C\" (not \"C-\") or better in CHEM 272 is required.",
     "seatsOpen": 1,
     "waitlistOpen": 52,
-    "closed": false
-  },
-  {
-    "code": "CHEM 273L",
-    "title": "Organic Chemistry Lab II",
-    "crn": "50500",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 1:30 PM - 5:20 PM, UHM BILA 214",
-    "faculty": "Niloufar Ataie",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 26,
-    "closed": false
-  },
-  {
-    "code": "CHEM 273L",
-    "title": "Organic Chemistry Lab II",
-    "crn": "50501",
-    "section": "003",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 1:30 PM - 5:20 PM, UHM BILA 214",
-    "faculty": "Niloufar Ataie",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 36,
-    "closed": false
-  },
-  {
-    "code": "CHEM 273L",
-    "title": "Organic Chemistry Lab II",
-    "crn": "50502",
-    "section": "004",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 1:30 PM - 5:20 PM, UHM BILA 214",
-    "faculty": "Niloufar Ataie",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 30,
-    "closed": false
-  },
-  {
-    "code": "CHEM 273L",
-    "title": "Organic Chemistry Lab II",
-    "crn": "50503",
-    "section": "005",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 9:00 AM - 12:45 PM, UHM BILA 214",
-    "faculty": "Niloufar Ataie",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 40,
-    "closed": false
-  },
-  {
-    "code": "CHEM 273L",
-    "title": "Organic Chemistry Lab II",
-    "crn": "50504",
-    "section": "006",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:30 PM - 5:20 PM, UHM BILA 214",
-    "faculty": "Niloufar Ataie",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 33,
-    "closed": false
-  },
-  {
-    "code": "CHEM 273L",
-    "title": "Organic Chemistry Lab II",
-    "crn": "52439",
-    "section": "002",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Non-introductory",
-    "attrCodes": [
-      "DY",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 9:00 AM - 12:45 PM, UHM BILA 214",
-    "faculty": "Niloufar Ataie",
-    "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
-    "seatsOpen": 1,
-    "waitlistOpen": 40,
     "closed": false
   },
   {
@@ -10041,45 +8870,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "CHEM 352",
-    "title": "Physical Chemistry II",
-    "crn": "55998",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM PHYSCI 317",
-    "faculty": "Kristin Kumashiro",
-    "description": "Continuation of 351. Pre: 351. DP",
-    "seatsOpen": 7,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CHEM 352L",
-    "title": "Physico-Chemical Measurements",
-    "crn": "50508",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 1:30 PM - 6:20 PM, UHM BIL 202",
-    "faculty": "Paul Raston",
-    "description": "(2 3-hr Lab) Laboratory on instrumentation, measurements, and data analysis in thermodynamics, spectroscopy, and other areas of physical chemistry. Emphasis on instruction in scientific reporting writing. Pre: 274L, 351, and 352 (or concurrent). DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
     "code": "CHEM 380",
     "title": "Prof Ethics for Chemists",
     "crn": "52211",
@@ -10099,25 +8889,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "CHEM 427",
-    "title": "Advanced Inorganic Chemistry",
-    "crn": "52683",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 10:30 AM - 11:20 AM, UHM PHYSCI 317",
-    "faculty": "Craig Jensen",
-    "description": "Classification, description, fundamental theory. Pre: 425. DP",
-    "seatsOpen": 7,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "CHEM 445",
     "title": "Synth. & Anal. Org. Cpds.",
     "crn": "51909",
@@ -10133,85 +8904,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jakub Hyvl",
     "description": "Introduction to multi-step synthesis and instruments/analytical techniques used to characterize organic compounds. Retrosynthesis and diastereoselective reactions; spectroscopy (optical methods, NMR), mass spectrometry. Chromatography (GC, HPLC) and coupled techniques (GCMS, LCMS). CHEM or BIOC majors only. A-F only. Pre: 273 with a grade of C (not C-) or better, or departmental approval. (Spring only) DP",
     "seatsOpen": 2,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CHEM 445L",
-    "title": "Prep & Anal Org Cpds Lab",
-    "crn": "51910",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 12:30 PM - 5:20 PM, UHM BILA 217",
-    "faculty": "Jakub Hyvl",
-    "description": "Laboratory on the preparation of organic compounds and physical methods for their characterization. Includes optical methods (UV-vis, IR), chromatography (HPLC, GC), mass spectrometry (GCMS and LCMS) and NMR. A-F only. Pre: 273L with a grade of C (not C-) or better, or departmental approval. Co-requisite: 445. Spring only. DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "CHEM 462",
-    "title": "Advanced Biochemistry",
-    "crn": "52682",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM BIL 319",
-    "faculty": "Ellinor Haglund",
-    "description": "Advanced topics in biochemistry including nucleic acid replication, transcription, and translation; genetic and epigenetic regulation; bioenergetics and control of metabolism; alternative metabolic strategies; and enzyme structure and mechanism. A-F only. Pre: 372 and BIOL 402. (Spring only)",
-    "seatsOpen": 4,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CHEM 462L",
-    "title": "Advanced Biochemistry Lab",
-    "crn": "54392",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 12:00 PM - 12:50 PM, UHM BIL 341A + R 1:00 PM - 5:00 PM, UHM BIL 338",
-    "faculty": "Ellinor Haglund",
-    "description": "Advanced biochemistry lab techniques: protein purification and characterization, identification of unknown proteins, enzyme kinetics, ligand binding, enzyme kinetics, protein structure, and spectroscopy, with instruction in writing scientific reports. A-F only. Pre: 274L, 372, and BIOL 275L, and BIOL 402 (or concurrent). (Fall only)",
-    "seatsOpen": 2,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CHEM 462L",
-    "title": "Advanced Biochemistry Lab",
-    "crn": "54393",
-    "section": "002",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "F 12:30 PM - 1:20 PM, UHM BIL 319 + F 1:30 PM - 5:30 PM, UHM BIL 338",
-    "faculty": "Ellinor Haglund",
-    "description": "Advanced biochemistry lab techniques: protein purification and characterization, identification of unknown proteins, enzyme kinetics, ligand binding, enzyme kinetics, protein structure, and spectroscopy, with instruction in writing scientific reports. A-F only. Pre: 274L, 372, and BIOL 275L, and BIOL 402 (or concurrent). (Fall only)",
-    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10441,7 +9133,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 9:30 AM - 12:20 PM, UHM GAR 112",
     "faculty": "Justin Pascua",
     "description": "Production-intensive course with collaborative as well as individual projects. Theories and application of basic digital cinema productions, including camera, lighting, sound, and editing. SCA majors only. A-F only. Pre: 255 (or concurrent). DA\n\nRequired co-requisite: CINE 390 (Camera & Sound Workshop). To Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10462,44 +9154,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Comprehensive course in visual styles supporting screen narratives through a study of principles of camera elements, operations, lighting, color and composition. Professional role and responsibilities of cinematographer. Project-oriented. SCA majors only. A-F only. Pre: 310. DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
     "seatsOpen": 0,
     "waitlistOpen": 12,
-    "closed": false
-  },
-  {
-    "code": "CINE 314",
-    "title": "Experimental Art and Animation",
-    "crn": "68688",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "F 1:30 PM - 4:20 PM, UHM CR 212",
-    "faculty": "Laura Margulies",
-    "description": "Provides students an opportunity to experiment with new mediums while collaborating with artists from different backgrounds, such as art, theatre, dance, film, and animation. SCA, ART, THEA, DNCE, THDN majors only. Pre: 216 (or concurrent) or ART 113 or CINE/DNCE/THEA 353 (or concurrent) or CINE/DNCE/THEA 356 (or concurrent). (Cross-listed as ART 315 and THEA 314) DA\n\nTo Request Instructor Approval email lmarguli@hawaii.edu",
-    "seatsOpen": 5,
-    "waitlistOpen": 8,
-    "closed": false
-  },
-  {
-    "code": "CINE 316",
-    "title": "3D Animation",
-    "crn": "57787",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 1:30 PM - 4:20 PM, UHM CR 220",
-    "faculty": "Jun seo Hahm",
-    "description": "Creating the illusion of life through the principles of 3D animation. SCA majors only. A-F only. Pre: 315. DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": -2,
-    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -10536,7 +9190,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 4:20 PM, UHM CR 212",
     "faculty": "Dorothy Church",
     "description": "Visual design and development for animated characters and environments. Students will create concept art, character, and prop designs; movements styles; backgrounds; and layouts for animation pre-production. SCA majors only. A-F only. Pre: 216. DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10710,7 +9364,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "R 9:00 AM - 11:50 AM, UHM CR 212",
     "faculty": "Nancy MacLeod",
     "description": "Practical course on the theory, art, and techniques of sound recording, editing, and design for cinema. Students work on projects involving dialogue and sound effects in post-production. SCA majors only. A-F only. Pre: 372 (or concurrent). DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 7,
     "closed": false
   },
@@ -10767,8 +9421,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 1:30 PM - 4:20 PM, UHM CR 115",
     "faculty": "Brett Service",
     "description": "Topics of study and critical inquiry in a variety of areas in the cinematic arts. Taught by regular and visiting faculty. Repeatable one time on different topics. SCA majors only. A-F only. Pre: 255 or consent. DH\n\n(Hollywood Studio System)",
-    "seatsOpen": -1,
-    "waitlistOpen": 8,
+    "seatsOpen": 0,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -10788,83 +9442,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Specialized techniques in the creation of digital media: taught by regular and visiting faculty. Repeatable one time in different topics. SCA majors only. A-F only. Pre: 215, 216, or 310. DA\n\n(Editing with Adobe Premiere Pro) +To Request Department Approval: go.hawaii.edu/yH7",
     "seatsOpen": 0,
     "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "CINE 405",
-    "title": "Documentary Production",
-    "crn": "55940",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 4:30 PM - 7:20 PM, UHM BUSAD D101",
-    "faculty": "Scott Schimmel",
-    "description": "Analysis and practical knowledge of the documentary process including, but not limited to, research, organization and story structure, shooting, camera coverage, and editing. SCA majors only. A-F only. Pre: 310, 350, and one of the following: 312, 330, 370, 372, or 374. DA",
-    "seatsOpen": 1,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CINE 410",
-    "title": "Advanced Cinematic Production",
-    "crn": "55941",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts, Oral Communication",
-    "attrCodes": [
-      "DA",
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 9:30 AM - 12:20 PM, UHM GAR 112",
-    "faculty": "Thomas Tai Takemoto-Chock",
-    "description": "Production of a major cinematic/digital narrative project. Working in groups, each student takes on creative and technical role and responsibilities of a principal crew position. Emphasis on artistic form in narrative development; timely execution from pre- to post-production. SCA majors only. A-F only. Pre: 310; 350; and one of 312, 330, 370, 372, or 374. DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": -1,
-    "waitlistOpen": 12,
-    "closed": false
-  },
-  {
-    "code": "CINE 418",
-    "title": "Animation Production I",
-    "crn": "56786",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 9:00 AM - 11:50 AM, UHM CR 220",
-    "faculty": "Jun seo Hahm",
-    "description": "Students work independently to produce a short, animated film. Emphasis on visual storytelling and character animation. SCA majors only. A-F only. Pre: 317 or (321, 322, and 323); and 350. DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "CINE 420",
-    "title": "Animation Production II",
-    "crn": "55942",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:30 PM - 4:20 PM, UHM CR 220",
-    "faculty": "Laura Margulies",
-    "description": "Student teams produce a short, animated film. Prior knowledge of 2D and 3D media authoring tools and animation techniques is necessary. Repeatable one time. SCA majors only. A-F only. Pre: 317 or (321, 322, and 323); and 350. DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -10904,25 +9481,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Ethical theory and dilemmas as reflected in film and filmmaking. Social responsibility for filmmakers. SCA majors only. A-F only. Pre: junior standing and 255.",
     "seatsOpen": -2,
     "waitlistOpen": 8,
-    "closed": false
-  },
-  {
-    "code": "CINE 486",
-    "title": "Capstone Cinematic Production",
-    "crn": "55971",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "F 9:30 AM - 12:20 PM, UHM GAR 112",
-    "faculty": "Rachel Bardin",
-    "description": "Emphasis on advanced production skills in creating a capstone film project to deepen understanding of cinematic storytelling with individuals taking on the role and responsibilities of key crew positions in collaboration. Repeatable one time. SCA majors only. Pre: 405 or 410 or 420 or 455. DA\n\nTo Request Department Approval: go.hawaii.edu/yH7",
-    "seatsOpen": 3,
-    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -11074,7 +9632,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM KUY 301",
     "faculty": "Jingyi Gu",
     "description": "An overview of communication emphasizing intercultural, organizational and international communication and media arts with introduction to multimedia, ICTs, and public relations perspectives. DS\n\nNOTE: All students registered for undergraduate Communication courses must attend the first class meetings. Failure to do so without prior consent of the instructor may require you to drop the class to avoid a grade of \"F.\"",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -11131,7 +9689,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM GRG 215",
     "faculty": "Kapono Gaughen",
     "description": "Combined lecture-discussion on communication within organizational communities and between organizations and their communities with attention to intercultural issues in local, global, and online interactions. Pre: 201 (or concurrent) or consent. DS",
-    "seatsOpen": 22,
+    "seatsOpen": 21,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -11188,8 +9746,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, UHM MIL 101",
     "faculty": "Hanae Kramer",
     "description": "Problems and opportunities of communication in a variety of intercultural contexts. Focus on theory, research, and managing intercultural effectiveness. Pre: COM major or consent. DS",
-    "seatsOpen": 1,
-    "waitlistOpen": 7,
+    "seatsOpen": 0,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -11359,7 +9917,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:20 PM, UHM CR 105 + F 11:30 AM - 12:20 PM, UHM SAKAM C103",
     "faculty": "Sanoe Burgess",
     "description": "Understanding, communicating, and evaluating quantitative information in everyday contexts. Topics include describing and interpreting data, basic statistics, and evaluating the validity of results. FQ",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -11379,7 +9937,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jay Stout",
     "description": "(1 Lec, 2 1-hr Lab) Develops communication skills necessary to function effectively in today's society. Students will enhance their communication skills in one-on-one situations, public speaking, and small group situations. Ideal for new majors and non-majors. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -11683,7 +10241,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jay Stout",
     "description": "Combined lecture/laboratory providing extensive practice in preparing and presenting effective public speeches with special emphasis on organization, outlining, audience analysis, analytical reasoning, and delivery skills. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -11721,7 +10279,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jay Stout",
     "description": "Combined lecture/laboratory providing extensive practice in preparing and presenting effective public speeches with special emphasis on organization, outlining, audience analysis, analytical reasoning, and delivery skills. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -11739,7 +10297,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 12:30 PM - 1:20 PM, UHM SPAL 155 + MF 9:30 AM - 10:20 AM, UHM KELL 204",
     "faculty": "Jay Stout",
     "description": "Combined lecture/laboratory providing extensive practice in preparing and presenting effective public speeches with special emphasis on organization, outlining, audience analysis, analytical reasoning, and delivery skills. DA",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -12050,142 +10608,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "DH 240",
-    "title": "Basic Dental Hygiene II",
-    "crn": "50560",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc, Non-introductory",
-    "attrCodes": [
-      "DB",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 12:30 PM - 2:30 PM, UHM HEM 200D",
-    "faculty": "Kari Nakasone",
-    "description": "Basic dental hygiene theory and skills including competencies in health history taking, examination, patient care plan, oral prophylaxis, application of caries preventive agents, plaque control and support procedures. A-F only. Pre: 238 and 238L. Co-requisite: 240L. DB",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "DH 251",
-    "title": "Oral Histology and Embryology",
-    "crn": "50564",
-    "section": "001",
-    "credits": "1",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc, Non-introductory",
-    "attrCodes": [
-      "DB",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 8:00 AM - 9:00 AM, UHM HEM 200D",
-    "faculty": "Patsy Fujimoto",
-    "description": "Cells and tissues as they relate to the oral cavity and the embryological development of the head, neck, and related oral structures. Pre: 250. (Spring only) DB",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "DH 366",
-    "title": "General Pathology",
-    "crn": "50569",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc",
-    "attrCodes": [
-      "DB"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 9:30 AM - 11:30 AM, UHM HEM 200D",
-    "faculty": "Patsy Fujimoto",
-    "description": "The study of the nature and causes of diseases, the progress and termination or associated alterations of tissue with emphasis on diseases and tissue alterations associated with the human body organ systems. Pre: 250 and 251 (or concurrent). (Spring only) DB",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "DH 380",
-    "title": "Clinical Dental Hygiene II",
-    "crn": "50573",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 3:00 PM - 5:00 PM, UHM HEM 200D",
-    "faculty": "Gina Lau",
-    "description": "Continued development of dental hygiene concepts, skills, emergency procedures, team approach to dentistry, planning, implementing and evaluating oral hygiene care of patients. Review and analyze dental periodicals and conduct a case study. Emphasis on writing. Pre: 375, 375L, and 389. Co-requisite: 380L. (Spring only)",
-    "seatsOpen": 10,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "DH 389",
-    "title": "Pain Control & L Anes in Dent",
-    "crn": "50577",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc",
-    "attrCodes": [
-      "DB"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:00 PM - 3:00 PM, UHM HEM 200D",
-    "faculty": "Erin Cortez",
-    "description": "Basic concepts of pain control and local anesthesia in dentistry with appropriate emphasis on psychological preparation, pharmacological preparation, and safe and effective administration of anesthesia in the practice of dental hygiene. Pre: 231, 250 and PHRM 203. Co-requisite: 240, 251, and 366. (Spring only) DB",
-    "seatsOpen": 10,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "DH 391",
-    "title": "Periodontology II",
-    "crn": "50578",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc, Writing Intensive",
-    "attrCodes": [
-      "DB",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 6:00 PM - 7:40 PM, UHM HEM 200D",
-    "faculty": "Melinda Lau",
-    "description": "Continuation of DH 390. Normal periodontium, etiology, pathogenesis, clinical manifestations and epidemiology of periodontal diseases, and mode of periodontal therapy. Emphasis on writing. A-F only. Pre: 390. (Spring only) DB",
-    "seatsOpen": 8,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "DH 480",
-    "title": "Adv Clinic Dental Hygiene II",
-    "crn": "56098",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 5:30 PM - 7:10 PM, UHM TBA TBA",
-    "faculty": "Melinda Lau",
-    "description": "In-depth knowledge, communicated via oral delivery, on development of expanded functions in periodontics with emphasis on principles, techniques, procedures in pain-anxiety control, soft tissue curettage, host factors, and modifications in behavior. A-F only. Pre: 475 and 475L. Co-requisite: 480L. (Spring only)",
-    "seatsOpen": 12,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "DNCE 100",
     "title": "Intr Stg Scr New Media Writing",
     "crn": "56999",
@@ -12352,7 +10774,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM MB 118",
     "faculty": "Zhenhao Wen",
     "description": "Introduction to contemporary dance technique. Repeatable three times. DA",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12993,25 +11415,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "DNCE 413",
-    "title": "Hula/Chant Ensemble III",
-    "crn": "56221",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 4:30 PM - 5:20 PM, UHM MB 118",
-    "faculty": "Noenoelani Lewis",
-    "description": "Ancient style; hâlau protocol. Repeatable nine times. Pre: 412. (Cross-listed as MUS 413) DA",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "DNCE 421",
     "title": "Advanced Ballet Technique",
     "crn": "50583",
@@ -13159,7 +11562,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM MOORE 423",
     "faculty": "Luke Odo",
     "description": "Survey from mid-19th century to present; emphasis on fiction. DL",
-    "seatsOpen": 13,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -13572,25 +11975,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ECE 367L",
-    "title": "Computer Data Struct & Alg Lab",
-    "crn": "56532",
-    "section": "001",
-    "credits": "1",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 4:30 PM - 7:15 PM, UHM POST 214",
-    "faculty": "Liuwan Zhu",
-    "description": "(1 3-hr Lab) Laboratory for 367. Includes an emphasis on instruction in writing laboratory reports. Pre: 367 (or concurrent).",
-    "seatsOpen": 7,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
     "code": "ECE 426",
     "title": "Adv SI IC & Solid State Device",
     "crn": "57989",
@@ -13738,7 +12122,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SPAL 155",
     "faculty": "Ornella Darova",
     "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
-    "seatsOpen": 106,
+    "seatsOpen": 104,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -13757,7 +12141,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "David Ching",
     "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
-    "seatsOpen": 15,
+    "seatsOpen": 14,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -13871,7 +12255,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, UHM CR 105",
     "faculty": "Christopher Burkart",
     "description": "An introduction to macroeconomics-the study of the overall economy. Topics include the determination of national income, causes and effects of inflation, unemployment, and income inequality; causes and consequences of international differences in economic growth; sources of business cycle expansions and contractions; role of government policy in stabilizing the economy and promoting long-term growth; financial markets and monetary policy; taxes, spending, consequences of budget deficits, determination of trade imbalances, exchange rate fluctuations, and balance of payment crises. DS",
-    "seatsOpen": 89,
+    "seatsOpen": 88,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14378,7 +12762,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark McCormick",
     "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -14399,7 +12783,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark McCormick",
     "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
     "seatsOpen": 1,
-    "waitlistOpen": 2,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -14441,7 +12825,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jordan Antonio",
     "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -14795,7 +13179,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lea Ann Kruse",
     "description": "Psychology applied to education, including cognitive, sociocultural, and multicultural approaches to teaching, learning, development, and research. Develops knowledge and written communication skills through an introduction to classroom assessment, instruction, motivation, classroom management, and standardized testing. (Cross-listed as PSY 301) DS",
     "seatsOpen": 13,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -15296,7 +13680,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM KUY 309",
     "faculty": "Marie Richter",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15525,7 +13909,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Tiffani Muramoto",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 2,
-    "waitlistOpen": 19,
+    "waitlistOpen": 20,
     "closed": false
   },
   {
@@ -15619,7 +14003,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM SAKAM C203",
     "faculty": "Raindrop Wright",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 7,
+    "seatsOpen": 5,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15866,7 +14250,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM KUY 302",
     "faculty": "Coralyn Sunico",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16193,7 +14577,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 313",
     "faculty": "Daphne Desser",
     "description": "History of theory and practices of rhetoric from Classical to contemporary periods; e.g., Plato, Aristotle, Cicero, Quintilian, Augustine, Sidney, K. Burke, DeMan; (B) Classical-Renaissance; (C) Enlightenment-Contemporary. Repeatable one time for different alphas. Pre: one ENG DL course or consent. DL",
-    "seatsOpen": 18,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -16763,44 +15147,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "EPET 400",
-    "title": "Space Mission Design",
-    "crn": "55214",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Contemporary Ethical Issues",
-    "attrCodes": [
-      "ETH"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 2:30 PM - 5:00 PM, UHM POST 544",
-    "faculty": "Peter Englert",
-    "description": "Covers all aspects of spacecraft design, subsystems, science payload, systems engineering, project management, budgets, and ethical issues that are important to consider in producing a fully successful mission. A-F only. Pre: 301. (Spring only) (Cross-listed as ME 400)",
-    "seatsOpen": 14,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "EPET 421",
-    "title": "Human Space Analog Mission",
-    "crn": "57651",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 2:30 PM - 5:00 PM, UHM POST 702",
-    "faculty": "Kimberly Binsted",
-    "description": "Science experiments in space and human space flight engineering. Human spaceflight capstone project with a multidisciplinary team of engineers, scientists, and social scientists. Concurrent disciplinary and multidisciplinary methodologies. Human spaceflight analog mission. Significant written communication. A-F only. Pre: 420. (Fall only)",
-    "seatsOpen": 19,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "ERTH 101",
     "title": "Dynamic Earth",
     "crn": "54162",
@@ -16929,7 +15275,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "F 1:30 PM - 4:20 PM, UHM POST 706",
     "faculty": "Scott Rowland",
     "description": "(1 3-hr Lab) Hands-on study of minerals, rocks, and topographic maps. Examine volcanism, hydrology, coastal processes and hazards, geologic time and earthquakes. Field trips to investigate landslides, beaches and O`ahu geology. A-F only. DY",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -16968,7 +15314,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Deborah Eason",
     "description": "(1 3-hr Lab) Hands-on study of minerals, rocks, and topographic maps. Examine volcanism, hydrology, coastal processes and hazards, geologic time and earthquakes. Field trips to investigate landslides, beaches and O`ahu geology. A-F only. DY",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -17062,7 +15408,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM POST 723",
     "faculty": "Scott Rowland",
     "description": "Introductory course covering the causes of, and effects from, earthquakes, tsunami, volcanic eruptions, landslides, rockfalls, and other natural geologic phenomena. Open to non-majors. Field trips. (Alt. years) DP",
-    "seatsOpen": 23,
+    "seatsOpen": 22,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17341,7 +15687,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Kaeokulani Vasconcellos",
     "description": "Race and ethnic relations in world perspective; social, economic, and political problems associated with perception, existence, and accommodation of these groups within the wider society. (Cross-listed as SOC 214) DS",
-    "seatsOpen": 12,
+    "seatsOpen": 13,
     "waitlistOpen": 1,
     "closed": false
   },
@@ -17522,7 +15868,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Anthony Castanha",
     "description": "Provides a comprehensive look at the indigenous foundation of life and society in the Americas and elaborates on historical and contemporary importance of American Indian rights issues. Emphasis on teaching ethical issues and writing. Pre: one DS or DH course. DH",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 1,
     "closed": false
   },
@@ -17827,26 +16173,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "FDM 210",
-    "title": "Fashion History",
-    "crn": "58335",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Humanities, Non-introductory",
-    "attrCodes": [
-      "DH",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Erin Robinson",
-    "description": "Historic study of dress as related to customs and cultures in the Western world, in sociohistorical and contemporary contexts. Emphasis on 19th and 20th centuries. Pre: 101. DH",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "FDM 221",
     "title": "Textiles I",
     "crn": "52721",
@@ -18114,63 +16440,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Advanced reading in current literature; discussion of cultural implications; advanced conversation and composition. Meets three hours weekly. Pre: 302 or consent.",
     "seatsOpen": 12,
     "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "FIN 305",
-    "title": "Problems of Business Finance",
-    "crn": "50656",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM BUSAD E204",
-    "faculty": "Connie Lu",
-    "description": "Application of financial principles to cases involving important financial decisions; emphasis on writing. Pre: BUS 314.",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "FIN 305",
-    "title": "Problems of Business Finance",
-    "crn": "50657",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 1:30 PM - 2:45 PM, UHM BUSAD E204",
-    "faculty": "Connie Lu",
-    "description": "Application of financial principles to cases involving important financial decisions; emphasis on writing. Pre: BUS 314.",
-    "seatsOpen": 0,
-    "waitlistOpen": 3,
-    "closed": false
-  },
-  {
-    "code": "FIN 305",
-    "title": "Problems of Business Finance",
-    "crn": "57767",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM BUSAD E204",
-    "faculty": "Connie Lu",
-    "description": "Application of financial principles to cases involving important financial decisions; emphasis on writing. Pre: BUS 314.",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -18534,7 +16803,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM SAKAM A101",
     "faculty": "Ludovic Bousquet",
     "description": "(B) French literature by period; (C) Francophone literature; (D) French film; (E) topic in French literature. Repeatable two times per alpha. Pre: 331 (or concurrent) or 332 (or concurrent), or consent. DL",
-    "seatsOpen": 18,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -18651,8 +16920,8 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "Online async",
     "description": "Integration of natural science concepts basic to the study of human nutrition. Emphasis on nutrient requirements of healthy individuals, food sources, functions of nutrients through a Pacific context. DB",
-    "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "seatsOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -18936,7 +17205,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "World's major cultural regions; geographic aspects of contemporary economic, social, political conditions. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 19,
+    "waitlistOpen": 20,
     "closed": false
   },
   {
@@ -18971,7 +17240,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MW 10:30 AM - 11:45 AM, UHM BUSAD A101",
     "description": "Elements of economic geography and resource management, population and urban geography; application to current problems of developed and underdeveloped worlds. FGC",
-    "seatsOpen": 136,
+    "seatsOpen": 135,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19084,7 +17353,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Qi Chen",
     "description": "(2 Lec, 1 3-hr Lab) Introduction to UAV (unmanned aerial vehicle systems) and the measurement, interpretation, analysis, and use of photography acquired by UAV and other aerial systems. DY",
-    "seatsOpen": 6,
+    "seatsOpen": 4,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -19181,7 +17450,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 4:00 PM, UHM PHYSCI 311",
     "faculty": "Yuqin Jiang",
     "description": "Introduction to spacial analysis and GIS for social science studies, using open-source GIS tools to collect, visualize, and analyze social data; public health, socio-economic and social media data. Requires basic knowledge about GIS. DS",
-    "seatsOpen": 29,
+    "seatsOpen": 30,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -19336,7 +17605,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Michael Cooney",
     "description": "Introduction to the environment, climate change, and sustainability as they apply to ecosystems. Sustainability will be introduced through active learning exercises that address sustainable development and the three pillars of sustainability. A-F only. (Cross-listed as OCN 102 and SUST 112) DB",
-    "seatsOpen": 148,
+    "seatsOpen": 147,
     "waitlistOpen": 55,
     "closed": false
   },
@@ -19398,27 +17667,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "GES 311",
-    "title": "Changing Earth & Climate Sys",
-    "crn": "55419",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Contemporary Ethical Issues, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "ETH",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM MSB 303",
-    "faculty": "Glenn Carter",
-    "description": "Covers the Earth system, including mass and energy transfers, biogeochemical cycles, natural and anthropogenic changes on regional and global scale. GES majors only. Pre: MATH 241, and GES 302 (or concurrent) and OCN 201 (or concurrent). DP",
-    "seatsOpen": 10,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "GES 320",
     "title": "Aquatic Pollution",
     "crn": "54249",
@@ -19439,45 +17687,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "GES 490",
-    "title": "Communictn of Research Results",
-    "crn": "54250",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 1:30 PM - 3:30 PM, UHM MSB 303",
-    "faculty": "Philip Thompson",
-    "description": "Lecture/discussion to provide instruction and experience in oral and written presentation of scientific results and material. GES majors only in their final semester. A-F only. Pre: GES/OCN 499 (or concurrent). (Cross-listed as OCN 490)",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "GRK 202",
-    "title": "Intermediate Greek",
-    "crn": "66273",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req, Non-introductory",
-    "attrCodes": [
-      "HSL",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 12:30 PM - 1:20 PM, UHM ONLINE SYNC",
-    "faculty": "Lloyd Hamasaki",
-    "description": "Continuation of 201: emphasis on poetry. Pre: 201. HSL",
-    "seatsOpen": 19,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "HAW 100",
     "title": "Lang. in Hawai'i:Global Issues",
     "crn": "51877",
@@ -19492,7 +17701,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, UHM KELL 404",
     "faculty": "Lokalia Mayo",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
-    "seatsOpen": 24,
+    "seatsOpen": 23,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19529,7 +17738,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MW 12:00 PM - 1:15 PM, UHM GAR 101",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
-    "seatsOpen": 15,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19678,7 +17887,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "TR 12:00 PM - 1:15 PM, UHM ONLINE SYNC",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
-    "seatsOpen": 21,
+    "seatsOpen": 22,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19996,7 +18205,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:50 PM, UHM WEB 102",
     "faculty": "Piikea Lopes",
     "description": "Continuation of 101. Pre: 101 or exam or consent. HSL",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20371,25 +18580,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "HAW 431",
-    "title": "Haku Moolelo",
-    "crn": "57781",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 10:30 AM - 11:45 AM, UHM GAR 101",
-    "faculty": "Kahikina de Silva",
-    "description": "Study and composition of written works in various creative genres of Hawaiian storytelling, with a focus on the adaptation and maintenance of a Hawaiian voice and worldview in writing. Pre: 302 and 331.",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "HAW 452",
     "title": "Structure of Hawaiian",
     "crn": "53270",
@@ -20539,7 +18729,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Loriena Yancura",
     "description": "Change and continuity in midlife and late life from theoretical and applied perspectives. Written assignments communicate information about physical and psychological age-related events, as well as social attitudes, values, to scholarly and community audiences. Pre: 230. (Cross-listed as COA 334) DS",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -20737,82 +18927,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "HDFS 492",
-    "title": "Internship",
-    "crn": "53879",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 12:00 PM - 1:15 PM, UHM MIL 1",
-    "faculty": "John Souza",
-    "description": "Integration and application of academic knowledge and critical skills in supervised work at an approved internship site and through analytical writing assignments and class discussions. Repeatable one time. HDFS majors only. A-F only. Pre: (230, 340, 360, 380, and 380L) with a minimum grade of C.",
-    "seatsOpen": 3,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "HDFS 492",
-    "title": "Internship",
-    "crn": "71497",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 12:00 PM - 1:15 PM, UHM ART 137",
-    "faculty": "John Souza",
-    "description": "Integration and application of academic knowledge and critical skills in supervised work at an approved internship site and through analytical writing assignments and class discussions. Repeatable one time. HDFS majors only. A-F only. Pre: (230, 340, 360, 380, and 380L) with a minimum grade of C.",
-    "seatsOpen": 1,
-    "waitlistOpen": 7,
-    "closed": false
-  },
-  {
-    "code": "HDFS 495",
-    "title": "Capstone Portfolio",
-    "crn": "53880",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:30 PM - 4:00 PM, UHM MIL 1",
-    "faculty": "Sothy Eng",
-    "description": "Preparation of a senior portfolio to be used as assessment of competence relative to national FCS standards. Includes extensive instruction on writing. HDFS majors only. Pre: (230, 340, 360, 380, 380L, and 492 (or concurrent)) with a minimum grade of C.",
-    "seatsOpen": 6,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "HDFS 495",
-    "title": "Capstone Portfolio",
-    "crn": "71498",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 1:30 PM - 4:00 PM, UHM MIL 2",
-    "faculty": "Sothy Eng",
-    "description": "Preparation of a senior portfolio to be used as assessment of competence relative to national FCS standards. Includes extensive instruction on writing. HDFS majors only. Pre: (230, 340, 360, 380, 380L, and 492 (or concurrent)) with a minimum grade of C.",
-    "seatsOpen": 1,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
     "code": "HIST 151",
     "title": "World History to 1500",
     "crn": "54588",
@@ -20865,7 +18979,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAKAM B104",
     "faculty": "Karen Jolly",
     "description": "Historical narratives and global perspectives on human societies and cross-cultural interactions from prehistory to 1500; includes ways to think about the past and ways to use primary sources. FGA",
-    "seatsOpen": 3,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20922,7 +19036,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 12:50 PM, UHM CR 115 + F 10:30 AM - 11:20 AM, UHM GRG 214",
     "faculty": "Wensheng Wang",
     "description": "Continuation of 151. Historical narratives and global perspectives on human societies and cross-cultural interactions from 1500 to present; includes ways to think about the past and ways to use primary sources. FGB",
-    "seatsOpen": 2,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20960,7 +19074,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Frank Zelko",
     "description": "Explores the influence of nature–climate, topography, plants, animals, and microorganisms–on human history and the way people, in turn, have influenced the natural world around them. (Cross-listed as SUST 157) FGC",
-    "seatsOpen": 66,
+    "seatsOpen": 65,
     "waitlistOpen": 50,
     "closed": false
   },
@@ -21174,7 +19288,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark McNally",
     "description": "A social, military, and cultural history of Japan’s samurai (warrior) class. Emphasis on teaching oral communication. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -21429,7 +19543,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 2:30 PM - 3:45 PM, UHM KUY 305",
     "faculty": "Ned Bertz",
     "description": "Explores the many relationships between history and film including how film has reflected and shaped society in the past and our relationship to the past. (B) United States; (C) Europe: emphasis on writing as historians and film critics; (D) Asia/Pacific; (E) world/ comparative: significant attention paid to developing writing skills that involve critically comparing history-related cinematic representations across regions and cultures. Repeatable one time for different alphas. (Once a year for (D)) DH",
-    "seatsOpen": 20,
+    "seatsOpen": 19,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21467,7 +19581,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM SAUND 244",
     "faculty": "John Rosa",
     "description": "The atomic age and the Cold War, the age of anxiety, the 1960s, the Vietnam War, the Reagan-Bush era, and beyond. DH",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21487,8 +19601,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 2:30 PM - 3:45 PM, UHM MOORE 328",
     "faculty": "Elizabeth Colwill",
     "description": "Examines the history of slavery, race, and abolition in the Americas from a comparative, global perspective, and traces the legacy of slavery in the post-emancipation societies of the New World. (Cross-listed as AMST 432) DH",
-    "seatsOpen": 18,
-    "waitlistOpen": 9,
+    "seatsOpen": 17,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -21566,45 +19680,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM WAT 112",
     "faculty": "John Rosa",
     "description": "Formation of an American Hawai`i with its unique local culture from 1898 to the present. DH",
-    "seatsOpen": 36,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "HIST 496",
-    "title": "Senior Tutorial in History",
-    "crn": "55308",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 2:00 PM - 4:30 PM, UHM SAKAM A201",
-    "faculty": "Nancy Stalker",
-    "description": "Analysis of sources and evaluation of methods of historical writing. Students undertake a major research and writing project in field of special interest. Capstone course requires a 20-25 page minimum final research paper. A-F only. Pre: 396.",
-    "seatsOpen": 12,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "HIST 496",
-    "title": "Senior Tutorial in History",
-    "crn": "56116",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 2:00 PM - 4:30 PM, UHM KUY 205",
-    "faculty": "Maria Vina Lanzona",
-    "description": "Analysis of sources and evaluation of methods of historical writing. Students undertake a major research and writing project in field of special interest. Capstone course requires a 20-25 page minimum final research paper. A-F only. Pre: 396.",
-    "seatsOpen": 0,
+    "seatsOpen": 35,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21624,26 +19700,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sai Bhatawadekar",
     "description": "Build on your 101 skills. Content includes Bollywood Film Festival at Honolulu Museum of Art. Create your own audio-visual projects–make movie trailers, write children’s books, or perform at South Asian events. HSL",
     "seatsOpen": 16,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "HNDI 202",
-    "title": "Intermediate Hindi II",
-    "crn": "55269",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req, Non-introductory",
-    "attrCodes": [
-      "HSL",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 2:00 PM - 3:15 PM, UHM WEB 116",
-    "faculty": "Sai Bhatawadekar",
-    "description": "Prepare your proficiency for traveling to India. Create audio-visual presentations, documentaries, movie parodies, poetry, plays, dance, or projects from your majors/minors. Develop critical, cross-cultural, and creative skills. Bollywood built into course content. Pre: 201. HSL",
-    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22332,7 +20388,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Anne Au",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22412,7 +20468,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Elisabeth Kaiama",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22432,7 +20488,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Kamahuialani Barbett",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 27,
+    "seatsOpen": 26,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22609,7 +20665,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 9:00 AM - 11:30 AM, UHM KAMA 108",
     "faculty": "Kim Morishige",
     "description": "Interdisciplinary lectures and discussions examining traditional and contemporary experiences in Hawaiian society and setting; resources, methods, and techniques. Repeatable one time. Pre: HAW 202 or consent. DH\n\n(Koʻakai: Transforming Fisheries through ʻĀina Momona)",
-    "seatsOpen": 16,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22653,44 +20709,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "HWST 396",
-    "title": "Native Hwn Rights & Practices",
-    "crn": "57029",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Humanities",
-    "attrCodes": [
-      "DH"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 10:30 AM - 1:00 PM, UHM ONLINE SYNC",
-    "faculty": "Malia Akutagawa",
-    "description": "Students will strengthen their cultural, political, and legal foundations by: (1) reviewing Hawai`i's historical traditions and customs, (2) learning legal analysis techniques, and (3) applying those techniques to issues that govern native Hawaiian \"rights\" today. Sophomore or higher standing. Pre: 107, 270, and 341 (or concurrent) and HAW 102. (Fall only) DH",
-    "seatsOpen": 17,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "HWST 434",
-    "title": "Topics in Hwn/Indig. Mo'olelo",
-    "crn": "69188",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM ONLINE SYNC",
-    "faculty": "Bryan Kuwada",
-    "description": "Advanced course of study focusing on pressing topics connected with Hawaiian and Indigenous literatures, such as land struggle, climate change, or issues of governance and sovereignty. Repeatable unlimited times. Pre: 234 or 235, and 330.",
-    "seatsOpen": 8,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "HWST 461",
     "title": "Hawai'i & Indigenous Economies",
     "crn": "69173",
@@ -22705,7 +20723,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 4:30 PM - 7:00 PM, UHM ONLINE SYNC",
     "faculty": "Cathy Kaiama",
     "description": "Students will map out indigenous economies by articulating cultural similarity and diversity between academic experience and professional experiences. A-F only. Pre: 107 or consent.",
-    "seatsOpen": 5,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23087,7 +21105,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jennie Tran",
     "description": "Study and analysis of the art and culture of Southeast Asian food, music, and rituals—history, forms, social development, influences, and impact, with an emphasis on oral and written communication. (I) Indonesia & Malaysia; (P) Philippine; (V) Vietnamese. Sophomore standing or consent for (P). A-F only. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -23446,81 +21464,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ITAL 102",
-    "title": "Elementary Italian II",
-    "crn": "57680",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Hawaiian or Second Lang Req",
-    "attrCodes": [
-      "HSL"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM STJHN 15",
-    "faculty": "Marie Christine Garneau",
-    "description": "Conversation, grammar, and reading. Pre: 101. HSL",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ITAL 102",
-    "title": "Elementary Italian II",
-    "crn": "57682",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Hawaiian or Second Lang Req",
-    "attrCodes": [
-      "HSL"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 10:30 AM - 11:20 AM, UHM MOORE 253",
-    "description": "Conversation, grammar, and reading. Pre: 101. HSL",
-    "seatsOpen": 18,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ITM 321",
-    "title": "Project Management",
-    "crn": "54352",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 3:00 PM - 4:15 PM, UHM BUSAD C103",
-    "faculty": "William Huynh",
-    "description": "Covers project management techniques, including planning, PERT/CPM, forecasting, and risk analysis, emphasizing applications in IT projects. Written communication skills are developed through assignments and the creation of a project management plan. Pre: BUS 310 and 311.",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "ITM 354",
-    "title": "Computer and Data Systems",
-    "crn": "50724",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "WF 1:30 PM - 2:45 PM, UHM BUSAD D102",
-    "faculty": "Hong-Mei Chen",
-    "description": "Introduction to database management and data structures, including database planning and design, normalization, relational and network data models, and physical organization and implementation. A-F only. Pre: 353.",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "JOUR 150",
     "title": "Journalism and Society",
     "crn": "53452",
@@ -23615,25 +21558,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "JOUR 330",
-    "title": "Video Journalism",
-    "crn": "52691",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 3:00 PM - 4:15 PM, UHM CR 114",
-    "faculty": "Youjeong Kim",
-    "description": "Fundamentals of video journalism using digital video cameras for writing, reporting, editing, and producing news stories, with significant attention to oral communication skills. A-F only. Pre: 200.",
-    "seatsOpen": 0,
-    "waitlistOpen": 19,
-    "closed": false
-  },
-  {
     "code": "JOUR 360",
     "title": "Jour History & Changing Media",
     "crn": "69154",
@@ -23650,25 +21574,6 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 3:00 PM - 4:15 PM, UHM KUY 302",
     "faculty": "Julien Gorbach",
     "description": "Development of the news media and trends that may affect the future of journalism. DH",
-    "seatsOpen": 8,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "JOUR 481",
-    "title": "Advanced Journalism Practice",
-    "crn": "53889",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM DEAN 104",
-    "faculty": "John Temple",
-    "description": "Advanced fundamentals of multimedia writing and reporting, including finding and developing journalistic story ideas, photojournalism, audio storytelling, design, infographics, and cross-platform digital convergence. JOUR majors only. Junior standing or higher. A-F only. Pre: 150, 200, 250, 300, and 330.\n\nSome in-person activities off-campus, including at the state Capitol.",
     "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
@@ -23928,7 +21833,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MTWF 12:30 PM - 1:20 PM, UHM SAKAM B101",
     "faculty": "Yumiko Tateyama",
     "description": "Continuation of 101. Pre: 101 or consent. HSL",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23987,7 +21892,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MTWF 9:30 AM - 10:20 AM, UHM MOORE 111",
     "faculty": "Luowei Liao",
     "description": "Continuation of 101. Pre: 101 or consent. HSL",
-    "seatsOpen": 2,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24216,7 +22121,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MTWF 11:30 AM - 12:20 PM, UHM SAKAM A104",
     "faculty": "Miki Ogasawara",
     "description": "Continuation of 201. Pre: 201 or placement test; or consent. HSL",
-    "seatsOpen": 9,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -25026,7 +22931,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM PE/A 241",
     "faculty": "Katherine Kim",
     "description": "Core concepts in health allow students to take responsibility for their own health-related behaviors by developing basic competencies in identifying, analyzing, and responsibly deliberating contemporary ethical issues related to health and wellness.",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -25503,64 +23408,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "LATN 102",
-    "title": "Elementary Latin",
-    "crn": "66274",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req",
-    "attrCodes": [
-      "HSL"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Aaron Ortner",
-    "description": "Continuation of 101. Pre: 101. HSL",
-    "seatsOpen": 10,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "LATN 102",
-    "title": "Elementary Latin",
-    "crn": "72780",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req",
-    "attrCodes": [
-      "HSL"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Lloyd Hamasaki",
-    "description": "Continuation of 101. Pre: 101. HSL",
-    "seatsOpen": 18,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "LATN 202",
-    "title": "Intermediate Latin",
-    "crn": "56742",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req, Non-introductory",
-    "attrCodes": [
-      "HSL",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Lloyd Hamasaki",
-    "description": "Continuation of 201: emphasis on poetry. Pre: 201. HSL",
-    "seatsOpen": 3,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "LING 102",
     "title": "Intro to the Study of Language",
     "crn": "54954",
@@ -25576,7 +23423,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -25842,7 +23689,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM BIL 341A",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -25878,7 +23725,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "Online async",
     "description": "Focus on language endangerment and globalization. Students are introduced to case studies on language endangerment from around the world and throughout history. Offered through the distance-learning Unit Mastery program. A-F only. FGB",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 39,
     "closed": false
   },
@@ -26015,25 +23862,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Gary Holton",
     "description": "Theory of word structure; analysis of a variety of morphological types. Pre: 320 (or concurrent) or consent. DH",
     "seatsOpen": 3,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "LING 421",
-    "title": "Intro to Phonological Analysis",
-    "crn": "51177",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Humanities",
-    "attrCodes": [
-      "DH"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM MOORE 253",
-    "faculty": "Shelece Easterday",
-    "description": "Phonological analysis and theory. Pre: 410. DH",
-    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26289,7 +24117,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 2:20 PM, UHM ART 132 + TR 10:30 AM - 11:20 AM, UHM KUY 305",
     "faculty": "Max David Bacharach",
     "description": "Selected topics designed to acquaint nonspecialists with examples of mathematical reasoning. May not be taken for credit after 215 or higher. FQ",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26327,7 +24155,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 2:20 PM, UHM ART 132 + WF 11:30 AM - 12:20 PM, UHM KUY 305",
     "faculty": "Max David Bacharach",
     "description": "Selected topics designed to acquaint nonspecialists with examples of mathematical reasoning. May not be taken for credit after 215 or higher. FQ",
-    "seatsOpen": 13,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26348,42 +24176,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Selected topics designed to acquaint nonspecialists with examples of mathematical reasoning. May not be taken for credit after 215 or higher. FQ",
     "seatsOpen": 14,
     "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "MATH 112",
-    "title": "Math for Elem Teachers II",
-    "crn": "51172",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Foundations: Quant Reasoning",
-    "attrCodes": [
-      "FQ"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 10:30 AM - 11:20 AM, UHM WEB 114",
-    "description": "Understanding, communicating, and representing mathematical ideas; problem solving; reasoning and proof; and using symbolism. Patterns and algebraic thinking, place value and decimals, geometry, and mathematical modeling. Pre: 111. FQ\n\nMATH 112 is intended for prospective Elementary Education majors, only.",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
-    "code": "MATH 112",
-    "title": "Math for Elem Teachers II",
-    "crn": "51993",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Foundations: Quant Reasoning",
-    "attrCodes": [
-      "FQ"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM WEB 114",
-    "description": "Understanding, communicating, and representing mathematical ideas; problem solving; reasoning and proof; and using symbolism. Patterns and algebraic thinking, place value and decimals, geometry, and mathematical modeling. Pre: 111. FQ\n\nMATH 112 is intended for prospective Elementary Education majors, only.",
-    "seatsOpen": 0,
-    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -26420,7 +24212,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM BIL 152 + MW 10:30 AM - 11:20 AM, UHM KELL 401",
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 30,
     "closed": false
   },
@@ -26439,8 +24231,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM BIL 152 + MW 11:30 AM - 12:20 PM, UHM KELL 401",
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
-    "seatsOpen": 5,
-    "waitlistOpen": 15,
+    "seatsOpen": 4,
+    "waitlistOpen": 16,
     "closed": false
   },
   {
@@ -26515,8 +24307,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM BIL 152 + TR 10:30 AM - 11:20 AM, UHM KELL 401",
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
-    "seatsOpen": 5,
-    "waitlistOpen": 29,
+    "seatsOpen": 4,
+    "waitlistOpen": 30,
     "closed": false
   },
   {
@@ -26553,7 +24345,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM BIL 152 + TR 12:30 PM - 1:20 PM, UHM KELL 401",
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 30,
     "closed": false
   },
@@ -26768,7 +24560,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "TR 9:00 AM - 10:15 AM, UHM BIL 335 + W 6:00 PM - 7:15 PM, UHM TBA TBA + W 6:00 PM - 7:15 PM, UHM TBA TBA + W 12:30 PM - 1:20 PM, UHM WEB 103",
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ\n\nMATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
-    "seatsOpen": 9,
+    "seatsOpen": 10,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -27061,26 +24853,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ME 271",
-    "title": "Applied Mechanics II",
-    "crn": "52809",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Non-introductory",
-    "attrCodes": [
-      "DP",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 7:30 AM - 8:45 AM, UHM BIL 150",
-    "faculty": "Nicolas Antin",
-    "description": "Dynamics of particles and rigid bodies; force, acceleration, impulse-momentum, work-energy. CE, CNST, ENGS, ME majors only. A-F only. Pre: C or better in CEE 270; MATH 244 (or concurrent) or MATH 253A (or concurrent). (Cross-listed as CEE 271) DP",
-    "seatsOpen": 39,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
     "code": "ME 311",
     "title": "Thermodynamics",
     "crn": "54594",
@@ -27097,106 +24869,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(3 Lec, 1 Discussion) Basic laws, closed and open systems. Work, heat, concept of entropy. Properties of pure simple substances. Ideal gases. Introduction to power and refrigeration cycles. Pre: grade of C or better in all of CHEM 162 (or CHEM 171 or CHEM 181A), PHYS 170 and MATH 244 (or MATH 253A). DP",
     "seatsOpen": 27,
     "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ME 322",
-    "title": "Mechanics of Fluids and Lab",
-    "crn": "53443",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 101 + T 1:30 PM - 2:20 PM, UHM HIG 110 + T 2:30 PM - 4:20 PM, UHM HOLM 308",
-    "faculty": "Hiroshi Ozawa",
-    "description": "(3 Lec, 1 2-hr Lab) Incompressible and compressible ideal fluids, effects of viscosity. Similitude, boundary layer flow. Measurement techniques in thermodynamics and fluid mechanics. Hands-on experience with instrumentation. Open-ended design of thermofluid systems. Emphasis on writing instruction. Pre: grade of C or better in all of 311 and CEE 271 (or ME 271). DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "ME 322",
-    "title": "Mechanics of Fluids and Lab",
-    "crn": "53444",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 101 + T 1:30 PM - 2:20 PM, UHM HIG 110 + T 4:30 PM - 6:20 PM, UHM HOLM 308",
-    "faculty": "Hiroshi Ozawa",
-    "description": "(3 Lec, 1 2-hr Lab) Incompressible and compressible ideal fluids, effects of viscosity. Similitude, boundary layer flow. Measurement techniques in thermodynamics and fluid mechanics. Hands-on experience with instrumentation. Open-ended design of thermofluid systems. Emphasis on writing instruction. Pre: grade of C or better in all of 311 and CEE 271 (or ME 271). DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "ME 322",
-    "title": "Mechanics of Fluids and Lab",
-    "crn": "53445",
-    "section": "003",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 101 + T 1:30 PM - 2:20 PM, UHM HIG 110 + T 6:30 PM - 8:20 PM, UHM HOLM 308",
-    "faculty": "Hiroshi Ozawa",
-    "description": "(3 Lec, 1 2-hr Lab) Incompressible and compressible ideal fluids, effects of viscosity. Similitude, boundary layer flow. Measurement techniques in thermodynamics and fluid mechanics. Hands-on experience with instrumentation. Open-ended design of thermofluid systems. Emphasis on writing instruction. Pre: grade of C or better in all of 311 and CEE 271 (or ME 271). DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 322",
-    "title": "Mechanics of Fluids and Lab",
-    "crn": "69288",
-    "section": "004",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 101 + T 1:30 PM - 2:20 PM, UHM HIG 110 + F 11:30 AM - 1:20 PM, UHM HOLM 308",
-    "faculty": "Hiroshi Ozawa",
-    "description": "(3 Lec, 1 2-hr Lab) Incompressible and compressible ideal fluids, effects of viscosity. Similitude, boundary layer flow. Measurement techniques in thermodynamics and fluid mechanics. Hands-on experience with instrumentation. Open-ended design of thermofluid systems. Emphasis on writing instruction. Pre: grade of C or better in all of 311 and CEE 271 (or ME 271). DP",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 322",
-    "title": "Mechanics of Fluids and Lab",
-    "crn": "69289",
-    "section": "005",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM KUY 101 + T 1:30 PM - 2:20 PM, UHM HIG 110 + F 8:30 AM - 10:20 AM, UHM HOLM 308",
-    "faculty": "Hiroshi Ozawa",
-    "description": "(3 Lec, 1 2-hr Lab) Incompressible and compressible ideal fluids, effects of viscosity. Similitude, boundary layer flow. Measurement techniques in thermodynamics and fluid mechanics. Hands-on experience with instrumentation. Open-ended design of thermofluid systems. Emphasis on writing instruction. Pre: grade of C or better in all of 311 and CEE 271 (or ME 271). DP",
-    "seatsOpen": 19,
-    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -27314,144 +24986,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ME 372",
-    "title": "Component Design",
-    "crn": "51801",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "WF 9:00 AM - 10:15 AM, UHM POST 127",
-    "faculty": "Bardia Konh",
-    "description": "Design, analysis, and selection of machine components: shafts, screws, fasteners, welds, rolling contact bearings, journal bearings, gears, clutches, brakes, belts, and roller chains. Pre: 213, and either 371 or CEE 370. DP",
-    "seatsOpen": 10,
-    "waitlistOpen": 25,
-    "closed": false
-  },
-  {
-    "code": "ME 375",
-    "title": "Dynamics Machines Systems &Lab",
-    "crn": "53446",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM HIG 110 + R 1:30 PM - 2:20 PM, UHM HIG 110 + R 2:30 PM - 4:20 PM, UHM HOLM 308",
-    "faculty": "Tianlu Wang",
-    "description": "(3 Lec, 1 2-hr. Lab) Lumped-parameter modeling of dynamic systems. Methods of analysis, including transform techniques. Time and frequency response. Feedback control. Engineering instrumentation. Data acquisition. Dynamic measurements. Design and testing. Lab report writing. Pre: grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307). DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 3,
-    "closed": false
-  },
-  {
-    "code": "ME 375",
-    "title": "Dynamics Machines Systems &Lab",
-    "crn": "53447",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM HIG 110 + R 1:30 PM - 2:20 PM, UHM HIG 110 + R 4:30 PM - 6:20 PM, UHM HOLM 308",
-    "faculty": "Tianlu Wang",
-    "description": "(3 Lec, 1 2-hr. Lab) Lumped-parameter modeling of dynamic systems. Methods of analysis, including transform techniques. Time and frequency response. Feedback control. Engineering instrumentation. Data acquisition. Dynamic measurements. Design and testing. Lab report writing. Pre: grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307). DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
-    "code": "ME 375",
-    "title": "Dynamics Machines Systems &Lab",
-    "crn": "53448",
-    "section": "003",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM HIG 110 + R 1:30 PM - 2:20 PM, UHM HIG 110 + R 6:30 PM - 8:20 PM, UHM HOLM 308",
-    "faculty": "Tianlu Wang",
-    "description": "(3 Lec, 1 2-hr. Lab) Lumped-parameter modeling of dynamic systems. Methods of analysis, including transform techniques. Time and frequency response. Feedback control. Engineering instrumentation. Data acquisition. Dynamic measurements. Design and testing. Lab report writing. Pre: grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307). DP",
-    "seatsOpen": 8,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 375",
-    "title": "Dynamics Machines Systems &Lab",
-    "crn": "66310",
-    "section": "004",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM HIG 110 + R 1:30 PM - 2:20 PM, UHM HIG 110 + M 8:30 AM - 10:20 AM, UHM HOLM 308",
-    "faculty": "Tianlu Wang",
-    "description": "(3 Lec, 1 2-hr. Lab) Lumped-parameter modeling of dynamic systems. Methods of analysis, including transform techniques. Time and frequency response. Feedback control. Engineering instrumentation. Data acquisition. Dynamic measurements. Design and testing. Lab report writing. Pre: grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307). DP",
-    "seatsOpen": 16,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 375",
-    "title": "Dynamics Machines Systems &Lab",
-    "crn": "69280",
-    "section": "005",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM HIG 110 + R 1:30 PM - 2:20 PM, UHM HIG 110 + M 10:30 AM - 12:20 PM, UHM HOLM 308",
-    "faculty": "Tianlu Wang",
-    "description": "(3 Lec, 1 2-hr. Lab) Lumped-parameter modeling of dynamic systems. Methods of analysis, including transform techniques. Time and frequency response. Feedback control. Engineering instrumentation. Data acquisition. Dynamic measurements. Design and testing. Lab report writing. Pre: grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307). DP",
-    "seatsOpen": 16,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 400",
-    "title": "Space Mission Design",
-    "crn": "55202",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Contemporary Ethical Issues",
-    "attrCodes": [
-      "ETH"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 2:30 PM - 5:00 PM, UHM POST 544",
-    "faculty": "Peter Englert",
-    "description": "Covers all aspects of spacecraft design, subsystems, science payload, systems engineering, project management, budgets, and ethical issues that are important to consider in producing a fully successful mission. A-F only. Pre: 301. (Spring only) (Cross-listed as EPET 400)",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "ME 411",
     "title": "Applied Thermodynamics",
     "crn": "66125",
@@ -27467,85 +25001,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Farnaz Montazerifar",
     "description": "Gas mixtures, generalized thermodynamic relationships, combustion and thermochemistry, chemical equilibrium, power and refrigeration cycles. Pre: grade of C or better in 311. DP",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 417",
-    "title": "Applied Thermal Engineering",
-    "crn": "71531",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 4:30 PM - 5:45 PM, UHM HOLM 242",
-    "faculty": "Jen Chieh Cheng",
-    "description": "Principles, design and analysis of practical thermal systems. Engineering applications. Valve, compressor, condenser and evaporator technologies. System integration and control. Thermal loads and thermal comfort. Pre: 422 (or concurrent). (Fall only) DP",
-    "seatsOpen": 17,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 422",
-    "title": "Heat Transfer and Lab",
-    "crn": "53449",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM CR 115 + F 1:30 PM - 2:20 PM, UHM MSB 114 + F 2:30 PM - 4:20 PM, UHM HOLM 308",
-    "faculty": "William Uspal",
-    "description": "(3 Lec, 1 2-hr Lab) Steady and unsteady conduction; steady convection and radiation; heat exchangers. Emphasis on writing instruction. Pre: 322. DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 4,
-    "closed": false
-  },
-  {
-    "code": "ME 422",
-    "title": "Heat Transfer and Lab",
-    "crn": "53450",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM CR 115 + F 1:30 PM - 2:20 PM, UHM MSB 114 + F 4:30 PM - 6:20 PM, UHM HOLM 308",
-    "faculty": "William Uspal",
-    "description": "(3 Lec, 1 2-hr Lab) Steady and unsteady conduction; steady convection and radiation; heat exchangers. Emphasis on writing instruction. Pre: 322. DP",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "ME 422",
-    "title": "Heat Transfer and Lab",
-    "crn": "68759",
-    "section": "003",
-    "credits": "4",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci, Writing Intensive",
-    "attrCodes": [
-      "DP",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM CR 115 + F 1:30 PM - 2:20 PM, UHM MSB 114 + F 6:30 PM - 8:20 PM, UHM HOLM 308",
-    "faculty": "William Uspal",
-    "description": "(3 Lec, 1 2-hr Lab) Steady and unsteady conduction; steady convection and radiation; heat exchangers. Emphasis on writing instruction. Pre: 322. DP",
-    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -27719,25 +25174,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Discussions about various professional issues through oral presentations and critiquing of peer presentations. Repeatable one time. MEDT majors only. CR/NC only. Pre: 451L.",
     "seatsOpen": 2,
     "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "MGT 441",
-    "title": "Behavior in Organizations",
-    "crn": "66117",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci",
-    "attrCodes": [
-      "DS"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM KUY 310",
-    "faculty": "Milomir Ognjanovic",
-    "description": "Contributions made by sociology, psychology, and related behavioral sciences to the understanding and prediction of human behavior in organizations. Pre: BUS 315. DS",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -28053,25 +25489,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "MICR 461L",
-    "title": "Immunology Laboratory",
-    "crn": "58349",
-    "section": "003",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science)",
-    "attrCodes": [
-      "DY"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 1:30 PM - 4:20 PM, UHM LSB 115C",
-    "faculty": "Danielle Clements Jansen",
-    "description": "(2 3-hr Lab) Basic exercises and experiments in immunology, immunochemistry, immuno-biology to illustrate principles of 461. Pre: 461 (or concurrent). (Cross-listed as MCB 461L) DY",
-    "seatsOpen": 6,
-    "waitlistOpen": 16,
-    "closed": false
-  },
-  {
     "code": "MICR 463",
     "title": "Microbiology of Pathogens",
     "crn": "50790",
@@ -28163,7 +25580,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "WF 9:00 AM - 10:15 AM, UHM BUSAD D203",
     "faculty": "Christopher Cannon",
     "description": "Analysis of consumer behavior and motivation; principles of learning, personality, perception, and group influence, with emphasis upon mass communication effects. Pre: BUS 312 or consent. (Cross-listed as PSY 385) DS",
-    "seatsOpen": 3,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -28258,7 +25675,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM BUSAD D201",
     "faculty": "Tianqi Zhu",
     "description": "Use of marketing research and marketing management and data analytics to support marketing management. Topics include: the research process; survey design; sampling; measurement; primary data analysis; customer data analytics; and digital media analytics. Pre: BUS 310 and BUS 312, or consent. DS",
-    "seatsOpen": 13,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -28487,7 +25904,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM MB 36",
     "faculty": "Mieke Doezema",
     "description": "Basic organizational concepts in music and introduction to music theory. Learning through hands-on experience with creative activities in various media. Focused listening, composing original melodies, utilizing technology to explore how music is created, basic notation. DA",
-    "seatsOpen": 25,
+    "seatsOpen": 24,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -28975,25 +26392,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "MUS 413",
-    "title": "Hula/Chant Ensemble III",
-    "crn": "56225",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 4:30 PM - 5:20 PM, UHM MB 118",
-    "faculty": "Noenoelani Lewis",
-    "description": "Ancient style; hâlau protocol. Repeatable nine times. Pre: 412. (Cross-listed as DNCE 413) DA",
-    "seatsOpen": 3,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "MUS 414",
     "title": "University Concert Choir",
     "crn": "50809",
@@ -29008,7 +26406,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM MB 36",
     "faculty": "Alexander Schumacker",
     "description": "Performance of choral literature from all style periods throughout the world. Repeatable unlimited times. Pre: choral experience or consent. DA",
-    "seatsOpen": 15,
+    "seatsOpen": 16,
     "waitlistOpen": 15,
     "closed": false
   },
@@ -29103,7 +26501,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:20 PM, UHM MB 108",
     "faculty": "Gwen Nakamura",
     "description": "Performance of literature, including works by contemporary composers. (B) wind ensemble; (C) symphonic band; (D) concert band; (E) marching band; (F) drumline, color guard, leadership. Repeatable unlimited times. Pre: audition or consent. DA",
-    "seatsOpen": 81,
+    "seatsOpen": 80,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -29243,46 +26641,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "NREM 301L",
-    "title": "Natural Resources Mgmt Lab",
-    "crn": "51553",
-    "section": "001",
-    "credits": "1",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 1:30 PM - 5:20 PM, UHM SHER 203",
-    "faculty": "Travis Idol",
-    "description": "(1 4-hr Lab) Laboratory and field methods covering biological and physical principles and concepts in natural resource management. Emphasis on basic field measurement techniques, computer skills commonly used in managing natural resources and writing scientific lab reports. A-F only. Pre: 192 and 301 (or concurrent) with a minimum grade of C-. (Spring only) DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 8,
-    "closed": false
-  },
-  {
-    "code": "NREM 301L",
-    "title": "Natural Resources Mgmt Lab",
-    "crn": "53573",
-    "section": "002",
-    "credits": "1",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Diversification: Lab (Science), Writing Intensive",
-    "attrCodes": [
-      "DY",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 1:30 PM - 5:20 PM, UHM SHER 203",
-    "faculty": "Travis Idol",
-    "description": "(1 4-hr Lab) Laboratory and field methods covering biological and physical principles and concepts in natural resource management. Emphasis on basic field measurement techniques, computer skills commonly used in managing natural resources and writing scientific lab reports. A-F only. Pre: 192 and 301 (or concurrent) with a minimum grade of C-. (Spring only) DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "NREM 302",
     "title": "Natural Resource & Env Policy",
     "crn": "55247",
@@ -29417,63 +26775,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "NURS 321L",
-    "title": "Women, Newborn, & Family Lab",
-    "crn": "56811",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 6:30 AM - 3:30 PM, UHM OFF/C TBA",
-    "faculty": "Carmen Linhares",
-    "description": "Nursing care and health promotion for women, newborn, and families in acute and community settings. Utilization of family theories and assessment tools when providing culturally sensitive, family-centered care. Emphasis on teaching writing for the profession. NURS majors only. Sophomore standing or higher. CR/NC only. Pre: 220 and 220L and 213.",
-    "seatsOpen": 14,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "NURS 321L",
-    "title": "Women, Newborn, & Family Lab",
-    "crn": "56812",
-    "section": "002",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Carmen Linhares",
-    "description": "Nursing care and health promotion for women, newborn, and families in acute and community settings. Utilization of family theories and assessment tools when providing culturally sensitive, family-centered care. Emphasis on teaching writing for the profession. NURS majors only. Sophomore standing or higher. CR/NC only. Pre: 220 and 220L and 213.",
-    "seatsOpen": 6,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "NURS 321L",
-    "title": "Women, Newborn, & Family Lab",
-    "crn": "56813",
-    "section": "003",
-    "credits": "2",
-    "gradeMode": "Credit/No Credit",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Carmen Linhares",
-    "description": "Nursing care and health promotion for women, newborn, and families in acute and community settings. Utilization of family theories and assessment tools when providing culturally sensitive, family-centered care. Emphasis on teaching writing for the profession. NURS majors only. Sophomore standing or higher. CR/NC only. Pre: 220 and 220L and 213.",
-    "seatsOpen": 10,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
     "code": "NURS 363",
     "title": "Nursing Research",
     "crn": "52202",
@@ -29490,86 +26791,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Introduction to the research process and an understanding of the applicability of the scientific approach to nursing. Analysis and resolution of contemporary medical ethics issues in research and general nursing practice are primary focuses. Repeatable one time. NURS majors only. A-F only. Pre: college-level statistics course.",
     "seatsOpen": 9,
     "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "NURS 450L",
-    "title": "Comm, Public, & Globl Hlth Lab",
-    "crn": "57671",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Credit By Exam",
-    "attributes": "Oral Communication, Writing Intensive",
-    "attrCodes": [
-      "OC",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 8:00 AM - 4:00 PM, UHM OFF/C TBA",
-    "faculty": "Lauren Deming",
-    "description": "Clinical course focuses on community, public, and global health nursing emphasizing application of strategies to improve health and decrease health inequities at the local, national, and international levels. Emphasis on oral and writing instruction. NURS majors only. CR/NC only. Pre: 360, 360L, and 363. Co-requisite: 450, 465, and 465L.",
-    "seatsOpen": 20,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "NURS 450L",
-    "title": "Comm, Public, & Globl Hlth Lab",
-    "crn": "57672",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Credit By Exam",
-    "attributes": "Oral Communication, Writing Intensive",
-    "attrCodes": [
-      "OC",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 8:00 AM - 4:00 PM, UHM OFF/C TBA",
-    "faculty": "Sarah Mercado",
-    "description": "Clinical course focuses on community, public, and global health nursing emphasizing application of strategies to improve health and decrease health inequities at the local, national, and international levels. Emphasis on oral and writing instruction. NURS majors only. CR/NC only. Pre: 360, 360L, and 363. Co-requisite: 450, 465, and 465L.",
-    "seatsOpen": 4,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "NURS 450L",
-    "title": "Comm, Public, & Globl Hlth Lab",
-    "crn": "68823",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Credit By Exam",
-    "attributes": "Oral Communication, Writing Intensive",
-    "attrCodes": [
-      "OC",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 8:00 AM - 4:00 PM, UHM OFF/C TBA",
-    "faculty": "Sarah Mercado",
-    "description": "Clinical course focuses on community, public, and global health nursing emphasizing application of strategies to improve health and decrease health inequities at the local, national, and international levels. Emphasis on oral and writing instruction. NURS majors only. CR/NC only. Pre: 360, 360L, and 363. Co-requisite: 450, 465, and 465L.",
-    "seatsOpen": 3,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "NURS 450L",
-    "title": "Comm, Public, & Globl Hlth Lab",
-    "crn": "68854",
-    "section": "004",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Credit By Exam",
-    "attributes": "Oral Communication, Writing Intensive",
-    "attrCodes": [
-      "OC",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "F 8:00 AM - 4:00 PM, UHM OFF/C TBA",
-    "faculty": "Sarah Mercado",
-    "description": "Clinical course focuses on community, public, and global health nursing emphasizing application of strategies to improve health and decrease health inequities at the local, national, and international levels. Emphasis on oral and writing instruction. NURS majors only. CR/NC only. Pre: 360, 360L, and 363. Co-requisite: 450, 465, and 465L.",
-    "seatsOpen": 10,
-    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -29815,7 +27036,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM MSB 100",
     "faculty": "Erica Goetze",
     "description": "Origin and features of ocean basins and seawater; global cycles of carbon and nutrients; currents; waves; tides; characteristics of marine organisms; marine ecological principles; marine pollution; climate change causes and consequences. Online asynchronous; synchronous format. DP",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -29891,7 +27112,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 1:30 PM - 4:20 PM, UHM MSB 203",
     "faculty": "Erica Goetze",
     "description": "Experiments, computer exercises, and field trips demonstrating the geological, physical, chemica,l and biological principles of earth and ocean sciences. A-F only. Pre: 201 (or concurrent). DY",
-    "seatsOpen": 9,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -29930,26 +27151,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Michael Cooney",
     "description": "Introduction to the process of developing Environmental Management Systems that address the principles outlined in ISO14001:2015. Repeatable one time. Junior standing or higher. A-F only. (Spring only) (Cross-listed as SUST 442 and TIM 462)",
     "seatsOpen": 17,
-    "waitlistOpen": 8,
-    "closed": false
-  },
-  {
-    "code": "OCN 490",
-    "title": "Communictn of Research Results",
-    "crn": "52025",
-    "section": "001",
-    "credits": "2",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 1:30 PM - 3:30 PM, UHM MSB 303",
-    "faculty": "Philip Thompson",
-    "description": "Lecture/discussion to provide instruction and experience in oral and written presentation of scientific results and material. GES majors only in their final semester. A-F only. Pre: OCN/GES 499 (or concurrent). (Cross-listed as OCN 490)",
-    "seatsOpen": 12,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -29989,7 +27191,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAUND 244",
     "faculty": "Micah Fisher",
     "description": "Survey of basic concepts, ethical relationships, methods, and debates in modern peace research and the oral skills needed for conflict resolution studies. Pre: any social science 100- or 200-level course or consent. DS",
-    "seatsOpen": 19,
+    "seatsOpen": 20,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30136,7 +27338,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Maya Soetoro",
     "description": "In-depth study of current models and emerging theories of ethical leadership in community service; development of tangible leadership skills, including communication, conflict resolution, team-building, and management skills. Sophomore standing or higher. A-F only. Pre: any 200-level DS course. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -30457,25 +27659,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "PEPS 430",
-    "title": "Epidemiology & Disease Mgmt",
-    "crn": "57540",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM GIL 301",
-    "faculty": "Jane Marian Luis",
-    "description": "Epidemiological principles and integrated disease management of important pathogens and diseases affecting key crops in various agroecosystems in Hawaiʻi and the global tropics. This course develops writing skills. Pre: 405. (Spring only)",
-    "seatsOpen": 19,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "PEPS 451",
     "title": "Environmental Law",
     "crn": "52917",
@@ -30553,6 +27736,25 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
+    "code": "PH 203",
+    "title": "Introduction to Global Health",
+    "crn": "72828",
+    "section": "003",
+    "credits": "3",
+    "gradeMode": "Letter Plus + Minus",
+    "attributes": "Writing Intensive",
+    "attrCodes": [
+      "WI"
+    ],
+    "participation": "In-Person",
+    "schedule": "WF 10:30 AM - 11:45 AM, TBA",
+    "faculty": "Phoebe Hwang",
+    "description": "Introduction to the basic principles of global PH. Topics include the application of these principles to global PH issues, exploration of links between health, economic, and social status, health disparities and global interventions. A-F only. Pre: 201 and a FW course.",
+    "seatsOpen": 20,
+    "waitlistOpen": 10,
+    "closed": false
+  },
+  {
     "code": "PH 210",
     "title": "Quantitative Reasoning for PH",
     "crn": "53906",
@@ -30610,44 +27812,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "PH 480",
-    "title": "Application of PH Principles",
-    "crn": "52895",
-    "section": "001",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM WEB 101 + T 12:00 PM - 1:00 PM, UHM BIOMD D207",
-    "faculty": "Denise Nelson",
-    "description": "Introduction to a diverse range of public health projects and associated methods while working to develop a written applied learning project literature review. Students will present their findings at a public forum. PH majors only. Junior standing or higher. A-F only. Pre: 203 and 310.",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "PH 480",
-    "title": "Application of PH Principles",
-    "crn": "55379",
-    "section": "002",
-    "credits": "4",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM WEB 101 + W 12:00 PM - 1:00 PM, UHM BIOMD C104",
-    "faculty": "Denise Nelson",
-    "description": "Introduction to a diverse range of public health projects and associated methods while working to develop a written applied learning project literature review. Students will present their findings at a public forum. PH majors only. Junior standing or higher. A-F only. Pre: 203 and 310.",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
     "code": "PH 489",
     "title": "PH Undergrad Capstone Seminar",
     "crn": "53207",
@@ -30682,7 +27846,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Xinyi Yuan",
     "description": "Introduction to the kinds of problems that concern philosophers and to some of the solutions that have been attempted. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -30857,7 +28021,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, UHM PHYSCI 317",
     "faculty": "Tamara Albertini",
     "description": "Introduction to the history of philosophy based on translations of texts originally written by men and women in post-classical Latin and Arabic. Significant attention is paid to developing writing skills. DH",
-    "seatsOpen": 15,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30877,7 +28041,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAKAM A101",
     "faculty": "Hurr Jaffry",
     "description": "Introduction to the history of philosophy based on texts or translations of \"modern\" works, that is works originally written in a modern European language. DH",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30918,7 +28082,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 3:00 PM - 4:15 PM, UHM SAKAM B104",
     "faculty": "Jane Bullard",
     "description": "Will use important works of science fiction and philosophy to explore philosophical questions, such as the nature of personal identity and the meaning of human life. A-F only. DH",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31022,7 +28186,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, UHM SAKAM B104",
     "faculty": "Walter Hubbard",
     "description": "Investigation of some of the complex interconnections between science, technology, and society. Pre: any course 100 or above in PHIL or in a course with either DB or DP or DS designation, or consent. DH",
-    "seatsOpen": 9,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31063,7 +28227,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM MOORE 119",
     "faculty": "George Tsai",
     "description": "Addresses selected moral, social, and political issues raised by the development and deployment of artificial intelligence technologies. DH",
-    "seatsOpen": 10,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31168,7 +28332,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM SAKAM A102",
     "faculty": "Steve Odin",
     "description": "Survey of central thinkers and schools from ancient to modern. Pre: 21 credits. DH",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31353,7 +28517,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nicholas Kawasaki",
     "description": "Continuation of a two-semester human anatomy & physiology series. Topics include endocrine, cardiovascular, lymphatic, immune, respiratory, digestive, urinary, and reproductive systems. Designed to fulfill prerequisites for nursing, PA, PT, dentistry, pharmacology, or allied healthcare careers. Pre: should have an understanding of basic physiology concepts as presented in 141 or equivalent. DB",
     "seatsOpen": 1,
-    "waitlistOpen": 11,
+    "waitlistOpen": 12,
     "closed": false
   },
   {
@@ -31671,25 +28835,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jason Higa",
     "description": "Laboratory study of human anatomy and physiology using models, histology slides, experiments, and demonstrations. Topics include endocrine, cardiovascular, immune, respiratory, digestive, urinary, & reproductive systems. Complements 302 lecture. Co-requisite: 302. DY",
     "seatsOpen": 12,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "PHYL 402",
-    "title": "Integrated Physiol: Regulation",
-    "crn": "52621",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Biological Sc",
-    "attrCodes": [
-      "DB"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Jason Higa",
-    "description": "Senior-level integrated studies of human regulatory systems (neurology and endocrinology) from a medical perspective. Includes elements of pathophysiology and pharmacology. Complements 401. Designed for students pursuing medicine or graduate healthcare careers. Pre: one of 301 (B or better), 302 (C or better), or 401 (C or better); and one of BIOC 341, BIOC 441, or CHEM 272 (C or better). DB",
-    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -32607,7 +29752,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 152L but at 272 level. Pre: 151L or 170L, and 272 (or concurrent) or 272A (or concurrent). DY",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -32872,25 +30017,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "PHYS 311",
-    "title": "Theoretical Mechanics II",
-    "crn": "50903",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 9:00 AM - 10:15 AM, UHM WAT 114",
-    "faculty": "David Rubin",
-    "description": "Rigid-body mechanics continued, fluid dynamics, wave motion, theory of relativity. Pre: 310. DP",
-    "seatsOpen": 9,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "PHYS 430",
     "title": "Thermodynamics & Stat Mechanic",
     "crn": "50904",
@@ -32910,25 +30036,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "PHYS 450",
-    "title": "Electromagnetic Waves",
-    "crn": "50905",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM WAT 114",
-    "faculty": "Eric Szarmes",
-    "description": "Field equations, plane, spherical and guided waves. Pre: 350. DP",
-    "seatsOpen": 12,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "PHYS 460",
     "title": "Physical Optics",
     "crn": "69164",
@@ -32944,25 +30051,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Bo-Han Wu",
     "description": "Fundamentals of classical physical optics emphasizing linear systems theory, including optical fields in matter, polarization phenomena, temporal coherence, interference and diffraction (Fourier optics). Specialized applications include Gaussian beams, laser resonators, pulse propagation, and nonlinear optics. Pre: 450 (or concurrent) or ECE 372 (or concurrent), or consent. (Cross-listed as ECE 470) DP",
     "seatsOpen": 8,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "PHYS 481",
-    "title": "Quantum Mechanics II",
-    "crn": "50906",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM WAT 114",
-    "faculty": "Thomas Browder",
-    "description": "Continuation of 480; atomic physics, scattering, perturbation theory. Pre: 480. DP",
-    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33003,25 +30091,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Peter Lewis",
     "description": "Seminar on ethical principles and their application to physics, astronomy, and closely-related fields. Participants present and discuss current and historical examples of ethical issues. Emphasis on developing oral communication skills. PHYS, ASTP, and ASTR majors only. A-F only. Pre: 310 or ASTR 300 (or concurrent), or consent.",
     "seatsOpen": 7,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "PHYS 490",
-    "title": "Modern Physics",
-    "crn": "51433",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Physical Sci",
-    "attrCodes": [
-      "DP"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 1:30 PM - 2:45 PM, UHM WAT 113",
-    "faculty": "Sven Vahsen",
-    "description": "Introduction to nuclear and elementary-particle physics. Pre: 480 (or concurrent). DP",
-    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33117,7 +30186,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM WEB 103",
     "faculty": "Debbie Samaniego",
     "description": "Discussion of politics as an activity and of political problems, systems, ideologies, processes. DS",
-    "seatsOpen": 21,
+    "seatsOpen": 20,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33193,7 +30262,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM KELL 403",
     "faculty": "Margaret Walkover",
     "description": "Introduces undergraduate students to the major political, social, economic, cultural, technological, and historical dimensions of globalization. Special attention will be paid to globalization process that have impacted Hawai‘i and the Asia-Pacific region. A-F only. (Cross-listed as SOC 180) FGB",
-    "seatsOpen": 15,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33291,7 +30360,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, UHM WEB 104",
     "faculty": "Nevzat Soguk",
     "description": "Introduction to global politics with emphasis on concepts and theories developed from a comparative politics perspective. Sophomore standing or higher. Pre: consent. DS",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33446,7 +30515,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Nicole Grove",
     "description": "Study of the political manipulation of aural and verbal images. Exercises to increase media literacy. Pre: any 100 level POLS course, or consent. DS",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -33582,7 +30651,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 3:00 PM - 4:15 PM, UHM WEB 113",
     "faculty": "Hannah Hyman",
     "description": "Women's role in political institutions and processes in the U.S. and other countries. Female and male approaches to power; feminist political goals and actions. Pre: any 100 level POLS course (or concurrent), WGSS 151 (or concurrent), or WGSS 362 (or concurrent); or consent. (Cross-listed as WGSS 384) DS",
-    "seatsOpen": 30,
+    "seatsOpen": 29,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33738,26 +30807,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sankaran Krishna",
     "description": "Exploration of themes in political science with emphasis on discussion, research, and substantial writing. Pre: 390 (or concurrent) or senior standing or consent. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
-    "closed": false
-  },
-  {
-    "code": "PORT 102",
-    "title": "Elementary Portuguese",
-    "crn": "68833",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req",
-    "attrCodes": [
-      "HSL"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 1:30 PM - 2:20 PM, UHM SAKAM C102",
-    "faculty": "Spencer Reemelin",
-    "description": "Conversation, grammar and reading. Continuation of 101. Pre: 101. HSL",
-    "seatsOpen": 10,
-    "waitlistOpen": 10,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -33794,7 +30844,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM ART 132",
     "faculty": "Akihiko Masuda",
     "description": "An overview of the field: psychophysiology, perception, learning, cognition, stress, personality, social psychology. DS",
-    "seatsOpen": 152,
+    "seatsOpen": 149,
     "waitlistOpen": 50,
     "closed": false
   },
@@ -34093,7 +31143,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sean Richardson",
     "description": "Psychology applied to education, including cognitive, sociocultural, and multicultural approaches to teaching, learning, development, and research. Develops knowledge and written communication skills through an introduction to classroom assessment, instruction, motivation, classroom management, and standardized testing. (Cross-listed as EDEP 311) DS",
     "seatsOpen": 6,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -34132,7 +31182,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Lea Ann Kruse",
     "description": "Psychology applied to education, including cognitive, sociocultural, and multicultural approaches to teaching, learning, development, and research. Develops knowledge and written communication skills through an introduction to classroom assessment, instruction, motivation, classroom management, and standardized testing. (Cross-listed as EDEP 311) DS",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 3,
     "closed": false
   },
@@ -34250,7 +31300,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM BUSAD A101",
     "faculty": "I sak Kim",
     "description": "Survey of cognitive processes involved in perception, attention, memory, language, problem-solving, reasoning, judgment, intelligence and consciousness, among others. Pre: 100 or consent. DS",
-    "seatsOpen": 34,
+    "seatsOpen": 33,
     "waitlistOpen": 37,
     "closed": false
   },
@@ -34363,7 +31413,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "Online async",
     "description": "Nature and causes of psychological disorders. Pre: 100. DS",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 50,
     "closed": false
   },
@@ -34438,7 +31488,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "I sak Kim",
     "description": "Origin and development of contemporary points of view. Pre: 100. Recommended: 9 credit hours in psychology. DS",
-    "seatsOpen": 3,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35208,7 +32258,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM MOORE 204",
     "faculty": "Jia Kang",
     "description": "Historical/global perspective on being/becoming multilingual/multicultural, encompassing cases of second language learning, teaching, use, growth, change, loss across the world, ancient times to present, supporting individuals’ motivations and abilities concerning second languages and cultures. FGC",
-    "seatsOpen": 0,
+    "seatsOpen": -9,
     "waitlistOpen": 9,
     "closed": false
   },
@@ -35246,7 +32296,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM MOORE 102",
     "faculty": "Graham Crookes",
     "description": "Historical/global perspective on being/becoming multilingual/multicultural, encompassing cases of second language learning, teaching, use, growth, change, loss across the world, ancient times to present, supporting individuals’ motivations and abilities concerning second languages and cultures. FGC",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35265,7 +32315,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM MOORE 103",
     "faculty": "Hakyung Sung",
     "description": "Understanding quantitative information and analyses related to language and language learning/multilingualism. Topics include data description and visualization, basic statistics, and evaluating quantitative analyses. FQ",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35285,7 +32335,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM KELL 414",
     "faculty": "Ayoung Chung",
     "description": "Introduction to bi-/mutilingualism as a phenomenon at the level of society and as a characteristic of individual speakers; discussion of recent media reports and popular myths about bilingualism in relation to research-based evidence. DS",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35388,25 +32438,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "SNSK 102",
-    "title": "Introduction to Sanskrit II",
-    "crn": "56319",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req",
-    "attrCodes": [
-      "HSL"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM WEB 116",
-    "faculty": "Jesse Knutson",
-    "description": "Continuation of 101. Pre: 101. HSL",
-    "seatsOpen": 19,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "SOC 100",
     "title": "Introduction to Sociology",
     "crn": "50973",
@@ -35421,7 +32452,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM BIOMD B103",
     "faculty": "Le Lin",
     "description": "Basic social relationships, social structures, and processes. DS",
-    "seatsOpen": 54,
+    "seatsOpen": 53,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -35656,7 +32687,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Omar Bird",
     "description": "(3 Lec, 2 50-min Lab) Basic methods of sociology for production and analysis of data. Foundations for understanding research and for advanced courses in methods and statistics. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -36116,7 +33147,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, UHM KUY 205",
     "faculty": "Kimberly Galante",
     "description": "Conversation, grammar, reading. HSL",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36268,7 +33299,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM KUY 205",
     "faculty": "Ivonne Fitzgerald",
     "description": "Conversation, grammar, reading. Pre: 101. HSL",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 3,
     "closed": false
   },
@@ -36517,7 +33548,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM KUY 207",
     "faculty": "Jose Tome",
     "description": "Continuation of oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 201 and 258. Pre: 102 or 103. HSL",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36695,7 +33726,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Spencer Reemelin",
     "description": "Continuation of 201. Oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 202 and 259. Pre: 201 or 258. HSL",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -37190,7 +34221,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Andrea Kealoha",
     "description": "Environmentally sustainable and non-sustainable practices, and the impacts of climate change, on the development and spread of human societies from pre-history to the 1500s in Asia, Africa, Europe, the Americas, and Hawai‘i/Oceania. Active learning environment. (Cross-listed as OCN 105) FGA",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37491,25 +34522,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "SUST 335",
-    "title": "Society and Environment",
-    "crn": "56215",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci",
-    "attrCodes": [
-      "DS"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Bailie Smith",
-    "description": "Relationship of humans with natural environment; role of culture in ecological systems. Pre: 152. (Cross-listed as ANTH 335) DS",
-    "seatsOpen": 33,
-    "waitlistOpen": 8,
-    "closed": false
-  },
-  {
     "code": "SUST 338",
     "title": "Inter-woven Structures",
     "crn": "58297",
@@ -37701,7 +34713,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Michael Cooney",
     "description": "Introduction to the process of developing Environmental Management Systems that address the principles outlined in ISO14001:2015. Repeatable one time. Junior standing or higher. A-F only. (Spring only) (Cross-listed as OCN 442 and TIM 462)",
     "seatsOpen": 6,
-    "waitlistOpen": 7,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -37839,177 +34851,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Natalia Tuipulotu",
     "description": "Orientation to the profession of social work; historical development, values and philosophy, scope and aims. DS",
     "seatsOpen": 7,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "SW 303",
-    "title": "Gen Social Work Practice II",
-    "crn": "55072",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "M 1:30 PM - 4:00 PM, UHM GAR 101",
-    "faculty": "Teralyn Hobbs",
-    "description": "Introduction to practice skills with individuals, families, groups, and communities. A significant portion of class time is dedicated to writing instruction congruent with professional expectations. Pre: 302 (complete with C or better) and majors only. Co-requisite: 391.",
-    "seatsOpen": 0,
-    "waitlistOpen": 2,
-    "closed": false
-  },
-  {
-    "code": "SW 303",
-    "title": "Gen Social Work Practice II",
-    "crn": "55073",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 5:30 PM - 8:00 PM, UHM WEB 116",
-    "description": "Introduction to practice skills with individuals, families, groups, and communities. A significant portion of class time is dedicated to writing instruction congruent with professional expectations. Pre: 302 (complete with C or better) and majors only. Co-requisite: 391.",
-    "seatsOpen": 4,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "SW 326",
-    "title": "Soc Welfare as a Social Instit",
-    "crn": "55074",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci, Oral Communication",
-    "attrCodes": [
-      "DS",
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 2:00 PM - 4:30 PM, UHM GAR 101",
-    "description": "Study of U.S. social welfare institutional structures, programs, and policies addressing human need; focus on Hawai‘i’s legislative processes and social service programs; emphasis on oral communication inherent to advocacy, legislative, and policymaking processes. SW majors only. Pre: 325. DS",
-    "seatsOpen": 0,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "SW 326",
-    "title": "Soc Welfare as a Social Instit",
-    "crn": "57005",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci, Oral Communication",
-    "attrCodes": [
-      "DS",
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 5:30 PM - 8:00 PM, UHM WEB 114",
-    "description": "Study of U.S. social welfare institutional structures, programs, and policies addressing human need; focus on Hawai‘i’s legislative processes and social service programs; emphasis on oral communication inherent to advocacy, legislative, and policymaking processes. SW majors only. Pre: 325. DS",
-    "seatsOpen": 3,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "SW 361",
-    "title": "Human Behav & Social Enviro II",
-    "crn": "55075",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci",
-    "attrCodes": [
-      "DS"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 2:00 PM - 4:30 PM, UHM GAR 101",
-    "faculty": "David Nisthal",
-    "description": "Focus on human development across the lifespan with attention given to unique challenges and opportunities faced in each phase. Emphasis on “populations at risk” and the strengths and assets unique to diverse populations. SW majors only. Pre: 360 with a grade of C or better. Recommended: 200. DS",
-    "seatsOpen": 2,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "SW 361",
-    "title": "Human Behav & Social Enviro II",
-    "crn": "57006",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci",
-    "attrCodes": [
-      "DS"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 5:30 PM - 8:00 PM, UHM WEB 102",
-    "description": "Focus on human development across the lifespan with attention given to unique challenges and opportunities faced in each phase. Emphasis on “populations at risk” and the strengths and assets unique to diverse populations. SW majors only. Pre: 360 with a grade of C or better. Recommended: 200. DS",
-    "seatsOpen": 0,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "SW 403",
-    "title": "Gen Social Work Practice IV",
-    "crn": "55076",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "W 2:30 PM - 5:00 PM, UHM SAKAM D101",
-    "faculty": "David Nisthal",
-    "description": "Examination of practice methods and intervention models; identification and analysis of issues related to practice. A significant portion of class time is dedicated to writing instruction congruent with professional expectations. Pre: 402 (C or better) and majors only. Co-requisite: 491.",
-    "seatsOpen": 1,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "THAI 201",
-    "title": "Intermediate Thai I",
-    "crn": "57729",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req, Non-introductory",
-    "attrCodes": [
-      "HSL",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 12:30 PM - 1:20 PM, UHM MOORE 259",
-    "faculty": "Chinoko Shirakura",
-    "description": "Continuation of 102. Integrated development of skills in listening, speaking, reading, and writing in Thai script. Pre: 102. HSL",
-    "seatsOpen": 18,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
-    "code": "THAI 201",
-    "title": "Intermediate Thai I",
-    "crn": "58207",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Hawaiian or Second Lang Req, Non-introductory",
-    "attrCodes": [
-      "HSL",
-      "NI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 12:30 PM - 1:20 PM, UHM ONLINE SYNC",
-    "faculty": "Chinoko Shirakura",
-    "description": "Continuation of 102. Integrated development of skills in listening, speaking, reading, and writing in Thai script. Pre: 102. HSL",
-    "seatsOpen": 19,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38437,7 +35278,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Michelle Bisbee",
     "description": "Workshop in principles, techniques, and application of contemporary theatre production practices. (B) entertainment electrics: lighting, sound, special effects, projections, and related areas; (C) technical production: technical direction, technical design, construction, rigging, and related areas; (D) scenic painting: techniques of scene painting for theatre through reading, drawing exercises, color theory, and practical projects; (E) props and crafts: techniques to create props for theatre. Repeatable one time for different alphas, each alpha can be taken one time. Pre: any course in THEA or DNCE, or production experience; or consent. (Alt. years) DA",
     "seatsOpen": -2,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -38672,26 +35513,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "THEA 411",
-    "title": "World Theatre: Elite & Popular",
-    "crn": "68052",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Literatures, Writing Intensive",
-    "attrCodes": [
-      "DL",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 10:30 AM - 11:20 AM, UHM SAKAM B102",
-    "faculty": "Miglena Ivanova",
-    "description": "Interplay between elite and popular forms to 1900. Develops written communication skills. Pre: 311 (or concurrent). (Alt. years) DL",
-    "seatsOpen": 5,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "THEA 423",
     "title": "Acting Shakespeare",
     "crn": "68060",
@@ -38705,7 +35526,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MW 4:00 PM - 5:15 PM, UHM KT SS",
     "description": "Techniques for acting in Shakespearean and heightened language texts. Repeatable one time. Pre: 222, 322, or consent. DA",
-    "seatsOpen": 6,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38781,48 +35602,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM CR 115",
     "faculty": "Yang Xu",
     "description": "An integrated cross-cultural approach to the study of foods and cultures. Examine history, concepts, principles of cultures and cuisines, the background of food tradition including habitat, social status, religious beliefs, gender, and other environmental  considerations. A-F only. FGB",
-    "seatsOpen": 15,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "TIM 301",
-    "title": "Legal Environmnt of Travel Ind",
-    "crn": "51050",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Contemporary Ethical Issues",
-    "attrCodes": [
-      "ETH"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 1:30 PM - 2:45 PM, UHM GRG 227",
-    "faculty": "Wesley Fong",
-    "description": "Origin, development, and principles of common, statutory, constitutional, international, and maritime law relating to the travel industry, including applicable ethical precepts. Pre: 101. Recommended: BLAW 200.",
     "seatsOpen": 13,
     "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "TIM 321",
-    "title": "Sociocultural Issues in Toursm",
-    "crn": "52690",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Social Sci, Contemporary Ethical Issues, Writing Intensive",
-    "attrCodes": [
-      "DS",
-      "ETH",
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 1:30 PM - 2:45 PM, UHM GRG 211",
-    "faculty": "Marcus Peng",
-    "description": "Issues arising from the impacts of tourism on societies and cultures. Class discussions of the ethical dimensions of such impacts. Includes an emphasis on writing instruction. TIM majors only. Pre: 101. DS",
-    "seatsOpen": -1,
-    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -38843,25 +35624,6 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Tourist landscape in relation to resources, spatial patterns of supply and demand, impacts of tourism development, and models of tourist space. Flows between major world regions. Emphasis on Writing. Sophomore standing or higher. Pre: consent. (Cross-listed as GEO 324) DS",
     "seatsOpen": 10,
     "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "TIM 350",
-    "title": "Intro to Tourism Transportatn",
-    "crn": "58130",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "WF 10:30 AM - 11:45 AM, UHM GRG 113B",
-    "faculty": "Xiaofeng Li",
-    "description": "Introduction to managerial and operational issues related to all modes of transportation used by tourists into or within a tourist destination. Passenger behavior; transport infrastructure; transport networks; regulation; sustainable transport. TIM majors only. Pre: 101.",
-    "seatsOpen": 14,
-    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -38903,158 +35665,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "TIM 401",
-    "title": "Resort, Spa and Wellness Mgmt",
-    "crn": "57040",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM GRG 113A",
-    "faculty": "Ingrid Lin",
-    "description": "Principles of resort and spa development. Essential aspects of understanding the leadership and interrelationships of managing/operating and marketing resorts, spas, and wellness. A-F only. Pre: 314. Recommended: 305.",
-    "seatsOpen": 2,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "TIM 402",
-    "title": "Resort Mixed Use Development",
-    "crn": "69158",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Oral Communication",
-    "attrCodes": [
-      "OC"
-    ],
-    "participation": "In-Person",
-    "schedule": "T 4:30 PM - 7:15 PM, UHM GRG 226",
-    "faculty": "Joseph Patoskie",
-    "description": "Critical and essential aspects of developing and managing resort mixed use facilities. Includes multidimensional and dynamic interrelationships of site development and facilities, business mix, management structures and systems, and industry practices. A-F only. Pre: 313 or 369; and 314. Recommended: 333 and 401. Fall only.",
-    "seatsOpen": 7,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "TIM 420",
-    "title": "Sust Tourism Policies & Pract",
-    "crn": "57107",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Contemporary Ethical Issues",
-    "attrCodes": [
-      "ETH"
-    ],
-    "participation": "In-Person",
-    "schedule": "R 4:30 PM - 7:15 PM, UHM GRG 226",
-    "faculty": "Joseph Patoskie",
-    "description": "Seminar examining the social, environmental, economic factors of sustainable tourism development. Emphasis on methods and processes and the role of stakeholders (government, industry, host community, tourists). Group projects. A-F only. Pre: 101 and departmental approval. (Cross-listed as SUST 421)",
-    "seatsOpen": 22,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "TIM 425",
-    "title": "Destination Development & Mktg",
-    "crn": "52891",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "Online async",
-    "faculty": "Michelle Clark",
-    "description": "Analysis of key factors in the marketing and management of tourism destinations, including destination branding, product development, integrated marketing, stakeholder relations, and the role of destination marketing/marketing organizations. Emphasis on written communication. Pre: 101.",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "TIM 431",
-    "title": "Strat Mgt for Trav/Hosp Indstr",
-    "crn": "51052",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 9:00 AM - 10:15 AM, UHM GRG 214",
-    "faculty": "Xiaodan Mao-Clark",
-    "description": "Strategic management in the travel/hospitality industry. Case study analysis, discussion and written reports, covering strategies, management problems and industry issues. Emphasis on writing instruction. A-F only. Pre: 303, 304, 305 and graduating senior.",
-    "seatsOpen": 7,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "TIM 431",
-    "title": "Strat Mgt for Trav/Hosp Indstr",
-    "crn": "57044",
-    "section": "002",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM GRG 211",
-    "faculty": "Xiaodan Mao-Clark",
-    "description": "Strategic management in the travel/hospitality industry. Case study analysis, discussion and written reports, covering strategies, management problems and industry issues. Emphasis on writing instruction. A-F only. Pre: 303, 304, 305 and graduating senior.",
-    "seatsOpen": 9,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
-    "code": "TIM 431",
-    "title": "Strat Mgt for Trav/Hosp Indstr",
-    "crn": "69175",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM GRG 211",
-    "faculty": "Xiaodan Mao-Clark",
-    "description": "Strategic management in the travel/hospitality industry. Case study analysis, discussion and written reports, covering strategies, management problems and industry issues. Emphasis on writing instruction. A-F only. Pre: 303, 304, 305 and graduating senior.",
-    "seatsOpen": 0,
-    "waitlistOpen": 3,
-    "closed": false
-  },
-  {
-    "code": "TIM 442",
-    "title": "Adv Topics: Transportation",
-    "crn": "57043",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Writing Intensive",
-    "attrCodes": [
-      "WI"
-    ],
-    "participation": "In-Person",
-    "schedule": "WF 1:30 PM - 2:45 PM, UHM GRG 113B",
-    "faculty": "Xiaofeng Li",
-    "description": "Advanced level of discussion in terms of transportation, including management, economics, strategy, regulation, operating performance, fleet management, and network management. Emphasis on written communication. Pre: 101. Recommended: 350 and/or 353.",
-    "seatsOpen": 16,
-    "waitlistOpen": 5,
-    "closed": false
-  },
-  {
     "code": "TIM 462",
     "title": "Princples of Envrn Mgmt Systms",
     "crn": "58204",
@@ -39089,7 +35699,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 3:30 PM - 4:45 PM, UHM WEB 103",
     "faculty": "Sione Manupuna Funaki",
     "description": "Continuation of 201. Pre: 201 or consent. HSL",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -39455,7 +36065,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "So Yeon Kim",
     "description": "Explores how gender, sex, and sexuality become key elements in human society from 1500 CE to present. Examines world cultures from multiple perspectives, stressing issues and forces of continuing influence. A-F only. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
