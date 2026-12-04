@@ -30,6 +30,7 @@ const SignUp = () => {
   const {
     register,
     handleSubmit,
+    // reset,
     formState: { errors },
   } = useForm<SignUpForm>({
     resolver: yupResolver(validationSchema),
