@@ -1,0 +1,66 @@
+{
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-03T23:46:07.939Z",
+  "subjectsScanned": 160,
+  "coursesScanned": 2385,
+  "requirements": {
+    "foundations-written-communication": {
+      "title": "Foundations: Written Communication (FW)",
+      "note": "3 credits",
+      "count": 8
+    },
+    "foundations-quantitative-reasoning": {
+      "title": "Foundations: Quantitative Reasoning (FQ; FS replaced Fall 2018)",
+      "note": "3 credits",
+      "count": 15
+    },
+    "foundations-global-multicultural": {
+      "title": "Foundations: Global & Multicultural Perspectives (FGA/FGB/FGC)",
+      "note": "6 credits from two different categories",
+      "count": 30
+    },
+    "diversification-arts-humanities-literatures": {
+      "title": "Diversification: Arts, Humanities & Literatures (DA/DH/DL)",
+      "note": "6 credits from 2 categories",
+      "count": 379
+    },
+    "diversification-social-sciences": {
+      "title": "Diversification: Social Sciences (DS)",
+      "note": "6 credits from 2 different departments",
+      "count": 221
+    },
+    "diversification-natural-sciences": {
+      "title": "Diversification: Natural Sciences (DB/DP/DY)",
+      "note": "DB 3cr + DP 3cr + DY lab 1cr",
+      "count": 235
+    },
+    "focus-ethical-issues": {
+      "title": "Focus: Contemporary Ethical Issues (E/ETH)",
+      "note": "1 course, 300- or 400-level",
+      "count": 111
+    },
+    "focus-hawaiian-asian-pacific": {
+      "title": "Focus: Hawaiian, Asian & Pacific Issues (H/HAP)",
+      "note": "1 course, any level",
+      "count": 41
+    },
+    "focus-oral-communication": {
+      "title": "Focus: Oral Communication (O/OC)",
+      "note": "1 course, 300- or 400-level",
+      "count": 99
+    },
+    "focus-writing-intensive": {
+      "title": "Focus: Writing Intensive (W/WI)",
+      "note": "5 courses, at least two at 300/400-level",
+      "count": 314
+    },
+    "hawaiian-second-language": {
+      "title": "Hawaiian or Second Language",
+      "note": "competence at the 202 level",
+      "count": 63
+    }
+  }
+}

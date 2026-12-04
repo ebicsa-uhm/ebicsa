@@ -1,0 +1,3123 @@
+{
+  "requirement": {
+    "key": "focus-oral-communication",
+    "title": "Focus: Oral Communication (O/OC)",
+    "note": "1 course, 300- or 400-level"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-03T23:46:07.935Z",
+  "courses": [
+    {
+      "code": "AMST 349",
+      "title": "Contemporary American Design",
+      "credits": "3",
+      "level": 349,
+      "description": "Investigates design in contemporary American culture. Graphic, industrial, urban, and user-interface design practices are situated within broader social and economic forces. Modes of design practice, production, and consumption studied as reflection of American society today. Open to all class standings. A-F only. (Alt. years) DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56925",
+          "number": "001",
+          "instructor": "William Temple"
+        }
+      ]
+    },
+    {
+      "code": "AMST 352",
+      "title": "Screening Asian Americans",
+      "credits": "3",
+      "level": 352,
+      "description": "Survey of Asian and Asian American representations in American film and television from the silent era to the present, with an emphasis on Orientalism and multiculturalism, as well as performance and spectatorship. SCA majors: A-F only. Pre: junior standing or consent. (Cross-listed as CINE 352) DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58072",
+          "number": "001",
+          "instructor": "Rachel Hong"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 493",
+      "title": "Oral History:Theory & Practice",
+      "credits": "3",
+      "level": 493,
+      "description": "Literature, methodology, ethics and project design of oral history research. Students develop and execute an oral history project. Junior standing or consent. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66103",
+          "number": "001",
+          "instructor": "Ty Tengan"
+        }
+      ]
+    },
+    {
+      "code": "ART 439",
+      "title": "Install/Perform-Materi Context",
+      "credits": "3",
+      "level": 439,
+      "description": "Studio investigation of the transformation of space (ecological, social, political, psychological) through artist intervention. Experiments in non-object based interventions and into the evocative potential of materials. Engages writing and oral expression as significant analytical tools. Repeatable one time. A-F only. Pre: 116 or consent. (Cross-listed as SUST 439) DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69141",
+          "number": "001",
+          "instructor": "Mary Babcock"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 305",
+      "title": "Career Pathways Asian Studies",
+      "credits": "3",
+      "level": 305,
+      "description": "Explore the range of careers related to Asian Studies and develop skills and materials to build your academic success into a meaningful career. Students create a job search portfolio they can share with prospective employers.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58309",
+          "number": "001",
+          "instructor": "Emma Hsu"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 443",
+      "title": "Statecraft/Diplomacy in E Asia",
+      "credits": "3",
+      "level": 443,
+      "description": "Examines the history and architecture of diplomacy and statecraft in East Asia. A-F only. Pre: 100- or 200-level DS course, or consent. (Cross-listed as PACE 443) DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72653",
+          "number": "001",
+          "instructor": "Petrice Flowers"
+        }
+      ]
+    },
+    {
+      "code": "ASTR 301",
+      "title": "Observational Astronomy",
+      "credits": "3",
+      "level": 301,
+      "description": "Astronomical observational research projects. Students use astronomical data and process telescopic observations to produce scientific results, and present these orally and in writing. Students prepare for independent research projects and present research plans orally. A-F only. Pre: 300 and 300L. (Spring only) DY",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DY",
+          "desc": "Diversification: Lab (Science)"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53210",
+          "number": "001",
+          "instructor": "David Jones"
+        }
+      ]
+    },
+    {
+      "code": "ATMO 416",
+      "title": "Tropical Analysis Lab",
+      "credits": "4",
+      "level": 416,
+      "description": "(2 Lec, 2 3-hr Lab) Techniques of portraying and analyzing atmospheric structure and weather systems in tropical and equatorial regions; forecasting tropical systems. Pre: 303 or concurrent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70879",
+          "number": "001",
+          "instructor": "Yi-Leng Chen"
+        }
+      ]
+    },
+    {
+      "code": "BE 482",
+      "title": "Senior Engineering Design II",
+      "credits": "3",
+      "level": 482,
+      "description": "(1 1-hr Lec, 2 3-hr Lab) Continuation of 481 with emphasis on written/oral communication and engineering ethics. Properties of biological materials; risk and reliability; guest lectures on design by engineers; project completion with submission of a final design report. A-F only. Pre: 481 (with a minimum grade of C-) or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54953",
+          "number": "001",
+          "instructor": "Ryan Kurasaki"
+        }
+      ]
+    },
+    {
+      "code": "BIOL 395C",
+      "title": "Teaching Internship: Oral",
+      "credits": "2",
+      "level": 395,
+      "description": "Teaching internship in the Life Sciences that includes the preparation and demonstration of laboratory experiments or classroom activities. (B) general; (C) oral emphasis, includes emphasis on instruction in oral communication. Repeatable one time. Pre: consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55336",
+          "number": "001",
+          "instructor": "Masato Yoshizawa"
+        },
+        {
+          "crn": "55561",
+          "number": "002",
+          "instructor": "Howard Shen"
+        },
+        {
+          "crn": "56263",
+          "number": "003",
+          "instructor": "Mark Burgman"
+        },
+        {
+          "crn": "57483",
+          "number": "004",
+          "instructor": "Jon-Paul Bingham"
+        },
+        {
+          "crn": "58526",
+          "number": "005",
+          "instructor": "Justin Walguarnery"
+        }
+      ]
+    },
+    {
+      "code": "BIOL 404",
+      "title": "Adv Topics in Marine Biology",
+      "credits": "3",
+      "level": 404,
+      "description": "Current themes in marine biology and experience in scientific assessment. Emphasis on teaching writing and oral communication. Repeatable two times. MBIO majors only. A-F only. Pre: C (not C-) or better in 301/301L or consent. DB",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DB",
+          "desc": "Diversification: Biological Sc"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51641",
+          "number": "001",
+          "instructor": "Sherri Bowden"
+        },
+        {
+          "crn": "55892",
+          "number": "002",
+          "instructor": "Joanna Philippoff"
+        },
+        {
+          "crn": "57649",
+          "number": "003",
+          "instructor": "Hollie Putnam"
+        }
+      ]
+    },
+    {
+      "code": "BUS 345",
+      "title": "Strategic Management",
+      "credits": "3",
+      "level": 345,
+      "description": "Applications of strategy to domestic and global business problems using an interdisciplinary approach. Emphasis on Asia-Pacific business, assessment of risk, integration of all business core disciplines. Extensive writing expected. Pre: all core courses and graduating senior standing.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52223",
+          "number": "001",
+          "instructor": "Ronald Nicholas"
+        },
+        {
+          "crn": "50452",
+          "number": "002",
+          "instructor": "Ronald Nicholas"
+        },
+        {
+          "crn": "50454",
+          "number": "003",
+          "instructor": null
+        },
+        {
+          "crn": "50453",
+          "number": "004",
+          "instructor": null
+        },
+        {
+          "crn": "51692",
+          "number": "005",
+          "instructor": null
+        },
+        {
+          "crn": "51693",
+          "number": "006",
+          "instructor": "Charles Lopez"
+        },
+        {
+          "crn": "53306",
+          "number": "007",
+          "instructor": "Mikal White"
+        },
+        {
+          "crn": "52655",
+          "number": "008",
+          "instructor": "Robert Moore"
+        },
+        {
+          "crn": "55693",
+          "number": "009",
+          "instructor": "Mikal White"
+        },
+        {
+          "crn": "57273",
+          "number": "010",
+          "instructor": "Dalee Yoon"
+        },
+        {
+          "crn": "69235",
+          "number": "011",
+          "instructor": null
+        },
+        {
+          "crn": "70137",
+          "number": "012",
+          "instructor": "Neil Lum"
+        },
+        {
+          "crn": "71997",
+          "number": "013",
+          "instructor": "Charles Lopez"
+        }
+      ]
+    },
+    {
+      "code": "CEE 490",
+      "title": "Senior Design Project",
+      "credits": "3",
+      "level": 490,
+      "description": "(Lec/Lab) Design problem involving several areas of civil engineering and requiring a team approach for a solution. Oral communication skills will be assessed through multiple presentations to an industry panel. A-F only. Senior standing in CE, CEM, or CNST. Pre: 489. (Spring only)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50473",
+          "number": "001",
+          "instructor": "Roger Chen"
+        },
+        {
+          "crn": "53525",
+          "number": "002",
+          "instructor": "Roger Chen"
+        },
+        {
+          "crn": "53526",
+          "number": "003",
+          "instructor": "Roger Chen"
+        }
+      ]
+    },
+    {
+      "code": "CHN 411",
+      "title": "Adv Mandarin Conversation I",
+      "credits": "3",
+      "level": 411,
+      "description": "Systematic practice on academic topics of conversation. Lab work. Pre: 302 or 303, or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68855",
+          "number": "001",
+          "instructor": "Haidan Wang"
+        }
+      ]
+    },
+    {
+      "code": "CINE 356",
+      "title": "Beg. Costume Design",
+      "credits": "3",
+      "level": 356,
+      "description": "Basic principles and approaches to costume design for theatre and dance. Visual communication methods, creative process, historical research, and organizational practices. Repeatable one time. Pre: 240, or consent. (Cross-listed as DNCE 356 and THEA 356) DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "71819",
+          "number": "001",
+          "instructor": "Jessica Speetjens"
+        }
+      ]
+    },
+    {
+      "code": "CINE 410",
+      "title": "Advanced Cinematic Production",
+      "credits": "3",
+      "level": 410,
+      "description": "Production of a major cinematic/digital narrative project. Working in groups, each student takes on creative and technical role and responsibilities of a principal crew position. Emphasis on artistic form in narrative development; timely execution from pre- to post-production. SCA majors only. A-F only. Pre: 310; 350; and one of 312, 330, 370, 372, or 374. DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55941",
+          "number": "001",
+          "instructor": "Thomas Tai Takemoto-Chock"
+        }
+      ]
+    },
+    {
+      "code": "COMG 321",
+      "title": "Instructional Communication",
+      "credits": "3",
+      "level": 321,
+      "description": "Analysis of and practice in using models of communication in the classroom. Extends application of oral communication skills to various instructional and teaching contexts. Emphasis on organization, preparation, and delivery. Pre: 151 or 251; or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68939",
+          "number": "001",
+          "instructor": "Kayla Soma Tsutsuse"
+        }
+      ]
+    },
+    {
+      "code": "DH 480",
+      "title": "Adv Clinic Dental Hygiene II",
+      "credits": "2",
+      "level": 480,
+      "description": "In-depth knowledge, communicated via oral delivery, on development of expanded functions in periodontics with emphasis on principles, techniques, procedures in pain-anxiety control, soft tissue curettage, host factors, and modifications in behavior. A-F only. Pre: 475 and 475L. Co-requisite: 480L. (Spring only)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56098",
+          "number": "001",
+          "instructor": "Melinda Lau"
+        }
+      ]
+    },
+    {
+      "code": "DNCE 356",
+      "title": "Beg. Costume Design",
+      "credits": "3",
+      "level": 356,
+      "description": "Basic principles and approaches to costume design for theatre and dance. Visual communication methods, creative process, historical research, and organizational practices. Repeatable one time. Pre: THEA 240, or consent. (Cross-listed as CINE 356 and THEA 356) DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57601",
+          "number": "001",
+          "instructor": "Jessica Speetjens"
+        }
+      ]
+    },
+    {
+      "code": "DNCE 362",
+      "title": "Visual Media for Dance",
+      "credits": "3",
+      "level": 362,
+      "description": "Introductory theory of dance for camera. Includes emphasis on practical applications in digital media, choreography, performance, documentation, and feedback in oral communication. (Alt. years) DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55255",
+          "number": "001",
+          "instructor": "Sam Akuna"
+        }
+      ]
+    },
+    {
+      "code": "DNCE 371",
+      "title": "Choreography I",
+      "credits": "3",
+      "level": 371,
+      "description": "Elementary techniques and theories for dance-making; includes an emphasis on instruction and feedback in oral communication. Pre: 370 or consent. DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "71249",
+          "number": "001",
+          "instructor": "Pei-Ling Kao"
+        }
+      ]
+    },
+    {
+      "code": "ECON 445",
+      "title": "Health in Developing Economies",
+      "credits": "3",
+      "level": 445,
+      "description": "Theoretical and analytical tools from economics to study (1) the relationship between health and economic development and (2) the determinants of health improvement in developing economies. Pre: 321 (or concurrent) and 301, or consent. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68902",
+          "number": "001",
+          "instructor": "Teresa Molina"
+        }
+      ]
+    },
+    {
+      "code": "EDCS 417",
+      "title": "STEM Pedagogy",
+      "credits": "1",
+      "level": 417,
+      "description": "Introduction to STEM education pedagogy with emphasis on ethical issues and effective oral communication. Designed to integrate educational theory, pedagogy, content, and practical concerns into teaching practices in the STEM fields. Repeatable three times, up to 12 credits.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54982",
+          "number": "001",
+          "instructor": "Tara O'Neil"
+        },
+        {
+          "crn": "72821",
+          "number": "003",
+          "instructor": "Joanna Philippoff"
+        }
+      ]
+    },
+    {
+      "code": "EDEF 450",
+      "title": "Comparative Education",
+      "credits": "3",
+      "level": 450,
+      "description": "Examines comparative and international education systems from cultural, political, and economic perspectives, with particular attention to recent global educational reform efforts. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69116",
+          "number": "001",
+          "instructor": "Katherine Li"
+        }
+      ]
+    },
+    {
+      "code": "EDEF 460",
+      "title": "Children and Youth",
+      "credits": "3",
+      "level": 460,
+      "description": "Examines key global, cultural, and social factors that shape the lives and outcomes of children and youth across various contexts. Students analyze global challenges, policy responses, and interventions affecting children and youth worldwide. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68968",
+          "number": "001",
+          "instructor": "Alexander Means"
+        }
+      ]
+    },
+    {
+      "code": "EDEP 411",
+      "title": "Sem in Contemp Persp in Ed Psy",
+      "credits": "3",
+      "level": 411,
+      "description": "In-depth analysis of contemporary issues in education from the theoretical and methodological perspectives of the faculty in educational psychology. Focuses on oral communication and intensive writing skills. Repeatable one time. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50619",
+          "number": "001",
+          "instructor": "Kristen Scholly"
+        }
+      ]
+    },
+    {
+      "code": "ENG 378",
+      "title": "Native Hawaiian Lit in English",
+      "credits": "3",
+      "level": 378,
+      "description": "Basic concepts and representative texts, focusing on 1898-present, in translation and in English, that demonstrate the depth and breadth of the Native Hawaiian literary tradition. Emphasis on oral communication and presentation skills. Pre: one DL course. DL",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DL",
+          "desc": "Diversification: Literatures"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68837",
+          "number": "001",
+          "instructor": "Sherilyn Hoomanawanui"
+        }
+      ]
+    },
+    {
+      "code": "ES 333",
+      "title": "Filipinos in Hawaii",
+      "credits": "3",
+      "level": 333,
+      "description": "Historical and contemporary experiences; immigration; traditional culture and values; plantation experience; labor organizing; development of Filipino community; racism; discrimination; and ethnic identity. This course develops oral communication skills. Pre: one DS or DH course. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56255",
+          "number": "001",
+          "instructor": "Michelle Tagorda-Kama"
+        }
+      ]
+    },
+    {
+      "code": "ES 340",
+      "title": "Land Tenure and Use in Hawaii",
+      "credits": "3",
+      "level": 340,
+      "description": "Dynamics of change: indigenous Hawaiian land tenure; Great Mahele and Kuleana Act; ethnic succession of land ownership; concentration of ownership today; effects of land development on ethnic communities. Pre: one DS or DH course. (Cross-listed as SUST 341) DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54288",
+          "number": "001",
+          "instructor": "Ulla Hasager"
+        }
+      ]
+    },
+    {
+      "code": "ES 493",
+      "title": "Oral History:Theory & Practice",
+      "credits": "3",
+      "level": 493,
+      "description": "Literature, methodology, ethics and project design of oral history research. Students develop and execute an oral history project. Junior standing or consent. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66090",
+          "number": "001",
+          "instructor": "Ty Tengan"
+        }
+      ]
+    },
+    {
+      "code": "FIL 302",
+      "title": "Third-Level Filipino II",
+      "credits": "3",
+      "level": 302,
+      "description": "Conversation, advanced reading, and composition on contemporary issues. Meets three hours weekly. Pre: 202 or 225, or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52718",
+          "number": "001",
+          "instructor": "Jayson Parba"
+        }
+      ]
+    },
+    {
+      "code": "FIL 402",
+      "title": "Fourth-Level Filipino II",
+      "credits": "3",
+      "level": 402,
+      "description": "Advanced reading in current literature; discussion of cultural implications; advanced conversation and composition. Meets three hours weekly. Pre: 302 or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56766",
+          "number": "001",
+          "instructor": "Pia Arboleda"
+        }
+      ]
+    },
+    {
+      "code": "GER 301",
+      "title": "Phonetics & Pronunciatn Prac",
+      "credits": "3",
+      "level": 301,
+      "description": "Analysis of the German phonological system and practice in pronunciation. Pre: 202 (or concurrent with consent) or 260.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68924",
+          "number": "001",
+          "instructor": "Maryann Overstreet"
+        }
+      ]
+    },
+    {
+      "code": "GES 490",
+      "title": "Communictn of Research Results",
+      "credits": "2",
+      "level": 490,
+      "description": "Lecture/discussion to provide instruction and experience in oral and written presentation of scientific results and material. GES majors only in their final semester. A-F only. Pre: GES/OCN 499 (or concurrent). (Cross-listed as OCN 490)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54250",
+          "number": "001",
+          "instructor": "Philip Thompson"
+        }
+      ]
+    },
+    {
+      "code": "HAW 321",
+      "title": "Hawaiian Conversation",
+      "credits": "3",
+      "level": 321,
+      "description": "Systematic practice on various topics for control of spoken Hawaiian. Repeatable up to six credit hours. Pre: 202 or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51545",
+          "number": "001",
+          "instructor": "Ernest Martin"
+        },
+        {
+          "crn": "57771",
+          "number": "002",
+          "instructor": "Noah Solomon"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 365",
+      "title": "Soft Skills in the Workplace",
+      "credits": "3",
+      "level": 365,
+      "description": "Employers regard soft skills as a key criteria when hiring and retaining employees. Students learn critical skills essential to work place success. This class prepares students to be work ready.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54257",
+          "number": "001",
+          "instructor": "Nathan Hardy"
+        },
+        {
+          "crn": "68766",
+          "number": "002",
+          "instructor": "Nathan Hardy"
+        },
+        {
+          "crn": "69149",
+          "number": "003",
+          "instructor": "Nathan Hardy"
+        }
+      ]
+    },
+    {
+      "code": "HIST 324",
+      "title": "The Samurai of Japan",
+      "credits": "3",
+      "level": 324,
+      "description": "A social, military, and cultural history of Japan’s samurai (warrior) class. Emphasis on teaching oral communication. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56862",
+          "number": "001",
+          "instructor": "Mark McNally"
+        }
+      ]
+    },
+    {
+      "code": "HIST 332",
+      "title": "Ancient Greece II",
+      "credits": "3",
+      "level": 332,
+      "description": "Political, social, and cultural history of the Classical and Hellenistic periods. Emphasis on teaching writing/oral communication. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69036",
+          "number": "001",
+          "instructor": "Kimberly Serratos"
+        }
+      ]
+    },
+    {
+      "code": "HIST 336",
+      "title": "Medieval Europe 1050-1350",
+      "credits": "3",
+      "level": 336,
+      "description": "Main trends in European economy, society, religion, politics, thought, and the arts circa 1050-1350, including interactions with Byzantine and Islamic worlds; oral presentations develop historical empathy for understanding primary sources. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69039",
+          "number": "001",
+          "instructor": "Karen Jolly"
+        }
+      ]
+    },
+    {
+      "code": "HIST 411",
+      "title": "Society & Culture: Trad. China",
+      "credits": "3",
+      "level": 411,
+      "description": "Ch'ing government and Chinese society from local and regional perspectives; modes of control and disorder during the 19th century. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58098",
+          "number": "001",
+          "instructor": "Wensheng Wang"
+        }
+      ]
+    },
+    {
+      "code": "HON 440",
+      "title": "Honors Thesis Proposal",
+      "credits": "3",
+      "level": 440,
+      "description": "Library research skills; scholarship of research and creative work; methodological and ethical issues; development of individual proposal or prospectus for Senior Honors Project. Limited to candidates for the Honors degree. Repeatable one time. CR/NC only.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68919",
+          "number": "001",
+          "instructor": "Angela Sy"
+        }
+      ]
+    },
+    {
+      "code": "ICS 390",
+      "title": "Computing Ethics for LAs",
+      "credits": "3",
+      "level": 390,
+      "description": "Lecture/discussion/internship on ethical issues and instructional techniques for students assisting computer sciences classes in various settings. The class uses multiple significant writing and oral presentation activities to help students learn course content. Pre: consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51654",
+          "number": "001",
+          "instructor": "Martha Crosby"
+        }
+      ]
+    },
+    {
+      "code": "IP 360P",
+      "title": "SE Asn Food Music & Ritual:PHL",
+      "credits": "3",
+      "level": 360,
+      "description": "Study and analysis of the art and culture of Southeast Asian food, music, and rituals—history, forms, social development, influences, and impact, with an emphasis on oral and written communication. (I) Indonesia & Malaysia; (P) Philippine; (V) Vietnamese. Sophomore standing or consent for (P). A-F only. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55270",
+          "number": "001",
+          "instructor": "Imelda Gasmen"
+        },
+        {
+          "crn": "55271",
+          "number": "002",
+          "instructor": "Imelda Gasmen"
+        },
+        {
+          "crn": "55272",
+          "number": "003",
+          "instructor": "Imelda Gasmen"
+        },
+        {
+          "crn": "55273",
+          "number": "004",
+          "instructor": "Darren Ray Sana"
+        },
+        {
+          "crn": "57365",
+          "number": "005",
+          "instructor": "Crivir Ivee Cruz"
+        },
+        {
+          "crn": "66162",
+          "number": "006",
+          "instructor": "Amy Peria"
+        },
+        {
+          "crn": "68911",
+          "number": "007",
+          "instructor": "Darren Ray Sana"
+        }
+      ]
+    },
+    {
+      "code": "IP 360V",
+      "title": "SE Asn Food Music & Ritual:VIE",
+      "credits": "3",
+      "level": 360,
+      "description": "Study and analysis of the art and culture of Southeast Asian food, music, and rituals—history, forms, social development, influences, and impact, with an emphasis on oral and written communication. (I) Indonesia & Malaysia; (P) Philippine; (V) Vietnamese. Sophomore standing or consent for (P). A-F only. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55544",
+          "number": "001",
+          "instructor": "Jennie Tran"
+        },
+        {
+          "crn": "68642",
+          "number": "002",
+          "instructor": "Mai-Han Nguyen"
+        }
+      ]
+    },
+    {
+      "code": "IP 364P",
+      "title": "IP PopularCulture: Philippines",
+      "credits": "3",
+      "level": 364,
+      "description": "Explores the Indo-Pacific popular culture; teaches how to produce, act, and perform in a select media form; & engages students in writing a critical analysis of these pop cultural expressions. (P) Philippines; (T) Thailand; (V) Vietnam. Sophomore standing or higher. A-F only. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66163",
+          "number": "001",
+          "instructor": "Alycia Kiyabu"
+        },
+        {
+          "crn": "66164",
+          "number": "002",
+          "instructor": "Nadezna Ortega"
+        },
+        {
+          "crn": "66165",
+          "number": "003",
+          "instructor": "Nadezna Ortega"
+        },
+        {
+          "crn": "66166",
+          "number": "004",
+          "instructor": "Nadezna Ortega"
+        }
+      ]
+    },
+    {
+      "code": "IP 364V",
+      "title": "IP Popular Culture: Vietnam",
+      "credits": "3",
+      "level": 364,
+      "description": "Explores the Indo-Pacific popular culture; teaches how to produce, act, and perform in a select media form; & engages students in writing a critical analysis of these pop cultural expressions. (P) Philippines; (T) Thailand; (V) Vietnam. Sophomore standing or higher. A-F only. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66153",
+          "number": "001",
+          "instructor": "Mai-Han Nguyen"
+        }
+      ]
+    },
+    {
+      "code": "IP 368P",
+      "title": "Intro to S/SE Asian Film: PHL",
+      "credits": "3",
+      "level": 368,
+      "description": null,
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58402",
+          "number": "001",
+          "instructor": "Nadezna Ortega"
+        }
+      ]
+    },
+    {
+      "code": "IP 370P",
+      "title": "SE Travelogue: PPL Places:PHL",
+      "credits": "3",
+      "level": 370,
+      "description": "A virtual guided tour of Southeast Asia that explores its multiculture diversity through its people, places, and practices. (P) Philippines; (V) Vietnam--emphasis on writing instruction and developing oral communication skills. Sophomore standing or consent. A-F only. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56767",
+          "number": "001",
+          "instructor": "Pia Arboleda"
+        }
+      ]
+    },
+    {
+      "code": "IP 391",
+      "title": "Literary-Cultural Relations",
+      "credits": "3",
+      "level": 391,
+      "description": "An appreciation, a re-examination, and an analysis of the literary and cultural relations among the various nation states of Southeast Asia. Various texts are examined to establish the connections of these nation states. Sophomore standing or higher, or consent. (Alt. years) DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55302",
+          "number": "001",
+          "instructor": "Aurelio Agcaoili"
+        }
+      ]
+    },
+    {
+      "code": "IP 394",
+      "title": "Philippine Sociolinguistics",
+      "credits": "3",
+      "level": 394,
+      "description": "Examines the intersection between language and society, specifically Philippine languages in various communities. Explores how language policies, discourses, and ideologies shape people’s use of language. Emphasis on developing oral communication and written skills. Sophomore standing or higher. (Cross-listed as LING 394) DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55274",
+          "number": "001",
+          "instructor": "Jayson Parba"
+        }
+      ]
+    },
+    {
+      "code": "IP 396",
+      "title": "Philpn Lit/Folklore in Transla",
+      "credits": "3",
+      "level": 396,
+      "description": "Philippine folk literature translated into English: epics, myths, legends, and other folklore. Classic works of vernacular writers. Pre: one ENG DL course or consent. (Cross-listed as ENG 376) DL",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DL",
+          "desc": "Diversification: Literatures"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55571",
+          "number": "001",
+          "instructor": "Precious Mae Arao"
+        }
+      ]
+    },
+    {
+      "code": "JOUR 330",
+      "title": "Video Journalism",
+      "credits": "3",
+      "level": 330,
+      "description": "Fundamentals of video journalism using digital video cameras for writing, reporting, editing, and producing news stories, with significant attention to oral communication skills. A-F only. Pre: 200.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52691",
+          "number": "001",
+          "instructor": "Youjeong Kim"
+        }
+      ]
+    },
+    {
+      "code": "JPN 312",
+      "title": "3rd-Yr JPN Prof Com: Etiq/Hosp",
+      "credits": "3",
+      "level": 312,
+      "description": "Training in oral communication skills essential for operating in a Japanese-speaking professional environment or workplace, focusing on activities such as telephone conversations, customer service, and daily interaction with coworkers. Pre: 202, 205, or placement test; or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55022",
+          "number": "001",
+          "instructor": "Hiromi Uchida"
+        }
+      ]
+    },
+    {
+      "code": "KRS 443",
+      "title": "Disblty & Diversty in Phys Act",
+      "credits": "4",
+      "level": 443,
+      "description": "(3 Lec, 1 1-hr. Lab) Participants will explore issues related to individuals with exceptionalities, how these affect learning and behavior in the health and physical activity settings. Oral communication practice and skills are worth >30% grade. Required field experience. KRS majors only. Sophomore standing or higher. A-F only.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54943",
+          "number": "001",
+          "instructor": "Kiera Glodowski"
+        },
+        {
+          "crn": "54944",
+          "number": "002",
+          "instructor": "Allison Tsuchida"
+        },
+        {
+          "crn": "68669",
+          "number": "003",
+          "instructor": "Allison Tsuchida"
+        }
+      ]
+    },
+    {
+      "code": "LTEC 442",
+      "title": "Technology in Education",
+      "credits": "3",
+      "level": 442,
+      "description": "Planning and implementation of computer systems and applications for effective integration into classroom settings. Emphasis is on methods and strategies for using digital technologies to enhance standards-based learning by K-12 students. Pre: upper division standing.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68894",
+          "number": "001",
+          "instructor": "Seungoh Paek"
+        }
+      ]
+    },
+    {
+      "code": "MATH 480",
+      "title": "Senior Seminar",
+      "credits": "2",
+      "level": 480,
+      "description": "Seminar for senior mathematics majors, including an introduction to methods of research. Significant portion of class time is dedicated to the instruction and critique of oral presentations. All students must give the equivalent of three presentations. CR/NC only. Pre: one 400-level mathematics course or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52715",
+          "number": "001",
+          "instructor": "Monique Chyba"
+        }
+      ]
+    },
+    {
+      "code": "ME 482",
+      "title": "Design Project II",
+      "credits": "3",
+      "level": 482,
+      "description": "Continuation of design project initiated in ME 481. Extension of conceptual design to final design. Manufacturing of prototype: material and part selection, procurement, manufacturing specifications/drawings. Testing of complex systems. Extensive oral communication required. A-F only. Pre: 481.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54550",
+          "number": "001",
+          "instructor": "A Trimble"
+        },
+        {
+          "crn": "54551",
+          "number": "002",
+          "instructor": "Trevor Sorensen"
+        }
+      ]
+    },
+    {
+      "code": "MEDT 481",
+      "title": "Professional Issues",
+      "credits": "1",
+      "level": 481,
+      "description": "Discussions about various professional issues through oral presentations and critiquing of peer presentations. Repeatable one time. MEDT majors only. CR/NC only. Pre: 451L.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55050",
+          "number": "001",
+          "instructor": "Jane Uyehara"
+        }
+      ]
+    },
+    {
+      "code": "MICR 431L",
+      "title": "Microbial Physiology Lab",
+      "credits": "2",
+      "level": 431,
+      "description": "(2 3-hr Lab) Components and metabolism of the bacterial cell; emphasis on techniques of analysis of metabolism and molecular structure. Pre: 351L and BIOL 275L. Co-requisite: 431. DY",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DY",
+          "desc": "Diversification: Lab (Science)"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57751",
+          "number": "001",
+          "instructor": "Sladjana Prisic"
+        }
+      ]
+    },
+    {
+      "code": "MKT 351",
+      "title": "Professional Selling",
+      "credits": "3",
+      "level": 351,
+      "description": "Emphasis on selling technique, social-psychological principles of persuasion, and interpersonal communication. Lecture, discussion, and application of relevant principles and techniques. Includes an emphasis on instruction and feedback in oral communication. A-F only. Pre: 350 and BUS 312, or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56805",
+          "number": "001",
+          "instructor": "Marcus Nichols"
+        }
+      ]
+    },
+    {
+      "code": "MSL 402",
+      "title": "Transition to Lieutenant",
+      "credits": "4",
+      "level": 402,
+      "description": "(3 Lec, 2-hr Lab) Explores dynamics of leading in complex situations of current military operations. Examines differences in customs and courtesies, military law, principles of war, and rules of engagement in the face of international terrorism. Interaction with non-government organizations, civilians on the battlefield, and host nation support are examined and evaluated. Case studies, scenarios, and What Now, Lieutenant? exercises prepare cadets to lead as commissioned officers in the U.S. Army. A-F only. Pre: 401 or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51371",
+          "number": "001",
+          "instructor": "Patrick Kelley"
+        }
+      ]
+    },
+    {
+      "code": "NREM 494",
+      "title": "Environmental Problem Solving",
+      "credits": "3",
+      "level": 494,
+      "description": "(2 Lec, 1 3-hr Lab) Senior-level capstone for NREM. Ecosystem management within problem-solving context. Applications of research and analytical methods, management tools to case studies. Focus on student teamwork and oral communications. NREM majors only. A-F only. Pre: Senior standing or consent. (Cross-listed as SUST 494)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51900",
+          "number": "001",
+          "instructor": "Andini Ekaputri"
+        },
+        {
+          "crn": "58284",
+          "number": "002",
+          "instructor": "Xiurou Wu"
+        }
+      ]
+    },
+    {
+      "code": "NURS 450L",
+      "title": "Comm, Public, & Globl Hlth Lab",
+      "credits": "3",
+      "level": 450,
+      "description": "Clinical course focuses on community, public, and global health nursing emphasizing application of strategies to improve health and decrease health inequities at the local, national, and international levels. Emphasis on oral and writing instruction. NURS majors only. CR/NC only. Pre: 360, 360L, and 363. Co-requisite: 450, 465, and 465L.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57671",
+          "number": "001",
+          "instructor": "Lauren Deming"
+        },
+        {
+          "crn": "57672",
+          "number": "002",
+          "instructor": "Sarah Mercado"
+        },
+        {
+          "crn": "68823",
+          "number": "003",
+          "instructor": "Sarah Mercado"
+        },
+        {
+          "crn": "68854",
+          "number": "004",
+          "instructor": "Sarah Mercado"
+        }
+      ]
+    },
+    {
+      "code": "OCN 490",
+      "title": "Communictn of Research Results",
+      "credits": "2",
+      "level": 490,
+      "description": "Lecture/discussion to provide instruction and experience in oral and written presentation of scientific results and material. GES majors only in their final semester. A-F only. Pre: OCN/GES 499 (or concurrent). (Cross-listed as OCN 490)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52025",
+          "number": "001",
+          "instructor": "Philip Thompson"
+        }
+      ]
+    },
+    {
+      "code": "PACE 310",
+      "title": "Survey Peace/Conflict Studies",
+      "credits": "3",
+      "level": 310,
+      "description": "Survey of basic concepts, ethical relationships, methods, and debates in modern peace research and the oral skills needed for conflict resolution studies. Pre: any social science 100- or 200-level course or consent. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56029",
+          "number": "001",
+          "instructor": "Micah Fisher"
+        }
+      ]
+    },
+    {
+      "code": "PACE 430",
+      "title": "Leadership for Social Change",
+      "credits": "3",
+      "level": 430,
+      "description": "In-depth study of current models and emerging theories of ethical leadership in community service; development of tangible leadership skills, including communication, conflict resolution, team-building, and management skills. Sophomore standing or higher. A-F only. Pre: any 200-level DS course. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56108",
+          "number": "001",
+          "instructor": "Maya Soetoro"
+        }
+      ]
+    },
+    {
+      "code": "PACE 443",
+      "title": "Statecraft/Diplomacy in E Asia",
+      "credits": "3",
+      "level": 443,
+      "description": "Examines the history and architecture of diplomacy and statecraft in East Asia. A-F only. Pre: 100- or 200-level DS course, or consent. (Cross-listed as ASAN 443) DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68929",
+          "number": "001",
+          "instructor": "Petrice Flowers"
+        }
+      ]
+    },
+    {
+      "code": "PACE 447",
+      "title": "Introduction to Mediation",
+      "credits": "3",
+      "level": 447,
+      "description": "Learn the core components of the mediation process and the tools for empowering mediation participants to reach customized resolutions. Emphasis on learning and applying the skills through exercises and mock mediation sessions.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51928",
+          "number": "001",
+          "instructor": "Jose Barzola"
+        }
+      ]
+    },
+    {
+      "code": "PACE 477",
+      "title": "Culture & Conflict Resolution",
+      "credits": "3",
+      "level": 477,
+      "description": "Conflict resolution techniques for major world culture. Emphasis on cultures of the Pacific Basin, Pacific Islands, and Asia. Pre: any DS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72635",
+          "number": "002",
+          "instructor": "Borjana Lubura-Winchester"
+        }
+      ]
+    },
+    {
+      "code": "PACE 479",
+      "title": "Indigenous Peace Building",
+      "credits": "3",
+      "level": 479,
+      "description": "Survey of the concepts and major theories of indigenous epistemology that can create social change. Pre: any 100- or 200-level DS course.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57034",
+          "number": "001",
+          "instructor": "Vicky Enos"
+        }
+      ]
+    },
+    {
+      "code": "PACS 401",
+      "title": "Pacific Collaborative Research",
+      "credits": "3",
+      "level": 401,
+      "description": "Engage in intensive collaborative research with a Pacific Islander community in Hawaiʻi, culminating in a research paper and public presentation. Oral communication is an essential component of this course. Junior standing or higher.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55827",
+          "number": "001",
+          "instructor": "Gillian Duenas"
+        }
+      ]
+    },
+    {
+      "code": "PEPS 410",
+      "title": "Soil & Plant Health Management",
+      "credits": "2",
+      "level": 410,
+      "description": "Provides knowledge and understanding of soils, agroecology, and sustainable approaches for plant health management, and prepares students for applied research in various tropical cropping systems. A-F only. (Alt. years: spring) (Cross-listed as TPSS 410 and SUST 410)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53670",
+          "number": "001",
+          "instructor": "Koon-Hui Wang"
+        }
+      ]
+    },
+    {
+      "code": "PHIL 301",
+      "title": "Ethical Theory",
+      "credits": "3",
+      "level": 301,
+      "description": "Problems and methods in theory of moral conduct and decision. Pre: any course 101 or above in PHIL or above 100 in POLS or SOC; or consent. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68715",
+          "number": "001",
+          "instructor": "Lok Chui Choo"
+        }
+      ]
+    },
+    {
+      "code": "PHIL 310",
+      "title": "Ethics in Health Care",
+      "credits": "3",
+      "level": 310,
+      "description": "Ethical issues in application and organization of biomedical resources; professional responsibility, confidentiality, euthanasia, experimentation on human subjects, etc. Pre: any course 100 or above in PHIL or MED or NURS or with a DB designation; or consent. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55060",
+          "number": "001",
+          "instructor": "Taylor Hunter"
+        }
+      ]
+    },
+    {
+      "code": "PHIL 319",
+      "title": "Ethical Issues in the Law",
+      "credits": "3",
+      "level": 319,
+      "description": "Exploration of ethical issues that have come before (mainly U.S.) courts, including but not confined to, medical and criminal justice ethics. Repeatable one time. A-F only. Pre: 101 or a course numbered 200 or above in PHIL or HIST or ENG or with a DS designation; or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68789",
+          "number": "001",
+          "instructor": "Burt Louden"
+        }
+      ]
+    },
+    {
+      "code": "PHIL 340",
+      "title": "Hawaiian Philos.: Aloha 'Aina",
+      "credits": "3",
+      "level": 340,
+      "description": "Introduction to Indigenous Hawaiian philosophy and how to engage with Aloha ‘Âina relying upon a methodology and pedagogy consistent with the philosophy being discussed. Pre: 100 or above, HAW 100, HWST 107, or consent. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55341",
+          "number": "001",
+          "instructor": "Bruce Watson"
+        }
+      ]
+    },
+    {
+      "code": "PHYS 485",
+      "title": "Prof Ethics for Physicists",
+      "credits": "1",
+      "level": 485,
+      "description": "Seminar on ethical principles and their application to physics, astronomy, and closely-related fields. Participants present and discuss current and historical examples of ethical issues. Emphasis on developing oral communication skills. PHYS, ASTP, and ASTR majors only. A-F only. Pre: 310 or ASTR 300 (or concurrent), or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54246",
+          "number": "001",
+          "instructor": "Peter Lewis"
+        }
+      ]
+    },
+    {
+      "code": "POLS 342",
+      "title": "Political Design & Futuristics",
+      "credits": "3",
+      "level": 342,
+      "description": "Alternative future social and political possibilities; design of means of realization of desirable futures. Pre: any 100 level POLS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57513",
+          "number": "001",
+          "instructor": "Debora Halbert"
+        }
+      ]
+    },
+    {
+      "code": "PSY 429",
+      "title": "Experimental Psy: Advance Tpcs",
+      "credits": "3",
+      "level": 429,
+      "description": "In-depth coverage of some area of theory and research, in cognitive psychology. Repeatable to six credit hours. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55250",
+          "number": "001",
+          "instructor": "Scott Sinnett"
+        },
+        {
+          "crn": "57388",
+          "number": "002",
+          "instructor": "I sak Kim"
+        },
+        {
+          "crn": "54282",
+          "number": "003",
+          "instructor": "Joni Sasaki"
+        },
+        {
+          "crn": "57748",
+          "number": "004",
+          "instructor": "I sak Kim"
+        },
+        {
+          "crn": "68701",
+          "number": "006",
+          "instructor": "Scott Sinnett"
+        }
+      ]
+    },
+    {
+      "code": "PSY 439",
+      "title": "Psychobiology: Advanced Topics",
+      "credits": "3",
+      "level": 439,
+      "description": "In-depth coverage of some area of theory and research in psychobiology, physiological psychology, or sensory processes. Repeatable to six credit hours. Pre: 100. DB",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DB",
+          "desc": "Diversification: Biological Sc"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53957",
+          "number": "001",
+          "instructor": "Jonas Vibell"
+        },
+        {
+          "crn": "58436",
+          "number": "002",
+          "instructor": "Jonas Vibell"
+        }
+      ]
+    },
+    {
+      "code": "REL 348",
+      "title": "Religion, Politics and Society",
+      "credits": "3",
+      "level": 348,
+      "description": "Exploration of the diverse approaches and perspectives that American religious groups embrace in addressing controversial and diverse issues of contemporary American life. Emphasis on considering and discussing ethical approaches and practicing oral communication. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66277",
+          "number": "001",
+          "instructor": "Gregg Kinkley"
+        }
+      ]
+    },
+    {
+      "code": "REL 409",
+      "title": "Life and Teachings of Jesus",
+      "credits": "3",
+      "level": 409,
+      "description": "Critical study of synoptic gospels and of extra-Biblical sources with an emphasis on teaching students to present their research in both written and oral formats. Sophomore standing or higher. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66278",
+          "number": "001",
+          "instructor": "Jeffrey Lyon"
+        }
+      ]
+    },
+    {
+      "code": "SLS 318",
+      "title": "Digi Literacies, Media, Lang",
+      "credits": "3",
+      "level": 318,
+      "description": "Explores learning technologies and media in digital literacies, language learning and identity development. Students examine agency through curricular and app design and multilingual identities, with a focus on writing instruction and oral communication. Sophomore standing or higher.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57690",
+          "number": "001",
+          "instructor": "Dongping Zheng"
+        }
+      ]
+    },
+    {
+      "code": "SPAN 303",
+      "title": "Conversation I",
+      "credits": "3",
+      "level": 303,
+      "description": "Intensive practice in spoken Spanish, focusing on the preparation and completion of oral tasks and presentations. Not open to (near)-native speakers. Pre: 202 or 259, or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54951",
+          "number": "001",
+          "instructor": "Lucia Palacios Corcuera"
+        }
+      ]
+    },
+    {
+      "code": "SPAN 308",
+      "title": "Intro to Span/Eng Interpreting",
+      "credits": "3",
+      "level": 308,
+      "description": "Students will begin to develop the listening and memory skills for direct and inverse interpretation. Sophomore standing or higher. Pre: 301 or consent.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56081",
+          "number": "001",
+          "instructor": "Lucia Palacios Corcuera"
+        }
+      ]
+    },
+    {
+      "code": "STE 405K",
+      "title": "Tchg Res: Music",
+      "credits": "6",
+      "level": 405,
+      "description": "Full-time student teaching experience in school. Student teachers will receive training and evaluation for oral communication, organization, and planning skills. Subject field: (B) art; (C) business and marketing; (D) language arts; (F) industrial arts; (G) mathematics; (H) science; (l) social studies; (J) foreign languages; (K) music; (M) home economics; (O) elementary; (P) English as a second language. CR/NC only. Pre: successful completion of all required courses; pass the content test(s) required by the state teaching licensure; departmental consent for (O).",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58452",
+          "number": "001",
+          "instructor": "Kimberly Barclift"
+        }
+      ]
+    },
+    {
+      "code": "SUST 341",
+      "title": "Land Tenure and Use in Hawaii",
+      "credits": "3",
+      "level": 341,
+      "description": "Dynamics of change: indigenous Hawaiian land tenure; Great Mahele and Kuleana Act; ethnic succession of land ownership; concentration of ownership today; effects of land development on ethnic communities. Pre: one DS or DH course. (Cross-listed as ES 340) DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54292",
+          "number": "001",
+          "instructor": "Ulla Hasager"
+        }
+      ]
+    },
+    {
+      "code": "SUST 410",
+      "title": "Soil & Plant Health Management",
+      "credits": "2",
+      "level": 410,
+      "description": "Provides knowledge and understanding of soils, agroecology, and sustainable approaches for plant health management, and prepares students for applied research in various tropical cropping systems. A-F only. (Alt. years: spring) (Cross-listed as PEPS 410 and TPSS 410)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53864",
+          "number": "001",
+          "instructor": "Koon-Hui Wang"
+        }
+      ]
+    },
+    {
+      "code": "SUST 439",
+      "title": "Install/Perform-Materi Context",
+      "credits": "3",
+      "level": 439,
+      "description": "Studio investigation of the transformation of space (ecological, social, political, psychological) through artist intervention. Experiments in non-object based interventions and into the evocative potential of materials. Engages writing and oral expression as significant analytical tools. Repeatable one time. A-F only. Pre: ART 116 or consent. (Cross-listed as ART 439) DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72480",
+          "number": "001",
+          "instructor": "Mary Babcock"
+        }
+      ]
+    },
+    {
+      "code": "SUST 494",
+      "title": "Environmental Problem Solving",
+      "credits": "3",
+      "level": 494,
+      "description": "(2 Lec, 1 3-hr Lab) Senior-level capstone for NREM. Ecosystem management within problem-solving context. Applications of research and analytical methods, management tools to case studies. Focus on student teamwork and oral communications. NREM majors only. A-F only. Pre: Senior standing or consent.  (Cross-listed as NREM 494)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53866",
+          "number": "001",
+          "instructor": "Andini Ekaputri"
+        },
+        {
+          "crn": "58290",
+          "number": "002",
+          "instructor": "Xiurou Wu"
+        }
+      ]
+    },
+    {
+      "code": "SW 326",
+      "title": "Soc Welfare as a Social Instit",
+      "credits": "3",
+      "level": 326,
+      "description": "Study of U.S. social welfare institutional structures, programs, and policies addressing human need; focus on Hawai‘i’s legislative processes and social service programs; emphasis on oral communication inherent to advocacy, legislative, and policymaking processes. SW majors only. Pre: 325. DS",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55074",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "57005",
+          "number": "002",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "THEA 356",
+      "title": "Beg. Costume Design",
+      "credits": "3",
+      "level": 356,
+      "description": "Basic principles and approaches to costume design for theatre and dance. Visual communication methods, creative process, historical research, and organizational practices. Repeatable one time. Pre: 240, or consent. (Cross-listed as CINE 356 and DNCE 356) DA",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57511",
+          "number": "001",
+          "instructor": "Jessica Speetjens"
+        }
+      ]
+    },
+    {
+      "code": "TIM 401",
+      "title": "Resort, Spa and Wellness Mgmt",
+      "credits": "3",
+      "level": 401,
+      "description": "Principles of resort and spa development. Essential aspects of understanding the leadership and interrelationships of managing/operating and marketing resorts, spas, and wellness. A-F only. Pre: 314. Recommended: 305.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57040",
+          "number": "001",
+          "instructor": "Ingrid Lin"
+        }
+      ]
+    },
+    {
+      "code": "TIM 402",
+      "title": "Resort Mixed Use Development",
+      "credits": "3",
+      "level": 402,
+      "description": "Critical and essential aspects of developing and managing resort mixed use facilities. Includes multidimensional and dynamic interrelationships of site development and facilities, business mix, management structures and systems, and industry practices. A-F only. Pre: 313 or 369; and 314. Recommended: 333 and 401. Fall only.",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69158",
+          "number": "001",
+          "instructor": "Joseph Patoskie"
+        }
+      ]
+    },
+    {
+      "code": "TPSS 410",
+      "title": "Soil & Plant Health Management",
+      "credits": "2",
+      "level": 410,
+      "description": "Provides knowledge and understanding of soils, agroecology, and sustainable approaches for plant health management, and prepares students for applied research in various tropical cropping systems. A-F only. (Alt. years: spring) (Cross-listed as PEPS 410 and SUST 410)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54103",
+          "number": "001",
+          "instructor": "Koon-Hui Wang"
+        }
+      ]
+    },
+    {
+      "code": "TRMD 440",
+      "title": "Training in Biosciences Res",
+      "credits": "3",
+      "level": 440,
+      "description": "Combines weekly lectures by faculty for discussion of the 9 Steps of Research and completion of training courses for working with human subjects, including research ethics, laboratory safety, blood-borne pathogens, and principles of health disparity. MHIRT cohort only. A-F only. (Summer only)",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55780",
+          "number": "001",
+          "instructor": "Angela Sy"
+        },
+        {
+          "crn": "56405",
+          "number": "002",
+          "instructor": "Vivek Nerurkar"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 381",
+      "title": "Gender, Sexuality & Literature",
+      "credits": "3",
+      "level": 381,
+      "description": "Basic concepts and representative texts for the study of literary constructions of gender and sexuality; emphasis on teaching gender and sexuality through writing and oral communication. Pre: one ENG DL course or consent. (Cross-listed as ENG 382) DL",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DL",
+          "desc": "Diversification: Literatures"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57559",
+          "number": "001",
+          "instructor": "So Yeon Kim"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 424",
+      "title": "Gender, Sex, Digital Media",
+      "credits": "3",
+      "level": 424,
+      "description": "Students learn how gender and sexuality are constructed online and produce a website to post their analysis and contribute to knowledge production about gender and sexuality in cyberspace. A-F only. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68725",
+          "number": "001",
+          "instructor": "L. Ayu Saraswati"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 441",
+      "title": "Queer Theory",
+      "credits": "3",
+      "level": 441,
+      "description": "Intensive survey of the key theories, texts, and questions of the interdisciplinary fields that make up queer theory. Pre: 141 or 151 or 392 or consent. DH",
+      "matchedAttribute": {
+        "code": "OC",
+        "desc": "Oral Communication"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57571",
+          "number": "001",
+          "instructor": "L. Ayu Saraswati"
+        }
+      ]
+    }
+  ]
+}

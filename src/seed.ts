@@ -2,13 +2,14 @@ import { prisma } from './lib/prisma';
 import { Role } from '@prisma/client';
 import { hash } from 'bcrypt';
 import * as config from '../config/settings.development.json';
-import { courseParticipation, courseStatus, icsCourses } from './data/icsCourses';
+import { courseParticipation, courseStatus } from './data/icsCourses';
+import { allCourses } from './data/courseCatalog';
 import type { IcsCourse } from './data/icsCourses';
 import { parseMeetings } from './lib/parse-meetings';
 
 async function seedCourses() {
   const byCode = new Map<string, IcsCourse[]>();
-  for (const entry of icsCourses) byCode.set(entry.code, [...(byCode.get(entry.code) ?? []), entry]);
+  for (const entry of allCourses) byCode.set(entry.code, [...(byCode.get(entry.code) ?? []), entry]);
 
   for (const [code, entries] of byCode) {
     const first = entries[0];
