@@ -1,4 +1,5 @@
-import { courseParticipation, icsCourses } from '../data/icsCourses';
+import { courseParticipation } from '../data/icsCourses';
+import { icsCourses } from '../data/generated-ics-courses';
 import type { IcsCourse } from '../data/icsCourses';
 
 const dayNames = { M: 'Mon', T: 'Tue', W: 'Wed', R: 'Thu', F: 'Fri' } as const;

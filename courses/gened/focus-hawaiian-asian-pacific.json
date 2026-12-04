@@ -1,0 +1,1416 @@
+{
+  "requirement": {
+    "key": "focus-hawaiian-asian-pacific",
+    "title": "Focus: Hawaiian, Asian & Pacific Issues (H/HAP)",
+    "note": "1 course, any level"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-03T23:46:07.934Z",
+  "courses": [
+    {
+      "code": "ANTH 486",
+      "title": "Peoples of Hawaii",
+      "credits": "3",
+      "level": 486,
+      "description": "Critically examines the historical and contemporary experiences of various people of Hawai‘i using anthropological and ethnic studies approaches. Emphasis on cultural perspectives and values of peoples indigenous to Hawai‘i, the Pacific, and Asia. Pre: junior standing or consent. (Once a year) (Cross-listed as ES 486) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66135",
+          "number": "001",
+          "instructor": "Kyle Kajihiro"
+        }
+      ]
+    },
+    {
+      "code": "CINE 360",
+      "title": "Indigenous Aesthetics",
+      "credits": "3",
+      "level": 360,
+      "description": "Aesthetic theories and practices of indigenous cultures of the Pacific and their adaptation to the screen in cinematic storytelling. A-F only. Pre: 255, or consent. DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55921",
+          "number": "001",
+          "instructor": "Lisette Flanary"
+        },
+        {
+          "crn": "71567",
+          "number": "002",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "EDCS 440",
+      "title": "Multicul and Social Justice Ed",
+      "credits": "3",
+      "level": 440,
+      "description": "Exploring social justice and multilingual, multicultural education with attention to Hawai‘i as our place of learning and teaching. (Cross-listed as STE 440)",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53986",
+          "number": "001",
+          "instructor": "Crivir Ivee Cruz"
+        }
+      ]
+    },
+    {
+      "code": "EDEF 352",
+      "title": "History of Education in Hawaii",
+      "credits": "3",
+      "level": 352,
+      "description": "Explores the intellectual, political, and socio-cultural histories of educational practices and institutions from pre-contact Hawaiʻi through statehood with emphasis on writing instruction. Themes include white-settler colonialism, multiculturalism, assimilation, resistance, Indigenous, and immigrant experiences. Repeatable one time. A-F only. (Spring only)",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72664",
+          "number": "001",
+          "instructor": "Brandi-Jean Balutski"
+        }
+      ]
+    },
+    {
+      "code": "ERTH 104",
+      "title": "Volcanoes in the Sea",
+      "credits": "3",
+      "level": 104,
+      "description": "Lecture with field trips covering the manner in which geological conditions, resources, and events have affected past and present circum-Pacific societies.",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69007",
+          "number": "001",
+          "instructor": "Alyssa Kamanu"
+        }
+      ]
+    },
+    {
+      "code": "ES 101",
+      "title": "Intro to Ethnic Studies",
+      "credits": "3",
+      "level": 101,
+      "description": "Concepts and theories analyzing ethnic group experiences in relation to colonization, immigration, racism, and social class. Emphasis on cultural perspectives and values rooted in the experiences of peoples indigenous to Hawai‘i, the Pacific, and Asia. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50652",
+          "number": "001",
+          "instructor": "Ethan Caldwell"
+        },
+        {
+          "crn": "50653",
+          "number": "002",
+          "instructor": "Ethan Caldwell"
+        },
+        {
+          "crn": "50654",
+          "number": "003",
+          "instructor": "Ethan Caldwell"
+        }
+      ]
+    },
+    {
+      "code": "ES 221",
+      "title": "Hawaiians",
+      "credits": "3",
+      "level": 221,
+      "description": "The social system, land stewardship, and governance of Native Hawaiians in a Pacific context. Transformation of the Hawaiian system by a capitalist economy. Native Hawaiian regeneration and quest for sovereign governance as an Oceanic society. (Cross-listed as SUST 222) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66228",
+          "number": "001",
+          "instructor": "Tatiana Young"
+        }
+      ]
+    },
+    {
+      "code": "ES 320",
+      "title": "Hawaii & the Pacific",
+      "credits": "3",
+      "level": 320,
+      "description": "Hawai‘i as part of the Pacific community: selected historical and contemporary problems of Pacific areas; cultural and economic imperialism, land alienation, and the impact of development on Pacific peoples. Pre: one DS or DH course. (Cross-listed as SUST 321) DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55133",
+          "number": "001",
+          "instructor": "Ulla Hasager"
+        }
+      ]
+    },
+    {
+      "code": "ES 381",
+      "title": "Social Movements in Hawaii",
+      "credits": "3",
+      "level": 381,
+      "description": "Examines, through writing and collaboration, interethnic movement building among Native Hawaiian, other Pacific Islander, and Asian peoples of Hawai‘i through intersectional theories of social change to evaluate strategies to create just and sustainable futures. Pre: one DS or DH course. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55121",
+          "number": "001",
+          "instructor": "Paul Kutzen"
+        }
+      ]
+    },
+    {
+      "code": "ES 455C",
+      "title": "Haw Sovereignty in Pac Context",
+      "credits": "3",
+      "level": 455,
+      "description": "Causes and dynamics of ethnic conflicts with attention to problem resolution; (B) Middle East; (C) Hawaiian sovereignty in Pacific context; focuses on ethics and writing. Pre: one DS or DH course, or consent for (C). ((C) Cross-listed as SUST 455) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70545",
+          "number": "001",
+          "instructor": "Maile Arvin"
+        }
+      ]
+    },
+    {
+      "code": "ES 456",
+      "title": "Racism & Ethnicity in Hawaii",
+      "credits": "3",
+      "level": 456,
+      "description": "Historical and contemporary social processes involved in race, racism, and inter-ethnic relations in Hawai‘i. Focus on intersection of Asian and/or Pacific Island cultures with Native Hawaiian culture. Pre: SOC 300 or one ES 300 level course, or consent. (Cross-listed as SOC 456) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66134",
+          "number": "001",
+          "instructor": "Ryan Moran"
+        }
+      ]
+    },
+    {
+      "code": "ES 486",
+      "title": "Peoples of Hawaii",
+      "credits": "3",
+      "level": 486,
+      "description": "Critically examines the historical and contemporary experiences of various people of Hawai‘i using anthropological and ethnic studies approaches. Emphasis on cultural perspectives and values of peoples indigenous to Hawai‘i, the Pacific, and Asia. Pre: junior standing or consent. (Once a year) (Cross-listed as ANTH 486) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54354",
+          "number": "001",
+          "instructor": "Kyle Kajihiro"
+        }
+      ]
+    },
+    {
+      "code": "FSHN 185",
+      "title": "The Science of Human Nutrition",
+      "credits": "3",
+      "level": 185,
+      "description": "Integration of natural science concepts basic to the study of human nutrition. Emphasis on nutrient requirements of healthy individuals, food sources, functions of nutrients through a Pacific context. DB",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DB",
+          "desc": "Diversification: Biological Sc"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50663",
+          "number": "001",
+          "instructor": "Cherese Kwan"
+        },
+        {
+          "crn": "55126",
+          "number": "002",
+          "instructor": "Cheryl Gibby"
+        },
+        {
+          "crn": "56791",
+          "number": "003",
+          "instructor": "Fiorenzo Toncan"
+        },
+        {
+          "crn": "56792",
+          "number": "004",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "GEO 368",
+      "title": "Geography of Hawaii",
+      "credits": "3",
+      "level": 368,
+      "description": "Regional, physical, cultural geography. Detailed study of people and resources. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69219",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "HIST 288",
+      "title": "Oceania Survey",
+      "credits": "3",
+      "level": 288,
+      "description": "Survey of major events, themes, and issues that make up the diverse histories of Oceania, including Hawai‘i, from ancestral origins to the present, with an emphasis on instruction in writing. DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54299",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "HIST 482",
+      "title": "Histories of Oceania II",
+      "credits": "3",
+      "level": 482,
+      "description": "Examines Oceania’s histories of protest during the colonial and post-colonial eras as responses to empire expansion. Explores ethical issues concerning these movements, emphasizing Hawai‘i experiences and their intersection with those across Oceania. DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58090",
+          "number": "001",
+          "instructor": "Joseph Foukona"
+        }
+      ]
+    },
+    {
+      "code": "HIST 483",
+      "title": "United States in the Pacific",
+      "credits": "3",
+      "level": 483,
+      "description": "Growth of economic and political interests and policies. DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58091",
+          "number": "001",
+          "instructor": "Noah Dolim"
+        }
+      ]
+    },
+    {
+      "code": "HWST 107",
+      "title": "Hawaii: Center of the Pacific",
+      "credits": "3",
+      "level": 107,
+      "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53994",
+          "number": "001",
+          "instructor": "Elisabeth Kaiama"
+        },
+        {
+          "crn": "50703",
+          "number": "002",
+          "instructor": "Noah Ryan"
+        },
+        {
+          "crn": "51657",
+          "number": "003",
+          "instructor": "Jonathan Osorio"
+        },
+        {
+          "crn": "51656",
+          "number": "004",
+          "instructor": "Elisabeth Kaiama"
+        },
+        {
+          "crn": "51658",
+          "number": "005",
+          "instructor": "Noah Ryan"
+        },
+        {
+          "crn": "52908",
+          "number": "006",
+          "instructor": "Beau Shishido"
+        },
+        {
+          "crn": "53897",
+          "number": "007",
+          "instructor": "Noah Ryan"
+        },
+        {
+          "crn": "52907",
+          "number": "008",
+          "instructor": "Wyatt Souza"
+        },
+        {
+          "crn": "53436",
+          "number": "009",
+          "instructor": "Wyatt Souza"
+        },
+        {
+          "crn": "54324",
+          "number": "011",
+          "instructor": "Natasha Lopes"
+        },
+        {
+          "crn": "55365",
+          "number": "012",
+          "instructor": "Natasha Lopes"
+        },
+        {
+          "crn": "55366",
+          "number": "013",
+          "instructor": "Natasha Lopes"
+        },
+        {
+          "crn": "51661",
+          "number": "014",
+          "instructor": "Elisabeth Kaiama"
+        },
+        {
+          "crn": "55368",
+          "number": "015",
+          "instructor": "Beau Shishido"
+        },
+        {
+          "crn": "55367",
+          "number": "016",
+          "instructor": "Natasha Lopes"
+        },
+        {
+          "crn": "51660",
+          "number": "017",
+          "instructor": "Elisabeth Kaiama"
+        },
+        {
+          "crn": "56163",
+          "number": "018",
+          "instructor": "Beau Shishido"
+        },
+        {
+          "crn": "69214",
+          "number": "019",
+          "instructor": "Elisabeth Kaiama"
+        },
+        {
+          "crn": "69215",
+          "number": "020",
+          "instructor": "Kamahuialani Barbett"
+        },
+        {
+          "crn": "57032",
+          "number": "021",
+          "instructor": "Anne Au"
+        },
+        {
+          "crn": "57033",
+          "number": "022",
+          "instructor": "Brooke Hutchins"
+        },
+        {
+          "crn": "57038",
+          "number": "023",
+          "instructor": "Anne Au"
+        },
+        {
+          "crn": "57035",
+          "number": "024",
+          "instructor": "Tiele-Lauren Doudt"
+        }
+      ]
+    },
+    {
+      "code": "HWST 107A",
+      "title": "Hawaii: Center of the Pacific",
+      "credits": "3",
+      "level": 107,
+      "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. (C) Introduction to Hawaiian Art, Artist?s Relationship to Place. A-F only for (C). Pre: consent for (C). DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "71325",
+          "number": "001",
+          "instructor": "Beau Shishido"
+        }
+      ]
+    },
+    {
+      "code": "HWST 270",
+      "title": "Hawaiian Mythology",
+      "credits": "3",
+      "level": 270,
+      "description": "Survey of gods, ‘aumâkua, kupua, mythical heroes, heroines, and their kinolau as the basis of traditional Hawaiian metaphor. Pre: 107 and HAW 102. DL",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DL",
+          "desc": "Diversification: Literatures"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51151",
+          "number": "001",
+          "instructor": "Lilikala Kame'eleihiwa"
+        },
+        {
+          "crn": "58101",
+          "number": "002",
+          "instructor": "Lilikala Kame'eleihiwa"
+        }
+      ]
+    },
+    {
+      "code": "LING 150B",
+      "title": "Language in HAP: Unit Mastery",
+      "credits": "3",
+      "level": 150,
+      "description": "Introduction to the study of language and language-related issues, with a focus on Hawai‘i and the Pacific; (B) unit mastery; (C) lecture discussion with focus on writing as a grading criterion. A-F only. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54960",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "LING 150C",
+      "title": "Language in HAP: Lect/Disc",
+      "credits": "3",
+      "level": 150,
+      "description": "Introduction to the study of language and language-related issues, with a focus on Hawai‘i and the Pacific; (B) unit mastery; (C) lecture discussion with focus on writing as a grading criterion. A-F only. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55044",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "55045",
+          "number": "002",
+          "instructor": null
+        },
+        {
+          "crn": "55046",
+          "number": "003",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "LLEA 371",
+      "title": "Europeans in the Pacific",
+      "credits": "3",
+      "level": 371,
+      "description": "European presence in the Pacific, in relation to literature, art, culture, civilization. Not applicable to language requirement. DL",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DL",
+          "desc": "Diversification: Literatures"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57001",
+          "number": "001",
+          "instructor": "Niklaus Schweizer"
+        },
+        {
+          "crn": "57541",
+          "number": "002",
+          "instructor": "Niklaus Schweizer"
+        }
+      ]
+    },
+    {
+      "code": "NURS 452",
+      "title": "Cultural Aspects of Hlth Mgmt",
+      "credits": "3",
+      "level": 452,
+      "description": "Focuses on cultural aspects that influence health management in indigenous populations of Hawai‘i, the Pacific, and Asia, with an emphasis on development of culturally sensitive strategies to promote and improve health management. NURS majors only. Undergraduate majors only. A-F only.",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56278",
+          "number": "001",
+          "instructor": "Deidamia Monfort"
+        },
+        {
+          "crn": "58187",
+          "number": "002",
+          "instructor": "Kamomilani Wong"
+        }
+      ]
+    },
+    {
+      "code": "ORE 203",
+      "title": "Surf Science and Culture",
+      "credits": "3",
+      "level": 203,
+      "description": "Introduction to wave science covering generation, propagation, transformation, and coastal processes related to surfing and the human interaction with the ocean using multiple perspectives. Sophomore standing or higher. A-F only. DP",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DP",
+          "desc": "Diversification: Physical Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69238",
+          "number": "001",
+          "instructor": "Justin Stopa"
+        }
+      ]
+    },
+    {
+      "code": "PACE 479",
+      "title": "Indigenous Peace Building",
+      "credits": "3",
+      "level": 479,
+      "description": "Survey of the concepts and major theories of indigenous epistemology that can create social change. Pre: any 100- or 200-level DS course.",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57034",
+          "number": "001",
+          "instructor": "Vicky Enos"
+        }
+      ]
+    },
+    {
+      "code": "PACS 108",
+      "title": "Pacific Worlds",
+      "credits": "3",
+      "level": 108,
+      "description": "Introduces students to the geography, societies, histories, cultures, contemporary issues, and arts of Oceania, including Hawai`i. Combines lectures and discussion that emphasize Pacific Islander perspectives and experiences. A-F only. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55056",
+          "number": "001",
+          "instructor": "Tammy Tabe"
+        },
+        {
+          "crn": "56248",
+          "number": "002",
+          "instructor": "Ron Vave"
+        }
+      ]
+    },
+    {
+      "code": "PACS 120",
+      "title": "Climate Change in Oceania",
+      "credits": "3",
+      "level": 120,
+      "description": "Uses interdisciplinary approaches to examine the causes, impacts, and responses to climate change in Oceania, while drawing on examples and lessons from the broader Asia-Pacific with an emphasis on a writing intensive assessment. A-F only. (Cross-listed as SUST 122)",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57101",
+          "number": "001",
+          "instructor": "Tammy Tabe"
+        }
+      ]
+    },
+    {
+      "code": "PHIL 340",
+      "title": "Hawaiian Philos.: Aloha 'Aina",
+      "credits": "3",
+      "level": 340,
+      "description": "Introduction to Indigenous Hawaiian philosophy and how to engage with Aloha ‘Âina relying upon a methodology and pedagogy consistent with the philosophy being discussed. Pre: 100 or above, HAW 100, HWST 107, or consent. DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55341",
+          "number": "001",
+          "instructor": "Bruce Watson"
+        }
+      ]
+    },
+    {
+      "code": "POLS 301",
+      "title": "Hawaii Politics",
+      "credits": "3",
+      "level": 301,
+      "description": "Introduction to and critical study of institutions, governments, and political processes in Hawai`i. Attends to race, class, gender, sexuality, indigeneity and nationality. Grounded in Native Hawaiian perspectives, with an emphasis on comparative study and dialogue. Pre: any 100- or 200-level POLS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53195",
+          "number": "001",
+          "instructor": "Ulamila Cagivanua"
+        }
+      ]
+    },
+    {
+      "code": "POLS 302",
+      "title": "Native Hawaiian Politics",
+      "credits": "3",
+      "level": 302,
+      "description": "Critical study of issues in contemporary Native Hawaiian politics, with an emphasis on application and active engagement. Pre: any 100- or 200-level POLS course or consent. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54442",
+          "number": "001",
+          "instructor": "Aaron Donaldson"
+        },
+        {
+          "crn": "70117",
+          "number": "002",
+          "instructor": "Ciera Lasconia"
+        }
+      ]
+    },
+    {
+      "code": "SLS 130",
+      "title": "Intro to Pidgin in Hawai`i",
+      "credits": "3",
+      "level": 130,
+      "description": "Introduction to contemporary Pidgin in Hawai‘i; sociolinguistics of Pidgin; language attitudes; language discrimination; the role of Pidgin in contemporary Hawai‘i, including in media, educational, and interpersonal contexts. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55577",
+          "number": "001",
+          "instructor": "Anne McCarrey"
+        }
+      ]
+    },
+    {
+      "code": "SLS 430",
+      "title": "Pidgin & Creole Eng in Hawaii",
+      "credits": "3",
+      "level": 430,
+      "description": "Major historical descriptive, pedagogical aspects; pidgin and creole languages, linguistic change, language variation with an emphasis on Hawaiian, Asian, and Pacific issues. Work with actual language data. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55087",
+          "number": "001",
+          "instructor": "Kent Sakoda"
+        }
+      ]
+    },
+    {
+      "code": "SOC 251",
+      "title": "Intro to Sociolgy of the Famly",
+      "credits": "3",
+      "level": 251,
+      "description": "Family patterns, mate selection, parent-child interaction, socialization of roles, legal sanctions, trends in organization, functions. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55414",
+          "number": "001",
+          "instructor": "Lin Liu"
+        },
+        {
+          "crn": "55724",
+          "number": "002",
+          "instructor": "Lin Liu"
+        },
+        {
+          "crn": "72397",
+          "number": "003",
+          "instructor": "Lin Liu"
+        }
+      ]
+    },
+    {
+      "code": "SOC 456",
+      "title": "Racism & Ethnicity in Hawaii",
+      "credits": "3",
+      "level": 456,
+      "description": "Historical and contemporary social processes involved in race, racism, and inter-ethnic relations in Hawai‘i. Focus on intersection of Asian and/or Pacific Island cultures with Native Hawaiian culture. Pre: 300 or one ES 300 level course, or consent. (Cross-listed as ES 456) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66185",
+          "number": "001",
+          "instructor": "Ryan Moran"
+        }
+      ]
+    },
+    {
+      "code": "STE 360",
+      "title": "Multicultural Perspectives Ed",
+      "credits": "3",
+      "level": 360,
+      "description": "Concepts and methods to develop sensitivity and awareness of cultural influences on behaviors related to schooling. Examines intersections of Native Hawaiian culture with Asian and/or Pacific Islanders fostering multicultural respect and understanding through cross-cultural analysis. A-F only. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55880",
+          "number": "001",
+          "instructor": "Rayna Fujii"
+        },
+        {
+          "crn": "66281",
+          "number": "002",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "SUST 122",
+      "title": "Climate Change in Oceania",
+      "credits": "3",
+      "level": 122,
+      "description": "Uses interdisciplinary approaches to examine the causes, impacts, and responses to climate change in Oceania, while drawing on examples and lessons from the broader Asia-Pacific with an emphasis on a writing intensive assessment. A-F only. (Cross-listed as PACS 120)",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72479",
+          "number": "001",
+          "instructor": "Tammy Tabe"
+        }
+      ]
+    },
+    {
+      "code": "SUST 222",
+      "title": "Hawaiians",
+      "credits": "3",
+      "level": 222,
+      "description": "The social system, land stewardship, and governance of Native Hawaiians in a Pacific context. Transformation of the Hawaiian system by a capitalist economy. Native Hawaiian regeneration and quest for sovereign governance as an Oceanic society. (Cross-listed as ES 221) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70109",
+          "number": "001",
+          "instructor": "Tatiana Young"
+        }
+      ]
+    },
+    {
+      "code": "SUST 321",
+      "title": "Hawaii & the Pacific",
+      "credits": "3",
+      "level": 321,
+      "description": "Hawai‘i as part of the Pacific community: selected historical and contemporary problems of Pacific areas; cultural and economic imperialism, land alienation, and the impact of development on Pacific peoples. Pre: one DS or DH course. (Cross-listed as ES 320) DH",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55531",
+          "number": "001",
+          "instructor": "Ulla Hasager"
+        }
+      ]
+    },
+    {
+      "code": "SUST 455",
+      "title": "Haw Sovereignty in Pac Context",
+      "credits": "3",
+      "level": 455,
+      "description": "Causes and dynamics of ethnic conflicts with attention to problem resolution. Hawaiian sovereignty in Pacific context; focuses on ethics and writing. Pre: one DS or DH course, or consent. (Cross-listed as ES 455C) DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70547",
+          "number": "001",
+          "instructor": "Maile Arvin"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 151",
+      "title": "Intro to Women's Studies",
+      "credits": "3",
+      "level": 151,
+      "description": "Introduction to feminist interdisciplinary analysis from global and critical perspectives; relationships between women and men from Asia-Pacific, Hawaiian, and other cultures, with a focus on gender, race, class, and sexual dynamics; exploration of women?s negotiations with institutional dynamics. DS",
+      "matchedAttribute": {
+        "code": "HAP",
+        "desc": "Hawaiian Asian & Pacific Issue"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55231",
+          "number": "001",
+          "instructor": "Jiyoung Lee"
+        }
+      ]
+    }
+  ]
+}

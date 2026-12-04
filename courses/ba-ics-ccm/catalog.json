@@ -1,0 +1,2564 @@
+{
+  "pathway": {
+    "key": "ba-ics-ccm",
+    "label": "B.A. ICS - Creative Computational Media"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN",
+    "subject": "ICS"
+  },
+  "syncedAt": "2026-12-04T01:07:51.949Z",
+  "courses": [
+    {
+      "code": "ICS 111",
+      "title": "Intro to Computer Science I",
+      "credits": "4",
+      "description": "Overview of the fundamentals of computer science emphasizing problem solving, algorithm development, implementation, and debugging/testing using an object-oriented programming language. Pre: Recommended: computer experience.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "51174",
+          "number": "001",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 8,
+            "maxEnrollment": 40,
+            "seatsAvailable": 32,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "TR",
+              "startMin": 990,
+              "endMin": 1065,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52925",
+          "number": "002",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 22,
+            "maxEnrollment": 40,
+            "seatsAvailable": 18,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LAB"
+            },
+            {
+              "days": "TR",
+              "startMin": 900,
+              "endMin": 975,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LAB"
+            }
+          ]
+        },
+        {
+          "crn": "51908",
+          "number": "003",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 11,
+            "maxEnrollment": 40,
+            "seatsAvailable": 29,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "MW",
+              "startMin": 990,
+              "endMin": 1065,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52047",
+          "number": "004",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 11,
+            "maxEnrollment": 40,
+            "seatsAvailable": 29,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "WF",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 211",
+      "title": "Intro to Computer Science II",
+      "credits": "4",
+      "description": "(3 Lec, 1 3-hr. Lab) Reinforce and strengthen problem-solving skills using abstract data types and introduce software development practices. Emphasize the use of searching and sorting algorithms and their complexity, recursion, object-oriented programming, and data structures. Pre: 111 or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "51653",
+          "number": "001",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 2,
+            "maxEnrollment": 40,
+            "seatsAvailable": 38,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM KUY 101",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "MW",
+              "startMin": 990,
+              "endMin": 1065,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52203",
+          "number": "002",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 24,
+            "maxEnrollment": 40,
+            "seatsAvailable": 16,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM KUY 101",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "53785",
+          "number": "003",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 23,
+            "maxEnrollment": 40,
+            "seatsAvailable": 17,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM KUY 101",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "MW",
+              "startMin": 900,
+              "endMin": 975,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 212",
+      "title": "Program Structure",
+      "credits": "3",
+      "description": "Program organization paradigms, programming environments, implementation of a module from specifications, the C and C++ programming languages. Pre: 211 or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "51775",
+          "number": "001",
+          "instructor": "Katy Tarrit Mirakhorli",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 12,
+            "maxEnrollment": 40,
+            "seatsAvailable": 28,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM KUY 210",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "T",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KUY 210",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52926",
+          "number": "002",
+          "instructor": "Ravi Narayan",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 15,
+            "maxEnrollment": 40,
+            "seatsAvailable": 25,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "M",
+              "startMin": 1080,
+              "endMin": 1230,
+              "location": "UHM KUY 210",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "W",
+              "startMin": 1170,
+              "endMin": 1245,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 311",
+      "title": "Algorithms",
+      "credits": "4",
+      "description": "(4 1-hr Lec) Design and correctness of algorithms, including divide-and-conquer, greedy and dynamic programming methods. Complexity analyses using recurrence relations, probabilistic methods, and NP-completeness. Applications to order statistics, disjoint sets, B-trees and balanced trees, graphs, network flows, and string matching. Pre: 211, and [(241 or ECE 362) and (MATH 216 or 242 or 252A)] or (MATH 301 and 372); or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "52928",
+          "number": "002",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 49,
+            "maxEnrollment": 50,
+            "seatsAvailable": 1,
+            "waitlistAvailable": 19,
+            "waitlistCount": 1
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 840,
+              "endMin": 940,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 314",
+      "title": "Software Engineering I",
+      "credits": "3",
+      "description": "Problem analysis and design, team-oriented development, quality assurance, configuration management, project planning. These topics are covered in the sequence 314-414. Pre: (211 or ECE 205) and [241 or ECE 362 or (MATH 301 and 372)]; or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "52204",
+          "number": "001",
+          "instructor": "Anthony Peruma",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 28,
+            "maxEnrollment": 40,
+            "seatsAvailable": 12,
+            "waitlistAvailable": 25,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 720,
+              "endMin": 795,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52436",
+          "number": "002",
+          "instructor": "David Conner",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 15,
+            "maxEnrollment": 40,
+            "seatsAvailable": 25,
+            "waitlistAvailable": 25,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "56046",
+          "number": "003",
+          "instructor": "David Conner",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 4,
+            "maxEnrollment": 40,
+            "seatsAvailable": 36,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 321",
+      "title": "Database Systems I",
+      "credits": "3",
+      "description": "Introduction to relational database systems, data modeling, query processing, transaction processing, storage, and indexing. Pre: (311 or ECE 367) and 314, or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "52016",
+          "number": "001",
+          "instructor": "Depeng Li",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 36,
+            "maxEnrollment": 80,
+            "seatsAvailable": 44,
+            "waitlistAvailable": 12,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "",
+              "startMin": null,
+              "endMin": null,
+              "location": "UHM ONLINE ASYNC",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 355",
+      "title": "Security and Trust I",
+      "credits": "3",
+      "description": "Security and trust in computers, networks, and society. Security models. Access and authorization. Availability and Denial-of-Service. Trust processes and network interactions. Pre: 241 or (MATH 301 and 372).",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "53530",
+          "number": "001",
+          "instructor": "Peter-Michael Seidel",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 39,
+            "maxEnrollment": 60,
+            "seatsAvailable": 21,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KUY 306",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 464",
+      "title": "Human Computer Interaction I",
+      "credits": "3",
+      "description": "Application of concepts and methodologies of human factors, psychology and software engineering to address ergonomic, cognitive, and social factors in the design and evaluation of human-computer systems. Pre: (311 or ECE 367) and 314, or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "57299",
+          "number": "001",
+          "instructor": "Daniel Suthers",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 6,
+            "maxEnrollment": 30,
+            "seatsAvailable": 24,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 900,
+              "endMin": 975,
+              "location": "UHM POST 318B",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 485",
+      "title": "Video Game Design",
+      "credits": "3",
+      "description": "Students will team design, build, and demonstrate video games or related interactive entertainment environments and applications. Topics will include emerging computer science techniques relevant to the development of these types of environments. Junior standing or higher. Pre: any 110(Alpha) or 111 or CINE 215. (Cross-listed as CINE 487)",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "55095",
+          "number": "001",
+          "instructor": "Jason Leigh",
+          "participation": "In-Person",
+          "status": "Full",
+          "closed": false,
+          "seats": {
+            "enrolled": 16,
+            "maxEnrollment": 15,
+            "seatsAvailable": -1,
+            "waitlistAvailable": 0,
+            "waitlistCount": 10
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "W",
+              "startMin": 900,
+              "endMin": 1050,
+              "location": "UHM KELL 103",
+              "online": false,
+              "scheduleCode": "STU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 487",
+      "title": "3D Modeling and Animation",
+      "credits": "3",
+      "description": "Principles, techniques, and history of 3D computer graphics. Modeling and animation techniques will be covered, as well as basic lighting and rendering. A-F only. Pre: 369.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "68908",
+          "number": "001",
+          "instructor": "Kaveh Kardan",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 6,
+            "maxEnrollment": 20,
+            "seatsAvailable": 14,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM POST 325",
+              "online": false,
+              "scheduleCode": "LEL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 488",
+      "title": "3D Rendering Techniques",
+      "credits": "3",
+      "description": "Software development within a commercial 3D application with a focus on scripting and plugin development for procedural modeling, animation, and shading. A-F only. Pre: 369.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "57927",
+          "number": "001",
+          "instructor": "Kaveh Kardan",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 5,
+            "maxEnrollment": 30,
+            "seatsAvailable": 25,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LEL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 496",
+      "title": "Capstone Project",
+      "credits": "3",
+      "description": "Project-based course where students work in teams on a software project. Knowledge acquired in the computer science curriculum will be applied to design and implement a software product with potential real-world applicability. Repeatable one time. CS majors only. Senior standing or higher. A-F only. Pre: (311 or ECE 367) and 314.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "55461",
+          "number": "001",
+          "instructor": "Italo De Oliveira Santos",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 40,
+            "maxEnrollment": 50,
+            "seatsAvailable": 10,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "M",
+              "startMin": 540,
+              "endMin": 690,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "FLD"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 215",
+      "title": "Applied Calculus I",
+      "credits": "4",
+      "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "52035",
+          "number": "001",
+          "instructor": "Julian Hachmeister",
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 29,
+            "maxEnrollment": 25,
+            "seatsAvailable": -4,
+            "waitlistAvailable": 6,
+            "waitlistCount": 4
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM BIL 335",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "TR",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52816",
+          "number": "002",
+          "instructor": "Julian Hachmeister",
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 25,
+            "maxEnrollment": 25,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM BIL 335",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 860,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "50741",
+          "number": "003",
+          "instructor": "Julian Hachmeister",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 23,
+            "maxEnrollment": 25,
+            "seatsAvailable": 2,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "WF",
+              "startMin": 480,
+              "endMin": 555,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "WF",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "69017",
+          "number": "004",
+          "instructor": "Julian Hachmeister",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 12,
+            "maxEnrollment": 25,
+            "seatsAvailable": 13,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "WF",
+              "startMin": 480,
+              "endMin": 555,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "WF",
+              "startMin": 630,
+              "endMin": 680,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 216",
+      "title": "Applied Calculus II",
+      "credits": "3",
+      "description": "Differential calculus for functions in several variables and curves, systems of ordinary differential equations, series approximation of functions, continuous probability, exposure to use of calculus in the literature. Pre: 215 or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "50742",
+          "number": "001",
+          "instructor": "Julian Hachmeister",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 53,
+            "maxEnrollment": 60,
+            "seatsAvailable": 7,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM BIL 335",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 241",
+      "title": "Calculus I",
+      "credits": "4",
+      "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "50743",
+          "number": "001",
+          "instructor": "Karl Dovermann",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 23,
+            "maxEnrollment": 30,
+            "seatsAvailable": 7,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "T",
+              "startMin": 630,
+              "endMin": 680,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "51534",
+          "number": "002",
+          "instructor": "Karl Dovermann",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 20,
+            "maxEnrollment": 30,
+            "seatsAvailable": 10,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "T",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "53208",
+          "number": "003",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 13,
+            "maxEnrollment": 30,
+            "seatsAvailable": 17,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 630,
+              "endMin": 680,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "T",
+              "startMin": 510,
+              "endMin": 560,
+              "location": "UHM KELL 401",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "53209",
+          "number": "004",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 29,
+            "maxEnrollment": 30,
+            "seatsAvailable": 1,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 630,
+              "endMin": 680,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "T",
+              "startMin": 720,
+              "endMin": 770,
+              "location": "UHM KELL 403",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "50744",
+          "number": "005",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 22,
+            "maxEnrollment": 30,
+            "seatsAvailable": 8,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM WAT 114",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "T",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 403",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52032",
+          "number": "006",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 30,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM BIL 335",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KUY 310",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52036",
+          "number": "007",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 21,
+            "maxEnrollment": 30,
+            "seatsAvailable": 9,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM BIL 335",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM WEB 103",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52714",
+          "number": "008",
+          "instructor": "John Robertson",
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 30,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 8,
+            "waitlistCount": 12
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM KUY 310",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "58087",
+          "number": "009",
+          "instructor": "John Robertson",
+          "participation": "In-Person",
+          "status": "Full",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 30,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 0,
+            "waitlistCount": 10
+          },
+          "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Foundations: Quant Reasoning, Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 810,
+              "endMin": 860,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 242",
+      "title": "Calculus II",
+      "credits": "4",
+      "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "50745",
+          "number": "001",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 20,
+            "maxEnrollment": 30,
+            "seatsAvailable": 10,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "R",
+              "startMin": 540,
+              "endMin": 590,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "50746",
+          "number": "002",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 21,
+            "maxEnrollment": 30,
+            "seatsAvailable": 9,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "R",
+              "startMin": 810,
+              "endMin": 860,
+              "location": "UHM KUY 210",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "50747",
+          "number": "003",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 29,
+            "maxEnrollment": 30,
+            "seatsAvailable": 1,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "R",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM MOORE 119",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "50748",
+          "number": "004",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 29,
+            "maxEnrollment": 30,
+            "seatsAvailable": 1,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "R",
+              "startMin": 720,
+              "endMin": 770,
+              "location": "UHM KELL 403",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "51831",
+          "number": "005",
+          "instructor": "Brittany Leathers",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 28,
+            "maxEnrollment": 30,
+            "seatsAvailable": 2,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 810,
+              "endMin": 860,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 630,
+              "endMin": 680,
+              "location": "UHM KELL 401",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52033",
+          "number": "006",
+          "instructor": "Brittany Leathers",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 28,
+            "maxEnrollment": 30,
+            "seatsAvailable": 2,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 810,
+              "endMin": 860,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM KELL 401",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "53290",
+          "number": "007",
+          "instructor": "Daniel Erman",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 26,
+            "maxEnrollment": 30,
+            "seatsAvailable": 4,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 510,
+              "endMin": 560,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "53291",
+          "number": "008",
+          "instructor": "Daniel Erman",
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 30,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52034",
+          "number": "009",
+          "instructor": "Daniel Erman",
+          "participation": "In-Person",
+          "status": "Full",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 30,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 0,
+            "waitlistCount": 20
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 720,
+              "endMin": 795,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 630,
+              "endMin": 680,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52389",
+          "number": "010",
+          "instructor": "Daniel Erman",
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 30,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 4,
+            "waitlistCount": 16
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 720,
+              "endMin": 795,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 810,
+              "endMin": 860,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "54071",
+          "number": "011",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 22,
+            "maxEnrollment": 30,
+            "seatsAvailable": 8,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "54072",
+          "number": "012",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 14,
+            "maxEnrollment": 30,
+            "seatsAvailable": 16,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KELL 302",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "UHM TBA TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 252A",
+      "title": "Accelerated Calculus II",
+      "credits": "4",
+      "description": "Integration techniques and applications, series and approximations, differential equations, introduction to vectors. Pre: 251A (with a minimum grade of B) or 241 (with a minimum grade of A and consent).",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "56096",
+          "number": "001",
+          "instructor": "Forrest Glebe",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 7,
+            "maxEnrollment": 25,
+            "seatsAvailable": 18,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 252A is an Honors/Selected Studies course. Students  interested in MATH 252A must contact the Mathematics Department via email at advising@math.hawaii.edu to schedule an interview with the Mathematics Department Associate Chair or Director of Undergraduate Studies.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM KELL 414",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM KELL 414",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 307",
+      "title": "Linear Alg & Diff Eq",
+      "credits": "3",
+      "description": "Introduction to linear algebra, application of eigenvalue techniques to the solution of differential equations. Students may receive credit for only one of 307 or 311. Pre: 242 or 252A, or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "51278",
+          "number": "001",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Full",
+          "closed": false,
+          "seats": {
+            "enrolled": 35,
+            "maxEnrollment": 35,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 0,
+            "waitlistCount": 20
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52475",
+          "number": "002",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 33,
+            "maxEnrollment": 35,
+            "seatsAvailable": 2,
+            "waitlistAvailable": 14,
+            "waitlistCount": 6
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 810,
+              "endMin": 860,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "53292",
+          "number": "003",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 35,
+            "maxEnrollment": 35,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 13,
+            "waitlistCount": 7
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "56306",
+          "number": "004",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 35,
+            "maxEnrollment": 35,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 1,
+            "waitlistCount": 19
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM BIL 335",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "72803",
+          "number": "005",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 1,
+            "maxEnrollment": 30,
+            "seatsAvailable": 29,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM PHYSCI 311",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 311",
+      "title": "Introduction to Linear Algebra",
+      "credits": "3",
+      "description": "Algebra of matrices, linear equations, real vector spaces and transformations. Emphasis on concepts and abstraction and instruction of careful writing. Students may receive credit for only one of 307 or 311. Pre: 242 or 252A, or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "50753",
+          "number": "001",
+          "instructor": "Karl Dovermann",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 16,
+            "maxEnrollment": 25,
+            "seatsAvailable": 9,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 690,
+              "endMin": 740,
+              "location": "UHM KELL 413",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 372",
+      "title": "Elem Probability & Statistics",
+      "credits": "3",
+      "description": "Problem-oriented introduction to the basic concepts of probability and statistics, providing a foundation for applications and further study. Pre: 216 or 242 or 252A or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "53665",
+          "number": "001",
+          "instructor": "Bjoern Kjos-Hanssen",
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 30,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 7,
+            "waitlistCount": 3
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MWF",
+              "startMin": 750,
+              "endMin": 800,
+              "location": "UHM KELL 301",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "ICS 235",
+    "ICS 369",
+    "ICS 481",
+    "ICS 482",
+    "ICS 484",
+    "ICS 486",
+    "ICS 489",
+    "MATH 251A",
+    "MATH 301"
+  ]
+}

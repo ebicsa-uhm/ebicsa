@@ -3,8 +3,8 @@ import {
   courseNumber,
   courseParticipation,
   courseStatus,
-  icsCourses,
 } from '../data/icsCourses';
+import { allCourses } from '../data/courseCatalog';
 import type { IcsCourse } from '../data/icsCourses';
 import { parseMeetings } from './parse-meetings';
 import type { MeetingData } from './parse-meetings';
@@ -88,7 +88,7 @@ export type Catalog = {
 
 function buildOfferings() {
   const byCode = new Map<string, IcsCourse[]>();
-  for (const entry of icsCourses) {
+  for (const entry of allCourses) {
     byCode.set(entry.code, [...(byCode.get(entry.code) ?? []), entry]);
   }
 

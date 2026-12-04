@@ -1,0 +1,6483 @@
+{
+  "requirement": {
+    "key": "diversification-social-sciences",
+    "title": "Diversification: Social Sciences (DS)",
+    "note": "6 credits from 2 different departments"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-03T23:46:07.930Z",
+  "courses": [
+    {
+      "code": "AMST 211",
+      "title": "Contemp Amer Domestic Issues",
+      "credits": "3",
+      "level": 211,
+      "description": "Current debates in the U.S. over individual rights and nationalism; civil rights, citizenship, and sovereignty; sexuality, law, and religion; economic, racial, and gender equality; public health and environmental justice. Writing emphasis, interdisciplinary perspectives. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54537",
+          "number": "001",
+          "instructor": "Alexander Prosi"
+        },
+        {
+          "crn": "54538",
+          "number": "002",
+          "instructor": "Alexander Prosi"
+        },
+        {
+          "crn": "69134",
+          "number": "003",
+          "instructor": "Scott Muhlestein"
+        },
+        {
+          "crn": "69135",
+          "number": "004",
+          "instructor": "Scott Muhlestein"
+        }
+      ]
+    },
+    {
+      "code": "AMST 212",
+      "title": "Contemp Amer Global Issues",
+      "credits": "3",
+      "level": 212,
+      "description": "Interdisciplinary and transnational perspectives on global issues including international law and diplomacy; war, diaspora, and refugees; economic underdevelopment and environmental racism; globalization, race, and the feminization of poverty. Writing emphasis. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54539",
+          "number": "001",
+          "instructor": "Lucas Dembart"
+        },
+        {
+          "crn": "54540",
+          "number": "002",
+          "instructor": "Lucas Dembart"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 210",
+      "title": "Archaeology",
+      "credits": "3",
+      "level": 210,
+      "description": "Introduction to prehistoric archaeology; methods and techniques of excavation and laboratory analysis; brief survey of theory in relation to change and diversity in prehistoric human groups. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54279",
+          "number": "001",
+          "instructor": "James Bayman"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 301",
+      "title": "Culture and Health",
+      "credits": "3",
+      "level": 301,
+      "description": "Social and cultural aspects of medicine; the relationship of medicine to the beliefs, social systems, ecological adaptations, and cultural changes of human groups. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57379",
+          "number": "001",
+          "instructor": "Jiawei Liu"
+        },
+        {
+          "crn": "56738",
+          "number": "002",
+          "instructor": "Jan Brunson"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 316",
+      "title": "Anthropology of Tourism",
+      "credits": "3",
+      "level": 316,
+      "description": "Anthropological perspectives on the subject of the global phenomenon of tourism. Includes issues of cultural performance, identity, and commoditization. Open to nonmajors. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54280",
+          "number": "001",
+          "instructor": "Guido Pigliasco"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 329",
+      "title": "Indigenous North America",
+      "credits": "3",
+      "level": 329,
+      "description": "Survey of Indigenous peoples of North America. Integrates documentary records, ethnography, and archaeology to explore variability among native communities. Contemporary topics include political recognition and self-determination, health and education, and natural resources and economic development. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58168",
+          "number": "001",
+          "instructor": "James Bayman"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 335",
+      "title": "Society and Environment",
+      "credits": "3",
+      "level": 335,
+      "description": "Relationship of humans with natural environment; role of culture in ecological systems. Pre: 152. (Cross-listed as SUST 335) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55991",
+          "number": "001",
+          "instructor": "Bailie Smith"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 368",
+      "title": "Home, Hale, Casa",
+      "credits": "3",
+      "level": 368,
+      "description": "Study of cross-cultural patterns in household and community level organizations in Latin America and elsewhere. Topics may include gender relations, kinship structures, political economy, impacts of colonialism, modernization, and globalization on households. Sophomore standing or higher. (Cross-listed as LAIS 368) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68941",
+          "number": "001",
+          "instructor": "Laura O'Rourke"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 382",
+      "title": "How Archaeology Works",
+      "credits": "3",
+      "level": 382,
+      "description": "Uses archaeological examples to illustrate social science research techniques. Students learn how to create, analyze, and evaluate data through lab-based exercises, and examine ethical issues inherent in anthropological practice. Repeatable one time. Sophomore standing or higher. Pre: 210 or instructor consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "IDAP",
+          "desc": "eBook Access"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66096",
+          "number": "001",
+          "instructor": "Christian Peterson"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 427",
+      "title": "Food, Health, and Society",
+      "credits": "3",
+      "level": 427,
+      "description": "How human groups identify, collect, create, and transform foods; how they shape those into dietary behaviors, and the influence of those behaviors on health. Pre: junior standing or higher or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66107",
+          "number": "001",
+          "instructor": "Rita Ryan"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 447",
+      "title": "Polynesian Cultures",
+      "credits": "3",
+      "level": 447,
+      "description": "Analysis of Polynesian cultures from their origins to contemporary states. Pre: junior standing or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58271",
+          "number": "001",
+          "instructor": "Patrick Kirch"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 471",
+      "title": "Field Mapping",
+      "credits": "3",
+      "level": 471,
+      "description": "Techniques for field measurement and recording of cultural and physical data. Field sketching, Brunton surveying, plane table mapping, oblique photo compilation, topographic mapping, and representation of field data. Pre: junior standing or higher, or consent. (Cross-listed as GEO 472) DY",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56830",
+          "number": "001",
+          "instructor": "Summer Moore"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 473",
+      "title": "Lithic Artifact Analysis",
+      "credits": "4",
+      "level": 473,
+      "description": "Combined lecture/lab on the manufacture and analysis of stone tools. Students work with experimental collections and engage i stone tool production. The ways in which lithics enlighten us about past human behavior are discussed. Pre: 210 and 380, or consent.  DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66097",
+          "number": "001",
+          "instructor": "Christian Peterson"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 481",
+      "title": "Applied Anthropology",
+      "credits": "3",
+      "level": 481,
+      "description": "The application of anthropological methods and concepts to solving practical human problems such as homelessness, domestic violence, maternal morbidity, conflict over resources, and the loss of indigenous languages. Includes a significant service-learning component. Pre: 152. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68743",
+          "number": "001",
+          "instructor": "Jonathan Padwe"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 486",
+      "title": "Peoples of Hawaii",
+      "credits": "3",
+      "level": 486,
+      "description": "Critically examines the historical and contemporary experiences of various people of Hawai‘i using anthropological and ethnic studies approaches. Emphasis on cultural perspectives and values of peoples indigenous to Hawai‘i, the Pacific, and Asia. Pre: junior standing or consent. (Once a year) (Cross-listed as ES 486) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66135",
+          "number": "001",
+          "instructor": "Kyle Kajihiro"
+        }
+      ]
+    },
+    {
+      "code": "ANTH 490",
+      "title": "History of Anthropology",
+      "credits": "3",
+      "level": 490,
+      "description": "Development of anthropological ideas, focusing on theoretical issues concerning culture, society, and human nature. Required of majors. Pre: 152. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58209",
+          "number": "001",
+          "instructor": "Alex Golub"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 308",
+      "title": "Chinese Political Economy",
+      "credits": "3",
+      "level": 308,
+      "description": "Interdisciplinary analysis of the social and political issues in China, the interchange between state and society in national policies, relationships between cultural tradition and technological modernization in the social transformation process. Emphasis on writing instruction. A-F only. Sophomore standing or higher. Pre: consent. (Cross-listed as POLS 308) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72737",
+          "number": "001",
+          "instructor": "Kate Zhou"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 312",
+      "title": "Contemporary Asia",
+      "credits": "3",
+      "level": 312,
+      "description": "Multidisciplinary examination of problems and issues affecting peoples and institutions of contemporary Asia: ethnic, language, religious, and cultural differences; population growth; public health; economic development; political and social change; environmental problems; etc. Pre: 201 and 202 are recommended, but not required. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50372",
+          "number": "001",
+          "instructor": "Cathryn Clayton"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 320O",
+      "title": "Asia Past & Present: Okinawa",
+      "credits": "3",
+      "level": 320,
+      "description": "Multidisciplinary examination of major Asian countries; cultural, social, economic, and political lives of their peoples. (C) China; (I) South Asia; (J) Japan; (K) Korea; (O) Okinawa; (P) Philippines; (S) Southeast Asia; (Z) Other. Repeatable three times in different alphas. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52711",
+          "number": "001",
+          "instructor": "Lonny Carlile"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 443",
+      "title": "Statecraft/Diplomacy in E Asia",
+      "credits": "3",
+      "level": 443,
+      "description": "Examines the history and architecture of diplomacy and statecraft in East Asia. A-F only. Pre: 100- or 200-level DS course, or consent. (Cross-listed as PACE 443) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72653",
+          "number": "001",
+          "instructor": "Petrice Flowers"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 463",
+      "title": "Gender Issues in Asian Society",
+      "credits": "3",
+      "level": 463,
+      "description": "Construction of gender identities in contemporary Asia. How these interface with other aspects of social difference and inequality (e.g., with class, religion, ethnicity). (Cross-listed as WGSS 463) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57230",
+          "number": "001",
+          "instructor": "Chiyeon Hwang"
+        }
+      ]
+    },
+    {
+      "code": "ASAN 491G",
+      "title": "Tpcs in Asan: Asia",
+      "credits": "3",
+      "level": 491,
+      "description": "Selected topics in Asian studies. (C) China; (G) Asia; (I) South Asia; (J) Japan; (K) Korea; (P) Philippines; (S) Southeast Asia; (Z) Other. Each alpha is repeatable two times. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69067",
+          "number": "001",
+          "instructor": "Shuxian Luo"
+        }
+      ]
+    },
+    {
+      "code": "BOT 446",
+      "title": "Hawaiian Ethnobotany",
+      "credits": "3",
+      "level": 446,
+      "description": "(2 Lec, 1 3-hr Lab) Methods and techniques of handling and identifying plant materials used by early Hawaiians and modern Hawaiians for house and canoe construction, clothing, household and fishing items, medicine, and food preparation. Reading, laboratory, and fieldwork. Pre: consent. (Cross-listed as SUST 446) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68659",
+          "number": "001",
+          "instructor": "Damien Farrant"
+        }
+      ]
+    },
+    {
+      "code": "BUS 313",
+      "title": "Econ & Fin Envir of Global Bus",
+      "credits": "3",
+      "level": 313,
+      "description": "International trade, financial flows, and direct investment. Public and private institutions including government policies and capital markets. Emphasis on Asia Pacific issues, with attention to the cultural differences among countries. Pre: ECON 130 and ECON 131 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53189",
+          "number": "001",
+          "instructor": "Vernon Roley"
+        },
+        {
+          "crn": "52019",
+          "number": "002",
+          "instructor": "Vernon Roley"
+        },
+        {
+          "crn": "52910",
+          "number": "003",
+          "instructor": "Muhammad Talal Khan"
+        },
+        {
+          "crn": "53267",
+          "number": "004",
+          "instructor": "Dickon Corrado"
+        },
+        {
+          "crn": "53558",
+          "number": "005",
+          "instructor": "Lawrence Schiff"
+        },
+        {
+          "crn": "56014",
+          "number": "006",
+          "instructor": "Jiakai Chen"
+        },
+        {
+          "crn": "68797",
+          "number": "007",
+          "instructor": "Adam Stauffer"
+        }
+      ]
+    },
+    {
+      "code": "COA 353",
+      "title": "Survey of Sociology of Aging",
+      "credits": "3",
+      "level": 353,
+      "description": "Aging as a social phenomenon, including social impacts of growing elderly population and emerging social patterns among the elderly. Important theoretical perspectives and cross-national research. Pre: SOC 100 or a 200-level sociology course, or consent. (Cross-listed as SOC 353) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70114",
+          "number": "001",
+          "instructor": "Alexandra Kisitu"
+        }
+      ]
+    },
+    {
+      "code": "COM 201",
+      "title": "Introduction to Communication",
+      "credits": "3",
+      "level": 201,
+      "description": "An overview of communication emphasizing intercultural, organizational and international communication and media arts with introduction to multimedia, ICTs, and public relations perspectives. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52252",
+          "number": "001",
+          "instructor": "Jingyi Gu"
+        },
+        {
+          "crn": "55251",
+          "number": "002",
+          "instructor": "Joanne Loos"
+        }
+      ]
+    },
+    {
+      "code": "COM 320",
+      "title": "Communication and Communities",
+      "credits": "3",
+      "level": 320,
+      "description": "Combined lecture-discussion on communication within organizational communities and between organizations and their communities with attention to intercultural issues in local, global, and online interactions. Pre: 201 (or concurrent) or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55333",
+          "number": "001",
+          "instructor": "Kapono Gaughen"
+        },
+        {
+          "crn": "68921",
+          "number": "002",
+          "instructor": "Yao Lyu"
+        }
+      ]
+    },
+    {
+      "code": "COM 340",
+      "title": "Intercultural Communication",
+      "credits": "3",
+      "level": 340,
+      "description": "Problems and opportunities of communication in a variety of intercultural contexts. Focus on theory, research, and managing intercultural effectiveness. Pre: COM major or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68922",
+          "number": "001",
+          "instructor": "Hanae Kramer"
+        }
+      ]
+    },
+    {
+      "code": "COM 350",
+      "title": "Computer-Mediated Com",
+      "credits": "3",
+      "level": 350,
+      "description": "Combine lecture-discussion on the evolution of computer-mediated communication from the 1970s to current day. Examines the development of online communities, technologies, and their networked online and offline social practices. COM majors only or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57067",
+          "number": "001",
+          "instructor": "Daniel Smith"
+        }
+      ]
+    },
+    {
+      "code": "COM 444",
+      "title": "Communication and Gender",
+      "credits": "3",
+      "level": 444,
+      "description": "Theories and issues related to gender and communication applied to organizational, intercultural, and technology mediated communication. COM majors only or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55252",
+          "number": "001",
+          "instructor": "Su-Chin Wu"
+        }
+      ]
+    },
+    {
+      "code": "COMG 301",
+      "title": "Communicology Theories",
+      "credits": "3",
+      "level": 301,
+      "description": "Introduction to the theoretical perspectives that are the foundations of the communication discipline. Pre: 30 or more credits. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55898",
+          "number": "001",
+          "instructor": "Kayla Soma Tsutsuse"
+        }
+      ]
+    },
+    {
+      "code": "COMG 302",
+      "title": "Research Methods",
+      "credits": "3",
+      "level": 302,
+      "description": "Introduction to methods of inquiry in the field of communication. Topics include research design and problem formulation, sampling, analytic and observational techniques, and data interpretation. Ethical issues in communication research will be discussed. Pre: 30 or more credits. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55594",
+          "number": "001",
+          "instructor": "Jay Stout"
+        }
+      ]
+    },
+    {
+      "code": "COMG 364",
+      "title": "Persuasion",
+      "credits": "3",
+      "level": 364,
+      "description": "Theories, concepts, strategies, and processes of persuasion and social influence in contemporary society. Focus on analyzing, developing, and resisting persuasive messages. Pre: 30 or more credits. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54974",
+          "number": "001",
+          "instructor": "Min-Sun Kim"
+        }
+      ]
+    },
+    {
+      "code": "COMG 371",
+      "title": "Creating Understanding",
+      "credits": "3",
+      "level": 371,
+      "description": "Introduction to theory and research on human communication, comprehension, and creation of understanding. Discussion of information and message processing theories. Topics include prediction, inference-making, communication systems, and deception. Pre: 30 or more credits. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54975",
+          "number": "001",
+          "instructor": "Krystyna Aune"
+        }
+      ]
+    },
+    {
+      "code": "COMG 381",
+      "title": "Interpersonal Relations",
+      "credits": "3",
+      "level": 381,
+      "description": "Theory and research on the development, maintenance, and termination of interpersonal relationships. Pre: 30 or more credits. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54976",
+          "number": "001",
+          "instructor": "Emiko Taniguchi-Dorios"
+        }
+      ]
+    },
+    {
+      "code": "COMG 464",
+      "title": "Human Communication and Tech",
+      "credits": "3",
+      "level": 464,
+      "description": "Analysis of evolving communicative exchanges in the Internet age including how people communicate with computer technology: focus on personal, interpersonal, and cultural effects associated with technology use. Pre: 60 or more credits. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55901",
+          "number": "001",
+          "instructor": "Min-Sun Kim"
+        }
+      ]
+    },
+    {
+      "code": "COMG 470",
+      "title": "Nonverbal Communication",
+      "credits": "3",
+      "level": 470,
+      "description": "Understanding communication beyond the words themselves. Review of theory and research on gestures, facial expressions, touch, personal space, and physical appearance. Pre: 60 or more credits. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68944",
+          "number": "001",
+          "instructor": "Kayla Soma Tsutsuse"
+        }
+      ]
+    },
+    {
+      "code": "ECON 130",
+      "title": "Principles of Microeconomics",
+      "credits": "3",
+      "level": 130,
+      "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50596",
+          "number": "001",
+          "instructor": "John Lynham"
+        },
+        {
+          "crn": "53240",
+          "number": "002",
+          "instructor": "John Lynham"
+        },
+        {
+          "crn": "52371",
+          "number": "003",
+          "instructor": "Ornella Darova"
+        },
+        {
+          "crn": "53241",
+          "number": "004",
+          "instructor": "David Ching"
+        },
+        {
+          "crn": "52370",
+          "number": "005",
+          "instructor": "David Ching"
+        },
+        {
+          "crn": "52372",
+          "number": "006",
+          "instructor": "David Ching"
+        }
+      ]
+    },
+    {
+      "code": "ECON 131",
+      "title": "Principles of Macroeconomics",
+      "credits": "3",
+      "level": 131,
+      "description": "An introduction to macroeconomics-the study of the overall economy. Topics include the determination of national income, causes and effects of inflation, unemployment, and income inequality; causes and consequences of international differences in economic growth; sources of business cycle expansions and contractions; role of government policy in stabilizing the economy and promoting long-term growth; financial markets and monetary policy; taxes, spending, consequences of budget deficits, determination of trade imbalances, exchange rate fluctuations, and balance of payment crises. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55401",
+          "number": "001",
+          "instructor": "Xiaojun Wang"
+        },
+        {
+          "crn": "55729",
+          "number": "002",
+          "instructor": "Christopher Burkart"
+        },
+        {
+          "crn": "50597",
+          "number": "003",
+          "instructor": "Christopher Burkart"
+        },
+        {
+          "crn": "53301",
+          "number": "004",
+          "instructor": "Sisi Zhang"
+        }
+      ]
+    },
+    {
+      "code": "ECON 300",
+      "title": "Intermediate Macroeconomics",
+      "credits": "3",
+      "level": 300,
+      "description": "Develops basic techniques and fundamental concepts used to study the overall macroeconomy and policies that affect it. Study the  determinants of national income and long-run growth; causes and consequences of unemployment, inflation, and business cycle fluctuations; determination of foreign exchange rates and current account imbalances, and the role of government policy in various       settings. Pre: 131 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52882",
+          "number": "001",
+          "instructor": "Xiaojun Wang"
+        },
+        {
+          "crn": "50598",
+          "number": "002",
+          "instructor": "Thomas Scheiding"
+        }
+      ]
+    },
+    {
+      "code": "ECON 301",
+      "title": "Intermediate Microeconomics",
+      "credits": "3",
+      "level": 301,
+      "description": "Develops basic techniques and fundamental concepts of microeconomic theory. Learn to use economic reasoning to understand the social consequences of decisions made by individual consumers, producers, and governments. Analyze the nature of market outcomes under alternative market structures, and further discuss possible welfare-improving government policies when markets fail to be efficient. Special attention is paid to the analysis of strategic behavior and markets with public goods and externalities. Pre: 130 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51914",
+          "number": "001",
+          "instructor": "Christopher Burkart"
+        },
+        {
+          "crn": "50599",
+          "number": "002",
+          "instructor": "Sisi Zhang"
+        }
+      ]
+    },
+    {
+      "code": "ECON 311",
+      "title": "The Economy of Hawaii",
+      "credits": "3",
+      "level": 311,
+      "description": "Descriptive understanding of the history of development of Hawai‘i’s economy; current economic problems; future prospects. Emphasizes the written communication of the intuition behind economic concepts in practice in Hawai‘i. Pre: 120, 130, or 131; or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55403",
+          "number": "001",
+          "instructor": "Steven Bond-Smith"
+        }
+      ]
+    },
+    {
+      "code": "ECON 321",
+      "title": "Introduction to Statistics",
+      "credits": "3",
+      "level": 321,
+      "description": "Basic elements; descriptive statistics, probability, inference, distributions, hypothesis testing, regression, and correlation analysis. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51937",
+          "number": "001",
+          "instructor": "Timothy Halliday"
+        },
+        {
+          "crn": "50600",
+          "number": "002",
+          "instructor": "Teresa Molina"
+        },
+        {
+          "crn": "57135",
+          "number": "003",
+          "instructor": "David Ching"
+        }
+      ]
+    },
+    {
+      "code": "ECON 340",
+      "title": "Financial Markets & Institutns",
+      "credits": "3",
+      "level": 340,
+      "description": "The determination of asset prices; the risk and term structure of interest rates; efficient markets hypothesis; risk management and financial derivatives, asymmetric information models of financial market structure, innovation, regulation and deregulation; and financial crises. Pre: 120, 130, or 131; or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57136",
+          "number": "001",
+          "instructor": "Inessa Love"
+        }
+      ]
+    },
+    {
+      "code": "ECON 358",
+      "title": "Environmental Economics",
+      "credits": "3",
+      "level": 358,
+      "description": "Nature and causes of environmental degradation/economic solutions, with emphasis on relevant ethical issues and decision-making. Topics include air and water pollution, toxic waste, deforestation, soil erosion, biodiversity, global warming, and sustainable development. Pre: 120, 130, or 131; or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57882",
+          "number": "001",
+          "instructor": "Michael Roberts"
+        }
+      ]
+    },
+    {
+      "code": "ECON 396",
+      "title": "Topics in Economics",
+      "credits": "3",
+      "level": 396,
+      "description": "Economic analysis of current events. Topics announced each semester. Repeatable once on different topics. Pre: 120 or 130 or 131. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57137",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "57218",
+          "number": "002",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "ECON 425",
+      "title": "Introduction to Econometrics I",
+      "credits": "3",
+      "level": 425,
+      "description": "Types of data, exploratory data analysis, generalizing from random samples, simple and multivariate regression, non-linear relationships, measurement error, extreme values, weights, correlated and heteroskedastic errors, instrumental variables, models for binary or discrete dependent variables. A-F only. Pre: 321 or MATH 241 or BUS 310 or NREM 310 or (MATH 251A and NREM 203) or (MATH 371 and MATH 373) or (MATH 471 and MATH 472); or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68899",
+          "number": "001",
+          "instructor": "Christopher Burkart"
+        }
+      ]
+    },
+    {
+      "code": "ECON 432",
+      "title": "Economics of Population",
+      "credits": "3",
+      "level": 432,
+      "description": "Determinants and consequences of growth and structure of human populations. Relationships between economic factors and fertility, population growth and economic growth. Pre: 301 (or concurrent). DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68901",
+          "number": "001",
+          "instructor": "Ornella Darova"
+        }
+      ]
+    },
+    {
+      "code": "ECON 434",
+      "title": "Health Economics",
+      "credits": "3",
+      "level": 434,
+      "description": "Private and public demand for health, health insurance, and medical care; efficient production and utilization of services; models of hospital and physician behavior; optimal public policy. Pre: 301 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54293",
+          "number": "001",
+          "instructor": "Timothy Halliday"
+        }
+      ]
+    },
+    {
+      "code": "ECON 444",
+      "title": "Economics of Happiness",
+      "credits": "3",
+      "level": 444,
+      "description": "Topics covered include: measuring happiness, what individual and country characteristics contribute to individual well-being, what are the consequences of happiness on behavior, and whether happiness is a cause or an effect. Pre: 301, 321, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55404",
+          "number": "001",
+          "instructor": "Inessa Love"
+        }
+      ]
+    },
+    {
+      "code": "ECON 445",
+      "title": "Health in Developing Economies",
+      "credits": "3",
+      "level": 445,
+      "description": "Theoretical and analytical tools from economics to study (1) the relationship between health and economic development and (2) the determinants of health improvement in developing economies. Pre: 321 (or concurrent) and 301, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68902",
+          "number": "001",
+          "instructor": "Teresa Molina"
+        }
+      ]
+    },
+    {
+      "code": "EDEF 310",
+      "title": "Education in American Society",
+      "credits": "3",
+      "level": 310,
+      "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51335",
+          "number": "001",
+          "instructor": "Wendell Perry"
+        },
+        {
+          "crn": "52031",
+          "number": "002",
+          "instructor": "Kaeokulani Vasconcellos"
+        },
+        {
+          "crn": "54301",
+          "number": "003",
+          "instructor": "Mark McCormick"
+        },
+        {
+          "crn": "53809",
+          "number": "004",
+          "instructor": "Michael Cawdery"
+        },
+        {
+          "crn": "54073",
+          "number": "005",
+          "instructor": "William Wolff"
+        },
+        {
+          "crn": "57351",
+          "number": "006",
+          "instructor": "Mark McCormick"
+        },
+        {
+          "crn": "57390",
+          "number": "007",
+          "instructor": "Dawn Furushima"
+        },
+        {
+          "crn": "57433",
+          "number": "008",
+          "instructor": "Jordan Antonio"
+        },
+        {
+          "crn": "57820",
+          "number": "009",
+          "instructor": "Manca Sustarsic"
+        },
+        {
+          "crn": "57821",
+          "number": "010",
+          "instructor": "James Parker"
+        }
+      ]
+    },
+    {
+      "code": "EDEF 360",
+      "title": "Intro to Multicultural Educ",
+      "credits": "3",
+      "level": 360,
+      "description": "Concepts and methods to develop sensitivity and awareness of cultural influences on behavior as these relate to the schooling process. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53682",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "54094",
+          "number": "002",
+          "instructor": "Hannah Tavares"
+        },
+        {
+          "crn": "56962",
+          "number": "003",
+          "instructor": "Varaporn Mann"
+        },
+        {
+          "crn": "57179",
+          "number": "004",
+          "instructor": "Kaori Burkart"
+        },
+        {
+          "crn": "57352",
+          "number": "005",
+          "instructor": "Akie Kozuka"
+        },
+        {
+          "crn": "57389",
+          "number": "006",
+          "instructor": "Aya Kouao"
+        },
+        {
+          "crn": "57434",
+          "number": "007",
+          "instructor": "Betsie Cutrer"
+        },
+        {
+          "crn": "58225",
+          "number": "008",
+          "instructor": "Akie Kozuka"
+        },
+        {
+          "crn": "58226",
+          "number": "009",
+          "instructor": "Yuko Ida"
+        }
+      ]
+    },
+    {
+      "code": "EDEF 450",
+      "title": "Comparative Education",
+      "credits": "3",
+      "level": 450,
+      "description": "Examines comparative and international education systems from cultural, political, and economic perspectives, with particular attention to recent global educational reform efforts. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69116",
+          "number": "001",
+          "instructor": "Katherine Li"
+        }
+      ]
+    },
+    {
+      "code": "EDEF 460",
+      "title": "Children and Youth",
+      "credits": "3",
+      "level": 460,
+      "description": "Examines key global, cultural, and social factors that shape the lives and outcomes of children and youth across various contexts. Students analyze global challenges, policy responses, and interventions affecting children and youth worldwide. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68968",
+          "number": "001",
+          "instructor": "Alexander Means"
+        }
+      ]
+    },
+    {
+      "code": "EDEP 311",
+      "title": "Intro to Ed Psych",
+      "credits": "3",
+      "level": 311,
+      "description": "Psychology applied to education, including cognitive, sociocultural, and multicultural approaches to teaching, learning, development, and research. Develops knowledge and written communication skills through an introduction to classroom assessment, instruction, motivation, classroom management, and standardized testing. (Cross-listed as PSY 301) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54963",
+          "number": "001",
+          "instructor": "Sean Richardson"
+        },
+        {
+          "crn": "54961",
+          "number": "002",
+          "instructor": "Shayna Ashley"
+        },
+        {
+          "crn": "54962",
+          "number": "003",
+          "instructor": "Lea Ann Kruse"
+        },
+        {
+          "crn": "54964",
+          "number": "004",
+          "instructor": "Lea Ann Kruse"
+        },
+        {
+          "crn": "54546",
+          "number": "005",
+          "instructor": "Davie Yarborough"
+        },
+        {
+          "crn": "55718",
+          "number": "006",
+          "instructor": "Davie Yarborough"
+        },
+        {
+          "crn": "56253",
+          "number": "007",
+          "instructor": "Kathleen Gauci"
+        },
+        {
+          "crn": "56336",
+          "number": "008",
+          "instructor": "Kathleen Gauci"
+        },
+        {
+          "crn": "70728",
+          "number": "009",
+          "instructor": "Rebecca Luning"
+        },
+        {
+          "crn": "71109",
+          "number": "010",
+          "instructor": "Taryn Nakagawa"
+        }
+      ]
+    },
+    {
+      "code": "EDEP 411",
+      "title": "Sem in Contemp Persp in Ed Psy",
+      "credits": "3",
+      "level": 411,
+      "description": "In-depth analysis of contemporary issues in education from the theoretical and methodological perspectives of the faculty in educational psychology. Focuses on oral communication and intensive writing skills. Repeatable one time. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50619",
+          "number": "001",
+          "instructor": "Kristen Scholly"
+        }
+      ]
+    },
+    {
+      "code": "EDEP 429",
+      "title": "Introductory Statistics",
+      "credits": "3",
+      "level": 429,
+      "description": "Introduction to concepts and logics of statistical reasoning and statistical literacy. Topics include descriptive statistics, sampling distribution, and inferential statistics such as z-test, t-tests, correlation, and one-way ANOVA. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53199",
+          "number": "001",
+          "instructor": "So Hyeon Lee"
+        }
+      ]
+    },
+    {
+      "code": "ES 101",
+      "title": "Intro to Ethnic Studies",
+      "credits": "3",
+      "level": 101,
+      "description": "Concepts and theories analyzing ethnic group experiences in relation to colonization, immigration, racism, and social class. Emphasis on cultural perspectives and values rooted in the experiences of peoples indigenous to Hawai‘i, the Pacific, and Asia. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50652",
+          "number": "001",
+          "instructor": "Ethan Caldwell"
+        },
+        {
+          "crn": "50653",
+          "number": "002",
+          "instructor": "Ethan Caldwell"
+        },
+        {
+          "crn": "50654",
+          "number": "003",
+          "instructor": "Ethan Caldwell"
+        }
+      ]
+    },
+    {
+      "code": "ES 214",
+      "title": "Intro to Race & Ethnic Relatns",
+      "credits": "3",
+      "level": 214,
+      "description": "Race and ethnic relations in world perspective; social, economic, and political problems associated with perception, existence, and accommodation of these groups within the wider society. (Cross-listed as SOC 214) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55558",
+          "number": "001",
+          "instructor": "Kaeokulani Vasconcellos"
+        }
+      ]
+    },
+    {
+      "code": "ES 221",
+      "title": "Hawaiians",
+      "credits": "3",
+      "level": 221,
+      "description": "The social system, land stewardship, and governance of Native Hawaiians in a Pacific context. Transformation of the Hawaiian system by a capitalist economy. Native Hawaiian regeneration and quest for sovereign governance as an Oceanic society. (Cross-listed as SUST 222) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66228",
+          "number": "001",
+          "instructor": "Tatiana Young"
+        }
+      ]
+    },
+    {
+      "code": "ES 305",
+      "title": "African American Experience I",
+      "credits": "3",
+      "level": 305,
+      "description": "Afrocentric perspective. Analysis of the black political/cultural diaspora, including ancient African kingdoms, the slavery experience, organized resistance, emancipation struggles, the Civil War and Reconstruction. Pre: one DS or DH course. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53464",
+          "number": "001",
+          "instructor": "Ethan Caldwell"
+        }
+      ]
+    },
+    {
+      "code": "ES 308",
+      "title": "Race, Indigeneity, Environment",
+      "credits": "3",
+      "level": 308,
+      "description": "Introduction to environmental justice, explores the premise that all people have a right to a life-affirming environment. Will examine environmental racism, and the geographical dimensions of race and indigeneity. Pre: one DS or DH course, or consent. (Cross-listed as SUST 318) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57898",
+          "number": "001",
+          "instructor": "Ryan Moran"
+        }
+      ]
+    },
+    {
+      "code": "ES 375",
+      "title": "Higher Ed Diversity Issues",
+      "credits": "3",
+      "level": 375,
+      "description": "Examines issues of diversity within higher education. Examines different dimensions of diversity including ethnicity, gender, national origin, age, and sexual orientation. Will utilize national and local case studies. Junior class standing or higher. Pre: one DS or DH course. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68617",
+          "number": "001",
+          "instructor": "Kealii Kukahiko"
+        }
+      ]
+    },
+    {
+      "code": "ES 381",
+      "title": "Social Movements in Hawaii",
+      "credits": "3",
+      "level": 381,
+      "description": "Examines, through writing and collaboration, interethnic movement building among Native Hawaiian, other Pacific Islander, and Asian peoples of Hawai‘i through intersectional theories of social change to evaluate strategies to create just and sustainable futures. Pre: one DS or DH course. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55121",
+          "number": "001",
+          "instructor": "Paul Kutzen"
+        }
+      ]
+    },
+    {
+      "code": "ES 390",
+      "title": "Gender & Race in US Society",
+      "credits": "3",
+      "level": 390,
+      "description": "Intersecting processes of racial and gender oppression and privilege; institutional contexts and lived experiences; ethical issues in past and present anti-racist feminist thought and activism in the United States and in Hawaiʻi. A-F only. Pre: 101 or WGSS 151 or junior standing. (Cross-listed as WGSS 390) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68723",
+          "number": "001",
+          "instructor": "Monisha Das Gupta"
+        }
+      ]
+    },
+    {
+      "code": "ES 455C",
+      "title": "Haw Sovereignty in Pac Context",
+      "credits": "3",
+      "level": 455,
+      "description": "Causes and dynamics of ethnic conflicts with attention to problem resolution; (B) Middle East; (C) Hawaiian sovereignty in Pacific context; focuses on ethics and writing. Pre: one DS or DH course, or consent for (C). ((C) Cross-listed as SUST 455) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70545",
+          "number": "001",
+          "instructor": "Maile Arvin"
+        }
+      ]
+    },
+    {
+      "code": "ES 456",
+      "title": "Racism & Ethnicity in Hawaii",
+      "credits": "3",
+      "level": 456,
+      "description": "Historical and contemporary social processes involved in race, racism, and inter-ethnic relations in Hawai‘i. Focus on intersection of Asian and/or Pacific Island cultures with Native Hawaiian culture. Pre: SOC 300 or one ES 300 level course, or consent. (Cross-listed as SOC 456) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66134",
+          "number": "001",
+          "instructor": "Ryan Moran"
+        }
+      ]
+    },
+    {
+      "code": "ES 457",
+      "title": "Men, Masculinity, U.S. Culture",
+      "credits": "3",
+      "level": 457,
+      "description": "Examines American understandings of man, manhood, and masculinity, at the intersection of gender, race, class, and sexuality in the context of American nation and empire building in the 19th and 20th centuries. A-F only. Pre: one of WGSS 151, WGSS 175, WGSS 176, or WGSS 202; or consent. (Cross-listed as WGSS 456) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58350",
+          "number": "001",
+          "instructor": "Mire Koikari"
+        }
+      ]
+    },
+    {
+      "code": "ES 470",
+      "title": "Latinx Experience in Hawai'i",
+      "credits": "3",
+      "level": 470,
+      "description": "Examines historical, socio-cultural, and contemporary Latinx presence; relations among Latinx, other immigrant, and Indigenous communities; causes and patterns of immigration; racism and discrimination; ethnicity and identity issues; struggles for justice. Pre: one DH or DS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54340",
+          "number": "001",
+          "instructor": "Anthony Castanha"
+        }
+      ]
+    },
+    {
+      "code": "ES 486",
+      "title": "Peoples of Hawaii",
+      "credits": "3",
+      "level": 486,
+      "description": "Critically examines the historical and contemporary experiences of various people of Hawai‘i using anthropological and ethnic studies approaches. Emphasis on cultural perspectives and values of peoples indigenous to Hawai‘i, the Pacific, and Asia. Pre: junior standing or consent. (Once a year) (Cross-listed as ANTH 486) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54354",
+          "number": "001",
+          "instructor": "Kyle Kajihiro"
+        }
+      ]
+    },
+    {
+      "code": "GEO 324",
+      "title": "Geography of Global Tourism",
+      "credits": "3",
+      "level": 324,
+      "description": "Tourist landscape in relation to resources, spatial patterns of supply and demand, impacts of tourism development, and models of tourist space. Flows between major world regions. Emphasis on Writing. Sophomore standing or higher. Pre: consent. (Cross-listed as TIM 324) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57991",
+          "number": "001",
+          "instructor": "Daniel Spencer"
+        }
+      ]
+    },
+    {
+      "code": "GEO 352",
+      "title": "Geography of Japan",
+      "credits": "3",
+      "level": 352,
+      "description": "Regional synthesis of physical and cultural features; economic, social, political geography; origins and development of cities. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56978",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "GEO 368",
+      "title": "Geography of Hawaii",
+      "credits": "3",
+      "level": 368,
+      "description": "Regional, physical, cultural geography. Detailed study of people and resources. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69219",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "GEO 432",
+      "title": "Tea and Culture",
+      "credits": "3",
+      "level": 432,
+      "description": "GEOG 432 Tea and Culture (3) Examines cultural practices of tea in different parts of the world, focusing on history and culture of tea in China, Japan, and England. Also includes changing technologies and economies of tea worldwide. Junior standing or higher. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "71197",
+          "number": "001",
+          "instructor": "Hong Jiang"
+        }
+      ]
+    },
+    {
+      "code": "GEO 433",
+      "title": "Gender Fashion & Globalization",
+      "credits": "3",
+      "level": 433,
+      "description": "Explores ethics of the present and historic expansions of the fashion industry and its environmental impact globally. Examines how gender/race/class shape garment production and consumption and fashion activism in world regions. Emphasis on oral/written communication. A-F only. Junior standing or higher. (Cross-listed as WGSS 433) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69222",
+          "number": "001",
+          "instructor": "Marina Karides"
+        }
+      ]
+    },
+    {
+      "code": "GEO 436",
+      "title": "Geography of Peace and War",
+      "credits": "3",
+      "level": 436,
+      "description": "Geographical factors underlying conflict in the world. Pre: sophomore standing or higher, or consent. (Cross-listed as PACE 436) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56178",
+          "number": "001",
+          "instructor": "Orhon Myadar"
+        }
+      ]
+    },
+    {
+      "code": "GEO 472",
+      "title": "Field Mapping",
+      "credits": "3",
+      "level": 472,
+      "description": "Techniques for field measurement and recording of cultural and physical data. Field sketching, Brunton surveying, plane table mapping, oblique photo compilation, topographic mapping, and representation of field data. Pre: junior standing or higher, or consent. (Cross-listed as ANTH 471) DY",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55586",
+          "number": "001",
+          "instructor": "Summer Moore"
+        }
+      ]
+    },
+    {
+      "code": "GEO 487",
+      "title": "GIS for Social Sciences",
+      "credits": "3",
+      "level": 487,
+      "description": "Introduction to spacial analysis and GIS for social science studies, using open-source GIS tools to collect, visualize, and analyze social data; public health, socio-economic and social media data. Requires basic knowledge about GIS. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57994",
+          "number": "001",
+          "instructor": "Yuqin Jiang"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 230",
+      "title": "Human Development",
+      "credits": "3",
+      "level": 230,
+      "description": "Concepts, issues, theories of human growth and development from conception to death; systems approaches to inquiry into factors affecting growth and development. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53867",
+          "number": "001",
+          "instructor": "Kathleen O'Dell"
+        },
+        {
+          "crn": "53868",
+          "number": "002",
+          "instructor": "Kathleen O'Dell"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 331",
+      "title": "Infancy & Early Childhood",
+      "credits": "3",
+      "level": 331,
+      "description": "Growth and development from prenatal period to age 5. Historical and current issues and research based on ecological, cross-cultural perspective. Focus on optimal development. Pre: 230 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53869",
+          "number": "001",
+          "instructor": "Rheta Kuwahara"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 332",
+      "title": "Childhood",
+      "credits": "3",
+      "level": 332,
+      "description": "Intensive investigation into developmental aspects of 6-12 year old children. Historical and current issues, research, and examination of the role of schools and other community resources. Focus on optimal development. Pre: 230 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53870",
+          "number": "001",
+          "instructor": "Rheta Kuwahara"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 333",
+      "title": "Adolescence & Early Adulthood",
+      "credits": "3",
+      "level": 333,
+      "description": "Problems, concepts, and research related to development from puberty through early adulthood. Examination of biological, cognitive, social, and cultural factors affecting the individual. Pre: 230 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56780",
+          "number": "001",
+          "instructor": "John Souza"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 334",
+      "title": "Middle Age and Aging",
+      "credits": "3",
+      "level": 334,
+      "description": "Change and continuity in midlife and late life from theoretical and applied perspectives. Written assignments communicate information about physical and psychological age-related events, as well as social attitudes, values, to scholarly and community audiences. Pre: 230. (Cross-listed as COA 334) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69161",
+          "number": "001",
+          "instructor": "Loriena Yancura"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 340",
+      "title": "Intimacy, Marriages & Families",
+      "credits": "3",
+      "level": 340,
+      "description": "Study of intimate relationships, marriages and families, their dynamics, strengths, growth and development, challenges, choices and opportunities, in the context of social change and cultural diversity. Pre: 230 or PSY 100 or SOC 100; or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53871",
+          "number": "001",
+          "instructor": "Vishwani Ram-Souza"
+        },
+        {
+          "crn": "53872",
+          "number": "002",
+          "instructor": "Vishwani Ram-Souza"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 380",
+      "title": "Research Methodology",
+      "credits": "3",
+      "level": 380,
+      "description": "Fundamental scientific methodology, design and data collection; introduction to statistics and program evaluations, analysis of ethical issues. FDM, HDFS, or TPSS majors only. Pre: 230 or FDM 200 or TPSS 200/SUST 211, or consent. Co-requisite: 380L. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53876",
+          "number": "001",
+          "instructor": "Loriena Yancura"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 446",
+      "title": "Marriage & Family Therapy",
+      "credits": "3",
+      "level": 446,
+      "description": "Overview of the field of marriage and family therapy, including history, theory, and practice. Explores professional roles, family systems perspectives, and approaches to helping couples and families across diverse contexts. Junior standing or higher. A-F only. Pre: 230 or instructor's permission. (Fall only) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68765",
+          "number": "001",
+          "instructor": "Nathan Hardy"
+        }
+      ]
+    },
+    {
+      "code": "HDFS 454",
+      "title": "Family Public Policy",
+      "credits": "3",
+      "level": 454,
+      "description": "Cross-national survey of family public policy; analysis, revision, and development of family public policy; impacts of policy on consumers and families. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68801",
+          "number": "001",
+          "instructor": "Barbara DeBaryshe"
+        }
+      ]
+    },
+    {
+      "code": "JOUR 150",
+      "title": "Journalism and Society",
+      "credits": "3",
+      "level": 150,
+      "description": "News literacy, and the role of journalism in society–its influence, rights and responsibilities; issues and trends. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53452",
+          "number": "001",
+          "instructor": "Youjeong Kim"
+        }
+      ]
+    },
+    {
+      "code": "KRS 473",
+      "title": "Sociocultural Issues in PA",
+      "credits": "3",
+      "level": 473,
+      "description": "Contemporary and historical perspective on socio-cultural issues that influence health and physical activity settings. Understanding ethics and culturally responsive practice around race, gender, sexuality, class, etc. Emphasis on ethics and teaching writing for the profession. Sophomore standing or higher. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56088",
+          "number": "001",
+          "instructor": "Shoshana Cohen"
+        },
+        {
+          "crn": "56089",
+          "number": "002",
+          "instructor": "Crystal Hafoka"
+        },
+        {
+          "crn": "56090",
+          "number": "003",
+          "instructor": "Erin Centeio"
+        },
+        {
+          "crn": "58063",
+          "number": "004",
+          "instructor": "Kiana-Marie Fuller"
+        },
+        {
+          "crn": "57285",
+          "number": "005",
+          "instructor": "Shoshana Cohen"
+        }
+      ]
+    },
+    {
+      "code": "LAIS 368",
+      "title": "Home, Hale, Casa",
+      "credits": "3",
+      "level": 368,
+      "description": "Study of cross-cultural patterns in household and community level organizations in Latin America and elsewhere. Topics may include gender relations, kinship structures, political economy, impacts of colonialism, modernization, and globalization on households. Sophomore standing or higher. (Cross-listed as ANTH 368) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68936",
+          "number": "001",
+          "instructor": "Laura O'Rourke"
+        }
+      ]
+    },
+    {
+      "code": "LING 102",
+      "title": "Intro to the Study of Language",
+      "credits": "3",
+      "level": 102,
+      "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54954",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "54955",
+          "number": "002",
+          "instructor": null
+        },
+        {
+          "crn": "54956",
+          "number": "003",
+          "instructor": null
+        },
+        {
+          "crn": "54957",
+          "number": "004",
+          "instructor": null
+        },
+        {
+          "crn": "54958",
+          "number": "005",
+          "instructor": null
+        },
+        {
+          "crn": "55039",
+          "number": "006",
+          "instructor": null
+        },
+        {
+          "crn": "55040",
+          "number": "007",
+          "instructor": null
+        },
+        {
+          "crn": "55041",
+          "number": "008",
+          "instructor": null
+        },
+        {
+          "crn": "55042",
+          "number": "009",
+          "instructor": null
+        },
+        {
+          "crn": "55043",
+          "number": "010",
+          "instructor": null
+        },
+        {
+          "crn": "56986",
+          "number": "011",
+          "instructor": null
+        },
+        {
+          "crn": "56987",
+          "number": "012",
+          "instructor": null
+        },
+        {
+          "crn": "66285",
+          "number": "013",
+          "instructor": null
+        },
+        {
+          "crn": "66286",
+          "number": "014",
+          "instructor": null
+        },
+        {
+          "crn": "66287",
+          "number": "015",
+          "instructor": null
+        },
+        {
+          "crn": "66288",
+          "number": "016",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "LING 150B",
+      "title": "Language in HAP: Unit Mastery",
+      "credits": "3",
+      "level": 150,
+      "description": "Introduction to the study of language and language-related issues, with a focus on Hawai‘i and the Pacific; (B) unit mastery; (C) lecture discussion with focus on writing as a grading criterion. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54960",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "LING 150C",
+      "title": "Language in HAP: Lect/Disc",
+      "credits": "3",
+      "level": 150,
+      "description": "Introduction to the study of language and language-related issues, with a focus on Hawai‘i and the Pacific; (B) unit mastery; (C) lecture discussion with focus on writing as a grading criterion. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55044",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "55045",
+          "number": "002",
+          "instructor": null
+        },
+        {
+          "crn": "55046",
+          "number": "003",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "LING 320",
+      "title": "General Linguistics",
+      "credits": "3",
+      "level": 320,
+      "description": "Introduction to the formal analysis of language, focusing on phonetics, phonology, morphology, syntax, semantics, historical linguistics, language acquisition, and related topics. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50732",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "LING 415",
+      "title": "Language & Gender",
+      "credits": "3",
+      "level": 415,
+      "description": "The role of language in the construction of gender and in the maintenance of the gender order. Field projects explore hypotheses about the interaction of language and gender. No previous knowledge of linguistics required. A-F only. (Cross-listed as ANTH 413) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68053",
+          "number": "001",
+          "instructor": "Andrew Cheng"
+        }
+      ]
+    },
+    {
+      "code": "LING 470",
+      "title": "Children's Speech",
+      "credits": "3",
+      "level": 470,
+      "description": "Child language acquisition, language milestones, multilingualism. Relation of cognitive development to language development. Emphasis on developing research skills, with an emphasis on written communication. Pre: 320. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68054",
+          "number": "001",
+          "instructor": "Kamil Deen"
+        }
+      ]
+    },
+    {
+      "code": "MGT 441",
+      "title": "Behavior in Organizations",
+      "credits": "3",
+      "level": 441,
+      "description": "Contributions made by sociology, psychology, and related behavioral sciences to the understanding and prediction of human behavior in organizations. Pre: BUS 315. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66117",
+          "number": "001",
+          "instructor": "Milomir Ognjanovic"
+        }
+      ]
+    },
+    {
+      "code": "MICR 314",
+      "title": "Research Ethics",
+      "credits": "1",
+      "level": 314,
+      "description": "Introduction to the ethical issues faced by individuals and institutions involved in scientific research. Based on case studies, students will discuss and write about ethical issues in research. Issues include humans and animals in research, mentoring, authorship, ownership of data, genetic technologies and record keeping. This course is designed for students with majors in the natural sciences. A-F only. Pre: BIOL 171 (or concurrent), or MATH 307 (or concurrent), or MATH 311 (or concurrent), or PHYS 170 (or concurrent), or CHEM 272 (or concurrent); or consent. (Cross-listed as MCB 314) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52911",
+          "number": "001",
+          "instructor": "David Haymer"
+        }
+      ]
+    },
+    {
+      "code": "MKT 311",
+      "title": "Consumer Behavior",
+      "credits": "3",
+      "level": 311,
+      "description": "Analysis of consumer behavior and motivation; principles of learning, personality, perception, and group influence, with emphasis upon mass communication effects. Pre: BUS 312 or consent. (Cross-listed as PSY 385) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50797",
+          "number": "001",
+          "instructor": "Christopher Cannon"
+        },
+        {
+          "crn": "50798",
+          "number": "002",
+          "instructor": "Christopher Cannon"
+        },
+        {
+          "crn": "66171",
+          "number": "003",
+          "instructor": "Bingxin Leng"
+        }
+      ]
+    },
+    {
+      "code": "MKT 321",
+      "title": "MKT Research & Data Analysis",
+      "credits": "3",
+      "level": 321,
+      "description": "Use of marketing research and marketing management and data analytics to support marketing management. Topics include: the research process; survey design; sampling; measurement; primary data analysis; customer data analytics; and digital media analytics. Pre: BUS 310 and BUS 312, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55051",
+          "number": "001",
+          "instructor": "Yiqi Li"
+        },
+        {
+          "crn": "55052",
+          "number": "002",
+          "instructor": "Yiqi Li"
+        },
+        {
+          "crn": "66176",
+          "number": "003",
+          "instructor": "Tianqi Zhu"
+        }
+      ]
+    },
+    {
+      "code": "NREM 302",
+      "title": "Natural Resource & Env Policy",
+      "credits": "3",
+      "level": 302,
+      "description": "Introduction to natural resource and environmental public policy at U.S. federal, Hawai‘i state, local, and international levels. Policy principles, legal structure, governmental agencies, statutes and programs, analytical techniques, program assessments, and contemporary ethical issues. A-F only. Pre: NREM/PEPS/SUST 210 or NREM/SOCS/TPSS 251 or (BIOL 101 or higher) or GEO 101 or (ERTH 101 or higher); and 220/SUST 220 or one ECON course or two DS courses. (Cross-listed as SUST 312) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55247",
+          "number": "001",
+          "instructor": "Poonam Keral"
+        }
+      ]
+    },
+    {
+      "code": "NREM 420",
+      "title": "Community and NRM",
+      "credits": "3",
+      "level": 420,
+      "description": "Theory and tools for working with groups and communities in the management of natural resources is presented using a participatory format. Topics include sustainable development, extension programming, participatory learning and communication, evaluation, and conflict management. Pre: two social science courses (with a minimum grade of C-) or consent. (Fall only) (Cross-listed as SUST 420) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54367",
+          "number": "001",
+          "instructor": "Poonam Keral"
+        }
+      ]
+    },
+    {
+      "code": "PACE 310",
+      "title": "Survey Peace/Conflict Studies",
+      "credits": "3",
+      "level": 310,
+      "description": "Survey of basic concepts, ethical relationships, methods, and debates in modern peace research and the oral skills needed for conflict resolution studies. Pre: any social science 100- or 200-level course or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56029",
+          "number": "001",
+          "instructor": "Micah Fisher"
+        }
+      ]
+    },
+    {
+      "code": "PACE 316",
+      "title": "Environmental Governance",
+      "credits": "3",
+      "level": 316,
+      "description": "Centers around the ethical dilemmas of environmental and climate challenges and examines available mechanisms for solving them. Develops written communication skills through a critical lens from a political ecology and environmental justice perspective. Pre: any social science 100- or 200-level course or consent. (Cross-listed as SUST 319) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57022",
+          "number": "001",
+          "instructor": "Micah Fisher"
+        }
+      ]
+    },
+    {
+      "code": "PACE 373",
+      "title": "Nonviolent Political Alterntvs",
+      "credits": "3",
+      "level": 373,
+      "description": "Exploration of scientific and cultural resources for nonviolent alternatives in politics. Pre: Any 100- or 200-level POLS course; or consent. (Cross-listed as POLS 396) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "71449",
+          "number": "001",
+          "instructor": "Carolyn Stephenson"
+        }
+      ]
+    },
+    {
+      "code": "PACE 430",
+      "title": "Leadership for Social Change",
+      "credits": "3",
+      "level": 430,
+      "description": "In-depth study of current models and emerging theories of ethical leadership in community service; development of tangible leadership skills, including communication, conflict resolution, team-building, and management skills. Sophomore standing or higher. A-F only. Pre: any 200-level DS course. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56108",
+          "number": "001",
+          "instructor": "Maya Soetoro"
+        }
+      ]
+    },
+    {
+      "code": "PACE 443",
+      "title": "Statecraft/Diplomacy in E Asia",
+      "credits": "3",
+      "level": 443,
+      "description": "Examines the history and architecture of diplomacy and statecraft in East Asia. A-F only. Pre: 100- or 200-level DS course, or consent. (Cross-listed as ASAN 443) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68929",
+          "number": "001",
+          "instructor": "Petrice Flowers"
+        }
+      ]
+    },
+    {
+      "code": "PACE 477",
+      "title": "Culture & Conflict Resolution",
+      "credits": "3",
+      "level": 477,
+      "description": "Conflict resolution techniques for major world culture. Emphasis on cultures of the Pacific Basin, Pacific Islands, and Asia. Pre: any DS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72635",
+          "number": "002",
+          "instructor": "Borjana Lubura-Winchester"
+        }
+      ]
+    },
+    {
+      "code": "PACS 108",
+      "title": "Pacific Worlds",
+      "credits": "3",
+      "level": 108,
+      "description": "Introduces students to the geography, societies, histories, cultures, contemporary issues, and arts of Oceania, including Hawai`i. Combines lectures and discussion that emphasize Pacific Islander perspectives and experiences. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55056",
+          "number": "001",
+          "instructor": "Tammy Tabe"
+        },
+        {
+          "crn": "56248",
+          "number": "002",
+          "instructor": "Ron Vave"
+        }
+      ]
+    },
+    {
+      "code": "PACS 202",
+      "title": "Pacific Movement and Migration",
+      "credits": "3",
+      "level": 202,
+      "description": "Combined lecture and service-learning activities. Examines the diaspora of Pacific Islanders. Includes a service-learning activity examining cultural, political, and economic status of groups of Pacific Islanders living in other Pacific places. Limit of 20 students. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54597",
+          "number": "001",
+          "instructor": "Carol Carl"
+        }
+      ]
+    },
+    {
+      "code": "PACS 301",
+      "title": "Pacific Communities in Hawai'i",
+      "credits": "3",
+      "level": 301,
+      "description": "Examines Pacific Islander communities' experiences in Hawai`i through service learning, reading, writing, lecture, and discussion. Concerns about housing, employment, education, health, language, and culture are central. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57615",
+          "number": "001",
+          "instructor": "Julianne Walsh"
+        }
+      ]
+    },
+    {
+      "code": "PH 201",
+      "title": "Introduction to Public Health",
+      "credits": "3",
+      "level": 201,
+      "description": "Introduces public health concepts with an emphasis on principles and tools for population health, disease prevention, health professions and healthcare systems, and public health professions and systems. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52646",
+          "number": "001",
+          "instructor": "Denise Nelson"
+        }
+      ]
+    },
+    {
+      "code": "PLAN 310",
+      "title": "Introduction to Planning",
+      "credits": "3",
+      "level": 310,
+      "description": "Perspectives on planning; planning tools and methods; specific Hawai‘i planning–research problems from a multidisciplinary approach. Emphasis on writing instruction. Junior standing or higher or consent. (Cross-listed as SUST 308) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50915",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "52242",
+          "number": "002",
+          "instructor": "Emma French"
+        }
+      ]
+    },
+    {
+      "code": "POLS 110",
+      "title": "Intro to Political Science",
+      "credits": "3",
+      "level": 110,
+      "description": "Discussion of politics as an activity and of political problems, systems, ideologies, processes. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52916",
+          "number": "001",
+          "instructor": "Lian Thang"
+        },
+        {
+          "crn": "56130",
+          "number": "002",
+          "instructor": "Ryan Roden"
+        },
+        {
+          "crn": "57416",
+          "number": "003",
+          "instructor": "Debbie Samaniego"
+        },
+        {
+          "crn": "68671",
+          "number": "004",
+          "instructor": "Josiah Rodriguez"
+        }
+      ]
+    },
+    {
+      "code": "POLS 120",
+      "title": "Intro to World Politics",
+      "credits": "3",
+      "level": 120,
+      "description": "Power and contemporary world politics since 1945 with emphasis on the U.S. role. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72473",
+          "number": "001",
+          "instructor": "Kate Zhou"
+        }
+      ]
+    },
+    {
+      "code": "POLS 301",
+      "title": "Hawaii Politics",
+      "credits": "3",
+      "level": 301,
+      "description": "Introduction to and critical study of institutions, governments, and political processes in Hawai`i. Attends to race, class, gender, sexuality, indigeneity and nationality. Grounded in Native Hawaiian perspectives, with an emphasis on comparative study and dialogue. Pre: any 100- or 200-level POLS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53195",
+          "number": "001",
+          "instructor": "Ulamila Cagivanua"
+        }
+      ]
+    },
+    {
+      "code": "POLS 302",
+      "title": "Native Hawaiian Politics",
+      "credits": "3",
+      "level": 302,
+      "description": "Critical study of issues in contemporary Native Hawaiian politics, with an emphasis on application and active engagement. Pre: any 100- or 200-level POLS course or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54442",
+          "number": "001",
+          "instructor": "Aaron Donaldson"
+        },
+        {
+          "crn": "70117",
+          "number": "002",
+          "instructor": "Ciera Lasconia"
+        }
+      ]
+    },
+    {
+      "code": "POLS 305",
+      "title": "Global Politics/Comparative",
+      "credits": "3",
+      "level": 305,
+      "description": "Introduction to global politics with emphasis on concepts and theories developed from a comparative politics perspective. Sophomore standing or higher. Pre: consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52901",
+          "number": "001",
+          "instructor": "Sankaran Krishna"
+        },
+        {
+          "crn": "68672",
+          "number": "002",
+          "instructor": "Nevzat Soguk"
+        }
+      ]
+    },
+    {
+      "code": "POLS 308",
+      "title": "Chinese Political Economy",
+      "credits": "3",
+      "level": 308,
+      "description": "Interdisciplinary analysis of the social and political issues in China, the interchange between state and society in national policies, relationships between cultural tradition and technological modernization in the social transformation process. Emphasis on writing instruction. A-F only. Sophomore standing or higher. Pre: consent. (Cross-listed as ASAN 308) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72474",
+          "number": "001",
+          "instructor": "Kate Zhou"
+        }
+      ]
+    },
+    {
+      "code": "POLS 315",
+      "title": "Global Politics/Intl Relations",
+      "credits": "3",
+      "level": 315,
+      "description": "Introduction to global politics with emphasis on concepts and theories developed from an international relations perspective. Sophomore standing or higher. Pre: consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57512",
+          "number": "001",
+          "instructor": "Nelum Uttamadasa Rakinawasan"
+        }
+      ]
+    },
+    {
+      "code": "POLS 316",
+      "title": "International Relations",
+      "credits": "3",
+      "level": 316,
+      "description": "Decision-making behavior of international actors; strategies of peacemaking. Sophomore standing or higher. Pre: consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72395",
+          "number": "001",
+          "instructor": "Jairus Grove"
+        }
+      ]
+    },
+    {
+      "code": "POLS 324",
+      "title": "Global Environmental Politics",
+      "credits": "3",
+      "level": 324,
+      "description": "Evolution of international politics, law and decision-making on a variety of environmental concerns; from endangered species to pollution to climate change. Interaction of population, development, and environment in global governance. (Cross-listed as SUST 324) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57021",
+          "number": "001",
+          "instructor": "Carolyn Stephenson"
+        }
+      ]
+    },
+    {
+      "code": "POLS 335",
+      "title": "History of Political Thought",
+      "credits": "3",
+      "level": 335,
+      "description": "Theories, approaches, concepts, and issues developed or raised in history of political philosophy and thought. Pre: any 100- or 200-level POLS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51915",
+          "number": "001",
+          "instructor": "Hannah Hyman"
+        },
+        {
+          "crn": "53483",
+          "number": "002",
+          "instructor": "Richard Murphy"
+        }
+      ]
+    },
+    {
+      "code": "POLS 339",
+      "title": "Feminist Theory",
+      "credits": "3",
+      "level": 339,
+      "description": "Contemporary debates in feminist theory concerning gender, race, and class; subjectivity and representation; gender and colonialism; bodies, sexualities and \"nature.\" Pre: any 300 level POLS or WGSS course; or consent. (Cross-listed as WGSS 439) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54424",
+          "number": "001",
+          "instructor": "Mire Koikari"
+        }
+      ]
+    },
+    {
+      "code": "POLS 341",
+      "title": "The Politics of Media",
+      "credits": "3",
+      "level": 341,
+      "description": "Study of the political manipulation of aural and verbal images. Exercises to increase media literacy. Pre: any 100 level POLS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58323",
+          "number": "001",
+          "instructor": "Nicole Grove"
+        }
+      ]
+    },
+    {
+      "code": "POLS 342",
+      "title": "Political Design & Futuristics",
+      "credits": "3",
+      "level": 342,
+      "description": "Alternative future social and political possibilities; design of means of realization of desirable futures. Pre: any 100 level POLS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57513",
+          "number": "001",
+          "instructor": "Debora Halbert"
+        }
+      ]
+    },
+    {
+      "code": "POLS 367",
+      "title": "Disability Law & Politics",
+      "credits": "3",
+      "level": 367,
+      "description": "POLS 367 Disability Law and Politics (3) Introduction to the history and politics of U.S. disability law and activism. An analysis of disability politics as the result of the interaction between disability movement activism and the development of policy and law. A-F only. Sophomore standing or higher. Pre: consent. (Fall only) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56147",
+          "number": "001",
+          "instructor": "Katharina Heyer"
+        }
+      ]
+    },
+    {
+      "code": "POLS 376",
+      "title": "Con Law II: Rights",
+      "credits": "3",
+      "level": 376,
+      "description": "Analyzes the U.S. Supreme Court’s jurisprudence on civil rights and liberties. Sophomore standing or higher. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54358",
+          "number": "001",
+          "instructor": "Katharina Heyer"
+        }
+      ]
+    },
+    {
+      "code": "POLS 377",
+      "title": "Topics in Law and Politics",
+      "credits": "3",
+      "level": 377,
+      "description": "Current issues; recent research findings; practical research undertaken by student. Sophomore standing or higher. Pre: consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68686",
+          "number": "001",
+          "instructor": "Debora Halbert"
+        }
+      ]
+    },
+    {
+      "code": "POLS 378",
+      "title": "Topics in American Politics",
+      "credits": "3",
+      "level": 378,
+      "description": "Specific institutions and processes of the American governmental system. Sophomore standing or higher. Pre: consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70797",
+          "number": "001",
+          "instructor": "Kaiqing Su"
+        }
+      ]
+    },
+    {
+      "code": "POLS 380",
+      "title": "Environmental Law and Politics",
+      "credits": "3",
+      "level": 380,
+      "description": "Focuses on theories, laws, policies, ethics, and sustainable futures of Hawai‘i and the U.S. Sophomore standing or higher. Pre: any 100 or 200 level POLS course, or consent. (Alt. years) (Cross-listed as SUST 380) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58337",
+          "number": "001",
+          "instructor": "Felix Mantz"
+        }
+      ]
+    },
+    {
+      "code": "POLS 384",
+      "title": "Women and Politics",
+      "credits": "3",
+      "level": 384,
+      "description": "Women's role in political institutions and processes in the U.S. and other countries. Female and male approaches to power; feminist political goals and actions. Pre: any 100 level POLS course (or concurrent), WGSS 151 (or concurrent), or WGSS 362 (or concurrent); or consent. (Cross-listed as WGSS 384) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72728",
+          "number": "001",
+          "instructor": "Hannah Hyman"
+        }
+      ]
+    },
+    {
+      "code": "POLS 385",
+      "title": "American Politics",
+      "credits": "3",
+      "level": 385,
+      "description": "Institutions (parties, interest groups, legislatures, executives, local government); policies (national defense, poverty, energy, etc.), politics (symbolism, inequality, race, and gender). DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53196",
+          "number": "001",
+          "instructor": "Bruce Watson"
+        },
+        {
+          "crn": "56148",
+          "number": "002",
+          "instructor": "Shree Deshpande"
+        }
+      ]
+    },
+    {
+      "code": "POLS 390",
+      "title": "Political Inquiry & Analysis",
+      "credits": "3",
+      "level": 390,
+      "description": "Introductory survey and analysis of methods used in empirical research, policy analysis, and social criticism. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51809",
+          "number": "001",
+          "instructor": "Nevzat Soguk"
+        },
+        {
+          "crn": "52686",
+          "number": "002",
+          "instructor": "Nicole Grove"
+        }
+      ]
+    },
+    {
+      "code": "POLS 396",
+      "title": "Nonviolent Political Alterntvs",
+      "credits": "3",
+      "level": 396,
+      "description": "Exploration of scientific and cultural resources for nonviolent alternatives in politics. Pre: any 100- or 200-level POLS course, or consent. (Cross-listed as PACE 373) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68682",
+          "number": "001",
+          "instructor": "Carolyn Stephenson"
+        }
+      ]
+    },
+    {
+      "code": "POLS 402",
+      "title": "Legislative Internships",
+      "credits": "6",
+      "level": 402,
+      "description": "Field placement at the Hawai`i Legislature integrated with academic study of political institutions and practices. A-F only. Pre: consent. Recommended: 390. Spring only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52660",
+          "number": "001",
+          "instructor": "Lawrence Nitz"
+        }
+      ]
+    },
+    {
+      "code": "POLS 403",
+      "title": "Community Internship",
+      "credits": "3",
+      "level": 403,
+      "description": "Field placement integrated with academic study of political institutions and community organizations. Repeatable one time. Pre: consent. Recommended: 390. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52659",
+          "number": "001",
+          "instructor": "Lawrence Nitz"
+        }
+      ]
+    },
+    {
+      "code": "POLS 406",
+      "title": "Senior Sem in Political Sci",
+      "credits": "3",
+      "level": 406,
+      "description": "Exploration of themes in political science with emphasis on discussion, research, and substantial writing. Pre: 390 (or concurrent) or senior standing or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58144",
+          "number": "001",
+          "instructor": "Sankaran Krishna"
+        }
+      ]
+    },
+    {
+      "code": "PSY 100",
+      "title": "Survey of Psychology",
+      "credits": "3",
+      "level": 100,
+      "description": "An overview of the field: psychophysiology, perception, learning, cognition, stress, personality, social psychology. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50942",
+          "number": "001",
+          "instructor": "Christina Moyer"
+        },
+        {
+          "crn": "50943",
+          "number": "002",
+          "instructor": "Akihiko Masuda"
+        },
+        {
+          "crn": "56006",
+          "number": "003",
+          "instructor": "Christina Moyer"
+        }
+      ]
+    },
+    {
+      "code": "PSY 212",
+      "title": "Survey of Research Methods",
+      "credits": "4",
+      "level": 212,
+      "description": "(3 Lec, 1 2-hr Lab) Survey of standard methods and related conceptual issues employed in psychological research. Both experimental and non-experimental methods will be reviewed. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52703",
+          "number": "001",
+          "instructor": "Sakaria Auelua-Toomey"
+        },
+        {
+          "crn": "52704",
+          "number": "002",
+          "instructor": "Sakaria Auelua-Toomey"
+        },
+        {
+          "crn": "52705",
+          "number": "003",
+          "instructor": "Sakaria Auelua-Toomey"
+        },
+        {
+          "crn": "52706",
+          "number": "004",
+          "instructor": "Sakaria Auelua-Toomey"
+        },
+        {
+          "crn": "52707",
+          "number": "005",
+          "instructor": "Sakaria Auelua-Toomey"
+        },
+        {
+          "crn": "52708",
+          "number": "006",
+          "instructor": "Sakaria Auelua-Toomey"
+        },
+        {
+          "crn": "55722",
+          "number": "007",
+          "instructor": "Kayla Soma Tsutsuse"
+        }
+      ]
+    },
+    {
+      "code": "PSY 225",
+      "title": "Statistical Techniques",
+      "credits": "3",
+      "level": 225,
+      "description": "Frequency distributions; graphic methods; central tendency; variability; correlation; reliability; tests of significance. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52404",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "53955",
+          "number": "002",
+          "instructor": "I sak Kim"
+        }
+      ]
+    },
+    {
+      "code": "PSY 240",
+      "title": "Developmental Psychology",
+      "credits": "3",
+      "level": 240,
+      "description": "Emotional, mental, physical, social development from infancy to adulthood; interests and abilities at different age levels. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55201",
+          "number": "001",
+          "instructor": "Ashley Maynard"
+        }
+      ]
+    },
+    {
+      "code": "PSY 250",
+      "title": "Social Psychology",
+      "credits": "3",
+      "level": 250,
+      "description": "Cognitive, behavioral, and emotional effects of people: interpersonal relations, attribution, attitudes, group behavior, stereotypes, social roles, aggression, helping, self-concept; applications. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53220",
+          "number": "001",
+          "instructor": "Joni Sasaki"
+        }
+      ]
+    },
+    {
+      "code": "PSY 270",
+      "title": "Intro to Clinical Psychology",
+      "credits": "3",
+      "level": 270,
+      "description": "History, theories, nature of psychological problems, methods of assessment, forms of intervention, current developments. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56179",
+          "number": "001",
+          "instructor": "Holly Turner"
+        }
+      ]
+    },
+    {
+      "code": "PSY 280",
+      "title": "Intro to Community Psychology",
+      "credits": "3",
+      "level": 280,
+      "description": "Examination of human functioning in social and ecological context. Topics include stress, health, intergroup relations, culture, ethnicity, social competence, and community empowerment. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55228",
+          "number": "001",
+          "instructor": "Krista Haapanen"
+        }
+      ]
+    },
+    {
+      "code": "PSY 301",
+      "title": "Intro to Ed Psych",
+      "credits": "3",
+      "level": 301,
+      "description": "Psychology applied to education, including cognitive, sociocultural, and multicultural approaches to teaching, learning, development, and research. Develops knowledge and written communication skills through an introduction to classroom assessment, instruction, motivation, classroom management, and standardized testing. (Cross-listed as EDEP 311) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56911",
+          "number": "001",
+          "instructor": "Sean Richardson"
+        },
+        {
+          "crn": "56912",
+          "number": "002",
+          "instructor": "Shayna Ashley"
+        },
+        {
+          "crn": "56913",
+          "number": "003",
+          "instructor": "Lea Ann Kruse"
+        },
+        {
+          "crn": "56914",
+          "number": "004",
+          "instructor": "Lea Ann Kruse"
+        },
+        {
+          "crn": "56915",
+          "number": "005",
+          "instructor": "Davie Yarborough"
+        },
+        {
+          "crn": "71754",
+          "number": "009",
+          "instructor": "Rebecca Luning"
+        },
+        {
+          "crn": "71756",
+          "number": "010",
+          "instructor": "Taryn Nakagawa"
+        }
+      ]
+    },
+    {
+      "code": "PSY 322",
+      "title": "Learning and Motivation",
+      "credits": "3",
+      "level": 322,
+      "description": "Theoretical interpretations; survey of major theorists and contemporary controversial issues; major influences in classical and instrumental conditioning. Pre: 100. Recommended: 220. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68720",
+          "number": "001",
+          "instructor": "Lea Ann Lucas"
+        }
+      ]
+    },
+    {
+      "code": "PSY 325",
+      "title": "Cognitive Psychology",
+      "credits": "3",
+      "level": 325,
+      "description": "Survey of cognitive processes involved in perception, attention, memory, language, problem-solving, reasoning, judgment, intelligence and consciousness, among others. Pre: 100 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53956",
+          "number": "001",
+          "instructor": "I sak Kim"
+        }
+      ]
+    },
+    {
+      "code": "PSY 341",
+      "title": "Social Development of Children",
+      "credits": "3",
+      "level": 341,
+      "description": "Survey of the social and emotional development of children and adolescents. Pre: 240 or HDFS 230. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55229",
+          "number": "001",
+          "instructor": "Taylor Stacy"
+        }
+      ]
+    },
+    {
+      "code": "PSY 351",
+      "title": "Cross-Cultural Psychology",
+      "credits": "3",
+      "level": 351,
+      "description": "Psychological theories and cultural systems; understanding of own and other cultures; psychological and cultural perception of social motivation; cultural similarities and differences in interpersonal relations. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55230",
+          "number": "001",
+          "instructor": "Stephen Fox"
+        }
+      ]
+    },
+    {
+      "code": "PSY 352",
+      "title": "Psychology of Human Sexuality",
+      "credits": "3",
+      "level": 352,
+      "description": "Psychosocial aspects of human sexual relationships. Social psychology of emotional and physiological arousal, interpersonal attraction, and societal regulation of intimate relationships. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68702",
+          "number": "001",
+          "instructor": "Christina Moyer"
+        }
+      ]
+    },
+    {
+      "code": "PSY 371",
+      "title": "Abnormal Psychology",
+      "credits": "3",
+      "level": 371,
+      "description": "Nature and causes of psychological disorders. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52009",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "PSY 385",
+      "title": "Consumer Behavior",
+      "credits": "3",
+      "level": 385,
+      "description": "Analysis of consumer behavior and motivation; principles of learning, personality, perception, and group influence, with emphasis upon mass communication effects. Pre: BUS 312 or consent. (Cross-listed as MKT 311) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58327",
+          "number": "001",
+          "instructor": "Christopher Cannon"
+        },
+        {
+          "crn": "58326",
+          "number": "002",
+          "instructor": "Christopher Cannon"
+        },
+        {
+          "crn": "70113",
+          "number": "003",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "PSY 402",
+      "title": "History of Psychology",
+      "credits": "3",
+      "level": 402,
+      "description": "Origin and development of contemporary points of view. Pre: 100. Recommended: 9 credit hours in psychology. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55557",
+          "number": "001",
+          "instructor": "I sak Kim"
+        }
+      ]
+    },
+    {
+      "code": "PSY 429",
+      "title": "Experimental Psy: Advance Tpcs",
+      "credits": "3",
+      "level": 429,
+      "description": "In-depth coverage of some area of theory and research, in cognitive psychology. Repeatable to six credit hours. Pre: 100. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55250",
+          "number": "001",
+          "instructor": "Scott Sinnett"
+        },
+        {
+          "crn": "57388",
+          "number": "002",
+          "instructor": "I sak Kim"
+        },
+        {
+          "crn": "54282",
+          "number": "003",
+          "instructor": "Joni Sasaki"
+        },
+        {
+          "crn": "57748",
+          "number": "004",
+          "instructor": "I sak Kim"
+        },
+        {
+          "crn": "68701",
+          "number": "006",
+          "instructor": "Scott Sinnett"
+        }
+      ]
+    },
+    {
+      "code": "PSY 449",
+      "title": "Developmental Psy:  Adv Topics",
+      "credits": "3",
+      "level": 449,
+      "description": "In-depth coverage of some area of theory and research in developmental psychology. Repeatable to six credit hours. Pre: 240, 341, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54283",
+          "number": "001",
+          "instructor": "Yiyuan Xu"
+        }
+      ]
+    },
+    {
+      "code": "PSY 459",
+      "title": "Social Psy: Advanced Topics",
+      "credits": "3",
+      "level": 459,
+      "description": "In-depth coverage of some area of theory and research in social psychology. Repeatable to six credit hours. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56382",
+          "number": "002",
+          "instructor": "Sakaria Auelua-Toomey"
+        },
+        {
+          "crn": "56852",
+          "number": "003",
+          "instructor": "Charlene Baker"
+        },
+        {
+          "crn": "68788",
+          "number": "004",
+          "instructor": "Christina Moyer"
+        }
+      ]
+    },
+    {
+      "code": "PSY 476",
+      "title": "Health Psychology",
+      "credits": "3",
+      "level": 476,
+      "description": "Psychological principles for understanding and dealing with wellness and illness. Theories and research on stress-related disorders; prevention of stress through lifestyle and healthy behaviors. Pre: 100 or consent. Recommended: 220 or 322. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58266",
+          "number": "001",
+          "instructor": "Janet Latner"
+        }
+      ]
+    },
+    {
+      "code": "PSY 479",
+      "title": "Adjust/Treat/Prevent: Adv Tpcs",
+      "credits": "3",
+      "level": 479,
+      "description": "In-depth coverage of some area of theory and research in clinical psychology. Repeatable to six credit hours. Pre: 270, 371 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58265",
+          "number": "001",
+          "instructor": "Janet Latner"
+        },
+        {
+          "crn": "58422",
+          "number": "002",
+          "instructor": "Janet Latner"
+        },
+        {
+          "crn": "57364",
+          "number": "003",
+          "instructor": "Patrick Goh"
+        },
+        {
+          "crn": "58228",
+          "number": "004",
+          "instructor": "Dale Fryxell"
+        },
+        {
+          "crn": "58229",
+          "number": "005",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "PSY 489",
+      "title": "Applied Psy: Advanced Topics",
+      "credits": "3",
+      "level": 489,
+      "description": "Coverage in-depth of some areas of theory and research. Repeatable to six credit hours. Pre: 100. (Cross-listed as EDEP 489) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58442",
+          "number": "001",
+          "instructor": "Krista Haapanen"
+        }
+      ]
+    },
+    {
+      "code": "SLS 130",
+      "title": "Intro to Pidgin in Hawai`i",
+      "credits": "3",
+      "level": 130,
+      "description": "Introduction to contemporary Pidgin in Hawai‘i; sociolinguistics of Pidgin; language attitudes; language discrimination; the role of Pidgin in contemporary Hawai‘i, including in media, educational, and interpersonal contexts. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55577",
+          "number": "001",
+          "instructor": "Anne McCarrey"
+        }
+      ]
+    },
+    {
+      "code": "SLS 250",
+      "title": "Topics Learn Use Second Langs",
+      "credits": "3",
+      "level": 250,
+      "description": "Reviews practices of second language learning, use, and maintenance. Introductory exploration and analysis of selected topics with a specific theme indicated by course title listed in the class schedule. Repeatable one time for different topics, up to six credits with consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69023",
+          "number": "001",
+          "instructor": "Graham Crookes"
+        }
+      ]
+    },
+    {
+      "code": "SLS 280",
+      "title": "Bilingualism",
+      "credits": "3",
+      "level": 280,
+      "description": "Introduction to bi-/mutilingualism as a phenomenon at the level of society and as a characteristic of individual speakers; discussion of recent media reports and popular myths about bilingualism in relation to research-based evidence. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57689",
+          "number": "001",
+          "instructor": "Ayoung Chung"
+        }
+      ]
+    },
+    {
+      "code": "SLS 304",
+      "title": "Socioling of Multilingualism",
+      "credits": "3",
+      "level": 304,
+      "description": "Explores major themes in sociolinguistics that are relevant to L2/multilingual contexts, including language ideology, language variation, language and culture, and language and identity and how L2 users and multilingual people grapple with these issues. Sophomore standing or higher. A-F only. (Fall only) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55203",
+          "number": "001",
+          "instructor": "Milang Shin"
+        }
+      ]
+    },
+    {
+      "code": "SLS 430",
+      "title": "Pidgin & Creole Eng in Hawaii",
+      "credits": "3",
+      "level": 430,
+      "description": "Major historical descriptive, pedagogical aspects; pidgin and creole languages, linguistic change, language variation with an emphasis on Hawaiian, Asian, and Pacific issues. Work with actual language data. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55087",
+          "number": "001",
+          "instructor": "Kent Sakoda"
+        }
+      ]
+    },
+    {
+      "code": "SOC 100",
+      "title": "Introduction to Sociology",
+      "credits": "3",
+      "level": 100,
+      "description": "Basic social relationships, social structures, and processes. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55648",
+          "number": "001",
+          "instructor": "Krysia Mossakowski"
+        },
+        {
+          "crn": "50973",
+          "number": "002",
+          "instructor": "Le Lin"
+        },
+        {
+          "crn": "56060",
+          "number": "003",
+          "instructor": "Sachi Edwards"
+        },
+        {
+          "crn": "57025",
+          "number": "004",
+          "instructor": "Sachi Edwards"
+        }
+      ]
+    },
+    {
+      "code": "SOC 214",
+      "title": "Intro to Race & Ethnic Relatns",
+      "credits": "3",
+      "level": 214,
+      "description": "Race and ethnic relations in world perspective; social, economic, and political problems associated with perception, existence, and accommodation of these groups within the wider society. (Cross-listed as ES 214) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55112",
+          "number": "001",
+          "instructor": "Kaeokulani Vasconcellos"
+        }
+      ]
+    },
+    {
+      "code": "SOC 231",
+      "title": "Intro to Juvenile Delinquency",
+      "credits": "3",
+      "level": 231,
+      "description": "Forms of juvenile deviance; conditions and processes that result in alienation and deviance of youth. Juvenile corrections as institutionalized societal responses. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66172",
+          "number": "001",
+          "instructor": "Katherine Irwin"
+        }
+      ]
+    },
+    {
+      "code": "SOC 251",
+      "title": "Intro to Sociolgy of the Famly",
+      "credits": "3",
+      "level": 251,
+      "description": "Family patterns, mate selection, parent-child interaction, socialization of roles, legal sanctions, trends in organization, functions. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55414",
+          "number": "001",
+          "instructor": "Lin Liu"
+        },
+        {
+          "crn": "55724",
+          "number": "002",
+          "instructor": "Lin Liu"
+        },
+        {
+          "crn": "72397",
+          "number": "003",
+          "instructor": "Lin Liu"
+        }
+      ]
+    },
+    {
+      "code": "SOC 300",
+      "title": "Prin of Sociological Inquiry",
+      "credits": "4",
+      "level": 300,
+      "description": "(3 Lec, 2 50-min Lab) Basic methods of sociology for production and analysis of data. Foundations for understanding research and for advanced courses in methods and statistics. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50974",
+          "number": "001",
+          "instructor": "Lin Liu"
+        },
+        {
+          "crn": "53724",
+          "number": "002",
+          "instructor": "Omar Bird"
+        }
+      ]
+    },
+    {
+      "code": "SOC 305",
+      "title": "Women and Health",
+      "credits": "3",
+      "level": 305,
+      "description": "Explores current issues in the conceptualization and delivery of health care for women. Pre: 100 or any 200-level SOC course, or WS 151 or WS 202, or POLS 110; or consent. (Cross-listed as WGSS 305) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56237",
+          "number": "001",
+          "instructor": "Alexandra Kisitu"
+        }
+      ]
+    },
+    {
+      "code": "SOC 311",
+      "title": "Sur Soc Ineqlty & Stratificatn",
+      "credits": "3",
+      "level": 311,
+      "description": "Introduction to social stratification theory and research; definition and measurement of socioeconomic status; racial, ethnic and gender inequality; differences in lifestyles and life chances; social mobility. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56235",
+          "number": "001",
+          "instructor": "Le Lin"
+        }
+      ]
+    },
+    {
+      "code": "SOC 316",
+      "title": "Survey of Social Change",
+      "credits": "3",
+      "level": 316,
+      "description": "Causes, processes, and effects of social change and movements, using a variety of cases in and outside the US. Develops written communication skills. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57031",
+          "number": "001",
+          "instructor": "Hannah Bacol"
+        }
+      ]
+    },
+    {
+      "code": "SOC 321",
+      "title": "Survey of Sociological Theory",
+      "credits": "3",
+      "level": 321,
+      "description": "Major theorists and their influences, from Comte to today. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50975",
+          "number": "001",
+          "instructor": "Keith Scott"
+        }
+      ]
+    },
+    {
+      "code": "SOC 333",
+      "title": "Criminology",
+      "credits": "3",
+      "level": 333,
+      "description": "Concepts used in crime, law enforcement, criminal justice, and corrections. Types of criminal behavior; costs and effects of control. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51647",
+          "number": "001",
+          "instructor": "David Johnson"
+        }
+      ]
+    },
+    {
+      "code": "SOC 335",
+      "title": "Drugs and Society",
+      "credits": "3",
+      "level": 335,
+      "description": "Use of mood- and mind-altering drugs in America among adults, youth, and cross-culturally. Illicit drug culture, psychedelics, and perception; social norms and deviant behavior. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52924",
+          "number": "001",
+          "instructor": "Katherine Irwin"
+        }
+      ]
+    },
+    {
+      "code": "SOC 337",
+      "title": "Criminal Justice Organizations",
+      "credits": "3",
+      "level": 337,
+      "description": "Examines major criminal justice organizations–police, courts, and prisons. Using organizational theory, identifies the role of organizational goals, structure, resources, legitimacy, culture, and front-line workers in shaping criminal justice policy and practice. Pre: 100 or a 200-level SOC course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66177",
+          "number": "001",
+          "instructor": "Ashley Rubin"
+        }
+      ]
+    },
+    {
+      "code": "SOC 341",
+      "title": "Survey of Social Psychology",
+      "credits": "3",
+      "level": 341,
+      "description": "Major principles; social attitudes, theories of conformity and change, person perception and attribution theory, social role, role conflict and role behavior, group structure, and behavior. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57030",
+          "number": "001",
+          "instructor": "Alexandra Kisitu"
+        }
+      ]
+    },
+    {
+      "code": "SOC 344",
+      "title": "Sociology of Happiness",
+      "credits": "3",
+      "level": 344,
+      "description": "Combines theoretical, scientific and ‘hands-on’ learning to explore how happiness and well-being can be cultivated, even in this challenging era of extreme global climate events. Pre: 100 or a 200-level SOC course. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57622",
+          "number": "001",
+          "instructor": "Margaret Walkover"
+        }
+      ]
+    },
+    {
+      "code": "SOC 353",
+      "title": "Survey of Sociology of Aging",
+      "credits": "3",
+      "level": 353,
+      "description": "Aging as a social phenomenon, including social impacts of growing elderly population and emerging social patterns among the elderly. Important theoretical perspectives and cross-national research. (Cross-listed as COA 353) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66178",
+          "number": "001",
+          "instructor": "Alexandra Kisitu"
+        }
+      ]
+    },
+    {
+      "code": "SOC 354",
+      "title": "Survey of Medical Sociology",
+      "credits": "3",
+      "level": 354,
+      "description": "Social factors in disease and treatment; illness behavior, roles of patients and healers; nature of healing professions; use of medical services; alternative systems of medical organization. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56260",
+          "number": "001",
+          "instructor": "Noreen Kohl"
+        }
+      ]
+    },
+    {
+      "code": "SOC 358",
+      "title": "Sociology of Korea",
+      "credits": "3",
+      "level": 358,
+      "description": "Social institutions, family, education, religion, cultural values, social classes, economic development, social movements, gender relations, North-South relations, and unification issues. A-F only. Pre: 100 or any 200-level SOC course, or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66179",
+          "number": "001",
+          "instructor": "Keith Scott"
+        }
+      ]
+    },
+    {
+      "code": "SOC 362",
+      "title": "Sociology of Gender",
+      "credits": "3",
+      "level": 362,
+      "description": "Effect of sex and gender roles (both traditional and nontraditional) on attitudes and behavior within the family and educational, economic, and governmental systems. Recommended: at least one WS course. Pre: 100 or any 200-level SOC course, or WGSS 151 or any 200- or 300-level WGSS course; or consent. (Cross-listed as WGSS 362) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66180",
+          "number": "001",
+          "instructor": "Noreen Kohl"
+        }
+      ]
+    },
+    {
+      "code": "SOC 415",
+      "title": "Technology and Society",
+      "credits": "3",
+      "level": 415,
+      "description": "Nature of technology, social forces that affect its adoption; impact on society; innovation. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56236",
+          "number": "001",
+          "instructor": "Hannah Bacol"
+        }
+      ]
+    },
+    {
+      "code": "SOC 432",
+      "title": "Punishment & Society",
+      "credits": "3",
+      "level": 432,
+      "description": "Institutions, organizations, and individuals charged with carrying out punishment in the criminal justice system and beyond. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57039",
+          "number": "001",
+          "instructor": "David Johnson"
+        }
+      ]
+    },
+    {
+      "code": "SOC 454",
+      "title": "Analysis in Medical Sociology",
+      "credits": "3",
+      "level": 454,
+      "description": "Application of sociological theories and concepts to medical social situations and behavior; problems of obtaining data for research. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66181",
+          "number": "001",
+          "instructor": "Krysia Mossakowski"
+        }
+      ]
+    },
+    {
+      "code": "SOC 456",
+      "title": "Racism & Ethnicity in Hawaii",
+      "credits": "3",
+      "level": 456,
+      "description": "Historical and contemporary social processes involved in race, racism, and inter-ethnic relations in Hawai‘i. Focus on intersection of Asian and/or Pacific Island cultures with Native Hawaiian culture. Pre: 300 or one ES 300 level course, or consent. (Cross-listed as ES 456) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66185",
+          "number": "001",
+          "instructor": "Ryan Moran"
+        }
+      ]
+    },
+    {
+      "code": "SOC 475",
+      "title": "Analysis in Survey Research",
+      "credits": "3",
+      "level": 475,
+      "description": "Survey research design and analysis, including theory selection instrument construction, sampling techniques, data collection, computerized data analysis, and writing up research reports of the findings. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70144",
+          "number": "001",
+          "instructor": "Yan Luo"
+        }
+      ]
+    },
+    {
+      "code": "SOC 476",
+      "title": "Social Statistics",
+      "credits": "3",
+      "level": 476,
+      "description": "Common statistical procedures emphasizing univariate and bivariate description; some attention to multivariate techniques and statistical inference, within context of research procedures. Pre: 300 or consent. Co-requiste: 476L. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57046",
+          "number": "001",
+          "instructor": "Yue Sun"
+        }
+      ]
+    },
+    {
+      "code": "SOCS 470",
+      "title": "Advanced Digital Media",
+      "credits": "3",
+      "level": 470,
+      "description": null,
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72818",
+          "number": "003",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "SPED 201",
+      "title": "Disb & Diversity in the Media",
+      "credits": "3",
+      "level": 201,
+      "description": "Explores the changing disability experience as described in contemporary film, literature, advertising, news, sports and dialogue with persons with disabilities in the Pacific region and around the world. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58432",
+          "number": "001",
+          "instructor": "Chantelle Awana"
+        }
+      ]
+    },
+    {
+      "code": "SPED 304",
+      "title": "Fnds Inclusive Schlg",
+      "credits": "3",
+      "level": 304,
+      "description": "Foundations of \"special education\" exploring philosophies, diverse and historical viewpoints, laws, and service delivery. Students reflect upon texts, films and interviews with persons with disabilities, their families and professionals to understand the culture of disability. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51906",
+          "number": "001",
+          "instructor": "Rumi Heine"
+        },
+        {
+          "crn": "53980",
+          "number": "002",
+          "instructor": "Rachelle Reed"
+        }
+      ]
+    },
+    {
+      "code": "STE 360",
+      "title": "Multicultural Perspectives Ed",
+      "credits": "3",
+      "level": 360,
+      "description": "Concepts and methods to develop sensitivity and awareness of cultural influences on behaviors related to schooling. Examines intersections of Native Hawaiian culture with Asian and/or Pacific Islanders fostering multicultural respect and understanding through cross-cultural analysis. A-F only. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55880",
+          "number": "001",
+          "instructor": "Rayna Fujii"
+        },
+        {
+          "crn": "66281",
+          "number": "002",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "SUST 222",
+      "title": "Hawaiians",
+      "credits": "3",
+      "level": 222,
+      "description": "The social system, land stewardship, and governance of Native Hawaiians in a Pacific context. Transformation of the Hawaiian system by a capitalist economy. Native Hawaiian regeneration and quest for sovereign governance as an Oceanic society. (Cross-listed as ES 221) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70109",
+          "number": "001",
+          "instructor": "Tatiana Young"
+        }
+      ]
+    },
+    {
+      "code": "SUST 308",
+      "title": "Introduction to Planning",
+      "credits": "3",
+      "level": 308,
+      "description": "Perspectives on planning; planning tools and methods; specific Hawai‘i planning–research problems from a multidisciplinary approach. Emphasis on writing instruction. Junior standing or higher or consent. (Cross-listed as PLAN 310) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58292",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "58303",
+          "number": "002",
+          "instructor": "Emma French"
+        }
+      ]
+    },
+    {
+      "code": "SUST 312",
+      "title": "Natural Resource & Env Policy",
+      "credits": "3",
+      "level": 312,
+      "description": "Introduction to natural resource and environmental public policy at U.S. federal, Hawai‘i state, local, and international levels. Policy principles, legal structure, governmental agencies, statutes and programs, analytical techniques, program assessments, and contemporary ethical issues. A-F only. Pre: SUST/NREM/PEPS 210 or or NREM/SOCS/TPSS 251 or (BIOL 101 or higher) or GEO 101 or (ERTH 101 or higher); and NREM/SUST 220 or one ECON course or two DS courses. (Cross-listed as NREM 302) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55534",
+          "number": "001",
+          "instructor": "Poonam Keral"
+        }
+      ]
+    },
+    {
+      "code": "SUST 318",
+      "title": "Race, Indigeneity, Environment",
+      "credits": "3",
+      "level": 318,
+      "description": "Introduction to environmental justice, explores the premise that all people have a right to a life-affirming environment. Will examine environmental racism, and the geographical dimensions of race and indigeneity. Pre: one DS or DH course, or consent. (Cross-listed as ES 308) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58295",
+          "number": "001",
+          "instructor": "Ryan Moran"
+        }
+      ]
+    },
+    {
+      "code": "SUST 319",
+      "title": "Environmental Governance",
+      "credits": "3",
+      "level": 319,
+      "description": "Centers around the ethical dilemmas of environmental and climate challenges and examines available mechanisms for solving them. Develops written communication skills through a critical lens from a political ecology and environmental justice perspective. Pre: any social science 100- or 200-level course or consent. (Cross-listed as PACE 316) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72478",
+          "number": "001",
+          "instructor": "Micah Fisher"
+        }
+      ]
+    },
+    {
+      "code": "SUST 324",
+      "title": "Global Environmental Politics",
+      "credits": "3",
+      "level": 324,
+      "description": "Evolution of international politics, law and decision-making on a variety of environmental concerns; from endangered species to pollution to climate change. Interaction of population, development, and environment in global governance. (Cross-listed as POLS 324) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57158",
+          "number": "001",
+          "instructor": "Carolyn Stephenson"
+        }
+      ]
+    },
+    {
+      "code": "SUST 335",
+      "title": "Society and Environment",
+      "credits": "3",
+      "level": 335,
+      "description": "Relationship of humans with natural environment; role of culture in ecological systems. Pre: 152. (Cross-listed as ANTH 335) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56215",
+          "number": "001",
+          "instructor": "Bailie Smith"
+        }
+      ]
+    },
+    {
+      "code": "SUST 380",
+      "title": "Environmental Law and Politics",
+      "credits": "3",
+      "level": 380,
+      "description": "Focuses on theories, laws, policies, ethics, and sustainable futures of Hawai‘i and the U.S. Sophomore standing or higher. Pre: any 100 or 200 level POLS course, or consent. (Alt. years)  (Cross-listed as POLS 380) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72433",
+          "number": "001",
+          "instructor": "Felix Mantz"
+        }
+      ]
+    },
+    {
+      "code": "SUST 420",
+      "title": "Community and NRM",
+      "credits": "3",
+      "level": 420,
+      "description": "Theory and tools for working with groups and communities in the management of natural resources is presented using a participatory format. Topics include sustainable development, extension programming, participatory learning and communication, evaluation, and conflict management. Pre: two social science courses or consent. (Fall only) (Cross-listed as NREM 420) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54388",
+          "number": "001",
+          "instructor": "Poonam Keral"
+        }
+      ]
+    },
+    {
+      "code": "SUST 446",
+      "title": "Hawaiian Ethnobotany",
+      "credits": "3",
+      "level": 446,
+      "description": "(2 Lec, 1 3-hr Lab) Methods and techniques of handling and identifying plant materials used by early Hawaiians and modern Hawaiians for house and canoe construction, clothing, household and fishing items, medicine, and food preparation. Reading, laboratory, and fieldwork. Pre: consent. (Cross-listed as BOT 446) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68660",
+          "number": "001",
+          "instructor": "Damien Farrant"
+        }
+      ]
+    },
+    {
+      "code": "SUST 455",
+      "title": "Haw Sovereignty in Pac Context",
+      "credits": "3",
+      "level": 455,
+      "description": "Causes and dynamics of ethnic conflicts with attention to problem resolution. Hawaiian sovereignty in Pacific context; focuses on ethics and writing. Pre: one DS or DH course, or consent. (Cross-listed as ES 455C) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70547",
+          "number": "001",
+          "instructor": "Maile Arvin"
+        }
+      ]
+    },
+    {
+      "code": "SW 200",
+      "title": "The Field of Social Work",
+      "credits": "3",
+      "level": 200,
+      "description": "Orientation to the profession of social work; historical development, values and philosophy, scope and aims. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51002",
+          "number": "001",
+          "instructor": "Natalia Tuipulotu"
+        }
+      ]
+    },
+    {
+      "code": "SW 326",
+      "title": "Soc Welfare as a Social Instit",
+      "credits": "3",
+      "level": 326,
+      "description": "Study of U.S. social welfare institutional structures, programs, and policies addressing human need; focus on Hawai‘i’s legislative processes and social service programs; emphasis on oral communication inherent to advocacy, legislative, and policymaking processes. SW majors only. Pre: 325. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55074",
+          "number": "001",
+          "instructor": null
+        },
+        {
+          "crn": "57005",
+          "number": "002",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "SW 361",
+      "title": "Human Behav & Social Enviro II",
+      "credits": "3",
+      "level": 361,
+      "description": "Focus on human development across the lifespan with attention given to unique challenges and opportunities faced in each phase. Emphasis on “populations at risk” and the strengths and assets unique to diverse populations. SW majors only. Pre: 360 with a grade of C or better. Recommended: 200. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55075",
+          "number": "001",
+          "instructor": "David Nisthal"
+        },
+        {
+          "crn": "57006",
+          "number": "002",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "TIM 321",
+      "title": "Sociocultural Issues in Toursm",
+      "credits": "3",
+      "level": 321,
+      "description": "Issues arising from the impacts of tourism on societies and cultures. Class discussions of the ethical dimensions of such impacts. Includes an emphasis on writing instruction. TIM majors only. Pre: 101. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52690",
+          "number": "001",
+          "instructor": "Marcus Peng"
+        }
+      ]
+    },
+    {
+      "code": "TIM 324",
+      "title": "Geography of Global Tourism",
+      "credits": "3",
+      "level": 324,
+      "description": "Tourist landscape in relation to resources, spatial patterns of supply and demand, impacts of tourism development, and models of tourist space. Flows between major world regions. Emphasis on Writing. Sophomore standing or higher. Pre: consent. (Cross-listed as GEO 324) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55389",
+          "number": "001",
+          "instructor": "Daniel Spencer"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 151",
+      "title": "Intro to Women's Studies",
+      "credits": "3",
+      "level": 151,
+      "description": "Introduction to feminist interdisciplinary analysis from global and critical perspectives; relationships between women and men from Asia-Pacific, Hawaiian, and other cultures, with a focus on gender, race, class, and sexual dynamics; exploration of women?s negotiations with institutional dynamics. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55231",
+          "number": "001",
+          "instructor": "Jiyoung Lee"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 305",
+      "title": "Women and Health",
+      "credits": "3",
+      "level": 305,
+      "description": "Explores current issues in the conceptualization and delivery of health care for women. Pre: 151 or 202, or SOC 100 or any 200-level SOC course, or POLS 110; or consent. (Cross-listed as WS 305) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72312",
+          "number": "001",
+          "instructor": "Alexandra Kisitu"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 330",
+      "title": "Gender and Sport",
+      "credits": "3",
+      "level": 330,
+      "description": "Explores the influence of gender in sport from cultural, psychosocial, and political perspectives. Through extensive writing, students examine gendered experiences of participants, spectators, and employees in sports organizations. A-F only. Pre: one DS course. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55234",
+          "number": "001",
+          "instructor": null
+        }
+      ]
+    },
+    {
+      "code": "WGSS 384",
+      "title": "Women and Politics",
+      "credits": "3",
+      "level": 384,
+      "description": "Women's role in political institutions and processes in the U.S. and other countries; female and male approaches to power; feminist political goals and actions. Pre: 151 (or concurrent) or 362 (or concurrent) or any 100 level POLS course (or concurrent); or consent. (Cross-listed as POLS 384) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66206",
+          "number": "001",
+          "instructor": "Hannah Hyman"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 390",
+      "title": "Gender & Race in US Society",
+      "credits": "3",
+      "level": 390,
+      "description": "Intersecting processes of racial and gender oppression and privilege; institutional contexts and lived experiences; ethical issues in past and present anti-racist feminist thought and activism in the United States and in Hawaiʻi. A-F only. Pre: 151 or ES 101 or junior standing. (Cross-listed as ES 390) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66207",
+          "number": "001",
+          "instructor": "Monisha Das Gupta"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 392",
+      "title": "Sexualities",
+      "credits": "3",
+      "level": 392,
+      "description": "Multi-disciplinary course that draws from various disciplines in Social Science to explore human sexualities. Significant focus on ethical dilemmas and the utilization of ethical frameworks anchored in utilitarianism, rights, justice, virtue, and the common good. A-F only. Pre: one of 151, 202, 315 or 350; or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55996",
+          "number": "001",
+          "instructor": "Lisa Vallin"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 433",
+      "title": "Gender Fashion & Globalization",
+      "credits": "3",
+      "level": 433,
+      "description": "Explores ethics of the present and historic expansions of the fashion industry and its environmental impact globally. Examines how gender/race/class shape garment production and consumption and fashion activism in world regions. Emphasis on oral/written communication. A-F only. Junior standing or higher. (Cross-listed as GEO 433) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72729",
+          "number": "001",
+          "instructor": "Marina Karides"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 439",
+      "title": "Feminist Theory",
+      "credits": "3",
+      "level": 439,
+      "description": "Contemporary debates in feminist theory concerning gender, race, and class; subjectivity and representation; gender and colonialism; bodies, sexualities and \"nature.\" Pre: any 300 level WGSS or POLS course, or consent. (Cross-listed as POLS 339) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55099",
+          "number": "001",
+          "instructor": "Mire Koikari"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 440",
+      "title": "Feminist Methods",
+      "credits": "3",
+      "level": 440,
+      "description": "Overview of feminist issues with dominant theories of knowledge and major methodologies employed in the social sciences; and exploration of role of gender theory and feminist politics in feminist research. Pre: 151 or consent. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57560",
+          "number": "001",
+          "instructor": "Stephanie Teves"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 456",
+      "title": "Men, Masculinity, U.S. Culture",
+      "credits": "3",
+      "level": 456,
+      "description": "Examines American understandings of man, manhood, and masculinity, at the intersection of gender, race, class, and sexuality in the context of American nation and empire building in the 19th and 20th centuries. A-F only. Pre: one of 151, 175, 176, or 202; or consent. (Cross-listed as ES 457) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57574",
+          "number": "001",
+          "instructor": "Mire Koikari"
+        }
+      ]
+    },
+    {
+      "code": "WGSS 463",
+      "title": "Gender Issues in Asian Society",
+      "credits": "3",
+      "level": 463,
+      "description": "Construction of gender identities in contemporary Asia. How these interface with other aspects of social difference and inequality (e.g. with class, religion, ethnicity). (Cross-listed as ASAN 463) DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68726",
+          "number": "001",
+          "instructor": "Chiyeon Hwang"
+        }
+      ]
+    }
+  ]
+}

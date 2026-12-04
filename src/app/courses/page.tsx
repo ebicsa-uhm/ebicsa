@@ -16,14 +16,17 @@ import {
 } from 'react-bootstrap';
 import { GridFill, List } from 'react-bootstrap-icons';
 import { parseMeetings } from '@/lib/parse-meetings';
+import { allCourses } from '@/data/courseCatalog';
+import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import {
-  icsCourses,
   courseLevel,
   courseNumber,
   courseParticipation,
   courseStatus,
   sectionStatus,
   DEGREE_PATHWAYS,
+  RELATED_COURSE_TITLES,
+  icsCourses as legacyIcsCourses,
   type IcsCourse,
   type CourseStatus,
   type Participation,
@@ -151,20 +154,27 @@ const locationsOf = (patterns: SchedulePattern[]): string[] => {
   return locations;
 };
 
-/** Resolves a pathway course code to its catalog title. Exact matches win;
- *  suffix-less codes like 'ICS 691' fall back to numeric matching so they
- *  resolve to 'ICS 691B'/'ICS 691E'. Returns undefined when the course is
- *  not in the current catalog. */
+/** Resolves a pathway course code to its catalog title. Live catalog entries
+ *  win; courses not offered this term fall back to the legacy curated list,
+ *  then to RELATED_COURSE_TITLES for non-ICS requirements. Suffix-less codes
+ *  like 'ICS 691' fall back to numeric matching ('ICS 691B'/'ICS 691E'). */
 const pathwayCourseTitle = (code: string): string | undefined => {
-  const exact = icsCourses.find((c) => c.code === code);
-  if (exact) return exact.title;
+  const sources = [allCourses, legacyIcsCourses];
+  for (const source of sources) {
+    const exact = source.find((c) => c.code === code);
+    if (exact) return exact.title;
+  }
+  if (RELATED_COURSE_TITLES[code]) return RELATED_COURSE_TITLES[code];
   const parts = code.split(' ');
   if (parts.length !== 2 || /[A-Za-z]$/.test(parts[1])) return undefined;
   const num = courseNumber(code);
-  const match = icsCourses.find(
-    (c) => c.code.split(' ')[0] === parts[0] && courseNumber(c.code) === num
-  );
-  return match?.title;
+  for (const source of sources) {
+    const match = source.find(
+      (c) => c.code.split(' ')[0] === parts[0] && courseNumber(c.code) === num
+    );
+    if (match) return match.title;
+  }
+  return undefined;
 };
 
 const ScheduleList = ({ patterns }: { patterns: SchedulePattern[] }) => {
@@ -291,6 +301,8 @@ interface Filters {
   participation: 'Any' | Participation;
   pathway: string;
   status: 'Any' | SectionStatus;
+  subject: string;
+  attribute: string;
 }
 
 const DEFAULT_FILTERS: Filters = {
@@ -298,7 +310,21 @@ const DEFAULT_FILTERS: Filters = {
   participation: 'Any',
   pathway: 'Any',
   status: 'Open',
+  subject: 'Any',
+  attribute: 'Any',
 };
+
+/** Course alpha (subject) options derived from the merged catalog. */
+const SUBJECT_OPTIONS = [
+  ...new Set(allCourses.map((c) => c.code.split(' ')[0] ?? c.code)),
+].sort((a, b) => a.localeCompare(b));
+
+/** Attribute codes present in the catalog, sorted by display label. */
+const ATTRIBUTE_OPTIONS = [
+  ...new Set(allCourses.flatMap((c) => c.attrCodes ?? [])),
+].sort((a, b) =>
+  (ATTRIBUTE_LABELS[a] ?? a).localeCompare(ATTRIBUTE_LABELS[b] ?? b)
+);
 
 type SortKey = 'code' | 'title' | 'status' | 'faculty' | 'meets' | 'participation';
 
@@ -403,14 +429,24 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
 
   const filtered = useMemo(() => {
     const q = deferredQuery.trim().toLowerCase();
-    const pathwayNums = activePathway
-      ? new Set(activePathway.courses.map(courseNumber))
-      : null;
-    return icsCourses.filter((c) => {
+    // Pathway courses are matched by full code (subject + number) so related
+    // non-ICS requirements like MATH 215 aren't confused with ICS numbers.
+    // Unlisted ICS 400-level courses still show as open electives.
+    const pathwayCodes = activePathway ? new Set(activePathway.courses) : null;
+    return allCourses.filter((c) => {
+      // Pathway results are ICS-only: course numbers repeat across subjects
+      // (e.g. MATH 111 vs ICS 111), so scope by alpha before matching numbers.
+      if (pathwayCodes) {
+        const listed = pathwayCodes.has(c.code);
+        const icsElective =
+          c.code.startsWith('ICS ') && courseLevel(c.code) === '400-Level';
+        if (!listed && !icsElective) return false;
+      }
+      if (filters.subject !== 'Any' && c.code.split(' ')[0] !== filters.subject)
+        return false;
       if (
-        pathwayNums &&
-        !pathwayNums.has(courseNumber(c.code)) &&
-        courseLevel(c.code) !== '400-Level'
+        filters.attribute !== 'Any' &&
+        !(c.attrCodes ?? []).includes(filters.attribute)
       )
         return false;
       if (filters.participation !== 'Any' && courseParticipation(c) !== filters.participation)
@@ -447,10 +483,34 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
     return () => mq.removeEventListener('change', update);
   }, []);
 
-  const pageSize = view === 'block' && !isMobile ? BLOCK_PAGE_SIZE : PAGE_SIZE;
+  // Mobile only renders the tile view — the table doesn't fit — so the view
+  // toggle is hidden and block view is forced while isMobile is true.
+  const effectiveView = isMobile ? 'block' : view;
+  const pageSize = effectiveView === 'block' && !isMobile ? BLOCK_PAGE_SIZE : PAGE_SIZE;
   const pageCount = Math.ceil(sorted.length / pageSize);
   // Switching views or resizing can leave the stored page past the end.
   const currentPage = Math.min(page, Math.max(pageCount, 1));
+
+  // Windowed page numbers: current page ±2, always including page 1 and the
+  // last page, with 'ellipsis' markers for skipped ranges. The window slides
+  // as the user navigates.
+  const pageItems = useMemo<(number | 'ellipsis')[]>(() => {
+    if (pageCount <= 7) {
+      return Array.from({ length: pageCount }, (_, i) => i + 1);
+    }
+    const nums = new Set<number>([1, pageCount]);
+    for (let n = currentPage - 2; n <= currentPage + 2; n++) {
+      if (n >= 1 && n <= pageCount) nums.add(n);
+    }
+    const items: (number | 'ellipsis')[] = [];
+    let prev = 0;
+    for (const n of [...nums].sort((a, b) => a - b)) {
+      if (n - prev > 1) items.push('ellipsis');
+      items.push(n);
+      prev = n;
+    }
+    return items;
+  }, [pageCount, currentPage]);
   const paged = useMemo(
     () => sorted.slice((currentPage - 1) * pageSize, currentPage * pageSize),
     [sorted, currentPage, pageSize]
@@ -477,6 +537,16 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
       label: `Status: ${filters.status}`,
       clear: () => setFilter('status', 'Any'),
     });
+  if (filters.subject !== 'Any')
+    activeChips.push({
+      label: `Subject: ${filters.subject}`,
+      clear: () => setFilter('subject', 'Any'),
+    });
+  if (filters.attribute !== 'Any')
+    activeChips.push({
+      label: ATTRIBUTE_LABELS[filters.attribute] ?? filters.attribute,
+      clear: () => setFilter('attribute', 'Any'),
+    });
 
   const thProps = { activeKey: sortKey, dir: sortDir, onSort: toggleSort };
 
@@ -485,9 +555,9 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
       <Container className="py-4">
         <Breadcrumb className="justify-content-center">
           <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-          <Breadcrumb.Item active>Search ICS Courses</Breadcrumb.Item>
+          <Breadcrumb.Item active>Search Courses</Breadcrumb.Item>
         </Breadcrumb>
-        <h1 className="text-center">Search ICS Courses</h1>
+        <h1 className="text-center">Search Courses</h1>
 
         <div className={`d-flex justify-content-center gap-2 mb-3 ${styles['no-print']}`}>
           <Dropdown className="flex-shrink-0">
@@ -512,6 +582,19 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
               ))}
             </Dropdown.Menu>
           </Dropdown>
+          <Form.Select
+            value={filters.subject}
+            onChange={(e) => setFilter('subject', e.target.value)}
+            className="rounded-pill flex-shrink-0 w-auto"
+            aria-label="Filter by subject"
+          >
+            <option value="Any">All Subjects</option>
+            {SUBJECT_OPTIONS.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </Form.Select>
           <Form.Control
             id="course-search"
             type="search"
@@ -524,7 +607,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
         </div>
 
         <div className={`row g-2 justify-content-center mb-2 ${styles['no-print']}`}>
-          <div className="col-12 col-sm-6 col-lg-4">
+          <div className="col-12 col-sm-6 col-lg-3">
             <Form.Select
               value={filters.participation}
               onChange={(e) =>
@@ -541,7 +624,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             </Form.Select>
           </div>
 
-          <div className="col-12 col-sm-6 col-lg-4">
+          <div className="col-12 col-sm-6 col-lg-3">
             <Form.Select
               value={filters.pathway}
               onChange={(e) => setFilter('pathway', e.target.value)}
@@ -557,7 +640,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             </Form.Select>
           </div>
 
-          <div className="col-12 col-sm-6 col-lg-4">
+          <div className="col-12 col-sm-6 col-lg-3">
             <Form.Select
               value={filters.status}
               onChange={(e) =>
@@ -569,6 +652,22 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
               {STATUS_OPTIONS.map((st) => (
                 <option key={st} value={st}>
                   {st === 'Any' ? 'Any Status' : st}
+                </option>
+              ))}
+            </Form.Select>
+          </div>
+
+          <div className="col-12 col-sm-6 col-lg-3">
+            <Form.Select
+              value={filters.attribute}
+              onChange={(e) => setFilter('attribute', e.target.value)}
+              className="rounded-pill w-100"
+              aria-label="Filter by course attribute"
+            >
+              <option value="Any">Any Attribute</option>
+              {ATTRIBUTE_OPTIONS.map((code) => (
+                <option key={code} value={code}>
+                  {ATTRIBUTE_LABELS[code] ?? code}
                 </option>
               ))}
             </Form.Select>
@@ -623,7 +722,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
                   {activePathway.requirements && (
                     <div className="row g-3 text-start mt-2">
                       {activePathway.requirements.map((req) => (
-                        <div className="col-12 col-md" key={req.title}>
+                        <div className="col-12 col-md-6 col-xl" key={req.title}>
                           <h3 className="h6 text-uppercase text-muted mb-2">
                             {req.title}
                           </h3>
@@ -671,12 +770,13 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
         )}
 
         <div className={`d-flex justify-content-between align-items-center mb-3 ${styles['no-print']}`}>
+          {!isMobile && (
           <div className={styles['view-toggle']} role="group" aria-label="View mode">
             <Button
               variant="link"
-              className={view === 'table' ? 'active' : ''}
+              className={effectiveView === 'table' ? 'active' : ''}
               onClick={() => setView('table')}
-              aria-pressed={view === 'table'}
+              aria-pressed={effectiveView === 'table'}
               aria-label="Table view"
               title="Table view"
             >
@@ -684,30 +784,35 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             </Button>
             <Button
               variant="link"
-              className={view === 'block' ? 'active' : ''}
+              className={effectiveView === 'block' ? 'active' : ''}
               onClick={() => setView('block')}
-              aria-pressed={view === 'block'}
+              aria-pressed={effectiveView === 'block'}
               aria-label="Block view"
               title="Block view"
             >
               <GridFill />
             </Button>
           </div>
+          )}
           {pageCount > 1 && (
             <Pagination className={`${styles['pagination-compact']} mb-0`}>
               <Pagination.Prev
                 disabled={currentPage <= 1}
                 onClick={() => setPage((p) => p - 1)}
               />
-              {Array.from({ length: pageCount }, (_, i) => (
-                <Pagination.Item
-                  key={i}
-                  active={currentPage === i + 1}
-                  onClick={() => setPage(i + 1)}
-                >
-                  {i + 1}
-                </Pagination.Item>
-              ))}
+              {pageItems.map((item, idx) =>
+                item === 'ellipsis' ? (
+                  <Pagination.Ellipsis key={`ellipsis-${idx}`} />
+                ) : (
+                  <Pagination.Item
+                    key={item}
+                    active={currentPage === item}
+                    onClick={() => setPage(item)}
+                  >
+                    {item}
+                  </Pagination.Item>
+                )
+              )}
               <Pagination.Next
                 disabled={currentPage >= pageCount}
                 onClick={() => setPage((p) => p + 1)}
@@ -716,7 +821,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
           )}
         </div>
 
-        {view === 'table' && (
+        {effectiveView === 'table' && (
           <>
             <Table
               striped
@@ -753,7 +858,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
           </>
         )}
 
-        {view === 'block' && (
+        {effectiveView === 'block' && (
           <div
             className={`${styles['course-cards']} ${styles['course-grid']} row row-cols-1 row-cols-md-3 row-cols-xl-4 g-2`}
           >
@@ -765,7 +870,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
           </div>
         )}
         <p className={`text-muted small ${styles['no-print']}`}>
-          Showing {sorted.length} of {icsCourses.length} courses
+          Showing {sorted.length} of {allCourses.length} courses
         </p>
       </Container>
     </main>
