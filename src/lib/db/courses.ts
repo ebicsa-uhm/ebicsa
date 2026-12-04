@@ -60,3 +60,21 @@ export const getCoursesByCodes = async (codes: string[]) => {
 // the TYPE of one course returned above (course + sections + meetings), so other files can use it without retyping it.
 // ReturnType<typeof fn> = what fn returns (a Promise of an array), Awaited<...> unwraps the Promise, [number] = "one item of that array"
 export type CourseWithSections = Awaited<ReturnType<typeof getCoursesByCodes>>[number];
+
+// loads the code, title and prerequisites of every course in a degree pathway (Issue 37), so the chat can answer
+// "what should I take next?" even when the student didn't type any course codes (COURSE DATA would be empty then)
+// lighter than getCoursesByCodes: no sections/meetings, since a pathway has ~15-20 courses and their sections would bloat the prompt
+// no MAX_COURSES_PER_QUESTION cap here: the codes come from our own DEGREE_PATHWAYS file, not from what the student typed
+export const getPathwayCourses = async (codes: string[]) => { // async = this function waits on the database, so it returns a Promise
+  if (codes.length === 0) return [];                          // nothing to look up, so skip the query (same guard as getCoursesByCodes)
+
+  return prisma.course.findMany({
+    where: { code: { in: codes } },                           // SQL: WHERE code IN ('ICS 111', 'ICS 141', ...)
+    select: { code: true, title: true, prereqText: true },    // select = ONLY these 3 columns (include would ADD relations; select picks fields)
+    orderBy: { code: 'asc' },                                 // A-Z, so the prompt is the same every time for the same pathway
+  });
+};
+
+// the TYPE of one row returned above: { code: string; title: string; prereqText: string | null }
+// same trick as CourseWithSections: Awaited unwraps the Promise, [number] = "one item of the array"
+export type PathwayCourse = Awaited<ReturnType<typeof getPathwayCourses>>[number];
