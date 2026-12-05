@@ -1,10 +1,13 @@
 import { redirect } from 'next/navigation';
+import { readdir } from 'fs/promises';
+import path from 'path';
 import { Button, Card, Container } from 'react-bootstrap';
 import { getCurrentUserId } from '@/lib/db/current-user';
 import styles from './profile.module.css';
 import { DEGREE_PATHWAYS } from '@/data/icsCourses'; // static pathway list (not a database call)
 import ProfileForm from './profileform';
 import CompletedCourses from './completedcourses';
+import ProfilePicture from './profilepicture';
 import { getMyProfile } from '@/lib/db/profile';
 import { getIcsCoursesForChecklist, getMyCompletedCourses } from '@/lib/db/completed-courses';
 
@@ -29,21 +32,37 @@ const buildTermOptions = (): string[] => {
   return options;
 };
 
+// lists the preset images in public/pfp
+const getPfpPresets = async (): Promise<string[]> => {
+  try {
+    const files = await readdir(path.join(process.cwd(), 'public', 'pfp'));
+    return files
+      .filter((f) => /\.(png|jpe?g|webp|svg|gif)$/i.test(f))
+      .sort()
+      .map((f) => `/pfp/${f}`);
+  } catch {
+    return [];
+  }
+};
+
 const ProfilePage = async () => {
   // for signed in users only, redirects to the sign in page
   const userId = await getCurrentUserId();
   if (userId === null) redirect('/auth/signin');
 
-  const [profileData, icsCourses, completedRows] = await Promise.all([
+  const [profileData, icsCourses, completedRows, pfpPresets] = await Promise.all([
     getMyProfile(),
     getIcsCoursesForChecklist(),
     getMyCompletedCourses(),
+    getPfpPresets(),
   ]);
 
   const profile = {
     name: profileData?.name ?? '',
     major: profileData?.major ?? '',
     expectedGrad: profileData?.expectedGrad ?? '',
+    // TODO: replace with profileData?.profilePicture ?? '' once the schema field is merged
+    profilePicture: '',
   };
 
   const initialMajor = MAJOR_OPTIONS.find((m) => m.key === profile.major)?.key ?? '';
@@ -58,15 +77,23 @@ const ProfilePage = async () => {
     <main className={styles.page}>
       <Container>
         <Card className={styles.card}>
-          <h1 className="signin-title">My Profile</h1>
-          <p className="subText1">Keep your info up to date so we can plan your ICS path.</p>
-          <ProfileForm
-            initialName={profile.name}
-            initialMajor={initialMajor}
-            initialExpectedGrad={profile.expectedGrad}
-            majors={MAJOR_OPTIONS}
-            terms={terms}
-          />
+          <div className={styles.profileLayout}>
+            <div className={styles.avatarColumn}>
+              <ProfilePicture initialPicture={profile.profilePicture} presets={pfpPresets} />
+            </div>
+
+            <div className={styles.formColumn}>
+              <h1 className="signin-title">My Profile</h1>
+              <p className="subText1">You can change the details about you here!</p>
+              <ProfileForm
+                initialName={profile.name}
+                initialMajor={initialMajor}
+                initialExpectedGrad={profile.expectedGrad}
+                majors={MAJOR_OPTIONS}
+                terms={terms}
+              />
+            </div>
+          </div>
         </Card>
 
         <Card className={styles.card}>

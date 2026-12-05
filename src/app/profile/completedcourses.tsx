@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Button, Form } from 'react-bootstrap';
+import { Button, Form, Accordion } from 'react-bootstrap';
 import { addMyCompletedCourse, removeMyCompletedCourse } from '@/lib/db/completed-courses';
 import styles from './profile.module.css';
 
@@ -79,35 +79,41 @@ const CompletedCourses = ({ icsCourses, initialCompleted }: Props) => {
   // anything completed that isn't in the ICS list (MATH, ECE, ...) shows under "Other courses"
   const otherCourses = [...done].filter((code) => !icsCodes.has(code)).sort();
 
-  return (
+return (
     <div>
       {error && <div className={styles.error}>{error}</div>}
 
       {icsCourses.length === 0 ? (
         <p className={styles.muted}>No ICS courses are loaded yet.</p>
       ) : (
-        LEVELS.map((level) => {
-          const courses = icsCourses.filter((c) => levelOf(c.code) === level);
-          if (courses.length === 0) return null;
-          return (
-            <section key={level}>
-              <h3 className={styles.levelTitle}>{level}-Level</h3>
-              <div className={styles.courseGrid}>
-                {courses.map((c) => (
-                  <Form.Check
-                    key={c.code}
-                    type="checkbox"
-                    id={`course-${c.code}`}
-                    label={`${c.code} · ${c.title}`}
-                    checked={done.has(c.code)}
-                    disabled={pending.has(c.code)}
-                    onChange={(e) => toggle(c.code, e.target.checked)}
-                  />
-                ))}
-              </div>
-            </section>
-          );
-        })
+        <Accordion className={styles.accordion}>
+          {LEVELS.map((level) => {
+            const courses = icsCourses.filter((c) => levelOf(c.code) === level);
+            if (courses.length === 0) return null;
+            return (
+              <Accordion.Item eventKey={String(level)} key={level}>
+                <Accordion.Header>
+                  <span className={styles.levelTitle}>{level}-Level</span>
+                </Accordion.Header>
+                <Accordion.Body>
+                  <div className={styles.courseGrid}>
+                    {courses.map((c) => (
+                      <Form.Check
+                        key={c.code}
+                        type="checkbox"
+                        id={`course-${c.code}`}
+                        label={`${c.code} · ${c.title}`}
+                        checked={done.has(c.code)}
+                        disabled={pending.has(c.code)}
+                        onChange={(e) => toggle(c.code, e.target.checked)}
+                      />
+                    ))}
+                  </div>
+                </Accordion.Body>
+              </Accordion.Item>
+            );
+          })}
+        </Accordion>
       )}
 
       <h3 className={styles.levelTitle}>Other courses (like MATH prerequisites)</h3>

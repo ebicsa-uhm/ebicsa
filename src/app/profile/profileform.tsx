@@ -14,18 +14,31 @@ type Props = {
   terms: string[];
 };
 
+const resolveMajorKey = (rawMajor: string, majors: MajorOption[]): string => {
+  const normalized = rawMajor.trim().toLowerCase();
+  if (!normalized) return '';
+  return (
+    majors.find(
+      (m) => m.key.toLowerCase() === normalized || m.label.toLowerCase() === normalized,
+    )?.key ?? ''
+  );
+};
+
 const ProfileForm = ({ initialName, initialMajor, initialExpectedGrad, majors, terms }: Props) => {
+  const resolvedMajor = resolveMajorKey(initialMajor, majors);
+  const resolvedGrad = initialExpectedGrad.trim();
+
   // what's currently saved; updated after each successful save
   const [saved, setSaved] = useState({
     name: initialName,
-    major: initialMajor,
-    expectedGrad: initialExpectedGrad,
+    major: resolvedMajor,
+    expectedGrad: resolvedGrad,
   });
 
   // what's currently in the boxes
   const [name, setName] = useState(initialName);
-  const [major, setMajor] = useState(initialMajor);
-  const [expectedGrad, setExpectedGrad] = useState(initialExpectedGrad);
+  const [major, setMajor] = useState(resolvedMajor);
+  const [expectedGrad, setExpectedGrad] = useState(resolvedGrad);
 
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');

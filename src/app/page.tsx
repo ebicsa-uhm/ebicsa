@@ -1,4 +1,4 @@
-import { Button, Container, Image, Row, Col, Card } from 'react-bootstrap';
+import { Button, Container, Row, Col, Card } from 'react-bootstrap';
 import { Bookmark, Calendar, ChatSquareTextFill, Search, ArrowDown } from 'react-bootstrap-icons';
 import CardBody from 'react-bootstrap/CardBody';
 import CardTitle from 'react-bootstrap/CardTitle';
@@ -60,13 +60,24 @@ const Home = async () => {
   return(
   <main>
     {/* Top image */}
-    <div style={{ position: 'relative' }}>
-      <Image
-        src="uh-manoa-campus-center.jpg"
-        alt="Top banner"
-        className="w-100 object-fit-cover mx-auto"
-        style={{ height: '580px', filter: 'blur(3px)' }}
+    <div
+      style={{
+        position: 'relative',
+        height: '580px',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Blurred background image only */}
+      <div
+        className="hero-bg"
+        style={{
+          position: 'absolute',
+          inset: '-10px',
+          backgroundImage: `url('/uh-manoa-campus-center.jpg')`,
+          filter: 'blur(3px)',
+        }}
       />
+
       <div
         style={{
           position: 'absolute',
