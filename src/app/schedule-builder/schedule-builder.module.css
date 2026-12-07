@@ -2,6 +2,36 @@
 form.header {
   background-color: #e8e5df;
 }
+.generationProgress {
+  position: relative;
+}
+
+.generationFill,
+.generationFinish {
+  position: absolute;
+  inset: 0 10% 0 0;
+  background-color: var(--green, #064b38);
+  transform-origin: left;
+  animation: fillProgress 750ms linear both;
+}
+
+.generationFinish {
+  inset: 0 0 0 90%;
+  animation-duration: 200ms;
+}
+
+@keyframes fillProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .generationFill,
+  .generationFinish {
+    animation: none;
+  }
+}
+
 .scheduleCheckbox {
   accent-color: var(--green, #064b38);
 }

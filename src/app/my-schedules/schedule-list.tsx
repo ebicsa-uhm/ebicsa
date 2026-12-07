@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { Badge, Button, Modal, Spinner } from 'react-bootstrap';
 import { courseNumber, courseStatus, type CourseStatus } from '@/data/icsCourses';
-import { useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { CheckCircleFill, XCircleFill } from 'react-bootstrap-icons';
 import type { CSSProperties } from 'react';
 import type { SavedSchedule, ScheduleChange } from '@/lib/db/schedules';
+import { completionSource } from '@/lib/schedule-completion';
+import { isPastScheduleTerm } from '@/lib/schedule-builder';
 import { changeSchedule } from './actions';
 import styles from './my-schedules.module.css';
 
@@ -25,6 +27,8 @@ type ViewMode = 'browse' | 'choose' | 'compare';
 type DeleteDialog = {
   id: number;
   name: string;
+  completedCodes: string[];
+  inHistory: boolean;
   stage: 'confirm' | 'deleting' | 'success' | 'error';
   message?: string;
 };
@@ -324,26 +328,55 @@ const visibleRows = differencesOnly ? rows.filter((row) => row.difference) : row
   );
 }
 
-export default function ScheduleList({ schedules, initialSelectedId, loadError }: {
+export default function ScheduleList({ schedules, initialSelectedId, loadError, currentMonth, completedCourses }: {
   schedules: SavedSchedule[];
+  currentMonth: number;
+  completedCourses: { courseCode: string; grade: string | null; source: string }[];
   initialSelectedId?: number;
   loadError?: string;
 }) {
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [historyView, setHistoryView] = useState<boolean | null>(null);
+  const [completedName, setCompletedName] = useState<string | null>(null);
   const [termFilter, setTermFilter] = useState('');
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
   const [mode, setMode] = useState<ViewMode>('browse');
   const [pairIds, setPairIds] = useState<[number, number]>([0, 0]);
   const [rename, setRename] = useState<{ id: number; name: string } | null>(null);
   const [error, setError] = useState('');
+  const [completion, setCompletion] = useState<SavedSchedule | null>(null);
+  const [dragId, setDragId] = useState<number | null>(null);
+  const [drop, setDrop] = useState<{ id: number; side: 'before' | 'after' } | null>(null);
   const [deleteDialog, setDeleteDialog] = useState<DeleteDialog | null>(null);
   const [isUpdating, startUpdate] = useTransition();
+  const savedListRef = useRef<HTMLUListElement>(null);
+
+  useEffect(() => {
+    function closeOutsideMenus(event: PointerEvent) {
+      if (!(event.target instanceof Node)) return;
+      const { target } = event;
+      savedListRef.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach((menu) => {
+        if (!menu.contains(target)) menu.open = false;
+      });
+    }
+    document.addEventListener('pointerdown', closeOutsideMenus, true);
+    return () => document.removeEventListener('pointerdown', closeOutsideMenus, true);
+  }, []);
 
   const terms = [...new Set(schedules.map((schedule) => schedule.plannedTerm))].sort();
   const selectedTerm = terms.includes(termFilter) ? termFilter : '';
 
+  const completedScheduleIds = new Set(completedCourses.flatMap(({ source }) => completionSource(source).scheduleIds));
+  function belongsInHistory(schedule: SavedSchedule) {
+    return isPastScheduleTerm(schedule.plannedTerm, currentMonth)
+      || completedScheduleIds.has(schedule.id);
+  }
+  const linkedSchedule = schedules.find((schedule) => schedule.id === initialSelectedId);
+  const pastOnly = historyView ?? Boolean(linkedSchedule && belongsInHistory(linkedSchedule));
+
   const visibleSchedules = schedules.filter((schedule) => (
-    (!selectedTerm || schedule.plannedTerm === selectedTerm)
+    pastOnly === belongsInHistory(schedule)
+    && (!selectedTerm || schedule.plannedTerm === selectedTerm)
     && (!bookmarkedOnly || schedule.bookmarked)
   ));
 
@@ -384,6 +417,16 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError }
         const result = await changeSchedule(id, change);
         if (result.error) {
           setError(result.error);
+        } else if (change.type === 'completeCourses') {
+          const name = schedules.find((item) => item.id === id)?.name;
+          if (name) setCompletedName(name);
+          // Preserve the current view even when the direct-linked schedule moves into history.
+          setHistoryView(pastOnly);
+          if (!pastOnly && selected?.id === id) {
+            const index = visibleSchedules.findIndex((schedule) => schedule.id === id);
+            const next = visibleSchedules[index + 1] ?? visibleSchedules[index - 1];
+            setSelectedId(next?.id ?? null);
+          }
         } else if (change.type === 'rename' || change.type === 'delete') {
           setRename((current) => (current?.id === id ? null : current));
         }
@@ -403,6 +446,9 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError }
   setDeleteDialog({
     id: schedule.id,
     name: schedule.name,
+    inHistory: belongsInHistory(schedule),
+    completedCodes: completedCourses.filter(({ source, grade }) => source === `schedule:${schedule.id}` && grade === null)
+      .map(({ courseCode }) => courseCode).sort(),
     stage: 'confirm',
   });
 }
@@ -415,7 +461,7 @@ async function confirmDelete() {
 
   try {
     await new Promise<void>((resolve) => window.setTimeout(resolve, 750));
-    const result = await changeSchedule(target.id, { type: 'delete' });
+    const result = await changeSchedule(target.id, { type: 'delete', completedCodes: target.completedCodes });
 
     if (result.error) {
       setDeleteDialog({ ...target, stage: 'error', message: result.error });
@@ -512,6 +558,11 @@ async function confirmDelete() {
               Bookmarked only
             </label>
 
+            <label>
+              <input type="checkbox" role="switch" checked={pastOnly} onChange={(event) => setHistoryView(event.target.checked)} />
+              Past schedules only
+            </label>
+
             <Link className={styles.buildLink} href="/schedule-builder">
               Build a schedule
             </Link>
@@ -519,29 +570,79 @@ async function confirmDelete() {
 
           <div className={styles.panels}>
             <section className={styles.card}>
-              <h2>Saved schedules</h2>
+              <h2>{pastOnly ? 'Past schedules' : 'Saved schedules'}</h2>
               {(loadError || error) && <p role="alert">{loadError || error}</p>}
 
               {!loadError && visibleSchedules.length === 0 && (
                 <p>
                   {schedules.length === 0
                     ? 'You currently have no schedules made. Click Build Schedule to create one!'
-                    : 'No schedules are bookmarked.'}
+                    : pastOnly ? 'No past or completed schedules match these filters.' : 'No saved schedules match these filters.'}
                 </p>
               )}
 
-              <ul className={styles.savedList}>
-                {visibleSchedules.map((schedule) => {
-                  const position = schedules.findIndex((item) => item.id === schedule.id);
+              <ul ref={savedListRef} className={styles.savedList}>
+                {visibleSchedules.map((schedule, index) => {
 
                   return (
                     <li
                       key={schedule.id}
                       className={selected?.id === schedule.id ? styles.active : ''}
+                      data-dragging={dragId === schedule.id || undefined}
+                      data-drop={drop?.id === schedule.id ? drop.side : undefined}
+                      onDragOver={(event) => {
+                        if (dragId === null || dragId === schedule.id || isUpdating) return;
+                        event.preventDefault();
+                        event.dataTransfer.dropEffect = 'move';
+                        const bounds = event.currentTarget.getBoundingClientRect();
+                        const side = event.clientY < bounds.top + bounds.height / 2 ? 'before' : 'after';
+                        setDrop({ id: schedule.id, side });
+                      }}
+                      onDragLeave={(event) => {
+                        if (!(event.relatedTarget instanceof Node && event.currentTarget.contains(event.relatedTarget))) setDrop(null);
+                      }}
+                      onDrop={(event) => {
+                        event.preventDefault();
+                        if (dragId !== null && dragId !== schedule.id && !isUpdating) {
+                          const bounds = event.currentTarget.getBoundingClientRect();
+                          const side = event.clientY < bounds.top + bounds.height / 2 ? 'before' : 'after';
+                          saveChanges(dragId, { type: 'move', targetId: schedule.id, side });
+                        }
+                        setDragId(null);
+                        setDrop(null);
+                      }}
                     >
                       <button
                         type="button"
                         className={styles.scheduleName}
+                        draggable={!isUpdating && visibleSchedules.length > 1}
+                        title="Drag to reorder, or use Alt + Up or Down"
+                        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+                        onDragStart={(event) => {
+                          event.dataTransfer.setData('text/plain', String(schedule.id));
+                          event.dataTransfer.effectAllowed = 'move';
+                          // Capture an opaque card so the name and semester travel with the pointer.
+                          const preview = document.createElement('div');
+                          preview.className = styles.dragPreview;
+                          preview.setAttribute('aria-hidden', 'true');
+                          const title = document.createElement('strong');
+                          title.textContent = schedule.name;
+                          const semester = document.createElement('small');
+                          semester.textContent = formatTerm(schedule.plannedTerm);
+                          preview.append(title, semester);
+                          document.body.append(preview);
+                          event.dataTransfer.setDragImage(preview, 18, 16);
+                          requestAnimationFrame(() => preview.remove());
+                          setDragId(schedule.id);
+                        }}
+                        onDragEnd={() => { setDragId(null); setDrop(null); }}
+                        onKeyDown={(event) => {
+                          if (!event.altKey || isUpdating || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+                          event.preventDefault();
+                          const up = event.key === 'ArrowUp';
+                          const target = visibleSchedules[index + (up ? -1 : 1)];
+                          if (target) saveChanges(schedule.id, { type: 'move', targetId: target.id, side: up ? 'before' : 'after' });
+                        }}
                         aria-pressed={selected?.id === schedule.id}
                         onClick={() => setSelectedId(schedule.id)}
                       >
@@ -586,17 +687,13 @@ async function confirmDelete() {
                           </button>
                           <button
                             type="button"
-                            disabled={isUpdating || position === 0}
-                            onClick={() => saveChanges(schedule.id, { type: 'move', direction: 'up' })}
+                            disabled={isUpdating || !schedule.sections.length}
+                            onClick={(event) => {
+                              event.currentTarget.closest('details')?.removeAttribute('open');
+                              setCompletion(schedule);
+                            }}
                           >
-                            Move up
-                          </button>
-                          <button
-                            type="button"
-                            disabled={isUpdating || position === schedules.length - 1}
-                            onClick={() => saveChanges(schedule.id, { type: 'move', direction: 'down' })}
-                          >
-                            Move down
+                            Mark courses complete
                           </button>
                           <button
                             type="button"
@@ -690,6 +787,39 @@ async function confirmDelete() {
           
         </>
       )}
+      {completedName && (
+        <Modal show centered onHide={() => setCompletedName(null)} aria-labelledby="completion-success-title">
+          <Modal.Header closeButton>
+            <Modal.Title id="completion-success-title">Courses marked complete</Modal.Title>
+          </Modal.Header>
+          <Modal.Body className="text-center" role="status">
+            <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
+            <p className="mb-0">The courses from <strong>{completedName}</strong> are on your <Link href="/profile">completed-course checklist</Link>. The schedule is in Past schedules.</p>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="success" onClick={() => setCompletedName(null)}>Done</Button>
+          </Modal.Footer>
+        </Modal>
+      )}
+      {completion && (
+        <Modal show centered onHide={() => setCompletion(null)} aria-labelledby="complete-courses-title">
+          <Modal.Header closeButton>
+            <Modal.Title id="complete-courses-title">Mark courses complete?</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            Add the courses from <strong>{completion.name}</strong> to your Profile checklist?
+            <p className="my-2">{completion.sections.map(({ course }) => course.code).join(', ')}</p>
+            Existing grades and completed-course records will be kept.
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="outline-secondary" onClick={() => setCompletion(null)}>Cancel</Button>
+            <Button variant="success" disabled={isUpdating} onClick={() => {
+              saveChanges(completion.id, { type: 'completeCourses' });
+              setCompletion(null);
+            }}>Mark courses complete</Button>
+          </Modal.Footer>
+        </Modal>
+      )}
       {deleteDialog && (
   <Modal
     show
@@ -714,10 +844,20 @@ async function confirmDelete() {
 
     <Modal.Body>
       {deleteDialog.stage === 'confirm' && (
-        <p className="mb-0">
-          Delete <strong>{deleteDialog.name}</strong> from My Schedules?
-          {' '}This cannot be undone.
-        </p>
+        <>
+          <p className={deleteDialog.inHistory || deleteDialog.completedCodes.length ? undefined : 'mb-0'}>
+            Delete <strong>{deleteDialog.name}</strong> from My Schedules? This cannot be undone.
+          </p>
+          {deleteDialog.completedCodes.length > 0 && (
+            <p className="alert alert-warning mb-0">
+              Deleting this schedule also removes these courses from Completed Courses in My Profile:{' '}
+              <strong>{deleteDialog.completedCodes.join(', ')}</strong>.
+            </p>
+          )}
+          {deleteDialog.inHistory && deleteDialog.completedCodes.length === 0 && (
+            <p className="alert alert-info mb-0">Deleting this past schedule keeps your existing Completed Courses entries in My Profile.</p>
+          )}
+        </>
       )}
 
       {deleteDialog.stage === 'deleting' && (

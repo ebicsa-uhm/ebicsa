@@ -113,6 +113,57 @@
   border-bottom: 1px solid var(--line);
 }
 
+.savedList li:hover,
+.savedList li:focus-within,
+.actions button:hover,
+.actions button:focus-visible {
+  box-shadow: 0 2px 8px rgb(6 75 56 / 18%);
+  border-radius: 0.35rem;
+}
+
+.scheduleName[draggable="true"] { cursor: grab; }
+.scheduleName[draggable="true"]:active { cursor: grabbing; }
+.dragPreview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  pointer-events: none;
+  display: grid;
+  gap: 0.15rem;
+  max-width: min(22rem, 85vw);
+  overflow-wrap: anywhere;
+  padding: 0.65rem 1rem;
+  color: white;
+  background: #064b38;
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 28%);
+}
+
+.savedList li {
+  transition: padding 140ms ease-out, background-color 140ms, box-shadow 140ms;
+}
+
+.savedList li[data-dragging] {
+  outline: 2px dashed var(--green);
+  outline-offset: -2px;
+  border-radius: 0.35rem;
+}
+
+.savedList li[data-drop="before"] {
+  padding-top: 1.35rem;
+  box-shadow: inset 0 4px var(--green);
+}
+
+.savedList li[data-drop="after"] {
+  padding-bottom: 1.35rem;
+  box-shadow: inset 0 -4px var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .savedList li { transition: none; }
+}
+
 .savedList li.active {
   background: #e4eee8;
   border-radius: 0.35rem;

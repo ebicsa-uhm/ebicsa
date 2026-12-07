@@ -15,7 +15,7 @@ export async function saveSchedule(
   name: string,
   term: string,
   crns: string[],
-): Promise<{ id: number; name: string } | { duplicateId: number; name: string; message: string } | { error: string }> {
+): Promise<{ id: number; name: string } | { duplicateId: number; name: string; message: string; inHistory: boolean } | { error: string }> {
   const session = await auth();
   const email = session?.user?.email;
   if (!email) return { error: 'Sign in to save schedules to your account.' };
@@ -26,7 +26,7 @@ export async function saveSchedule(
     return saved;
   } catch (error) {
     if (error instanceof DuplicateScheduleError) {
-      return { duplicateId: error.scheduleId, name: error.scheduleName, message: error.message };
+      return { duplicateId: error.scheduleId, name: error.scheduleName, message: error.message, inHistory: error.inHistory };
     }
     if (error instanceof ScheduleError) return { error: error.message };
     console.error('Could not save schedule', error);
@@ -44,6 +44,7 @@ export async function changeSchedule(
 
   try {
     await updateSavedSchedule(email, id, change);
+    if (change.type === 'completeCourses' || change.type === 'delete') revalidatePath('/profile');
     revalidatePath('/my-schedules');
     return {};
   } catch (error) {

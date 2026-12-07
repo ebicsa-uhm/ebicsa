@@ -1,6 +1,8 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import { ICS_COURSE_TERM } from '@/lib/schedule-builder';
+import { currentScheduleMonth, ICS_COURSE_TERM, isPastScheduleTerm } from '@/lib/schedule-builder';
+
+import { completionSource, linkCompletionSource } from '@/lib/schedule-completion';
 
 const scheduleDetails = {
   id: true,
@@ -40,13 +42,14 @@ export type SavedSchedule = Prisma.SavedScheduleGetPayload<{
 export type ScheduleChange =
   | { type: 'rename'; name: string }
   | { type: 'bookmark'; bookmarked: boolean }
-  | { type: 'move'; direction: 'up' | 'down' }
-  | { type: 'delete' };
+  | { type: 'move'; targetId: number; side: 'before' | 'after' }
+  | { type: 'completeCourses' }
+  | { type: 'delete'; completedCodes: string[] };
 
 export class ScheduleError extends Error {}
 
 export class DuplicateScheduleError extends ScheduleError {
-  constructor(readonly scheduleId: number, readonly scheduleName: string) {
+  constructor(readonly scheduleId: number, readonly scheduleName: string, readonly inHistory: boolean) {
     super('You\u2019ve already saved this schedule');
   }
 }
@@ -123,9 +126,18 @@ export function createSavedSchedule(
         sections: { every: { crn: { in: crns } } },
         AND: crns.map((crn) => ({ sections: { some: { crn } } })),
       },
-      select: { id: true, name: true },
+      select: { id: true, name: true, sections: { select: { course: { select: { code: true } } } } },
     });
-    if (duplicate) throw new DuplicateScheduleError(duplicate.id, duplicate.name);
+    if (duplicate) {
+      const codes = duplicate.sections.map(({ course }) => course.code);
+      const completed = await tx.completedCourse.findMany({
+        where: { userId, courseCode: { in: codes } }, select: { source: true },
+      });
+      throw new DuplicateScheduleError(
+        duplicate.id, duplicate.name,
+        isPastScheduleTerm(publishedTermKey, currentScheduleMonth()) || completed.some(({ source }) => completionSource(source).scheduleIds.includes(duplicate.id)),
+      );
+    }
 
     const sections = await tx.section.findMany({
       where: { crn: { in: crns }, closed: false },
@@ -174,6 +186,35 @@ export function updateSavedSchedule(email: string, id: number, change: ScheduleC
     }
 
     switch (change?.type) {
+      case 'completeCourses': {
+        const saved = await tx.savedSchedule.findUniqueOrThrow({
+          where,
+          select: { plannedTerm: true, sections: { select: { course: { select: { code: true } } } } },
+        });
+        // Keep the contributing schedule IDs in source so shared courses survive deletion.
+        const source = `schedule:${id}`;
+        const codes = saved.sections.map(({ course }) => course.code);
+        const linked = await tx.completedCourse.findMany({
+          where: { userId, courseCode: { in: codes } },
+          select: { id: true, source: true },
+        });
+        for (const entry of linked) {
+          const { origin, scheduleIds } = completionSource(entry.source);
+          if (!scheduleIds.includes(id)) {
+            await tx.completedCourse.updateMany({
+              where: { id: entry.id, userId, source: entry.source },
+              data: { source: linkCompletionSource(origin === 'schedule' && !scheduleIds.length ? 'legacy-schedule' : origin, [...scheduleIds, id]) },
+            });
+          }
+        }
+        await tx.completedCourse.createMany({
+          data: saved.sections.map(({ course }) => ({
+            userId, courseCode: course.code, term: saved.plannedTerm, source,
+          })),
+          skipDuplicates: true,
+        });
+        break;
+      }
       case 'rename':
         await tx.savedSchedule.update({
           where,
@@ -189,40 +230,52 @@ export function updateSavedSchedule(email: string, id: number, change: ScheduleC
           data: { bookmarked: change.bookmarked },
         });
         break;
-      case 'delete':
+      case 'delete': {
+        const linked = (await tx.completedCourse.findMany({
+          where: { userId },
+          select: { id: true, courseCode: true, source: true, grade: true },
+        })).flatMap((entry) => {
+          const { origin, scheduleIds } = completionSource(entry.source);
+          return scheduleIds.includes(id) ? [{ ...entry, origin, remaining: scheduleIds.filter((value) => value !== id) }] : [];
+        });
+        const removable = linked.filter(({ remaining, grade, origin }) => !remaining.length && grade === null && origin === 'schedule');
+        const codes = removable.map(({ courseCode }) => courseCode).sort();
+        if (JSON.stringify(codes) !== JSON.stringify(change.completedCodes)) {
+          throw new ScheduleError('Your completed-course checklist changed. Reopen the confirmation and review the courses before deleting.');
+        }
+        await tx.completedCourse.deleteMany({
+          where: { userId, id: { in: removable.map((entry) => entry.id) }, source: `schedule:${id}`, grade: null },
+        });
+        for (const entry of linked) {
+          if (!removable.includes(entry)) {
+            await tx.completedCourse.updateMany({
+              where: { id: entry.id, userId, source: entry.source },
+              data: { source: linkCompletionSource(entry.origin === 'legacy-schedule' && !entry.remaining.length ? 'schedule' : entry.origin, entry.remaining) },
+            });
+          }
+        }
         await tx.savedSchedule.delete({ where });
         break;
+      }
       case 'move': {
-        if (change.direction !== 'up' && change.direction !== 'down') {
-          throw new ScheduleError('Choose Move up or Move down.');
+        if (!Number.isInteger(change.targetId) || !['before', 'after'].includes(change.side)) {
+          throw new ScheduleError('Choose a valid drop location.');
         }
+        if (change.targetId === id) break;
         const schedules = await tx.savedSchedule.findMany({
           where: { userId },
           orderBy: savedOrder,
           select: { id: true, pos: true },
         });
         const index = schedules.findIndex((item) => item.id === id);
-        const neighborIndex = index + (change.direction === 'up' ? -1 : 1);
-        const neighbor = schedules[neighborIndex];
-        if (!neighbor) break;
-
-        if (new Set(schedules.map((item) => item.pos)).size !== schedules.length) {
-          // Reassign tied positions before applying the requested order.
-          [schedules[index], schedules[neighborIndex]] = [neighbor, schedules[index]];
-          for (const [position, item] of schedules.entries()) {
-            if (item.pos !== position) {
-              await tx.savedSchedule.update({
-                where: { id: item.id, userId },
-                data: { pos: position },
-              });
-            }
+        const [moved] = schedules.splice(index, 1);
+        const target = schedules.findIndex((item) => item.id === change.targetId);
+        if (target < 0) throw new ScheduleError('The destination schedule is no longer available.');
+        schedules.splice(target + Number(change.side === 'after'), 0, moved);
+        for (const [pos, item] of schedules.entries()) {
+          if (item.pos !== pos) {
+            await tx.savedSchedule.update({ where: { id: item.id, userId }, data: { pos } });
           }
-        } else {
-          await tx.savedSchedule.update({ where, data: { pos: neighbor.pos } });
-          await tx.savedSchedule.update({
-            where: { id: neighbor.id, userId },
-            data: { pos: schedule.pos },
-          });
         }
         break;
       }

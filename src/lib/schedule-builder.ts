@@ -22,6 +22,14 @@ export function currentScheduleMonth() {
   return year * 12 + month - 1;
 }
 
+export function isPastScheduleTerm(plannedTerm: string, currentMonth: number) {
+  const match = /^(spring|summer|fall)-(\d{4})$/.exec(plannedTerm);
+  if (!match) return false;
+  const season = termStarts.findIndex((term) => term.season.toLowerCase() === match[1]);
+  const nextStart = Number(match[2]) * 12 + (termStarts[season + 1]?.month ?? 12);
+  return currentMonth >= nextStart;
+}
+
 export function scheduleTerms(currentMonth: number | null) {
   if (currentMonth === null) return [ICS_COURSE_TERM];
 
