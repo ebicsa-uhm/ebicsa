@@ -207,6 +207,11 @@ const ScheduleList = ({ patterns }: { patterns: SchedulePattern[] }) => {
 const CourseDetail = ({ course }: { course: IcsCourse }) => (
   <td colSpan={9} className="bg-light">
     <div className="small">{course.description ?? 'No description available.'}</div>
+    {course.notes && (
+      <div className="small text-muted mt-1 fst-italic" style={{ whiteSpace: 'pre-line' }}>
+        {course.notes}
+      </div>
+    )}
     {(course.gradeMode || course.attributes) && (
       <div className="text-muted small mt-1">
         {[course.gradeMode, course.attributes].filter(Boolean).join(' · ')}
@@ -246,9 +251,6 @@ const CourseRow = memo(function CourseRow({ course }: { course: IcsCourse }) {
         </td>
         <td>
           {course.title}
-          {course.notes && (
-            <div className="text-muted small mt-1 fst-italic">{course.notes}</div>
-          )}
         </td>
         <td className="text-center">
           <Badge bg={STATUS_BADGE[status]}>{status}</Badge>
@@ -288,7 +290,16 @@ const CourseCard = memo(function CourseCard({ course }: { course: IcsCourse }) {
           <Badge bg={STATUS_BADGE[status]}>{status}</Badge>
         </div>
         <div className="fw-semibold">{course.title}</div>
-        {course.notes && <div className="text-muted small fst-italic">{course.notes}</div>}
+        {course.notes && (
+          <details className="small text-muted mt-1">
+            <summary className="fst-italic" style={{ cursor: 'pointer' }}>
+              Section notes
+            </summary>
+            <div className="fst-italic mt-1" style={{ whiteSpace: 'pre-line' }}>
+              {course.notes}
+            </div>
+          </details>
+        )}
         <div className="small mt-1">
           <ScheduleList patterns={patterns} />
         </div>

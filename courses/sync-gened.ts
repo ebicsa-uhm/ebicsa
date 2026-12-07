@@ -28,6 +28,7 @@ import {
   meetingScheduleString,
   deriveParticipation,
   extractPrereqs,
+  inheritContinuationDescription,
   cleanBannerText,
   groupBy,
 } from './banner';
@@ -244,6 +245,17 @@ const tagged = entries.filter((e) =>
 console.log(
   `Filtered ${entries.length} sections -> ${tagged.length} GenEd-tagged sections`,
 );
+
+// Language-style sequences ship bare "Continuation of 101." descriptions
+// with no topical content. Borrow the referenced course's description when
+// the remainder is thin (e.g. CHN 102 <- CHN 101).
+const descByCode = new Map<string, string>();
+for (const e of tagged) {
+  if (e.description && !descByCode.has(e.code)) descByCode.set(e.code, e.description);
+}
+for (const e of tagged) {
+  e.description = inheritContinuationDescription(e.description, e.code, descByCode);
+}
 
 // ---------- validate before writing ----------
 // An incomplete snapshot must never replace the last good catalog: if any

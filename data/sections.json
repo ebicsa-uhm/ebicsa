@@ -3170,27 +3170,11 @@
     "courseCode": "ART 107B"
   },
   {
-    "crn": "56318",
-    "term": "202730",
-    "number": "002",
-    "participation": "In-Person",
-    "instructor": "Yola Monakhov Stockton",
-    "closed": false,
-    "notes": null,
-    "rating": null,
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "courseCode": "ART 107B"
-  },
-  {
     "crn": "57126",
     "term": "202730",
     "number": "003",
     "participation": "In-Person",
-    "instructor": "Ashley Collins",
+    "instructor": "Yola Monakhov Stockton",
     "closed": false,
     "notes": null,
     "rating": null,

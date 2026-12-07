@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T07:43:03.615Z",
+  "syncedAt": "2026-12-07T20:33:23.165Z",
   "courses": [
     {
       "code": "AMST 201",
@@ -1002,20 +1002,9 @@
           ]
         },
         {
-          "crn": "56318",
-          "number": "002",
-          "instructor": "Yola Monakhov Stockton",
-          "attributes": [
-            {
-              "code": "DA",
-              "desc": "Diversification: Arts"
-            }
-          ]
-        },
-        {
           "crn": "57126",
           "number": "003",
-          "instructor": "Ashley Collins",
+          "instructor": "Yola Monakhov Stockton",
           "attributes": [
             {
               "code": "DA",

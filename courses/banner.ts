@@ -272,6 +272,48 @@ export function extractPrereqs(
   return clause;
 }
 
+/** Language-style course sequences often ship a bare "Continuation of 101."
+ *  with no topical content. When the remainder after that sentence (minus
+ *  Pre: clauses and attribute codes) is thin, inherit the referenced
+ *  course's description so the browser shows real context — e.g. CHN 102
+ *  borrows CHN 101's "Listening, speaking, reading, writing, grammar...".
+ *  Returns the description unchanged when it already has enough content or
+ *  the referenced course isn't in the catalog. */
+export function inheritContinuationDescription(
+  description: string | undefined,
+  code: string,
+  descByCode: ReadonlyMap<string, string>,
+  depth = 0,
+): string | undefined {
+  if (!description || depth > 2) return description;
+  const match =
+    /^continuation of\s+(?:[A-Z]{2,5}\s+)?(\d{3,4}[A-Z]?)\.\s*(.*)$/i.exec(description);
+  if (!match) return description;
+  const [, refNum, rest] = match;
+  const topical = rest
+    .replace(/\bpre(?:requisite)?s?:[^.]*\.?/i, '')
+    .replace(/(?:[.\s]+[A-Z]{2,5})+$/, '')
+    .trim();
+  if (topical.length >= 60) return description;
+
+  const subject = code.split(' ')[0];
+  const refCode = `${subject} ${refNum}`;
+  const refDesc = descByCode.get(refCode);
+  if (!refDesc || refDesc === description) return description;
+  const inherited = inheritContinuationDescription(refDesc, refCode, descByCode, depth + 1);
+  const cleaned = (inherited ?? '')
+    // Drop any "Continuation of ..." sentence the recursive resolution
+    // added — the outer sentence already names the direct predecessor.
+    .replace(/^continuation of\s+[^.]*\.\s*/i, '')
+    .replace(/\bpre(?:requisite)?s?:[^.]*\.?/i, '')
+    .replace(/(?:[.\s]+[A-Z]{2,5})+$/, '')
+    .replace(/\s+/g, ' ')
+    .replace(/[.\s]+$/, '')
+    .trim();
+  if (!cleaned) return description;
+  return `Continuation of ${refCode}. ${cleaned}.`;
+}
+
 /**
  * Cleans raw Banner section-note text: converts <br> markup to newlines,
  * decodes HTML entities, and strips the leading sigil characters Banner
