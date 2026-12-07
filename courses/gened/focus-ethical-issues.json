@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.933Z",
+  "syncedAt": "2026-12-07T07:43:03.624Z",
   "courses": [
     {
       "code": "AMST 318",
@@ -34,12 +34,32 @@
         {
           "crn": "68073",
           "number": "001",
-          "instructor": "Lorena Joyce Mariano"
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "68074",
           "number": "002",
-          "instructor": "Lorena Joyce Mariano"
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -67,7 +87,17 @@
         {
           "crn": "68817",
           "number": "001",
-          "instructor": "Jonna Eagle"
+          "instructor": "Jonna Eagle",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -95,7 +125,17 @@
         {
           "crn": "55570",
           "number": "001",
-          "instructor": "William Temple"
+          "instructor": "William Temple",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -127,7 +167,21 @@
         {
           "crn": "56259",
           "number": "001",
-          "instructor": "Ava Ladner"
+          "instructor": "Ava Ladner",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -159,7 +213,21 @@
         {
           "crn": "57176",
           "number": "001",
-          "instructor": "Jennifer Burris"
+          "instructor": "Jennifer Burris",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -191,7 +259,21 @@
         {
           "crn": "70978",
           "number": "001",
-          "instructor": "Ava Ladner"
+          "instructor": "Ava Ladner",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -215,7 +297,13 @@
         {
           "crn": "58211",
           "number": "001",
-          "instructor": "Leslie Sponsel"
+          "instructor": "Leslie Sponsel",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -247,7 +335,21 @@
         {
           "crn": "66103",
           "number": "001",
-          "instructor": "Ty Tengan"
+          "instructor": "Ty Tengan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -271,7 +373,13 @@
         {
           "crn": "52396",
           "number": "001",
-          "instructor": "Todd Hassler"
+          "instructor": "Todd Hassler",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -299,7 +407,17 @@
         {
           "crn": "66197",
           "number": "001",
-          "instructor": "Jaimey Hamilton Faris"
+          "instructor": "Jaimey Hamilton Faris",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -331,7 +449,21 @@
         {
           "crn": "70146",
           "number": "001",
-          "instructor": "Jennifer Burris"
+          "instructor": "Jennifer Burris",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -359,17 +491,47 @@
         {
           "crn": "51916",
           "number": "001",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "53727",
           "number": "002",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "56261",
           "number": "003",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -397,67 +559,197 @@
         {
           "crn": "52223",
           "number": "001",
-          "instructor": "Ronald Nicholas"
+          "instructor": "Ronald Nicholas",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "50452",
           "number": "002",
-          "instructor": "Ronald Nicholas"
+          "instructor": "Ronald Nicholas",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "50454",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "50453",
           "number": "004",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "51692",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "51693",
           "number": "006",
-          "instructor": "Charles Lopez"
+          "instructor": "Charles Lopez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "53306",
           "number": "007",
-          "instructor": "Mikal White"
+          "instructor": "Mikal White",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "52655",
           "number": "008",
-          "instructor": "Robert Moore"
+          "instructor": "Robert Moore",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "55693",
           "number": "009",
-          "instructor": "Mikal White"
+          "instructor": "Mikal White",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "57273",
           "number": "010",
-          "instructor": "Dalee Yoon"
+          "instructor": "Dalee Yoon",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "69235",
           "number": "011",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "70137",
           "number": "012",
-          "instructor": "Neil Lum"
+          "instructor": "Neil Lum",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "71997",
           "number": "013",
-          "instructor": "Charles Lopez"
+          "instructor": "Charles Lopez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -481,7 +773,13 @@
         {
           "crn": "52211",
           "number": "001",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -505,7 +803,13 @@
         {
           "crn": "55944",
           "number": "001",
-          "instructor": "Scott Schimmel"
+          "instructor": "Scott Schimmel",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -533,7 +837,17 @@
         {
           "crn": "55594",
           "number": "001",
-          "instructor": "Jay Stout"
+          "instructor": "Jay Stout",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -569,7 +883,25 @@
         {
           "crn": "57789",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -593,12 +925,24 @@
         {
           "crn": "56557",
           "number": "001",
-          "instructor": "Aaron Ohta"
+          "instructor": "Aaron Ohta",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "58438",
           "number": "002",
-          "instructor": "Wayne Shiroma"
+          "instructor": "Wayne Shiroma",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -630,52 +974,192 @@
         {
           "crn": "51335",
           "number": "001",
-          "instructor": "Wendell Perry"
+          "instructor": "Wendell Perry",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "52031",
           "number": "002",
-          "instructor": "Kaeokulani Vasconcellos"
+          "instructor": "Kaeokulani Vasconcellos",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54301",
           "number": "003",
-          "instructor": "Mark McCormick"
+          "instructor": "Mark McCormick",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53809",
           "number": "004",
-          "instructor": "Michael Cawdery"
+          "instructor": "Michael Cawdery",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54073",
           "number": "005",
-          "instructor": "William Wolff"
+          "instructor": "William Wolff",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57351",
           "number": "006",
-          "instructor": "Mark McCormick"
+          "instructor": "Mark McCormick",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57390",
           "number": "007",
-          "instructor": "Dawn Furushima"
+          "instructor": "Dawn Furushima",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57433",
           "number": "008",
-          "instructor": "Jordan Antonio"
+          "instructor": "Jordan Antonio",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57820",
           "number": "009",
-          "instructor": "Manca Sustarsic"
+          "instructor": "Manca Sustarsic",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57821",
           "number": "010",
-          "instructor": "James Parker"
+          "instructor": "James Parker",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -707,47 +1191,173 @@
         {
           "crn": "53682",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54094",
           "number": "002",
-          "instructor": "Hannah Tavares"
+          "instructor": "Hannah Tavares",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56962",
           "number": "003",
-          "instructor": "Varaporn Mann"
+          "instructor": "Varaporn Mann",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57179",
           "number": "004",
-          "instructor": "Kaori Burkart"
+          "instructor": "Kaori Burkart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57352",
           "number": "005",
-          "instructor": "Akie Kozuka"
+          "instructor": "Akie Kozuka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57389",
           "number": "006",
-          "instructor": "Aya Kouao"
+          "instructor": "Aya Kouao",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57434",
           "number": "007",
-          "instructor": "Betsie Cutrer"
+          "instructor": "Betsie Cutrer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58225",
           "number": "008",
-          "instructor": "Akie Kozuka"
+          "instructor": "Akie Kozuka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58226",
           "number": "009",
-          "instructor": "Yuko Ida"
+          "instructor": "Yuko Ida",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -783,7 +1393,25 @@
         {
           "crn": "69116",
           "number": "001",
-          "instructor": "Katherine Li"
+          "instructor": "Katherine Li",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -819,7 +1447,25 @@
         {
           "crn": "68968",
           "number": "001",
-          "instructor": "Alexander Means"
+          "instructor": "Alexander Means",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -847,7 +1493,17 @@
         {
           "crn": "56010",
           "number": "001",
-          "instructor": "Daphne Desser"
+          "instructor": "Daphne Desser",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -879,7 +1535,21 @@
         {
           "crn": "54983",
           "number": "001",
-          "instructor": "Nandini Chandra"
+          "instructor": "Nandini Chandra",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -907,7 +1577,17 @@
         {
           "crn": "56818",
           "number": "001",
-          "instructor": "Peter Englert"
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -931,7 +1611,13 @@
         {
           "crn": "55214",
           "number": "001",
-          "instructor": "Peter Englert"
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -959,7 +1645,17 @@
         {
           "crn": "57898",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -987,12 +1683,32 @@
         {
           "crn": "68724",
           "number": "001",
-          "instructor": "Lorena Joyce Mariano"
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "70108",
           "number": "002",
-          "instructor": "Lorena Joyce Mariano"
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1020,7 +1736,17 @@
         {
           "crn": "50655",
           "number": "001",
-          "instructor": "Eric Wada"
+          "instructor": "Eric Wada",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1052,7 +1778,21 @@
         {
           "crn": "54287",
           "number": "001",
-          "instructor": "Anthony Castanha"
+          "instructor": "Anthony Castanha",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1084,7 +1824,21 @@
         {
           "crn": "57861",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1116,7 +1870,21 @@
         {
           "crn": "55121",
           "number": "001",
-          "instructor": "Paul Kutzen"
+          "instructor": "Paul Kutzen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1144,7 +1912,17 @@
         {
           "crn": "68723",
           "number": "001",
-          "instructor": "Monisha Das Gupta"
+          "instructor": "Monisha Das Gupta",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1180,7 +1958,25 @@
         {
           "crn": "70545",
           "number": "001",
-          "instructor": "Maile Arvin"
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1212,7 +2008,21 @@
         {
           "crn": "54340",
           "number": "001",
-          "instructor": "Anthony Castanha"
+          "instructor": "Anthony Castanha",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1244,7 +2054,21 @@
         {
           "crn": "66090",
           "number": "001",
-          "instructor": "Ty Tengan"
+          "instructor": "Ty Tengan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1268,7 +2092,13 @@
         {
           "crn": "53479",
           "number": "001",
-          "instructor": "Young Jin Bahng"
+          "instructor": "Young Jin Bahng",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1300,7 +2130,21 @@
         {
           "crn": "69222",
           "number": "001",
-          "instructor": "Marina Karides"
+          "instructor": "Marina Karides",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1332,7 +2176,21 @@
         {
           "crn": "55419",
           "number": "001",
-          "instructor": "Glenn Carter"
+          "instructor": "Glenn Carter",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1360,17 +2218,47 @@
         {
           "crn": "54257",
           "number": "001",
-          "instructor": "Nathan Hardy"
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "68766",
           "number": "002",
-          "instructor": "Nathan Hardy"
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "69149",
           "number": "003",
-          "instructor": "Nathan Hardy"
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1398,7 +2286,17 @@
         {
           "crn": "53876",
           "number": "001",
-          "instructor": "Loriena Yancura"
+          "instructor": "Loriena Yancura",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1422,12 +2320,24 @@
         {
           "crn": "68763",
           "number": "001",
-          "instructor": "Thao Le"
+          "instructor": "Thao Le",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "68764",
           "number": "002",
-          "instructor": "Thao Le"
+          "instructor": "Thao Le",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1455,7 +2365,17 @@
         {
           "crn": "56863",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1483,7 +2403,17 @@
         {
           "crn": "69050",
           "number": "001",
-          "instructor": "Ned Bertz"
+          "instructor": "Ned Bertz",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1515,7 +2445,21 @@
         {
           "crn": "58090",
           "number": "001",
-          "instructor": "Joseph Foukona"
+          "instructor": "Joseph Foukona",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1543,7 +2487,17 @@
         {
           "crn": "54256",
           "number": "001",
-          "instructor": "Siobhan Ní Dhonacha"
+          "instructor": "Siobhan Ní Dhonacha",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1567,7 +2521,13 @@
         {
           "crn": "69173",
           "number": "001",
-          "instructor": "Cathy Kaiama"
+          "instructor": "Cathy Kaiama",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1599,7 +2559,21 @@
         {
           "crn": "51654",
           "number": "001",
-          "instructor": "Martha Crosby"
+          "instructor": "Martha Crosby",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1635,22 +2609,94 @@
         {
           "crn": "66163",
           "number": "001",
-          "instructor": "Alycia Kiyabu"
+          "instructor": "Alycia Kiyabu",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66164",
           "number": "002",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66165",
           "number": "003",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66166",
           "number": "004",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1686,7 +2732,25 @@
         {
           "crn": "58402",
           "number": "001",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1722,7 +2786,25 @@
         {
           "crn": "55302",
           "number": "001",
-          "instructor": "Aurelio Agcaoili"
+          "instructor": "Aurelio Agcaoili",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1754,7 +2836,21 @@
         {
           "crn": "69154",
           "number": "001",
-          "instructor": "Julien Gorbach"
+          "instructor": "Julien Gorbach",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1778,7 +2874,13 @@
         {
           "crn": "55024",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1802,12 +2904,24 @@
         {
           "crn": "51863",
           "number": "001",
-          "instructor": "Katherine Kim"
+          "instructor": "Katherine Kim",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "57356",
           "number": "002",
-          "instructor": "Katherine Kim"
+          "instructor": "Katherine Kim",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1839,27 +2953,97 @@
         {
           "crn": "56088",
           "number": "001",
-          "instructor": "Shoshana Cohen"
+          "instructor": "Shoshana Cohen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56089",
           "number": "002",
-          "instructor": "Crystal Hafoka"
+          "instructor": "Crystal Hafoka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56090",
           "number": "003",
-          "instructor": "Erin Centeio"
+          "instructor": "Erin Centeio",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58063",
           "number": "004",
-          "instructor": "Kiana-Marie Fuller"
+          "instructor": "Kiana-Marie Fuller",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57285",
           "number": "005",
-          "instructor": "Shoshana Cohen"
+          "instructor": "Shoshana Cohen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1887,7 +3071,17 @@
         {
           "crn": "68934",
           "number": "001",
-          "instructor": "Katinka Hammerich"
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1919,12 +3113,40 @@
         {
           "crn": "57001",
           "number": "001",
-          "instructor": "Niklaus Schweizer"
+          "instructor": "Niklaus Schweizer",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "57541",
           "number": "002",
-          "instructor": "Niklaus Schweizer"
+          "instructor": "Niklaus Schweizer",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1952,7 +3174,17 @@
         {
           "crn": "68894",
           "number": "001",
-          "instructor": "Seungoh Paek"
+          "instructor": "Seungoh Paek",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1980,12 +3212,32 @@
         {
           "crn": "53297",
           "number": "001",
-          "instructor": "Jessica Chillingworth"
+          "instructor": "Jessica Chillingworth",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57384",
           "number": "002",
-          "instructor": "Natalie Perez"
+          "instructor": "Natalie Perez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2009,7 +3261,13 @@
         {
           "crn": "55202",
           "number": "001",
-          "instructor": "Peter Englert"
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2037,7 +3295,17 @@
         {
           "crn": "54595",
           "number": "001",
-          "instructor": "John Allen"
+          "instructor": "John Allen",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2065,7 +3333,17 @@
         {
           "crn": "52188",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2093,7 +3371,17 @@
         {
           "crn": "52911",
           "number": "001",
-          "instructor": "David Haymer"
+          "instructor": "David Haymer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2121,7 +3409,17 @@
         {
           "crn": "51371",
           "number": "001",
-          "instructor": "Patrick Kelley"
+          "instructor": "Patrick Kelley",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2149,12 +3447,32 @@
         {
           "crn": "56107",
           "number": "001",
-          "instructor": "Todd Duez"
+          "instructor": "Todd Duez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "72719",
           "number": "002",
-          "instructor": "Todd Duez"
+          "instructor": "Todd Duez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2182,7 +3500,17 @@
         {
           "crn": "55247",
           "number": "001",
-          "instructor": "Poonam Keral"
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2206,7 +3534,13 @@
         {
           "crn": "52202",
           "number": "001",
-          "instructor": "Joseph Mobley"
+          "instructor": "Joseph Mobley",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2238,7 +3572,21 @@
         {
           "crn": "56029",
           "number": "001",
-          "instructor": "Micah Fisher"
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2270,7 +3618,21 @@
         {
           "crn": "72483",
           "number": "001",
-          "instructor": "Borjana Lubura-Winchester"
+          "instructor": "Borjana Lubura-Winchester",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2302,7 +3664,21 @@
         {
           "crn": "57022",
           "number": "001",
-          "instructor": "Micah Fisher"
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2334,7 +3710,21 @@
         {
           "crn": "71449",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2366,12 +3756,40 @@
         {
           "crn": "57980",
           "number": "001",
-          "instructor": "Neil Sims"
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57979",
           "number": "002",
-          "instructor": "Neil Sims"
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2399,7 +3817,17 @@
         {
           "crn": "68927",
           "number": "001",
-          "instructor": "Petrice Flowers"
+          "instructor": "Petrice Flowers",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2431,7 +3859,21 @@
         {
           "crn": "56108",
           "number": "001",
-          "instructor": "Maya Soetoro"
+          "instructor": "Maya Soetoro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2459,7 +3901,17 @@
         {
           "crn": "51928",
           "number": "001",
-          "instructor": "Jose Barzola"
+          "instructor": "Jose Barzola",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2491,7 +3943,21 @@
         {
           "crn": "72635",
           "number": "002",
-          "instructor": "Borjana Lubura-Winchester"
+          "instructor": "Borjana Lubura-Winchester",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2527,7 +3993,25 @@
         {
           "crn": "57034",
           "number": "001",
-          "instructor": "Vicky Enos"
+          "instructor": "Vicky Enos",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2559,7 +4043,21 @@
         {
           "crn": "57615",
           "number": "001",
-          "instructor": "Julianne Walsh"
+          "instructor": "Julianne Walsh",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2583,7 +4081,13 @@
         {
           "crn": "53923",
           "number": "001",
-          "instructor": "Hector Valenzuela"
+          "instructor": "Hector Valenzuela",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2611,7 +4115,17 @@
         {
           "crn": "52917",
           "number": "001",
-          "instructor": "Brent Sipes"
+          "instructor": "Brent Sipes",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2635,7 +4149,13 @@
         {
           "crn": "56940",
           "number": "001",
-          "instructor": "Derek Johnson"
+          "instructor": "Derek Johnson",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2675,7 +4195,29 @@
         {
           "crn": "68715",
           "number": "001",
-          "instructor": "Lok Chui Choo"
+          "instructor": "Lok Chui Choo",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2711,7 +4253,25 @@
         {
           "crn": "55060",
           "number": "001",
-          "instructor": "Taylor Hunter"
+          "instructor": "Taylor Hunter",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2743,7 +4303,21 @@
         {
           "crn": "68789",
           "number": "001",
-          "instructor": "Burt Louden"
+          "instructor": "Burt Louden",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2771,7 +4345,17 @@
         {
           "crn": "57761",
           "number": "001",
-          "instructor": "George Tsai"
+          "instructor": "George Tsai",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2811,7 +4395,29 @@
         {
           "crn": "55341",
           "number": "001",
-          "instructor": "Bruce Watson"
+          "instructor": "Bruce Watson",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -2843,7 +4449,21 @@
         {
           "crn": "55061",
           "number": "001",
-          "instructor": "Vrinda Dalmiya"
+          "instructor": "Vrinda Dalmiya",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2879,12 +4499,48 @@
         {
           "crn": "56855",
           "number": "001",
-          "instructor": "Neil Sims"
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57408",
           "number": "002",
-          "instructor": "Neil Sims"
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2916,7 +4572,21 @@
         {
           "crn": "68752",
           "number": "001",
-          "instructor": "Tamara Albertini"
+          "instructor": "Tamara Albertini",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2944,7 +4614,17 @@
         {
           "crn": "54246",
           "number": "001",
-          "instructor": "Peter Lewis"
+          "instructor": "Peter Lewis",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2976,7 +4656,21 @@
         {
           "crn": "57021",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3008,7 +4702,21 @@
         {
           "crn": "68686",
           "number": "001",
-          "instructor": "Debora Halbert"
+          "instructor": "Debora Halbert",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3040,7 +4748,21 @@
         {
           "crn": "68682",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3072,7 +4794,21 @@
         {
           "crn": "66277",
           "number": "001",
-          "instructor": "Gregg Kinkley"
+          "instructor": "Gregg Kinkley",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3100,7 +4836,17 @@
         {
           "crn": "58451",
           "number": "003",
-          "instructor": "Kimberly Barclift"
+          "instructor": "Kimberly Barclift",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3128,7 +4874,17 @@
         {
           "crn": "55534",
           "number": "001",
-          "instructor": "Poonam Keral"
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3156,7 +4912,17 @@
         {
           "crn": "58295",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3188,7 +4954,21 @@
         {
           "crn": "72478",
           "number": "001",
-          "instructor": "Micah Fisher"
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3212,7 +4992,13 @@
         {
           "crn": "53924",
           "number": "001",
-          "instructor": "Hector Valenzuela"
+          "instructor": "Hector Valenzuela",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3244,7 +5030,21 @@
         {
           "crn": "57158",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3268,7 +5068,13 @@
         {
           "crn": "57159",
           "number": "001",
-          "instructor": "Joseph Patoskie"
+          "instructor": "Joseph Patoskie",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3304,7 +5110,25 @@
         {
           "crn": "70547",
           "number": "001",
-          "instructor": "Maile Arvin"
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3328,7 +5152,13 @@
         {
           "crn": "51050",
           "number": "001",
-          "instructor": "Wesley Fong"
+          "instructor": "Wesley Fong",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3360,7 +5190,21 @@
         {
           "crn": "52690",
           "number": "001",
-          "instructor": "Marcus Peng"
+          "instructor": "Marcus Peng",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3384,7 +5228,13 @@
         {
           "crn": "57107",
           "number": "001",
-          "instructor": "Joseph Patoskie"
+          "instructor": "Joseph Patoskie",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3412,17 +5262,47 @@
         {
           "crn": "55097",
           "number": "001",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "55098",
           "number": "002",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "56264",
           "number": "003",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3450,7 +5330,17 @@
         {
           "crn": "66207",
           "number": "001",
-          "instructor": "Monisha Das Gupta"
+          "instructor": "Monisha Das Gupta",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3478,7 +5368,17 @@
         {
           "crn": "55996",
           "number": "001",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3510,7 +5410,21 @@
         {
           "crn": "72112",
           "number": "001",
-          "instructor": "Tamara Albertini"
+          "instructor": "Tamara Albertini",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3542,7 +5456,21 @@
         {
           "crn": "72729",
           "number": "001",
-          "instructor": "Marina Karides"
+          "instructor": "Marina Karides",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3574,7 +5502,21 @@
         {
           "crn": "71446",
           "number": "001",
-          "instructor": "Ava Ladner"
+          "instructor": "Ava Ladner",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     }

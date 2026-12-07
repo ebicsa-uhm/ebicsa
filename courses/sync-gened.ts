@@ -16,7 +16,7 @@
  *   (generated-ics-courses.ts) which also merges curated prerequisites.
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   apiGet,
@@ -25,10 +25,9 @@ import {
   courseCode,
   sectionCode,
   crnOf,
-  // toMinutes,
-  // meetingDays,
-  // meetingLocation,
   meetingScheduleString,
+  deriveParticipation,
+  extractPrereqs,
   cleanBannerText,
   groupBy,
 } from './banner';
@@ -48,7 +47,9 @@ import type { IcsCourse } from '../src/data/icsCourses';
 const TERM_CODE = process.argv[2] ?? '202730';
 const CAMPUS_CODE = 'MAN';
 const EXCLUDE_SUBJECT = 'ICS';
-const OUT_FILE = join(process.cwd(), 'src/data/generated-gened-courses.ts');
+// Env override exists so tests can redirect the output to a temp dir.
+const OUT_FILE = process.env.SYNC_GENED_FILE
+  ?? join(process.cwd(), 'src/data/generated-gened-courses.ts');
 const SUBJECT_CONCURRENCY = 4;
 const DELAY_BETWEEN_SUBJECTS_MS = 150;
 
@@ -113,7 +114,10 @@ async function fetchSubject(subjectCode: string): Promise<RawData> {
   return { courses, meetings, counts, instructors, sectionDescs, notes, courseDescs, grading, attribs };
 }
 
+// Every failed subject is recorded — an incomplete snapshot must never
+// replace the last good catalog, so any failure aborts before writing.
 const merged: RawData = { ...empty };
+const failedSubjects: string[] = [];
 let scanned = 0;
 let nextIdx = 0;
 async function worker() {
@@ -127,6 +131,7 @@ async function worker() {
       scanned++;
       if (scanned % 20 === 0) console.log(`  ...${scanned}/${subjectCodes.length} subjects`);
     } catch (err) {
+      failedSubjects.push(code);
       console.warn(`  ! ${code}: ${(err as Error).message}`);
     }
     await sleep(DELAY_BETWEEN_SUBJECTS_MS);
@@ -169,7 +174,6 @@ const entries: IcsCourse[] = allSections.map((row) => {
   const count = countsByCrn.get(crn);
   const sectionAttribs = attribsByCrn.get(crn) ?? [];
   const scheduleParts = sectionMeetings.map(meetingScheduleString).filter(Boolean);
-  const hasMeetings = sectionMeetings.length > 0;
   const gradeModes = [
     ...new Set(
       (gradingByCrn.get(crn) ?? [])
@@ -184,18 +188,15 @@ const entries: IcsCourse[] = allSections.map((row) => {
     ...new Set(sectionAttribs.map((a) => a.attrCode ?? a.code ?? '').filter(Boolean)),
   ];
   // Section notes are real course info (placement tests, streaming details)
-  // but arrive as Banner markup/sigils — clean them and fold into the
-  // description instead of rendering them as a separate wall of text.
+  // but arrive as Banner markup/sigils — clean them and keep them on the
+  // section (notes), separate from the course-level description.
   const sectionNotes = cleanBannerText(
     [
       ...(descsByCrn.get(crn) ?? []).map((d) => d.text ?? ''),
       ...(notesByCrn.get(crn) ?? []).map((d) => d.text ?? ''),
     ].join(' '),
   );
-  const description =
-    [descByCourseCode.get(code), sectionNotes || undefined]
-      .filter(Boolean)
-      .join('\n\n') || undefined;
+  const courseDesc = descByCourseCode.get(code);
 
   return {
     code,
@@ -206,8 +207,8 @@ const entries: IcsCourse[] = allSections.map((row) => {
     gradeMode: gradeModes.filter((g) => g !== 'Audit').join(', ') || undefined,
     attributes: attributes || undefined,
     attrCodes: attrCodes.length ? attrCodes : undefined,
-    participation: hasMeetings ? 'In-Person' : 'Online',
-    schedule: scheduleParts.length ? scheduleParts.join(' + ') : 'Online async',
+    participation: deriveParticipation(sectionMeetings),
+    schedule: scheduleParts.length ? scheduleParts.join(' + ') : 'TBA',
     faculty:
       [
         ...new Set(
@@ -216,7 +217,10 @@ const entries: IcsCourse[] = allSections.map((row) => {
             .filter(Boolean),
         ),
       ].join(', ') || undefined,
-    description,
+    description: courseDesc || undefined,
+    notes: sectionNotes || undefined,
+    prerequisites:
+      extractPrereqs(courseDesc, code.split(' ')[0]) || undefined,
     seatsOpen: count?.seatsAvail,
     waitlistOpen: count?.waitAvail,
     closed: row.cstaCode === 'C' || row.sstsCode === 'C',
@@ -230,7 +234,10 @@ entries.sort((a, b) =>
 );
 
 // Keep only sections that satisfy a GenEd/Focus/HSL requirement — the rest of
-// the catalog isn't needed for ICS degree planning.
+// the catalog isn't needed for ICS degree planning. Prerequisites are NOT
+// used to filter: students may already hold credit for a course whose
+// prerequisites sit outside this snapshot, so every tagged offering stays
+// listed and its "Pre:" text is carried on `prerequisites` for display.
 const tagged = entries.filter((e) =>
   (e.attrCodes ?? []).some((c) => GENED_CODES.has(c)),
 );
@@ -238,101 +245,32 @@ console.log(
   `Filtered ${entries.length} sections -> ${tagged.length} GenEd-tagged sections`,
 );
 
-// ---------- prerequisite pruning ----------
-// A non-ICS course that requires another course can't be registered for
-// unless that prerequisite is also in the catalog — same-alpha chains like
-// "ACC 418 Auditing (Pre: 323 and 409)" are unreachable once ACC 323/409 are
-// filtered out. Parse "Pre:" clauses from descriptions, then drop courses
-// whose course prereqs aren't satisfiable, iterating to a fixpoint so
-// dependents of pruned courses drop on later passes.
-//
-// Clause handling (free-text Banner descriptions are fuzzy, so this is a
-// heuristic):
-// - consent / standing / equivalent / permission / waiver / "or higher"
-//   alternatives mean a non-course path exists -> never prunes.
-// - "or" directly between two course refs -> alternatives (any one satisfies).
-// - otherwise every referenced course is required.
-// - bare numbers inherit the alpha of the nearest preceding explicit code,
-//   defaulting to the course's own alpha ("Pre: 323" in ACC 418 -> ACC 323).
-
-const PREREQ_SKIP = /consent|equivalent|standing|permission|waiver|exam|or\s+(?:higher|above)\b/i;
-const COURSE_REF = /(?:\b([A-Z]{2,5})\s+)?(\d{3}[A-Z]?)(?![\d-])/g;
-// "or" counts as a course alternative only when it sits between two course
-// refs: a digit/letter before it ("244 or", "171/L or") and an optional
-// ALPHA + digit after ("or FSHN 244", "or 241"). This rejects "C- or better",
-// "or consent", "or concurrent", "or higher".
-const OR_BETWEEN_REFS = /[\dA-Z]\s+or\s+(?:[A-Z]{2,5}\s+)?\d/i;
-
-function prereqClauses(description: string | undefined): string[] {
-  if (!description) return [];
-  const out: string[] = [];
-  const re = /pre(?:requisite)?s?\s*:/gi;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(description))) {
-    out.push(description.slice(m.index + m[0].length).split(/[.\n]/)[0]);
-  }
-  return out;
-}
-
-/** Returns the course codes referenced by one "Pre:" clause, or null when the
- *  clause has no course refs (pure standing/consent text). */
-function clauseCourseRefs(clause: string, homeAlpha: string): string[] | null {
-  const codes: string[] = [];
-  let lastAlpha = homeAlpha;
-  COURSE_REF.lastIndex = 0;
-  let m: RegExpExecArray | null;
-  while ((m = COURSE_REF.exec(clause))) {
-    const after = clause.slice(m.index + m[0].length);
-    // Skip level/credit mentions like "300 level" or "16 credits".
-    if (/^\s*-?\s*(?:level|credits?)\b/i.test(after)) continue;
-    const alpha = m[1] ?? lastAlpha;
-    lastAlpha = alpha;
-    codes.push(`${alpha} ${m[2]}`);
-  }
-  return codes.length ? codes : null;
-}
-
-/** True when the entry's prereqs are all satisfiable from catalogCodes. */
-function prereqsSatisfied(entry: IcsCourse, catalogCodes: Set<string>): boolean {
-  for (const clause of prereqClauses(entry.description)) {
-    if (PREREQ_SKIP.test(clause)) continue;
-    const refs = clauseCourseRefs(clause, entry.code.split(' ')[0]);
-    if (!refs) continue;
-    const ok = OR_BETWEEN_REFS.test(clause)
-      ? refs.some((c) => catalogCodes.has(c))
-      : refs.every((c) => catalogCodes.has(c));
-    if (!ok) return false;
-  }
-  return true;
-}
-
-// Codes students can actually register for: everything in this file plus the
-// ICS-side generated catalog (ICS courses + pathway-related MATH/ECE).
-// Imported lazily so this script still runs before sync.ts has ever run.
-const catalogCodes = new Set<string>();
-try {
-  const icsMod = await import('../src/data/generated-ics-courses');
-  for (const c of icsMod.icsCourses) catalogCodes.add(c.code);
-} catch {
-  console.warn('  ! generated-ics-courses.ts not found — ICS codes excluded from prereq checks');
-}
-
-let pruned = tagged;
-let pass = 0;
-for (;;) {
-  pass++;
-  const codes = new Set([...catalogCodes, ...pruned.map((e) => e.code)]);
-  const next = pruned.filter((e) => prereqsSatisfied(e, codes));
-  if (next.length === pruned.length) break;
-  console.log(`  prereq pass ${pass}: dropped ${pruned.length - next.length} courses`);
-  pruned = next;
-}
-if (pass > 1 || pruned.length !== tagged.length) {
-  console.log(`Prereq pruning: ${tagged.length} -> ${pruned.length} sections (${pass} passes)`);
+// ---------- validate before writing ----------
+// An incomplete snapshot must never replace the last good catalog: if any
+// subject failed or nothing came back, keep the existing file and exit
+// nonzero so automation notices.
+if (failedSubjects.length > 0 || tagged.length === 0) {
+  console.error(
+    `\nABORTED: incomplete snapshot — ` +
+      `${failedSubjects.length} subject(s) failed` +
+      `${failedSubjects.length ? ` (${failedSubjects.join(', ')})` : ''}` +
+      `${tagged.length === 0 ? ' and zero GenEd sections returned' : ''}.` +
+      ` Existing catalog file left untouched.`,
+  );
+  process.exit(1);
 }
 
 // ---------- write generated module ----------
 
+/** Writes via a temp file + rename so a crash mid-write can't leave a
+ *  truncated generated module behind. */
+function writeAtomic(path: string, content: string) {
+  const tmp = `${path}.tmp`;
+  writeFileSync(tmp, content);
+  renameSync(tmp, path);
+}
+
+const SYNCED_AT = new Date().toISOString();
 mkdirSync(join(process.cwd(), 'src/data'), { recursive: true });
 const generated = `// AUTO-GENERATED by courses/sync-gened.ts — do not edit.
 // Source: UH Banner "UH Class Availability" API, term ${TERM_CODE}, campus ${CAMPUS_CODE},
@@ -340,14 +278,17 @@ const generated = `// AUTO-GENERATED by courses/sync-gened.ts — do not edit.
 // Regenerate with: npx tsx courses/sync-gened.ts ${TERM_CODE}
 import type { IcsCourse } from './icsCourses';
 
-export const genEdCourses: IcsCourse[] = ${JSON.stringify(pruned, null, 2)};
+export const catalogTerm = '${TERM_CODE}';
+export const catalogSyncedAt = '${SYNCED_AT}';
+
+export const genEdCourses: IcsCourse[] = ${JSON.stringify(tagged, null, 2)};
 `;
-writeFileSync(OUT_FILE, generated);
-console.log(`Wrote ${pruned.length} GenEd course entries -> ${OUT_FILE}`);
+writeAtomic(OUT_FILE, generated);
+console.log(`Wrote ${tagged.length} GenEd course entries -> ${OUT_FILE}`);
 
 // Quick GenEd coverage report: how many entries carry each attribute code.
 const attrCounts = new Map<string, number>();
-for (const e of pruned) {
+for (const e of tagged) {
   for (const code of e.attrCodes ?? []) attrCounts.set(code, (attrCounts.get(code) ?? 0) + 1);
 }
 const top = [...attrCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 25);

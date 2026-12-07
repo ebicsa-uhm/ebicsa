@@ -8,7 +8,7 @@
     "campus": "MAN",
     "subject": "ICS"
   },
-  "syncedAt": "2026-12-04T01:07:51.950Z",
+  "syncedAt": "2026-12-07T07:26:02.135Z",
   "courses": [
     {
       "code": "ICS 111",
@@ -41,6 +41,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -49,6 +50,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 318A",
@@ -65,9 +67,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 22,
+            "enrolled": 23,
             "maxEnrollment": 40,
-            "seatsAvailable": 18,
+            "seatsAvailable": 17,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -81,6 +83,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -89,6 +92,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 900,
               "endMin": 975,
               "location": "UHM POST 318A",
@@ -121,6 +125,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -129,6 +134,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 318A",
@@ -161,6 +167,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -169,6 +176,7 @@
             },
             {
               "days": "WF",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 318A",
@@ -210,6 +218,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 318A",
@@ -218,6 +227,7 @@
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 318A",
@@ -259,6 +269,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -267,6 +278,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 319",
@@ -299,6 +311,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -307,6 +320,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 319",
@@ -323,9 +337,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 23,
+            "enrolled": 22,
             "maxEnrollment": 40,
-            "seatsAvailable": 17,
+            "seatsAvailable": 18,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -339,6 +353,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -347,6 +362,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 900,
               "endMin": 975,
               "location": "UHM POST 319",
@@ -388,6 +404,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM KUY 210",
@@ -396,6 +413,7 @@
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KUY 210",
@@ -412,9 +430,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 15,
+            "enrolled": 14,
             "maxEnrollment": 40,
-            "seatsAvailable": 25,
+            "seatsAvailable": 26,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -428,6 +446,7 @@
           "meetings": [
             {
               "days": "M",
+              "date": null,
               "startMin": 1080,
               "endMin": 1230,
               "location": "UHM KUY 210",
@@ -436,6 +455,7 @@
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 1170,
               "endMin": 1245,
               "location": "UHM POST 318A",
@@ -477,6 +497,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 318A",
@@ -485,6 +506,7 @@
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 126",
@@ -507,14 +529,14 @@
           "number": "002",
           "instructor": "Kyle Berney",
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 49,
+            "enrolled": 50,
             "maxEnrollment": 50,
-            "seatsAvailable": 1,
-            "waitlistAvailable": 19,
-            "waitlistCount": 1
+            "seatsAvailable": 0,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
           },
           "notes": null,
           "gradeModes": [
@@ -526,6 +548,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 840,
               "endMin": 940,
               "location": "UHM POST 318A",
@@ -567,6 +590,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 720,
               "endMin": 795,
               "location": "UHM POST 319",
@@ -599,6 +623,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM POST 319",
@@ -631,6 +656,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 319",
@@ -670,6 +696,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM POST 325",
@@ -691,13 +718,13 @@
           "crn": "53487",
           "number": "001",
           "instructor": "Peter Sadowski",
-          "participation": "In-Person",
+          "participation": "Online",
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 16,
+            "enrolled": 17,
             "maxEnrollment": 30,
-            "seatsAvailable": 14,
+            "seatsAvailable": 13,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -711,10 +738,11 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
-              "location": "UHM ONLINE SYNC",
-              "online": false,
+              "location": "Online sync",
+              "online": true,
               "scheduleCode": "LEC"
             }
           ]
@@ -736,9 +764,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 6,
+            "enrolled": 7,
             "maxEnrollment": 20,
-            "seatsAvailable": 14,
+            "seatsAvailable": 13,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -752,6 +780,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM POST 318B",
@@ -774,12 +803,12 @@
           "number": "001",
           "instructor": "Nurit Kirshenbaum",
           "participation": "In-Person",
-          "status": "Waitlist",
+          "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 30,
+            "enrolled": 29,
             "maxEnrollment": 30,
-            "seatsAvailable": 0,
+            "seatsAvailable": 1,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -792,11 +821,153 @@
           "meetings": [
             {
               "days": "T",
+              "date": null,
               "startMin": 900,
               "endMin": 1050,
               "location": "UHM KELL 103",
               "online": false,
               "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 691",
+      "title": "Topics in CS: Area 1",
+      "credits": "3",
+      "description": null,
+      "status": "Graduate",
+      "sections": [
+        {
+          "crn": "57059",
+          "number": "001",
+          "instructor": "Yifan Wang",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 8,
+            "maxEnrollment": 30,
+            "seatsAvailable": 22,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM POST 325",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "68916",
+          "number": "002",
+          "instructor": "Dusko Pavlovic",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 3,
+            "maxEnrollment": 30,
+            "seatsAvailable": 27,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "F",
+              "date": null,
+              "startMin": 810,
+              "endMin": 960,
+              "location": "UHM POST 325",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "56047",
+          "number": "001",
+          "instructor": "Jason Leigh",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 7,
+            "maxEnrollment": 8,
+            "seatsAvailable": 1,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "W",
+              "date": null,
+              "startMin": 900,
+              "endMin": 1050,
+              "location": "UHM KELL 103",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "68912",
+          "number": "002",
+          "instructor": "Mehdi Tarrit Mirakhorli",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 17,
+            "maxEnrollment": 20,
+            "seatsAvailable": 3,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 720,
+              "endMin": 795,
+              "location": "UHM POST 325",
+              "online": false,
+              "scheduleCode": "LED"
             }
           ]
         }
@@ -833,6 +1004,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM KELL 303",
@@ -846,14 +1018,14 @@
           "number": "002",
           "instructor": null,
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 33,
+            "enrolled": 35,
             "maxEnrollment": 35,
-            "seatsAvailable": 2,
-            "waitlistAvailable": 14,
-            "waitlistCount": 6
+            "seatsAvailable": 0,
+            "waitlistAvailable": 16,
+            "waitlistCount": 4
           },
           "notes": null,
           "gradeModes": [
@@ -865,6 +1037,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 810,
               "endMin": 860,
               "location": "UHM KELL 303",
@@ -897,6 +1070,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KELL 303",
@@ -929,6 +1103,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM BIL 335",
@@ -961,6 +1136,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM PHYSCI 311",
@@ -1002,6 +1178,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM KELL 301",
@@ -1017,7 +1194,6 @@
     "ICS 451",
     "ICS 466",
     "ICS 613",
-    "ICS 632",
-    "ICS 691"
+    "ICS 632"
   ]
 }

@@ -6,7 +6,11 @@
  * (curl fails; Node fetch works). Requests are plain GETs — no HTML scraping.
  */
 
-export const BASE_URL = 'https://www.sis.hawaii.edu:9350/crseavail/api';
+import type { Participation } from '../src/data/icsCourses';
+
+// BANNER_API_BASE exists so tests can point the client at a fixture server.
+export const BASE_URL =
+  process.env.BANNER_API_BASE ?? 'https://www.sis.hawaii.edu:9350/crseavail/api';
 export const HEADERS = { 'X-Recaptcha-Token': '' };
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -65,6 +69,11 @@ export type MeetingRow = {
   bldgCode?: string;
   roomCode?: string;
   schdCode?: string;
+  mtypCode?: string;
+  /** YYYY-MM-DD. When startDate === endDate the meeting is a one-time
+   *  session (exam, review, field trip) rather than a weekly pattern. */
+  startDate?: string;
+  endDate?: string;
 };
 
 export type CountRow = {
@@ -162,7 +171,6 @@ const DAY_FIELDS: Array<[keyof MeetingRow, string]> = [
   ['wedDay', 'W'],
   ['thuDay', 'R'],
   ['friDay', 'F'],
-  // parseMeetings only understands MTWRF; Sat/Sun meetings are dropped downstream
   ['satDay', 'S'],
   ['sunDay', 'U'],
 ];
@@ -171,31 +179,97 @@ export function meetingDays(row: MeetingRow): string {
   return DAY_FIELDS.filter(([k]) => row[k]).map(([, letter]) => letter).join('');
 }
 
+/** Banner marks online meetings with bldgCode 'ONLINE' (room SYNC = timed,
+ *  ASYNC = no scheduled times). */
+export function isOnlineMeeting(row: MeetingRow): boolean {
+  return row.bldgCode === 'ONLINE';
+}
+
+/** A meeting whose start and end dates are the same day is a one-time
+ *  session (e.g. MATH 241's dated exams), not a recurring weekly pattern. */
+export function isDatedMeeting(row: MeetingRow): boolean {
+  return !!row.startDate && row.startDate === row.endDate;
+}
+
+/** True when the row has a usable weekly pattern: day letters plus both
+ *  start and end times. */
+function isTimedMeeting(row: MeetingRow): boolean {
+  return !!meetingDays(row) && !!row.beginTime && !!row.endTime;
+}
+
 export function meetingLocation(row: MeetingRow): string | null {
+  if (row.bldgCode === 'ONLINE') return 'Online sync';
+  if (row.bldgCode === 'TBA' || row.roomCode === 'TBA') return 'TBA';
   if (!row.bldgCode && !row.roomCode) return null;
   return `UHM ${[row.bldgCode, row.roomCode].filter(Boolean).join(' ')}`.trim();
 }
 
-/** One meeting row -> "MW 10:30 AM - 11:45 AM, UHM POST 318A" (parseMeetings format). */
-export function meetingToString(row: MeetingRow): string {
+/** One meeting row -> schedule-string part (the format parseMeetings
+ *  expects). Untimed online rows become 'Online async'; untimed non-online
+ *  rows produce nothing. Dated (single-day) meetings keep their date:
+ *  "W 2027-02-24 6:00 PM - 7:15 PM, TBA". Weekend days (S/U) are preserved. */
+export function meetingScheduleString(row: MeetingRow): string {
+  if (!isTimedMeeting(row)) {
+    return isOnlineMeeting(row) ? 'Online async' : '';
+  }
   const days = meetingDays(row);
   const start = formatTime(row.beginTime);
   const end = formatTime(row.endTime);
   const location = meetingLocation(row);
-  if (!days || !start || !end) return '';
-  return `${days} ${start} - ${end}, ${location ?? 'TBA'}`;
+  const date = isDatedMeeting(row) ? ` ${row.startDate}` : '';
+  return `${days}${date} ${start} - ${end}, ${location ?? 'TBA'}`;
 }
 
-/** One meeting row -> "MW 10:30 AM - 11:45 AM, UHM POST 318A" — the schedule
- *  string format parseMeetings expects. Days limited to MTWRF because
- *  parseMeetings' regex only understands those letters. */
-export function meetingScheduleString(row: MeetingRow): string {
-  const days = meetingDays(row).replace(/[SU]/g, '');
-  const start = formatTime(row.beginTime);
-  const end = formatTime(row.endTime);
-  const location = meetingLocation(row);
-  if (!days || !start || !end) return '';
-  return `${days} ${start} - ${end}, ${location ?? 'TBA'}`;
+/** Derives the delivery format for a section from its Banner meeting rows:
+ *  - 'In-Person': only timed on-site meetings
+ *  - 'Hybrid': on-site meetings plus online or async components
+ *  - 'Online': only timed online (synchronous) meetings
+ *  - 'Online Async': only asynchronous online meetings
+ *  - 'TBA': no usable meeting information at all */
+export function deriveParticipation(meetings: MeetingRow[]): Participation {
+  if (meetings.length === 0) return 'TBA';
+  const timed = meetings.filter(isTimedMeeting);
+  const onsiteTimed = timed.filter((m) => !isOnlineMeeting(m));
+  const onlineTimed = timed.filter(isOnlineMeeting);
+  const asyncOnly = meetings.filter((m) => isOnlineMeeting(m) && !isTimedMeeting(m));
+  if (onsiteTimed.length > 0) {
+    return onlineTimed.length > 0 || asyncOnly.length > 0 ? 'Hybrid' : 'In-Person';
+  }
+  if (onlineTimed.length > 0) return 'Online';
+  if (asyncOnly.length > 0) return 'Online Async';
+  return 'TBA';
+}
+
+/** Extracts the "Pre:" / "Prereq:" clause from free-text Banner course
+ *  descriptions, e.g. "Pre: ICS 311 (C) and ICS 314 (C)" -> the clause text.
+ *  Returns undefined when the description carries no prerequisite info —
+ *  callers should treat that as unknown, not "none". */
+export function extractPrereqs(
+  text: string | undefined,
+  subject?: string,
+): string | undefined {
+  if (!text) return undefined;
+  const match = /pre[\s-]?(?:requisite)?s?\s*:\s*([^\n.]+)/i.exec(text);
+  let clause: string | undefined = match?.[1]?.replace(/\s+/g, ' ').trim();
+  if (!clause) return undefined;
+  // Banner writes bare numbers inside "Pre:" clauses when they mean a course
+  // in the same alpha ("Pre: 323 and 409" under ACC 418). Expand them so the
+  // display reads "ACC 323 and ACC 409" instead of ambiguous bare numbers.
+  if (subject) {
+    const expand = (clauseText: string) =>
+      clauseText.replace(
+        /(^|[\s,;(])(\d{3}[A-Z]?)\b/g,
+        (match, lead: string, num: string, offset: number) => {
+          // Skip numbers already part of an explicit alpha code — i.e. an
+          // uppercase alpha token immediately before them in the clause.
+          const before = clauseText.slice(0, offset + lead.length).trimEnd();
+          if (/[A-Z]{2,5}$/.test(before)) return match;
+          return `${lead}${subject} ${num}`;
+        },
+      );
+    clause = expand(clause);
+  }
+  return clause;
 }
 
 /**

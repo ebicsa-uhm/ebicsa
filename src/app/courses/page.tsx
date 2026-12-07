@@ -16,7 +16,7 @@ import {
 } from 'react-bootstrap';
 import { GridFill, List } from 'react-bootstrap-icons';
 import { parseMeetings } from '@/lib/parse-meetings';
-import { allCourses } from '@/data/courseCatalog';
+import { allCourses, CATALOG_SYNCED_AT, CATALOG_TERM } from '@/data/courseCatalog';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import {
   courseLevel,
@@ -24,6 +24,7 @@ import {
   courseParticipation,
   courseStatus,
   sectionStatus,
+  pathwayCodeMatches,
   DEGREE_PATHWAYS,
   RELATED_COURSE_TITLES,
   icsCourses as legacyIcsCourses,
@@ -34,13 +35,21 @@ import {
 } from '@/data/icsCourses';
 import styles from './courses.module.css';
 
-const PARTICIPATION: ('Any' | Participation)[] = ['Any', 'In-Person', 'Hybrid', 'Online'];
+const PARTICIPATION: ('Any' | Participation)[] = [
+  'Any',
+  'In-Person',
+  'Hybrid',
+  'Online',
+  'Online Async',
+  'TBA',
+];
 const STATUS_OPTIONS: ('Any' | SectionStatus)[] = [
   'Any',
   'Open',
   'Waitlist',
   'Closed',
   'Full',
+  'Unknown',
 ];
 const STATUS_BADGE: Record<CourseStatus, string> = {
   Core: 'success',
@@ -246,7 +255,7 @@ const CourseRow = memo(function CourseRow({ course }: { course: IcsCourse }) {
         </td>
         <td>{course.faculty ?? '—'}</td>
         <td className="small">{locations.length ? locations.join(', ') : '—'}</td>
-        <td className="small">{course.prerequisites ?? 'None'}</td>
+        <td className="small">{course.prerequisites ?? 'Unknown'}</td>
         <td className="small">
           <ScheduleList patterns={patterns} />
         </td>
@@ -288,7 +297,7 @@ const CourseCard = memo(function CourseCard({ course }: { course: IcsCourse }) {
             locations.length ? locations.join(', ') : '—',
             course.faculty ?? '—',
             courseParticipation(course),
-            `Pre-req: ${course.prerequisites ?? 'None'}`,
+            `Pre-req: ${course.prerequisites ?? 'Unknown'}`,
           ].join(' · ')}
         </div>
       </Card.Body>
@@ -431,13 +440,17 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
     const q = deferredQuery.trim().toLowerCase();
     // Pathway courses are matched by full code (subject + number) so related
     // non-ICS requirements like MATH 215 aren't confused with ICS numbers.
+    // Suffix-less requirements ('ICS 691') match suffixed sections ('ICS 691B').
     // Unlisted ICS 400-level courses still show as open electives.
     const pathwayCodes = activePathway ? new Set(activePathway.courses) : null;
+    const pathwayMatches = (code: string) =>
+      pathwayCodes !== null &&
+      [...pathwayCodes].some((req) => pathwayCodeMatches(req, code));
     return allCourses.filter((c) => {
       // Pathway results are ICS-only: course numbers repeat across subjects
       // (e.g. MATH 111 vs ICS 111), so scope by alpha before matching numbers.
       if (pathwayCodes) {
-        const listed = pathwayCodes.has(c.code);
+        const listed = pathwayMatches(c.code);
         const icsElective =
           c.code.startsWith('ICS ') && courseLevel(c.code) === '400-Level';
         if (!listed && !icsElective) return false;
@@ -869,8 +882,16 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             ))}
           </div>
         )}
-        <p className={`text-muted small ${styles['no-print']}`}>
-          Showing {sorted.length} of {allCourses.length} courses
+        <p className="text-muted small mt-3 mb-0">
+          Showing {sorted.length} section{sorted.length === 1 ? '' : 's'} across{' '}
+          {new Set(sorted.map((c) => c.code)).size} course
+          {new Set(sorted.map((c) => c.code)).size === 1 ? '' : 's'} (of{' '}
+          {allCourses.length} listings)
+        </p>
+        <p className="text-muted small">
+          Term {CATALOG_TERM}
+          {CATALOG_SYNCED_AT &&
+            ` · Catalog last synced ${new Date(CATALOG_SYNCED_AT).toLocaleString()}`}
         </p>
       </Container>
     </main>

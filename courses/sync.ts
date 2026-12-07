@@ -22,9 +22,14 @@
  * - GenEd requirement JSONs live in courses/gened.ts (separate scan).
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DEGREE_PATHWAYS, courseStatus, icsCourses as legacyCourses } from '../src/data/icsCourses';
+import {
+  DEGREE_PATHWAYS,
+  courseStatus,
+  pathwayCodeMatches,
+  icsCourses as legacyCourses,
+} from '../src/data/icsCourses';
 import type { IcsCourse } from '../src/data/icsCourses';
 import {
   apiGet,
@@ -37,6 +42,10 @@ import {
   meetingDays,
   meetingLocation,
   meetingScheduleString,
+  deriveParticipation,
+  isOnlineMeeting,
+  isDatedMeeting,
+  extractPrereqs,
   cleanBannerText,
   groupBy,
 } from './banner';
@@ -55,12 +64,26 @@ import type {
 const TERM_CODE = process.argv[2] ?? '202730'; // Spring 2027
 const CAMPUS_CODE = 'MAN'; // University of Hawaiʻi at Mānoa
 const SUBJECT_ARG = process.argv[3] ?? 'ICS'; // 'all' = every MAN subject
+
+// This script only ever writes the ICS module (or the all-subjects module in
+// 'all' mode). Running it for a single non-ICS subject would silently
+// overwrite generated-ics-courses.ts with the wrong data — refuse instead.
+if (SUBJECT_ARG !== 'ICS' && SUBJECT_ARG !== 'all') {
+  console.error(
+    `Refusing to sync subject "${SUBJECT_ARG}": this script only supports ICS or 'all'. ` +
+      `Non-ICS subjects come from courses/sync-gened.ts.`,
+  );
+  process.exit(1);
+}
+
 const ALL_MODE = SUBJECT_ARG === 'all';
 const SUBJECT_CODE = ALL_MODE ? 'ALL' : SUBJECT_ARG;
-const OUT_DIR = join(process.cwd(), 'courses');
-const GENERATED_FILE = ALL_MODE
-  ? join(process.cwd(), 'src/data/generated-all-courses.ts')
-  : join(process.cwd(), 'src/data/generated-ics-courses.ts');
+// Env overrides exist so tests can redirect outputs to a temp dir.
+const OUT_DIR = process.env.SYNC_PATHWAYS_DIR ?? join(process.cwd(), 'courses');
+const GENERATED_FILE = process.env.SYNC_GENERATED_FILE
+  ?? (ALL_MODE
+    ? join(process.cwd(), 'src/data/generated-all-courses.ts')
+    : join(process.cwd(), 'src/data/generated-ics-courses.ts'));
 const EXPORT_NAME = ALL_MODE ? 'allCourses' : 'icsCourses';
 const SUBJECT_CONCURRENCY = 4;
 const DELAY_BETWEEN_SUBJECTS_MS = 150;
@@ -119,7 +142,10 @@ async function fetchSubject(subjectCode: string): Promise<RawData> {
 }
 
 // Bounded-concurrency scan; results concatenated (CRNs are globally unique).
+// Every failed subject is recorded — an incomplete snapshot must never
+// replace the last good catalog, so any failure aborts before writing.
 const merged: RawData = { ...empty };
+const failedSubjects: string[] = [];
 let scanned = 0;
 let nextIdx = 0;
 async function worker() {
@@ -135,6 +161,7 @@ async function worker() {
         console.log(`  ...${scanned}/${subjectCodes.length} subjects`);
       }
     } catch (err) {
+      failedSubjects.push(code);
       console.warn(`  ! ${code}: ${(err as Error).message}`);
     }
     await sleep(DELAY_BETWEEN_SUBJECTS_MS);
@@ -167,6 +194,7 @@ if (!ALL_MODE) {
       merged.courses.push(...kept);
       console.log(`  related ${subj}: kept ${kept.length} sections`);
     } catch (err) {
+      failedSubjects.push(`related ${subj}`);
       console.warn(`  ! related ${subj}: ${(err as Error).message}`);
     }
   }
@@ -269,7 +297,7 @@ for (const c of legacyCourses) {
 
 const icsEntries: IcsCourse[] = sectionInfos.map((s) => {
   const scheduleParts = s.sectionMeetings.map(meetingScheduleString).filter(Boolean);
-  const hasMeetings = s.sectionMeetings.length > 0;
+  const courseDesc = descByCourseCode.get(s.code);
   return {
     code: s.code,
     title: s.row.title ?? s.code,
@@ -279,14 +307,17 @@ const icsEntries: IcsCourse[] = sectionInfos.map((s) => {
     gradeMode: s.gradeModes.filter((g) => g !== 'Audit').join(', ') || undefined,
     attributes: s.attributes || undefined,
     attrCodes: s.attrCodes.length ? s.attrCodes : undefined,
-    participation: hasMeetings ? 'In-Person' : 'Online',
-    schedule: scheduleParts.length ? scheduleParts.join(' + ') : 'Online async',
+    participation: deriveParticipation(s.sectionMeetings),
+    schedule: scheduleParts.length ? scheduleParts.join(' + ') : 'TBA',
     faculty: s.instructor || undefined,
-    description:
-      [descByCourseCode.get(s.code), s.sectionNotes || undefined]
-        .filter(Boolean)
-        .join('\n\n') || undefined,
-    prerequisites: prereqByCode.get(s.code) || undefined,
+    // description = course-level catalog text only; section notes/topics
+    // stay on the section (notes) so they don't bleed across CRNs.
+    description: courseDesc || undefined,
+    notes: s.sectionNotes || undefined,
+    prerequisites:
+      prereqByCode.get(s.code) ||
+      extractPrereqs(courseDesc, s.code.split(' ')[0]) ||
+      undefined,
     seatsOpen: s.count?.seatsAvail,
     waitlistOpen: s.count?.waitAvail,
     closed: s.row.cstaCode === 'C' || s.row.sstsCode === 'C',
@@ -299,17 +330,44 @@ icsEntries.sort((a, b) =>
     : a.code.localeCompare(b.code),
 );
 
+// ---------- validate before writing ----------
+// An incomplete snapshot must never replace the last good catalog: if any
+// subject failed or nothing came back, keep the existing files and exit
+// nonzero so automation notices.
+if (failedSubjects.length > 0 || icsEntries.length === 0) {
+  console.error(
+    `\nABORTED: incomplete snapshot — ` +
+      `${failedSubjects.length} subject(s) failed` +
+      `${failedSubjects.length ? ` (${failedSubjects.join(', ')})` : ''}` +
+      `${icsEntries.length === 0 ? ' and zero sections returned' : ''}.` +
+      ` Existing catalog files left untouched.`,
+  );
+  process.exit(1);
+}
+
 // ---------- write generated module ----------
 
+/** Writes via a temp file + rename so a crash mid-write can't leave a
+ *  truncated generated module behind. */
+function writeAtomic(path: string, content: string) {
+  const tmp = `${path}.tmp`;
+  writeFileSync(tmp, content);
+  renameSync(tmp, path);
+}
+
+const SYNCED_AT = new Date().toISOString();
 const generated = `// AUTO-GENERATED by courses/sync.ts — do not edit.
 // Source: UH Banner "UH Class Availability" API, term ${TERM_CODE}, campus ${CAMPUS_CODE}${ALL_MODE ? ', all subjects' : ', ICS only'}.
 // Regenerate with: npx tsx courses/sync.ts ${TERM_CODE} ${SUBJECT_ARG}
 import type { IcsCourse } from './icsCourses';
 
+export const catalogTerm = '${TERM_CODE}';
+export const catalogSyncedAt = '${SYNCED_AT}';
+
 export const ${EXPORT_NAME}: IcsCourse[] = ${JSON.stringify(icsEntries, null, 2)};
 `;
 mkdirSync(join(process.cwd(), 'src/data'), { recursive: true });
-writeFileSync(GENERATED_FILE, generated);
+writeAtomic(GENERATED_FILE, generated);
 console.log(`Wrote ${icsEntries.length} course entries -> ${GENERATED_FILE}`);
 
 // ---------- pathway JSON catalogs ----------
@@ -321,9 +379,15 @@ for (const pathway of DEGREE_PATHWAYS) {
   const found = new Map<string, SectionInfo[]>();
   const missing: string[] = [];
 
+  // Suffix-aware matching: a suffix-less requirement like 'ICS 691' is
+  // satisfied by suffixed sections ('ICS 691B'/'ICS 691E'); explicitly
+  // suffixed requirements stay exact (pathwayCodeMatches).
+  const offeredCodes = [...byCourseCode.keys()];
   for (const code of wanted) {
-    const infos = byCourseCode.get(code);
-    if (infos?.length) found.set(code, infos);
+    const infos = offeredCodes
+      .filter((actual) => pathwayCodeMatches(code, actual))
+      .flatMap((actual) => byCourseCode.get(actual) ?? []);
+    if (infos.length) found.set(code, infos);
     else missing.push(code);
   }
   totalMissing += missing.length;
@@ -342,9 +406,9 @@ for (const pathway of DEGREE_PATHWAYS) {
           crn: s.crn,
           number: s.row.ssbsectSeqNumb1 ?? '',
           instructor: s.instructor || null,
-          participation: s.sectionMeetings.length ? 'In-Person' : 'Online',
+          participation: deriveParticipation(s.sectionMeetings),
           status: !s.count
-            ? 'Open'
+            ? 'Unknown'
             : (s.count.seatsAvail ?? 0) > 0
               ? 'Open'
               : (s.count.waitAvail ?? 0) > 0
@@ -365,10 +429,11 @@ for (const pathway of DEGREE_PATHWAYS) {
           attributes: s.attributes || null,
           meetings: s.sectionMeetings.map((m) => ({
             days: meetingDays(m),
+            date: isDatedMeeting(m) ? (m.startDate ?? null) : null,
             startMin: toMinutes(m.beginTime),
             endMin: toMinutes(m.endTime),
             location: meetingLocation(m),
-            online: false,
+            online: isOnlineMeeting(m),
             scheduleCode: m.schdCode ?? null,
           })),
         })),
@@ -377,7 +442,7 @@ for (const pathway of DEGREE_PATHWAYS) {
 
   const dir = join(OUT_DIR, pathway.key);
   mkdirSync(dir, { recursive: true });
-  writeFileSync(
+  writeAtomic(
     join(dir, 'catalog.json'),
     `${JSON.stringify(
       {

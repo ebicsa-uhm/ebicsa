@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.935Z",
+  "syncedAt": "2026-12-07T07:43:03.627Z",
   "courses": [
     {
       "code": "AMST 349",
@@ -34,7 +34,17 @@
         {
           "crn": "56925",
           "number": "001",
-          "instructor": "William Temple"
+          "instructor": "William Temple",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -62,7 +72,17 @@
         {
           "crn": "58072",
           "number": "001",
-          "instructor": "Rachel Hong"
+          "instructor": "Rachel Hong",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -94,7 +114,21 @@
         {
           "crn": "66103",
           "number": "001",
-          "instructor": "Ty Tengan"
+          "instructor": "Ty Tengan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -126,7 +160,21 @@
         {
           "crn": "69141",
           "number": "001",
-          "instructor": "Mary Babcock"
+          "instructor": "Mary Babcock",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -154,7 +202,17 @@
         {
           "crn": "58309",
           "number": "001",
-          "instructor": "Emma Hsu"
+          "instructor": "Emma Hsu",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -182,7 +240,17 @@
         {
           "crn": "72653",
           "number": "001",
-          "instructor": "Petrice Flowers"
+          "instructor": "Petrice Flowers",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -210,7 +278,17 @@
         {
           "crn": "53210",
           "number": "001",
-          "instructor": "David Jones"
+          "instructor": "David Jones",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -238,7 +316,17 @@
         {
           "crn": "70879",
           "number": "001",
-          "instructor": "Yi-Leng Chen"
+          "instructor": "Yi-Leng Chen",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -266,7 +354,17 @@
         {
           "crn": "54953",
           "number": "001",
-          "instructor": "Ryan Kurasaki"
+          "instructor": "Ryan Kurasaki",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -290,27 +388,57 @@
         {
           "crn": "55336",
           "number": "001",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "55561",
           "number": "002",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "56263",
           "number": "003",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "57483",
           "number": "004",
-          "instructor": "Jon-Paul Bingham"
+          "instructor": "Jon-Paul Bingham",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "58526",
           "number": "005",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -346,17 +474,71 @@
         {
           "crn": "51641",
           "number": "001",
-          "instructor": "Sherri Bowden"
+          "instructor": "Sherri Bowden",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55892",
           "number": "002",
-          "instructor": "Joanna Philippoff"
+          "instructor": "Joanna Philippoff",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57649",
           "number": "003",
-          "instructor": "Hollie Putnam"
+          "instructor": "Hollie Putnam",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -384,67 +566,197 @@
         {
           "crn": "52223",
           "number": "001",
-          "instructor": "Ronald Nicholas"
+          "instructor": "Ronald Nicholas",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "50452",
           "number": "002",
-          "instructor": "Ronald Nicholas"
+          "instructor": "Ronald Nicholas",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "50454",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "50453",
           "number": "004",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "51692",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "51693",
           "number": "006",
-          "instructor": "Charles Lopez"
+          "instructor": "Charles Lopez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "53306",
           "number": "007",
-          "instructor": "Mikal White"
+          "instructor": "Mikal White",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "52655",
           "number": "008",
-          "instructor": "Robert Moore"
+          "instructor": "Robert Moore",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "55693",
           "number": "009",
-          "instructor": "Mikal White"
+          "instructor": "Mikal White",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "57273",
           "number": "010",
-          "instructor": "Dalee Yoon"
+          "instructor": "Dalee Yoon",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "69235",
           "number": "011",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "70137",
           "number": "012",
-          "instructor": "Neil Lum"
+          "instructor": "Neil Lum",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "71997",
           "number": "013",
-          "instructor": "Charles Lopez"
+          "instructor": "Charles Lopez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -468,17 +780,35 @@
         {
           "crn": "50473",
           "number": "001",
-          "instructor": "Roger Chen"
+          "instructor": "Roger Chen",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "53525",
           "number": "002",
-          "instructor": "Roger Chen"
+          "instructor": "Roger Chen",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "53526",
           "number": "003",
-          "instructor": "Roger Chen"
+          "instructor": "Roger Chen",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -506,7 +836,17 @@
         {
           "crn": "68855",
           "number": "001",
-          "instructor": "Haidan Wang"
+          "instructor": "Haidan Wang",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -534,7 +874,17 @@
         {
           "crn": "71819",
           "number": "001",
-          "instructor": "Jessica Speetjens"
+          "instructor": "Jessica Speetjens",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -562,7 +912,17 @@
         {
           "crn": "55941",
           "number": "001",
-          "instructor": "Thomas Tai Takemoto-Chock"
+          "instructor": "Thomas Tai Takemoto-Chock",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -586,7 +946,13 @@
         {
           "crn": "68939",
           "number": "001",
-          "instructor": "Kayla Soma Tsutsuse"
+          "instructor": "Kayla Soma Tsutsuse",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -610,7 +976,13 @@
         {
           "crn": "56098",
           "number": "001",
-          "instructor": "Melinda Lau"
+          "instructor": "Melinda Lau",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -638,7 +1010,17 @@
         {
           "crn": "57601",
           "number": "001",
-          "instructor": "Jessica Speetjens"
+          "instructor": "Jessica Speetjens",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -666,7 +1048,17 @@
         {
           "crn": "55255",
           "number": "001",
-          "instructor": "Sam Akuna"
+          "instructor": "Sam Akuna",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -694,7 +1086,17 @@
         {
           "crn": "71249",
           "number": "001",
-          "instructor": "Pei-Ling Kao"
+          "instructor": "Pei-Ling Kao",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -722,7 +1124,17 @@
         {
           "crn": "68902",
           "number": "001",
-          "instructor": "Teresa Molina"
+          "instructor": "Teresa Molina",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -746,12 +1158,24 @@
         {
           "crn": "54982",
           "number": "001",
-          "instructor": "Tara O'Neil"
+          "instructor": "Tara O'Neil",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "72821",
           "number": "003",
-          "instructor": "Joanna Philippoff"
+          "instructor": "Joanna Philippoff",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -787,7 +1211,25 @@
         {
           "crn": "69116",
           "number": "001",
-          "instructor": "Katherine Li"
+          "instructor": "Katherine Li",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -823,7 +1265,25 @@
         {
           "crn": "68968",
           "number": "001",
-          "instructor": "Alexander Means"
+          "instructor": "Alexander Means",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -855,7 +1315,21 @@
         {
           "crn": "50619",
           "number": "001",
-          "instructor": "Kristen Scholly"
+          "instructor": "Kristen Scholly",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -883,7 +1357,17 @@
         {
           "crn": "68837",
           "number": "001",
-          "instructor": "Sherilyn Hoomanawanui"
+          "instructor": "Sherilyn Hoomanawanui",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -911,7 +1395,17 @@
         {
           "crn": "56255",
           "number": "001",
-          "instructor": "Michelle Tagorda-Kama"
+          "instructor": "Michelle Tagorda-Kama",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -943,7 +1437,21 @@
         {
           "crn": "54288",
           "number": "001",
-          "instructor": "Ulla Hasager"
+          "instructor": "Ulla Hasager",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -975,7 +1483,21 @@
         {
           "crn": "66090",
           "number": "001",
-          "instructor": "Ty Tengan"
+          "instructor": "Ty Tengan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1003,7 +1525,17 @@
         {
           "crn": "52718",
           "number": "001",
-          "instructor": "Jayson Parba"
+          "instructor": "Jayson Parba",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1031,7 +1563,17 @@
         {
           "crn": "56766",
           "number": "001",
-          "instructor": "Pia Arboleda"
+          "instructor": "Pia Arboleda",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1055,7 +1597,13 @@
         {
           "crn": "68924",
           "number": "001",
-          "instructor": "Maryann Overstreet"
+          "instructor": "Maryann Overstreet",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1079,7 +1627,13 @@
         {
           "crn": "54250",
           "number": "001",
-          "instructor": "Philip Thompson"
+          "instructor": "Philip Thompson",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1103,12 +1657,24 @@
         {
           "crn": "51545",
           "number": "001",
-          "instructor": "Ernest Martin"
+          "instructor": "Ernest Martin",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "57771",
           "number": "002",
-          "instructor": "Noah Solomon"
+          "instructor": "Noah Solomon",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1136,17 +1702,47 @@
         {
           "crn": "54257",
           "number": "001",
-          "instructor": "Nathan Hardy"
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "68766",
           "number": "002",
-          "instructor": "Nathan Hardy"
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "69149",
           "number": "003",
-          "instructor": "Nathan Hardy"
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1174,7 +1770,17 @@
         {
           "crn": "56862",
           "number": "001",
-          "instructor": "Mark McNally"
+          "instructor": "Mark McNally",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1206,7 +1812,21 @@
         {
           "crn": "69036",
           "number": "001",
-          "instructor": "Kimberly Serratos"
+          "instructor": "Kimberly Serratos",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1234,7 +1854,17 @@
         {
           "crn": "69039",
           "number": "001",
-          "instructor": "Karen Jolly"
+          "instructor": "Karen Jolly",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1266,7 +1896,21 @@
         {
           "crn": "58098",
           "number": "001",
-          "instructor": "Wensheng Wang"
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1294,7 +1938,17 @@
         {
           "crn": "68919",
           "number": "001",
-          "instructor": "Angela Sy"
+          "instructor": "Angela Sy",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1326,7 +1980,21 @@
         {
           "crn": "51654",
           "number": "001",
-          "instructor": "Martha Crosby"
+          "instructor": "Martha Crosby",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1358,37 +2026,135 @@
         {
           "crn": "55270",
           "number": "001",
-          "instructor": "Imelda Gasmen"
+          "instructor": "Imelda Gasmen",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55271",
           "number": "002",
-          "instructor": "Imelda Gasmen"
+          "instructor": "Imelda Gasmen",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55272",
           "number": "003",
-          "instructor": "Imelda Gasmen"
+          "instructor": "Imelda Gasmen",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55273",
           "number": "004",
-          "instructor": "Darren Ray Sana"
+          "instructor": "Darren Ray Sana",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57365",
           "number": "005",
-          "instructor": "Crivir Ivee Cruz"
+          "instructor": "Crivir Ivee Cruz",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66162",
           "number": "006",
-          "instructor": "Amy Peria"
+          "instructor": "Amy Peria",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "68911",
           "number": "007",
-          "instructor": "Darren Ray Sana"
+          "instructor": "Darren Ray Sana",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1420,12 +2186,40 @@
         {
           "crn": "55544",
           "number": "001",
-          "instructor": "Jennie Tran"
+          "instructor": "Jennie Tran",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "68642",
           "number": "002",
-          "instructor": "Mai-Han Nguyen"
+          "instructor": "Mai-Han Nguyen",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1461,22 +2255,94 @@
         {
           "crn": "66163",
           "number": "001",
-          "instructor": "Alycia Kiyabu"
+          "instructor": "Alycia Kiyabu",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66164",
           "number": "002",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66165",
           "number": "003",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66166",
           "number": "004",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1508,7 +2374,21 @@
         {
           "crn": "66153",
           "number": "001",
-          "instructor": "Mai-Han Nguyen"
+          "instructor": "Mai-Han Nguyen",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1544,7 +2424,25 @@
         {
           "crn": "58402",
           "number": "001",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1576,7 +2474,21 @@
         {
           "crn": "56767",
           "number": "001",
-          "instructor": "Pia Arboleda"
+          "instructor": "Pia Arboleda",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1612,7 +2524,25 @@
         {
           "crn": "55302",
           "number": "001",
-          "instructor": "Aurelio Agcaoili"
+          "instructor": "Aurelio Agcaoili",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1644,7 +2574,21 @@
         {
           "crn": "55274",
           "number": "001",
-          "instructor": "Jayson Parba"
+          "instructor": "Jayson Parba",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1676,7 +2620,21 @@
         {
           "crn": "55571",
           "number": "001",
-          "instructor": "Precious Mae Arao"
+          "instructor": "Precious Mae Arao",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1700,7 +2658,13 @@
         {
           "crn": "52691",
           "number": "001",
-          "instructor": "Youjeong Kim"
+          "instructor": "Youjeong Kim",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1728,7 +2692,17 @@
         {
           "crn": "55022",
           "number": "001",
-          "instructor": "Hiromi Uchida"
+          "instructor": "Hiromi Uchida",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1752,17 +2726,35 @@
         {
           "crn": "54943",
           "number": "001",
-          "instructor": "Kiera Glodowski"
+          "instructor": "Kiera Glodowski",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "54944",
           "number": "002",
-          "instructor": "Allison Tsuchida"
+          "instructor": "Allison Tsuchida",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "68669",
           "number": "003",
-          "instructor": "Allison Tsuchida"
+          "instructor": "Allison Tsuchida",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1790,7 +2782,17 @@
         {
           "crn": "68894",
           "number": "001",
-          "instructor": "Seungoh Paek"
+          "instructor": "Seungoh Paek",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1814,7 +2816,13 @@
         {
           "crn": "52715",
           "number": "001",
-          "instructor": "Monique Chyba"
+          "instructor": "Monique Chyba",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1838,12 +2846,24 @@
         {
           "crn": "54550",
           "number": "001",
-          "instructor": "A Trimble"
+          "instructor": "A Trimble",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "54551",
           "number": "002",
-          "instructor": "Trevor Sorensen"
+          "instructor": "Trevor Sorensen",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1867,7 +2887,13 @@
         {
           "crn": "55050",
           "number": "001",
-          "instructor": "Jane Uyehara"
+          "instructor": "Jane Uyehara",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1903,7 +2929,25 @@
         {
           "crn": "57751",
           "number": "001",
-          "instructor": "Sladjana Prisic"
+          "instructor": "Sladjana Prisic",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1927,7 +2971,13 @@
         {
           "crn": "56805",
           "number": "001",
-          "instructor": "Marcus Nichols"
+          "instructor": "Marcus Nichols",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1955,7 +3005,17 @@
         {
           "crn": "51371",
           "number": "001",
-          "instructor": "Patrick Kelley"
+          "instructor": "Patrick Kelley",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1979,12 +3039,24 @@
         {
           "crn": "51900",
           "number": "001",
-          "instructor": "Andini Ekaputri"
+          "instructor": "Andini Ekaputri",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "58284",
           "number": "002",
-          "instructor": "Xiurou Wu"
+          "instructor": "Xiurou Wu",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2012,22 +3084,62 @@
         {
           "crn": "57671",
           "number": "001",
-          "instructor": "Lauren Deming"
+          "instructor": "Lauren Deming",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57672",
           "number": "002",
-          "instructor": "Sarah Mercado"
+          "instructor": "Sarah Mercado",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "68823",
           "number": "003",
-          "instructor": "Sarah Mercado"
+          "instructor": "Sarah Mercado",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "68854",
           "number": "004",
-          "instructor": "Sarah Mercado"
+          "instructor": "Sarah Mercado",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2051,7 +3163,13 @@
         {
           "crn": "52025",
           "number": "001",
-          "instructor": "Philip Thompson"
+          "instructor": "Philip Thompson",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2083,7 +3201,21 @@
         {
           "crn": "56029",
           "number": "001",
-          "instructor": "Micah Fisher"
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2115,7 +3247,21 @@
         {
           "crn": "56108",
           "number": "001",
-          "instructor": "Maya Soetoro"
+          "instructor": "Maya Soetoro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2143,7 +3289,17 @@
         {
           "crn": "68929",
           "number": "001",
-          "instructor": "Petrice Flowers"
+          "instructor": "Petrice Flowers",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2171,7 +3327,17 @@
         {
           "crn": "51928",
           "number": "001",
-          "instructor": "Jose Barzola"
+          "instructor": "Jose Barzola",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2203,7 +3369,21 @@
         {
           "crn": "72635",
           "number": "002",
-          "instructor": "Borjana Lubura-Winchester"
+          "instructor": "Borjana Lubura-Winchester",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2239,7 +3419,25 @@
         {
           "crn": "57034",
           "number": "001",
-          "instructor": "Vicky Enos"
+          "instructor": "Vicky Enos",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2263,7 +3461,13 @@
         {
           "crn": "55827",
           "number": "001",
-          "instructor": "Gillian Duenas"
+          "instructor": "Gillian Duenas",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2287,7 +3491,13 @@
         {
           "crn": "53670",
           "number": "001",
-          "instructor": "Koon-Hui Wang"
+          "instructor": "Koon-Hui Wang",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2327,7 +3537,29 @@
         {
           "crn": "68715",
           "number": "001",
-          "instructor": "Lok Chui Choo"
+          "instructor": "Lok Chui Choo",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2363,7 +3595,25 @@
         {
           "crn": "55060",
           "number": "001",
-          "instructor": "Taylor Hunter"
+          "instructor": "Taylor Hunter",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2395,7 +3645,21 @@
         {
           "crn": "68789",
           "number": "001",
-          "instructor": "Burt Louden"
+          "instructor": "Burt Louden",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2435,7 +3699,29 @@
         {
           "crn": "55341",
           "number": "001",
-          "instructor": "Bruce Watson"
+          "instructor": "Bruce Watson",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -2463,7 +3749,17 @@
         {
           "crn": "54246",
           "number": "001",
-          "instructor": "Peter Lewis"
+          "instructor": "Peter Lewis",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2491,7 +3787,17 @@
         {
           "crn": "57513",
           "number": "001",
-          "instructor": "Debora Halbert"
+          "instructor": "Debora Halbert",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2523,27 +3829,59 @@
         {
           "crn": "55250",
           "number": "001",
-          "instructor": "Scott Sinnett"
+          "instructor": "Scott Sinnett",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57388",
           "number": "002",
-          "instructor": "I sak Kim"
+          "instructor": "I sak Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54282",
           "number": "003",
-          "instructor": "Joni Sasaki"
-        },
-        {
-          "crn": "57748",
-          "number": "004",
-          "instructor": "I sak Kim"
-        },
-        {
-          "crn": "68701",
-          "number": "006",
-          "instructor": "Scott Sinnett"
+          "instructor": "Joni Sasaki",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2575,12 +3913,21 @@
         {
           "crn": "53957",
           "number": "001",
-          "instructor": "Jonas Vibell"
-        },
-        {
-          "crn": "58436",
-          "number": "002",
-          "instructor": "Jonas Vibell"
+          "instructor": "Jonas Vibell",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2612,7 +3959,21 @@
         {
           "crn": "66277",
           "number": "001",
-          "instructor": "Gregg Kinkley"
+          "instructor": "Gregg Kinkley",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2644,7 +4005,21 @@
         {
           "crn": "66278",
           "number": "001",
-          "instructor": "Jeffrey Lyon"
+          "instructor": "Jeffrey Lyon",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2672,7 +4047,17 @@
         {
           "crn": "57690",
           "number": "001",
-          "instructor": "Dongping Zheng"
+          "instructor": "Dongping Zheng",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2696,7 +4081,13 @@
         {
           "crn": "54951",
           "number": "001",
-          "instructor": "Lucia Palacios Corcuera"
+          "instructor": "Lucia Palacios Corcuera",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2720,7 +4111,13 @@
         {
           "crn": "56081",
           "number": "001",
-          "instructor": "Lucia Palacios Corcuera"
+          "instructor": "Lucia Palacios Corcuera",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2744,7 +4141,13 @@
         {
           "crn": "58452",
           "number": "001",
-          "instructor": "Kimberly Barclift"
+          "instructor": "Kimberly Barclift",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2776,7 +4179,21 @@
         {
           "crn": "54292",
           "number": "001",
-          "instructor": "Ulla Hasager"
+          "instructor": "Ulla Hasager",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2800,7 +4217,13 @@
         {
           "crn": "53864",
           "number": "001",
-          "instructor": "Koon-Hui Wang"
+          "instructor": "Koon-Hui Wang",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2832,7 +4255,21 @@
         {
           "crn": "72480",
           "number": "001",
-          "instructor": "Mary Babcock"
+          "instructor": "Mary Babcock",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2856,12 +4293,24 @@
         {
           "crn": "53866",
           "number": "001",
-          "instructor": "Andini Ekaputri"
+          "instructor": "Andini Ekaputri",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "58290",
           "number": "002",
-          "instructor": "Xiurou Wu"
+          "instructor": "Xiurou Wu",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2889,12 +4338,32 @@
         {
           "crn": "55074",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "57005",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2922,7 +4391,17 @@
         {
           "crn": "57511",
           "number": "001",
-          "instructor": "Jessica Speetjens"
+          "instructor": "Jessica Speetjens",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2946,7 +4425,13 @@
         {
           "crn": "57040",
           "number": "001",
-          "instructor": "Ingrid Lin"
+          "instructor": "Ingrid Lin",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2970,7 +4455,13 @@
         {
           "crn": "69158",
           "number": "001",
-          "instructor": "Joseph Patoskie"
+          "instructor": "Joseph Patoskie",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -2994,7 +4485,13 @@
         {
           "crn": "54103",
           "number": "001",
-          "instructor": "Koon-Hui Wang"
+          "instructor": "Koon-Hui Wang",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3022,12 +4519,32 @@
         {
           "crn": "55780",
           "number": "001",
-          "instructor": "Angela Sy"
+          "instructor": "Angela Sy",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56405",
           "number": "002",
-          "instructor": "Vivek Nerurkar"
+          "instructor": "Vivek Nerurkar",
+          "attributes": [
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3059,7 +4576,21 @@
         {
           "crn": "57559",
           "number": "001",
-          "instructor": "So Yeon Kim"
+          "instructor": "So Yeon Kim",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3087,7 +4618,17 @@
         {
           "crn": "68725",
           "number": "001",
-          "instructor": "L. Ayu Saraswati"
+          "instructor": "L. Ayu Saraswati",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3115,7 +4656,17 @@
         {
           "crn": "57571",
           "number": "001",
-          "instructor": "L. Ayu Saraswati"
+          "instructor": "L. Ayu Saraswati",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     }

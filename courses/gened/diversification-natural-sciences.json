@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.932Z",
+  "syncedAt": "2026-12-07T07:43:03.621Z",
   "courses": [
     {
       "code": "ANSC 201",
@@ -30,7 +30,13 @@
         {
           "crn": "50351",
           "number": "001",
-          "instructor": "Caleb Reichhardt"
+          "instructor": "Caleb Reichhardt",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -54,7 +60,13 @@
         {
           "crn": "58494",
           "number": "001",
-          "instructor": "Brittany Russell"
+          "instructor": "Brittany Russell",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -78,7 +90,13 @@
         {
           "crn": "66088",
           "number": "001",
-          "instructor": "Caleb Reichhardt"
+          "instructor": "Caleb Reichhardt",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -102,7 +120,13 @@
         {
           "crn": "53991",
           "number": "001",
-          "instructor": "Yanghua He"
+          "instructor": "Yanghua He",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -126,7 +150,13 @@
         {
           "crn": "52207",
           "number": "001",
-          "instructor": "Birendra Mishra"
+          "instructor": "Birendra Mishra",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -154,7 +184,17 @@
         {
           "crn": "58338",
           "number": "001",
-          "instructor": "Rajeev Mishra"
+          "instructor": "Rajeev Mishra",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -178,7 +218,13 @@
         {
           "crn": "51444",
           "number": "001",
-          "instructor": "Christopher Bae"
+          "instructor": "Christopher Bae",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -202,17 +248,35 @@
         {
           "crn": "51445",
           "number": "001",
-          "instructor": "Christopher Bae"
+          "instructor": "Christopher Bae",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51446",
           "number": "002",
-          "instructor": "Christopher Bae"
+          "instructor": "Christopher Bae",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52417",
           "number": "003",
-          "instructor": "Christopher Bae"
+          "instructor": "Christopher Bae",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -236,22 +300,46 @@
         {
           "crn": "57629",
           "number": "001",
-          "instructor": "Christopher Ashall"
+          "instructor": "Christopher Ashall",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "57628",
           "number": "002",
-          "instructor": "Jeffrey Reep"
+          "instructor": "Jeffrey Reep",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "51279",
           "number": "003",
-          "instructor": "Xudong Sun"
+          "instructor": "Xudong Sun",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "50381",
           "number": "004",
-          "instructor": "Ruizhu Chen"
+          "instructor": "Ruizhu Chen",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -275,12 +363,24 @@
         {
           "crn": "57631",
           "number": "001",
-          "instructor": "Michael Nassir"
+          "instructor": "Michael Nassir",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "68704",
           "number": "002",
-          "instructor": "Richard Wainscoat"
+          "instructor": "Richard Wainscoat",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -304,7 +404,13 @@
         {
           "crn": "55742",
           "number": "001",
-          "instructor": "Peter Englert"
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -332,7 +438,17 @@
         {
           "crn": "55132",
           "number": "001",
-          "instructor": "Roberto Mendez"
+          "instructor": "Roberto Mendez",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -360,7 +476,17 @@
         {
           "crn": "52403",
           "number": "001",
-          "instructor": "Neige Frankel"
+          "instructor": "Neige Frankel",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -388,7 +514,17 @@
         {
           "crn": "68644",
           "number": "001",
-          "instructor": "Antoinette Cowie"
+          "instructor": "Antoinette Cowie",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -420,7 +556,21 @@
         {
           "crn": "68645",
           "number": "001",
-          "instructor": "Nour Skaf"
+          "instructor": "Nour Skaf",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -448,7 +598,17 @@
         {
           "crn": "53210",
           "number": "001",
-          "instructor": "David Jones"
+          "instructor": "David Jones",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -472,7 +632,13 @@
         {
           "crn": "53211",
           "number": "001",
-          "instructor": "Fabio Bresolin"
+          "instructor": "Fabio Bresolin",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -496,7 +662,13 @@
         {
           "crn": "68646",
           "number": "001",
-          "instructor": "Daniel Huber"
+          "instructor": "Daniel Huber",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -520,12 +692,24 @@
         {
           "crn": "53151",
           "number": "001",
-          "instructor": "Jennifer Griswold"
+          "instructor": "Jennifer Griswold",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "55584",
           "number": "002",
-          "instructor": "Jennifer Griswold"
+          "instructor": "Jennifer Griswold",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -549,37 +733,79 @@
         {
           "crn": "53153",
           "number": "001",
-          "instructor": "Viviana Mancuso"
+          "instructor": "Viviana Mancuso",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53154",
           "number": "002",
-          "instructor": "Viviana Mancuso"
+          "instructor": "Viviana Mancuso",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "55537",
           "number": "003",
-          "instructor": "Viviana Mancuso"
+          "instructor": "Viviana Mancuso",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56030",
           "number": "005",
-          "instructor": "Kylie Szilagyi"
+          "instructor": "Kylie Szilagyi",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56031",
           "number": "006",
-          "instructor": "Ryan Harrington"
+          "instructor": "Ryan Harrington",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "68962",
           "number": "008",
-          "instructor": "Viviana Mancuso"
+          "instructor": "Viviana Mancuso",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "68963",
           "number": "009",
-          "instructor": "Anna Kus"
+          "instructor": "Anna Kus",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -603,7 +829,13 @@
         {
           "crn": "55974",
           "number": "001",
-          "instructor": "Hongwei Sun"
+          "instructor": "Hongwei Sun",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -627,7 +859,13 @@
         {
           "crn": "69240",
           "number": "001",
-          "instructor": "Giuseppe Torri"
+          "instructor": "Giuseppe Torri",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -651,7 +889,13 @@
         {
           "crn": "53155",
           "number": "001",
-          "instructor": "Fei-Fei Jin"
+          "instructor": "Fei-Fei Jin",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -679,7 +923,17 @@
         {
           "crn": "51773",
           "number": "001",
-          "instructor": "Weiwen Su"
+          "instructor": "Weiwen Su",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -703,7 +957,13 @@
         {
           "crn": "58336",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -731,7 +991,17 @@
         {
           "crn": "52227",
           "number": "001",
-          "instructor": "Soo-jin Jun"
+          "instructor": "Soo-jin Jun",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -755,7 +1025,13 @@
         {
           "crn": "51466",
           "number": "001",
-          "instructor": "W Ward"
+          "instructor": "W Ward",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -779,7 +1055,13 @@
         {
           "crn": "50405",
           "number": "001",
-          "instructor": "George Wong"
+          "instructor": "George Wong",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -803,7 +1085,13 @@
         {
           "crn": "52699",
           "number": "001",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -831,92 +1119,272 @@
         {
           "crn": "54074",
           "number": "001",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54075",
           "number": "002",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54076",
           "number": "003",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54077",
           "number": "004",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54078",
           "number": "005",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54079",
           "number": "006",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54080",
           "number": "007",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54291",
           "number": "008",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54081",
           "number": "009",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54082",
           "number": "010",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54083",
           "number": "011",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54084",
           "number": "012",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54085",
           "number": "013",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55725",
           "number": "015",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55743",
           "number": "016",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57626",
           "number": "017",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58027",
           "number": "018",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "70801",
           "number": "020",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -940,7 +1408,13 @@
         {
           "crn": "51639",
           "number": "001",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -964,102 +1438,222 @@
         {
           "crn": "54024",
           "number": "001",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50410",
           "number": "003",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50416",
           "number": "004",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50411",
           "number": "005",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50413",
           "number": "007",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50414",
           "number": "008",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50415",
           "number": "009",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51787",
           "number": "010",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51788",
           "number": "011",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52042",
           "number": "013",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52043",
           "number": "014",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50408",
           "number": "015",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50409",
           "number": "016",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50406",
           "number": "017",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50407",
           "number": "018",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50412",
           "number": "019",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50417",
           "number": "020",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57624",
           "number": "021",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57625",
           "number": "022",
-          "instructor": "Mark Burgman"
+          "instructor": "Mark Burgman",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "55406",
           "number": "023",
-          "instructor": "Megan Porter"
+          "instructor": "Megan Porter",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -1087,62 +1681,182 @@
         {
           "crn": "55392",
           "number": "001",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55393",
           "number": "002",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55394",
           "number": "003",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55396",
           "number": "004",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55397",
           "number": "005",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55398",
           "number": "006",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55399",
           "number": "007",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55400",
           "number": "008",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56327",
           "number": "009",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57617",
           "number": "010",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58000",
           "number": "011",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58428",
           "number": "012",
-          "instructor": "Howard Shen"
+          "instructor": "Howard Shen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1170,72 +1884,212 @@
         {
           "crn": "55380",
           "number": "001",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55381",
           "number": "002",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55382",
           "number": "003",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55674",
           "number": "004",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55383",
           "number": "005",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55384",
           "number": "006",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55385",
           "number": "007",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55675",
           "number": "008",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55386",
           "number": "009",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55387",
           "number": "010",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57339",
           "number": "011",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57648",
           "number": "012",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58423",
           "number": "013",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58424",
           "number": "014",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1259,7 +2113,13 @@
         {
           "crn": "52481",
           "number": "001",
-          "instructor": "Domna Dimarchopoulou"
+          "instructor": "Domna Dimarchopoulou",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1291,22 +2151,78 @@
         {
           "crn": "51152",
           "number": "001",
-          "instructor": "Domna Dimarchopoulou"
+          "instructor": "Domna Dimarchopoulou",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "51153",
           "number": "002",
-          "instructor": "Domna Dimarchopoulou"
+          "instructor": "Domna Dimarchopoulou",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "51255",
           "number": "003",
-          "instructor": "Domna Dimarchopoulou"
+          "instructor": "Domna Dimarchopoulou",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55388",
           "number": "005",
-          "instructor": "Domna Dimarchopoulou"
+          "instructor": "Domna Dimarchopoulou",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1334,7 +2250,17 @@
         {
           "crn": "53734",
           "number": "001",
-          "instructor": "Amber Wright"
+          "instructor": "Amber Wright",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         }
       ]
     },
@@ -1358,7 +2284,13 @@
         {
           "crn": "66203",
           "number": "001",
-          "instructor": "Timothy Tricas"
+          "instructor": "Timothy Tricas",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1386,17 +2318,47 @@
         {
           "crn": "51916",
           "number": "001",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "53727",
           "number": "002",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "56261",
           "number": "003",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1420,37 +2382,79 @@
         {
           "crn": "53909",
           "number": "001",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "56919",
           "number": "002",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "56920",
           "number": "003",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "56921",
           "number": "004",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "56922",
           "number": "005",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "56923",
           "number": "006",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "56924",
           "number": "007",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1474,52 +2478,112 @@
         {
           "crn": "53910",
           "number": "001",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53911",
           "number": "002",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53912",
           "number": "003",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53913",
           "number": "004",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53914",
           "number": "005",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53915",
           "number": "006",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53916",
           "number": "007",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53917",
           "number": "008",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53918",
           "number": "010",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56223",
           "number": "011",
-          "instructor": "Floyd Reed"
+          "instructor": "Floyd Reed",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -1543,7 +2607,13 @@
         {
           "crn": "50418",
           "number": "001",
-          "instructor": "Zhiyan Du"
+          "instructor": "Zhiyan Du",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1567,7 +2637,13 @@
         {
           "crn": "55323",
           "number": "001",
-          "instructor": "Zhiyan Du"
+          "instructor": "Zhiyan Du",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -1591,12 +2667,24 @@
         {
           "crn": "51640",
           "number": "001",
-          "instructor": "Jon-Paul Bingham"
+          "instructor": "Jon-Paul Bingham",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "54400",
           "number": "002",
-          "instructor": "Jon-Paul Bingham"
+          "instructor": "Jon-Paul Bingham",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1632,17 +2720,71 @@
         {
           "crn": "51641",
           "number": "001",
-          "instructor": "Sherri Bowden"
+          "instructor": "Sherri Bowden",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55892",
           "number": "002",
-          "instructor": "Joanna Philippoff"
+          "instructor": "Joanna Philippoff",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57649",
           "number": "003",
-          "instructor": "Hollie Putnam"
+          "instructor": "Hollie Putnam",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1666,7 +2808,13 @@
         {
           "crn": "52156",
           "number": "001",
-          "instructor": "Rina Carrillo"
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1694,7 +2842,17 @@
         {
           "crn": "66294",
           "number": "001",
-          "instructor": "Rina Carrillo"
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1722,12 +2880,32 @@
         {
           "crn": "54327",
           "number": "001",
-          "instructor": "Matthew Knope"
+          "instructor": "Matthew Knope",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58231",
           "number": "003",
-          "instructor": "Curtis Daehler"
+          "instructor": "Curtis Daehler",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1751,7 +2929,13 @@
         {
           "crn": "57203",
           "number": "001",
-          "instructor": "Mark Hixon"
+          "instructor": "Mark Hixon",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1775,12 +2959,24 @@
         {
           "crn": "57204",
           "number": "001",
-          "instructor": "Mark Hixon"
+          "instructor": "Mark Hixon",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57206",
           "number": "002",
-          "instructor": "Mark Hixon"
+          "instructor": "Mark Hixon",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -1804,7 +3000,13 @@
         {
           "crn": "54344",
           "number": "001",
-          "instructor": "Rebecca Chong"
+          "instructor": "Rebecca Chong",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1832,7 +3034,17 @@
         {
           "crn": "54341",
           "number": "001",
-          "instructor": "Sherri Bowden"
+          "instructor": "Sherri Bowden",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1856,22 +3068,46 @@
         {
           "crn": "54342",
           "number": "001",
-          "instructor": "Sherri Bowden"
+          "instructor": "Sherri Bowden",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54343",
           "number": "002",
-          "instructor": "Sherri Bowden"
+          "instructor": "Sherri Bowden",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "55390",
           "number": "003",
-          "instructor": "Sherri Bowden"
+          "instructor": "Sherri Bowden",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54410",
           "number": "004",
-          "instructor": "Sherri Bowden"
+          "instructor": "Sherri Bowden",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -1895,7 +3131,13 @@
         {
           "crn": "50425",
           "number": "001",
-          "instructor": "George Wong"
+          "instructor": "George Wong",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1919,12 +3161,24 @@
         {
           "crn": "50426",
           "number": "001",
-          "instructor": "George Wong"
+          "instructor": "George Wong",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50428",
           "number": "003",
-          "instructor": "George Wong"
+          "instructor": "George Wong",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -1948,7 +3202,13 @@
         {
           "crn": "66186",
           "number": "001",
-          "instructor": "Kasey Barton"
+          "instructor": "Kasey Barton",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -1972,7 +3232,13 @@
         {
           "crn": "66187",
           "number": "001",
-          "instructor": "Kasey Barton"
+          "instructor": "Kasey Barton",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -2004,17 +3270,59 @@
         {
           "crn": "54570",
           "number": "001",
-          "instructor": "Celia Smith"
+          "instructor": "Celia Smith",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54571",
           "number": "002",
-          "instructor": "Celia Smith"
+          "instructor": "Celia Smith",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54572",
           "number": "003",
-          "instructor": "Celia Smith"
+          "instructor": "Celia Smith",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2042,12 +3350,32 @@
         {
           "crn": "69178",
           "number": "001",
-          "instructor": "Guohui Zhang"
+          "instructor": "Guohui Zhang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "69179",
           "number": "002",
-          "instructor": "Hyoungsu Park"
+          "instructor": "Hyoungsu Park",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2075,12 +3403,32 @@
         {
           "crn": "55499",
           "number": "001",
-          "instructor": "Jonghyun Lee"
+          "instructor": "Jonghyun Lee",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "51141",
           "number": "002",
-          "instructor": "Jonghyun Lee"
+          "instructor": "Jonghyun Lee",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2108,12 +3456,32 @@
         {
           "crn": "51140",
           "number": "001",
-          "instructor": "Juhee Kim"
+          "instructor": "Juhee Kim",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "51964",
           "number": "002",
-          "instructor": "Juhee Kim"
+          "instructor": "Juhee Kim",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2141,17 +3509,47 @@
         {
           "crn": "53194",
           "number": "001",
-          "instructor": "Tristan Buckreis"
+          "instructor": "Tristan Buckreis",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "51142",
           "number": "002",
-          "instructor": "Tristan Buckreis"
+          "instructor": "Tristan Buckreis",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "69105",
           "number": "003",
-          "instructor": "Tristan Buckreis"
+          "instructor": "Tristan Buckreis",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2175,7 +3573,13 @@
         {
           "crn": "51144",
           "number": "001",
-          "instructor": "Do Soo Moon"
+          "instructor": "Do Soo Moon",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2203,12 +3607,32 @@
         {
           "crn": "51183",
           "number": "001",
-          "instructor": "Do Soo Moon"
+          "instructor": "Do Soo Moon",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "51184",
           "number": "002",
-          "instructor": "Do Soo Moon"
+          "instructor": "Do Soo Moon",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2236,17 +3660,47 @@
         {
           "crn": "50469",
           "number": "001",
-          "instructor": "Lin Shen"
+          "instructor": "Lin Shen",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "50470",
           "number": "002",
-          "instructor": "Lin Shen"
+          "instructor": "Lin Shen",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "69095",
           "number": "003",
-          "instructor": "Lin Shen"
+          "instructor": "Lin Shen",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2270,7 +3724,13 @@
         {
           "crn": "50471",
           "number": "001",
-          "instructor": "James Bantis"
+          "instructor": "James Bantis",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2294,7 +3754,13 @@
         {
           "crn": "50472",
           "number": "001",
-          "instructor": "Sayed Bateni"
+          "instructor": "Sayed Bateni",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2318,7 +3784,13 @@
         {
           "crn": "69099",
           "number": "001",
-          "instructor": "Zhiyue Wang"
+          "instructor": "Zhiyue Wang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2342,7 +3814,13 @@
         {
           "crn": "51145",
           "number": "001",
-          "instructor": "Osvaldo Paiva Magalhaes Vitali"
+          "instructor": "Osvaldo Paiva Magalhaes Vitali",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2366,7 +3844,13 @@
         {
           "crn": "51823",
           "number": "001",
-          "instructor": "Jun Wang"
+          "instructor": "Jun Wang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2390,7 +3874,13 @@
         {
           "crn": "54391",
           "number": "001",
-          "instructor": "Jillian Denhardt"
+          "instructor": "Jillian Denhardt",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2414,17 +3904,35 @@
         {
           "crn": "50479",
           "number": "001",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "52212",
           "number": "002",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "55165",
           "number": "003",
-          "instructor": "Tosaporn Sattasathuchana"
+          "instructor": "Tosaporn Sattasathuchana",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2448,112 +3956,244 @@
         {
           "crn": "56966",
           "number": "001",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50480",
           "number": "002",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50481",
           "number": "003",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56967",
           "number": "004",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51995",
           "number": "007",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52441",
           "number": "008",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52213",
           "number": "009",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52747",
           "number": "010",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56970",
           "number": "011",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50482",
           "number": "012",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56971",
           "number": "013",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50483",
           "number": "014",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50484",
           "number": "015",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56972",
           "number": "016",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56975",
           "number": "019",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52442",
           "number": "020",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57456",
           "number": "021",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57457",
           "number": "022",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57455",
           "number": "023",
-          "instructor": "Astrid Delorme"
+          "instructor": "Astrid Delorme",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57458",
           "number": "024",
-          "instructor": "Jillian Denhardt"
+          "instructor": "Jillian Denhardt",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57563",
           "number": "027",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57564",
           "number": "028",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -2577,12 +4217,24 @@
         {
           "crn": "55134",
           "number": "001",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "53732",
           "number": "003",
-          "instructor": "Jillian Denhardt"
+          "instructor": "Jillian Denhardt",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -2606,102 +4258,222 @@
         {
           "crn": "50485",
           "number": "001",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50493",
           "number": "002",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52215",
           "number": "003",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50486",
           "number": "004",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50487",
           "number": "007",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52022",
           "number": "008",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50488",
           "number": "009",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52748",
           "number": "010",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50490",
           "number": "013",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52216",
           "number": "014",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52253",
           "number": "015",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50492",
           "number": "016",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50491",
           "number": "019",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52024",
           "number": "020",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57565",
           "number": "021",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57566",
           "number": "022",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57568",
           "number": "023",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57567",
           "number": "024",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57569",
           "number": "025",
-          "instructor": "Jillian Denhardt"
+          "instructor": "Jillian Denhardt",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57570",
           "number": "026",
-          "instructor": "Jillian Denhardt"
+          "instructor": "Jillian Denhardt",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -2729,7 +4501,17 @@
         {
           "crn": "53518",
           "number": "001",
-          "instructor": "Zuxiao Zhang"
+          "instructor": "Zuxiao Zhang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2757,57 +4539,167 @@
         {
           "crn": "50494",
           "number": "001",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52440",
           "number": "002",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52095",
           "number": "004",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50496",
           "number": "005",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56965",
           "number": "006",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50497",
           "number": "007",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50498",
           "number": "008",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "51606",
           "number": "009",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52094",
           "number": "010",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57572",
           "number": "011",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57573",
           "number": "012",
-          "instructor": "Marcus Tius"
+          "instructor": "Marcus Tius",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2835,7 +4727,17 @@
         {
           "crn": "50499",
           "number": "001",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2863,32 +4765,92 @@
         {
           "crn": "50500",
           "number": "001",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52439",
           "number": "002",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50501",
           "number": "003",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50502",
           "number": "004",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50503",
           "number": "005",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50504",
           "number": "006",
-          "instructor": "Niloufar Ataie"
+          "instructor": "Niloufar Ataie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2916,7 +4878,17 @@
         {
           "crn": "50506",
           "number": "001",
-          "instructor": "Yingwei Li"
+          "instructor": "Yingwei Li",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2944,12 +4916,32 @@
         {
           "crn": "50507",
           "number": "001",
-          "instructor": "Yingwei Li"
+          "instructor": "Yingwei Li",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "53997",
           "number": "002",
-          "instructor": "Yingwei Li"
+          "instructor": "Yingwei Li",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2973,7 +4965,13 @@
         {
           "crn": "55998",
           "number": "001",
-          "instructor": "Kristin Kumashiro"
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3001,7 +4999,17 @@
         {
           "crn": "50508",
           "number": "001",
-          "instructor": "Paul Raston"
+          "instructor": "Paul Raston",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3025,7 +5033,13 @@
         {
           "crn": "52683",
           "number": "001",
-          "instructor": "Craig Jensen"
+          "instructor": "Craig Jensen",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3049,7 +5063,13 @@
         {
           "crn": "51909",
           "number": "001",
-          "instructor": "Jakub Hyvl"
+          "instructor": "Jakub Hyvl",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3077,7 +5097,17 @@
         {
           "crn": "51910",
           "number": "001",
-          "instructor": "Jakub Hyvl"
+          "instructor": "Jakub Hyvl",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3105,12 +5135,32 @@
         {
           "crn": "54392",
           "number": "001",
-          "instructor": "Ellinor Haglund"
+          "instructor": "Ellinor Haglund",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54393",
           "number": "002",
-          "instructor": "Ellinor Haglund"
+          "instructor": "Ellinor Haglund",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3138,7 +5188,17 @@
         {
           "crn": "50560",
           "number": "001",
-          "instructor": "Kari Nakasone"
+          "instructor": "Kari Nakasone",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -3166,7 +5226,17 @@
         {
           "crn": "50564",
           "number": "001",
-          "instructor": "Patsy Fujimoto"
+          "instructor": "Patsy Fujimoto",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -3190,7 +5260,13 @@
         {
           "crn": "50569",
           "number": "001",
-          "instructor": "Patsy Fujimoto"
+          "instructor": "Patsy Fujimoto",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -3214,7 +5290,13 @@
         {
           "crn": "50577",
           "number": "001",
-          "instructor": "Erin Cortez"
+          "instructor": "Erin Cortez",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -3242,7 +5324,17 @@
         {
           "crn": "50578",
           "number": "001",
-          "instructor": "Melinda Lau"
+          "instructor": "Melinda Lau",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3270,22 +5362,62 @@
         {
           "crn": "56482",
           "number": "001",
-          "instructor": "Victor Lubecke"
+          "instructor": "Victor Lubecke",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56483",
           "number": "002",
-          "instructor": "Victor Lubecke"
+          "instructor": "Victor Lubecke",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56484",
           "number": "003",
-          "instructor": "Victor Lubecke"
+          "instructor": "Victor Lubecke",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58492",
           "number": "004",
-          "instructor": "Victor Lubecke"
+          "instructor": "Victor Lubecke",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -3313,12 +5445,32 @@
         {
           "crn": "56485",
           "number": "001",
-          "instructor": "Yuanzhang Xiao"
+          "instructor": "Yuanzhang Xiao",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56486",
           "number": "002",
-          "instructor": "Yuanzhang Xiao"
+          "instructor": "Yuanzhang Xiao",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -3342,7 +5494,13 @@
         {
           "crn": "56517",
           "number": "001",
-          "instructor": "Jeffrey Weldon"
+          "instructor": "Jeffrey Weldon",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3366,17 +5524,35 @@
         {
           "crn": "56518",
           "number": "001",
-          "instructor": "Jeffrey Weldon"
+          "instructor": "Jeffrey Weldon",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56519",
           "number": "002",
-          "instructor": "Jeffrey Weldon"
+          "instructor": "Jeffrey Weldon",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56520",
           "number": "003",
-          "instructor": "Jeffrey Weldon"
+          "instructor": "Jeffrey Weldon",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -3400,7 +5576,13 @@
         {
           "crn": "56521",
           "number": "001",
-          "instructor": "Aaron Ohta"
+          "instructor": "Aaron Ohta",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3424,7 +5606,13 @@
         {
           "crn": "57989",
           "number": "001",
-          "instructor": "Jennifer Ott"
+          "instructor": "Jennifer Ott",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3448,7 +5636,13 @@
         {
           "crn": "56555",
           "number": "001",
-          "instructor": "Olga Boric-Lubecke"
+          "instructor": "Olga Boric-Lubecke",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3472,7 +5666,13 @@
         {
           "crn": "58003",
           "number": "001",
-          "instructor": "Bo-Han Wu"
+          "instructor": "Bo-Han Wu",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3496,12 +5696,24 @@
         {
           "crn": "54164",
           "number": "001",
-          "instructor": "Garrett Apuzen-Ito"
+          "instructor": "Garrett Apuzen-Ito",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "54162",
           "number": "002",
-          "instructor": "Deborah Eason"
+          "instructor": "Deborah Eason",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3525,42 +5737,90 @@
         {
           "crn": "54167",
           "number": "001",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54169",
           "number": "002",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54174",
           "number": "003",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54172",
           "number": "004",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54173",
           "number": "005",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54171",
           "number": "006",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "55347",
           "number": "007",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54175",
           "number": "008",
-          "instructor": "Deborah Eason"
+          "instructor": "Deborah Eason",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -3584,7 +5844,13 @@
         {
           "crn": "56114",
           "number": "001",
-          "instructor": "Peter Englert"
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3608,7 +5874,13 @@
         {
           "crn": "54179",
           "number": "001",
-          "instructor": "Natalia Gauer Pasqualon"
+          "instructor": "Natalia Gauer Pasqualon",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3632,7 +5904,13 @@
         {
           "crn": "69074",
           "number": "001",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3668,7 +5946,25 @@
         {
           "crn": "54181",
           "number": "001",
-          "instructor": "Alyssa Kamanu"
+          "instructor": "Alyssa Kamanu",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3696,7 +5992,17 @@
         {
           "crn": "69239",
           "number": "001",
-          "instructor": "Thomas Shea"
+          "instructor": "Thomas Shea",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3724,7 +6030,17 @@
         {
           "crn": "54186",
           "number": "001",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3752,7 +6068,17 @@
         {
           "crn": "55364",
           "number": "001",
-          "instructor": "Scott Rowland"
+          "instructor": "Scott Rowland",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -3784,7 +6110,21 @@
         {
           "crn": "69132",
           "number": "001",
-          "instructor": "Francyne Bochi do Amarante"
+          "instructor": "Francyne Bochi do Amarante",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3812,7 +6152,17 @@
         {
           "crn": "69073",
           "number": "001",
-          "instructor": "HyeJeong Kim"
+          "instructor": "HyeJeong Kim",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -3840,7 +6190,17 @@
         {
           "crn": "58053",
           "number": "001",
-          "instructor": "Julia Hammer"
+          "instructor": "Julia Hammer",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3864,7 +6224,13 @@
         {
           "crn": "58132",
           "number": "001",
-          "instructor": "Haunani Kane"
+          "instructor": "Haunani Kane",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3888,7 +6254,13 @@
         {
           "crn": "69098",
           "number": "001",
-          "instructor": "Maksim Kuznetsov"
+          "instructor": "Maksim Kuznetsov",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3912,7 +6284,13 @@
         {
           "crn": "52721",
           "number": "001",
-          "instructor": "Olaitan Adeleke"
+          "instructor": "Olaitan Adeleke",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -3936,12 +6314,24 @@
         {
           "crn": "50661",
           "number": "001",
-          "instructor": "Lara Hackney"
+          "instructor": "Lara Hackney",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50662",
           "number": "002",
-          "instructor": "Lara Hackney"
+          "instructor": "Lara Hackney",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -3969,22 +6359,62 @@
         {
           "crn": "50663",
           "number": "001",
-          "instructor": "Cherese Kwan"
+          "instructor": "Cherese Kwan",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "55126",
           "number": "002",
-          "instructor": "Cheryl Gibby"
+          "instructor": "Cheryl Gibby",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "56791",
           "number": "003",
-          "instructor": "Fiorenzo Toncan"
+          "instructor": "Fiorenzo Toncan",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "56792",
           "number": "004",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -4012,7 +6442,17 @@
         {
           "crn": "53602",
           "number": "001",
-          "instructor": "James Wise"
+          "instructor": "James Wise",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4040,7 +6480,17 @@
         {
           "crn": "51439",
           "number": "001",
-          "instructor": "Yong Li"
+          "instructor": "Yong Li",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4068,7 +6518,17 @@
         {
           "crn": "52208",
           "number": "001",
-          "instructor": "Soo-jin Jun"
+          "instructor": "Soo-jin Jun",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4092,7 +6552,13 @@
         {
           "crn": "55523",
           "number": "001",
-          "instructor": "Zhi Yang"
+          "instructor": "Zhi Yang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -4116,7 +6582,13 @@
         {
           "crn": "55524",
           "number": "001",
-          "instructor": "Zhi Yang"
+          "instructor": "Zhi Yang",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -4140,7 +6612,13 @@
         {
           "crn": "51911",
           "number": "001",
-          "instructor": "Lara Hackney"
+          "instructor": "Lara Hackney",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4164,7 +6642,13 @@
         {
           "crn": "70938",
           "number": "001",
-          "instructor": "Monica Esquivel"
+          "instructor": "Monica Esquivel",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4188,7 +6672,13 @@
         {
           "crn": "50664",
           "number": "001",
-          "instructor": "Mi-Jeong Lee"
+          "instructor": "Mi-Jeong Lee",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4212,12 +6702,24 @@
         {
           "crn": "57921",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "54991",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -4241,7 +6743,13 @@
         {
           "crn": "54935",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -4265,7 +6773,13 @@
         {
           "crn": "56955",
           "number": "001",
-          "instructor": "Camilo Mora"
+          "instructor": "Camilo Mora",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4289,7 +6803,13 @@
         {
           "crn": "57931",
           "number": "001",
-          "instructor": "Qi Chen"
+          "instructor": "Qi Chen",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -4313,12 +6833,24 @@
         {
           "crn": "55108",
           "number": "004",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "72476",
           "number": "005",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4342,7 +6874,13 @@
         {
           "crn": "55525",
           "number": "001",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -4366,7 +6904,13 @@
         {
           "crn": "72485",
           "number": "001",
-          "instructor": "Giuseppe Torri"
+          "instructor": "Giuseppe Torri",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -4398,7 +6942,21 @@
         {
           "crn": "55419",
           "number": "001",
-          "instructor": "Glenn Carter"
+          "instructor": "Glenn Carter",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4426,7 +6984,17 @@
         {
           "crn": "54249",
           "number": "001",
-          "instructor": "Rosanna Alegado"
+          "instructor": "Rosanna Alegado",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4450,7 +7018,13 @@
         {
           "crn": "53711",
           "number": "001",
-          "instructor": "Rachel Lindsey"
+          "instructor": "Rachel Lindsey",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4474,12 +7048,24 @@
         {
           "crn": "52007",
           "number": "001",
-          "instructor": "Kaori Tamura"
+          "instructor": "Kaori Tamura",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "57143",
           "number": "002",
-          "instructor": "Ivet Lloansi Rodriguez"
+          "instructor": "Ivet Lloansi Rodriguez",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4503,27 +7089,57 @@
         {
           "crn": "53712",
           "number": "001",
-          "instructor": "Chia-yi Tseng"
+          "instructor": "Chia-yi Tseng",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "52383",
           "number": "002",
-          "instructor": "Andrea Fabian Elizalde"
+          "instructor": "Andrea Fabian Elizalde",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "52384",
           "number": "003",
-          "instructor": "Andrea Fabian Elizalde"
+          "instructor": "Andrea Fabian Elizalde",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "51858",
           "number": "004",
-          "instructor": "Chia-yi Tseng"
+          "instructor": "Chia-yi Tseng",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "57145",
           "number": "005",
-          "instructor": "Jaide Chen"
+          "instructor": "Jaide Chen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4547,17 +7163,35 @@
         {
           "crn": "54939",
           "number": "001",
-          "instructor": "Jan Prins"
+          "instructor": "Jan Prins",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "54940",
           "number": "002",
-          "instructor": "Jaide Chen"
+          "instructor": "Jaide Chen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "58148",
           "number": "004",
-          "instructor": "Bret Freemyer"
+          "instructor": "Bret Freemyer",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4581,7 +7215,13 @@
         {
           "crn": "51859",
           "number": "001",
-          "instructor": "Paulette Tamashiro"
+          "instructor": "Paulette Tamashiro",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4605,12 +7245,24 @@
         {
           "crn": "53215",
           "number": "001",
-          "instructor": "Diamond Miller"
+          "instructor": "Diamond Miller",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "58161",
           "number": "002",
-          "instructor": "Erik Swartz"
+          "instructor": "Erik Swartz",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4634,12 +7286,24 @@
         {
           "crn": "52626",
           "number": "001",
-          "instructor": "Jan Prins"
+          "instructor": "Jan Prins",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "53216",
           "number": "002",
-          "instructor": "Jan Prins"
+          "instructor": "Jan Prins",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4663,7 +7327,13 @@
         {
           "crn": "51865",
           "number": "001",
-          "instructor": "Bret Freemyer"
+          "instructor": "Bret Freemyer",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4687,7 +7357,13 @@
         {
           "crn": "50766",
           "number": "001",
-          "instructor": "Zhiyan Du"
+          "instructor": "Zhiyan Du",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4711,7 +7387,13 @@
         {
           "crn": "55294",
           "number": "001",
-          "instructor": "Zhiyan Du"
+          "instructor": "Zhiyan Du",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -4735,12 +7417,24 @@
         {
           "crn": "51680",
           "number": "001",
-          "instructor": "Jon-Paul Bingham"
+          "instructor": "Jon-Paul Bingham",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "54399",
           "number": "002",
-          "instructor": "Jon-Paul Bingham"
+          "instructor": "Jon-Paul Bingham",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4768,7 +7462,17 @@
         {
           "crn": "52627",
           "number": "001",
-          "instructor": "Nan Jiang"
+          "instructor": "Nan Jiang",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4792,7 +7496,13 @@
         {
           "crn": "52157",
           "number": "001",
-          "instructor": "Rina Carrillo"
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -4820,7 +7530,17 @@
         {
           "crn": "52809",
           "number": "001",
-          "instructor": "Nicolas Antin"
+          "instructor": "Nicolas Antin",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -4844,7 +7564,13 @@
         {
           "crn": "54594",
           "number": "001",
-          "instructor": "Viviana Mancuso"
+          "instructor": "Viviana Mancuso",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -4872,27 +7598,77 @@
         {
           "crn": "53443",
           "number": "001",
-          "instructor": "Hiroshi Ozawa"
+          "instructor": "Hiroshi Ozawa",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53444",
           "number": "002",
-          "instructor": "Hiroshi Ozawa"
+          "instructor": "Hiroshi Ozawa",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53445",
           "number": "003",
-          "instructor": "Hiroshi Ozawa"
+          "instructor": "Hiroshi Ozawa",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "69288",
           "number": "004",
-          "instructor": "Hiroshi Ozawa"
+          "instructor": "Hiroshi Ozawa",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "69289",
           "number": "005",
-          "instructor": "Hiroshi Ozawa"
+          "instructor": "Hiroshi Ozawa",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4916,7 +7692,13 @@
         {
           "crn": "52684",
           "number": "001",
-          "instructor": "Trevor Shimokusu"
+          "instructor": "Trevor Shimokusu",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -4940,7 +7722,13 @@
         {
           "crn": "51801",
           "number": "001",
-          "instructor": "Bardia Konh"
+          "instructor": "Bardia Konh",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -4968,27 +7756,77 @@
         {
           "crn": "53446",
           "number": "001",
-          "instructor": "Tianlu Wang"
+          "instructor": "Tianlu Wang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53447",
           "number": "002",
-          "instructor": "Tianlu Wang"
+          "instructor": "Tianlu Wang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53448",
           "number": "003",
-          "instructor": "Tianlu Wang"
+          "instructor": "Tianlu Wang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66310",
           "number": "004",
-          "instructor": "Tianlu Wang"
+          "instructor": "Tianlu Wang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "69280",
           "number": "005",
-          "instructor": "Tianlu Wang"
+          "instructor": "Tianlu Wang",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5012,7 +7850,13 @@
         {
           "crn": "66125",
           "number": "001",
-          "instructor": "Farnaz Montazerifar"
+          "instructor": "Farnaz Montazerifar",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -5036,7 +7880,13 @@
         {
           "crn": "71531",
           "number": "001",
-          "instructor": "Jen Chieh Cheng"
+          "instructor": "Jen Chieh Cheng",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -5064,17 +7914,47 @@
         {
           "crn": "53449",
           "number": "001",
-          "instructor": "William Uspal"
+          "instructor": "William Uspal",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53450",
           "number": "002",
-          "instructor": "William Uspal"
+          "instructor": "William Uspal",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "68759",
           "number": "003",
-          "instructor": "William Uspal"
+          "instructor": "William Uspal",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5098,7 +7978,13 @@
         {
           "crn": "70796",
           "number": "001",
-          "instructor": "Peter Berkelman"
+          "instructor": "Peter Berkelman",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -5122,7 +8008,13 @@
         {
           "crn": "55049",
           "number": "001",
-          "instructor": "Ji-Sook Ha"
+          "instructor": "Ji-Sook Ha",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5146,7 +8038,13 @@
         {
           "crn": "55407",
           "number": "001",
-          "instructor": "Danielle Clements Jansen"
+          "instructor": "Danielle Clements Jansen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5170,7 +8068,13 @@
         {
           "crn": "51646",
           "number": "001",
-          "instructor": "Tung Hoang"
+          "instructor": "Tung Hoang",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5194,27 +8098,35 @@
         {
           "crn": "53247",
           "number": "001",
-          "instructor": "Tung Hoang"
+          "instructor": "Tung Hoang",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51432",
           "number": "002",
-          "instructor": "Tung Hoang"
+          "instructor": "Tung Hoang",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53246",
           "number": "003",
-          "instructor": "Tung Hoang"
-        },
-        {
-          "crn": "71905",
-          "number": "004",
-          "instructor": "Tung Hoang"
-        },
-        {
-          "crn": "72743",
-          "number": "005",
-          "instructor": "Tung Hoang"
+          "instructor": "Tung Hoang",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -5242,7 +8154,17 @@
         {
           "crn": "51179",
           "number": "001",
-          "instructor": "Stuart Donachie"
+          "instructor": "Stuart Donachie",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -5270,17 +8192,47 @@
         {
           "crn": "51196",
           "number": "001",
-          "instructor": "Stuart Donachie"
+          "instructor": "Stuart Donachie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55343",
           "number": "002",
-          "instructor": "Stuart Donachie"
+          "instructor": "Stuart Donachie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55585",
           "number": "003",
-          "instructor": "Stuart Donachie"
+          "instructor": "Stuart Donachie",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -5304,7 +8256,13 @@
         {
           "crn": "54416",
           "number": "001",
-          "instructor": "Sladjana Prisic"
+          "instructor": "Sladjana Prisic",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5340,7 +8298,25 @@
         {
           "crn": "57751",
           "number": "001",
-          "instructor": "Sladjana Prisic"
+          "instructor": "Sladjana Prisic",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5364,7 +8340,13 @@
         {
           "crn": "53741",
           "number": "001",
-          "instructor": "Danielle Clements Jansen"
+          "instructor": "Danielle Clements Jansen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5388,12 +8370,13 @@
         {
           "crn": "53742",
           "number": "001",
-          "instructor": "Danielle Clements Jansen"
-        },
-        {
-          "crn": "58349",
-          "number": "003",
-          "instructor": "Danielle Clements Jansen"
+          "instructor": "Danielle Clements Jansen",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -5417,7 +8400,13 @@
         {
           "crn": "50790",
           "number": "001",
-          "instructor": "Michael Norris"
+          "instructor": "Michael Norris",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5445,7 +8434,17 @@
         {
           "crn": "50791",
           "number": "001",
-          "instructor": "Michael Norris"
+          "instructor": "Michael Norris",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5469,7 +8468,13 @@
         {
           "crn": "53993",
           "number": "001",
-          "instructor": "Marek Kirs"
+          "instructor": "Marek Kirs",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5493,7 +8498,13 @@
         {
           "crn": "56829",
           "number": "001",
-          "instructor": "Alexander Culley"
+          "instructor": "Alexander Culley",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5517,7 +8528,13 @@
         {
           "crn": "51552",
           "number": "001",
-          "instructor": "Adel Youkhana"
+          "instructor": "Adel Youkhana",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5545,12 +8562,32 @@
         {
           "crn": "51553",
           "number": "001",
-          "instructor": "Travis Idol"
+          "instructor": "Travis Idol",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53573",
           "number": "002",
-          "instructor": "Travis Idol"
+          "instructor": "Travis Idol",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5574,7 +8611,13 @@
         {
           "crn": "68945",
           "number": "001",
-          "instructor": "Travis Idol"
+          "instructor": "Travis Idol",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5598,7 +8641,13 @@
         {
           "crn": "58195",
           "number": "001",
-          "instructor": "Tai Maaz"
+          "instructor": "Tai Maaz",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5622,12 +8671,24 @@
         {
           "crn": "55109",
           "number": "004",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "72475",
           "number": "005",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5651,7 +8712,13 @@
         {
           "crn": "55526",
           "number": "001",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -5675,12 +8742,24 @@
         {
           "crn": "50827",
           "number": "001",
-          "instructor": "Erica Goetze"
+          "instructor": "Erica Goetze",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "50828",
           "number": "002",
-          "instructor": "Erica Goetze"
+          "instructor": "Erica Goetze",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -5704,17 +8783,35 @@
         {
           "crn": "51435",
           "number": "001",
-          "instructor": "Erica Goetze"
+          "instructor": "Erica Goetze",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50829",
           "number": "002",
-          "instructor": "Alejandra Sanchez-Rios"
+          "instructor": "Alejandra Sanchez-Rios",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50830",
           "number": "003",
-          "instructor": "Seth Bushinsky"
+          "instructor": "Seth Bushinsky",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -5738,7 +8835,13 @@
         {
           "crn": "53699",
           "number": "001",
-          "instructor": "Jeffrey Drazen"
+          "instructor": "Jeffrey Drazen",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5766,7 +8869,17 @@
         {
           "crn": "69238",
           "number": "001",
-          "instructor": "Justin Stopa"
+          "instructor": "Justin Stopa",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -5790,7 +8903,13 @@
         {
           "crn": "57305",
           "number": "001",
-          "instructor": "Ikkei Shikano"
+          "instructor": "Ikkei Shikano",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5814,12 +8933,24 @@
         {
           "crn": "57306",
           "number": "001",
-          "instructor": "Ikkei Shikano"
+          "instructor": "Ikkei Shikano",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "71920",
           "number": "002",
-          "instructor": "Ikkei Shikano"
+          "instructor": "Ikkei Shikano",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -5843,7 +8974,13 @@
         {
           "crn": "54259",
           "number": "001",
-          "instructor": "Ikkei Shikano"
+          "instructor": "Ikkei Shikano",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -5871,17 +9008,47 @@
         {
           "crn": "51663",
           "number": "001",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55519",
           "number": "002",
-          "instructor": "Jason Higa"
+          "instructor": "Jason Higa",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "56071",
           "number": "003",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -5909,72 +9076,212 @@
         {
           "crn": "50882",
           "number": "001",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "56754",
           "number": "002",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "50880",
           "number": "003",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "50879",
           "number": "004",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55241",
           "number": "005",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55242",
           "number": "006",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "56755",
           "number": "007",
-          "instructor": "Ryuei Sato"
+          "instructor": "Ryuei Sato",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "53527",
           "number": "008",
-          "instructor": "Ryuei Sato"
+          "instructor": "Ryuei Sato",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "51734",
           "number": "009",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "50881",
           "number": "010",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "51784",
           "number": "011",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "56756",
           "number": "012",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "56072",
           "number": "013",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "56073",
           "number": "014",
-          "instructor": "Nicholas Kawasaki"
+          "instructor": "Nicholas Kawasaki",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -5998,7 +9305,13 @@
         {
           "crn": "51664",
           "number": "001",
-          "instructor": "Jason Higa"
+          "instructor": "Jason Higa",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -6022,7 +9335,13 @@
         {
           "crn": "51783",
           "number": "001",
-          "instructor": "Jason Higa"
+          "instructor": "Jason Higa",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -6046,7 +9365,13 @@
         {
           "crn": "52621",
           "number": "001",
-          "instructor": "Jason Higa"
+          "instructor": "Jason Higa",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -6070,7 +9395,13 @@
         {
           "crn": "50883",
           "number": "001",
-          "instructor": "Chad Junkermeier"
+          "instructor": "Chad Junkermeier",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6094,12 +9425,24 @@
         {
           "crn": "50884",
           "number": "001",
-          "instructor": "Ammar Bayyari"
+          "instructor": "Ammar Bayyari",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50885",
           "number": "002",
-          "instructor": "Ammar Bayyari"
+          "instructor": "Ammar Bayyari",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -6123,12 +9466,24 @@
         {
           "crn": "50886",
           "number": "001",
-          "instructor": "Michael Nassir"
+          "instructor": "Michael Nassir",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "55319",
           "number": "002",
-          "instructor": "Michael Nassir"
+          "instructor": "Michael Nassir",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6152,67 +9507,145 @@
         {
           "crn": "51354",
           "number": "001",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50887",
           "number": "002",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "57919",
           "number": "003",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "54403",
           "number": "004",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50888",
           "number": "005",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52431",
           "number": "006",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53280",
           "number": "007",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50889",
           "number": "008",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50891",
           "number": "009",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50890",
           "number": "010",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56209",
           "number": "011",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56207",
           "number": "012",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56208",
           "number": "013",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -6236,7 +9669,13 @@
         {
           "crn": "50892",
           "number": "001",
-          "instructor": "Niels Bidault"
+          "instructor": "Niels Bidault",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6260,42 +9699,90 @@
         {
           "crn": "50893",
           "number": "001",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51294",
           "number": "002",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52230",
           "number": "003",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52422",
           "number": "004",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50894",
           "number": "005",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52056",
           "number": "006",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53281",
           "number": "007",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56789",
           "number": "008",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -6319,22 +9806,46 @@
         {
           "crn": "50895",
           "number": "001",
-          "instructor": "Klaus Sattler"
+          "instructor": "Klaus Sattler",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "52687",
           "number": "002",
-          "instructor": "Chad Junkermeier"
+          "instructor": "Chad Junkermeier",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "50896",
           "number": "003",
-          "instructor": "Chad Junkermeier"
+          "instructor": "Chad Junkermeier",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "58518",
           "number": "004",
-          "instructor": "Olexiy Dvornikov"
+          "instructor": "Olexiy Dvornikov",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6358,7 +9869,13 @@
         {
           "crn": "56826",
           "number": "001",
-          "instructor": "Peter Lewis"
+          "instructor": "Peter Lewis",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6382,57 +9899,123 @@
         {
           "crn": "50897",
           "number": "001",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "52896",
           "number": "002",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "56788",
           "number": "003",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51767",
           "number": "004",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "50898",
           "number": "005",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "55783",
           "number": "006",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "58019",
           "number": "007",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "51355",
           "number": "008",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "53668",
           "number": "009",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "58453",
           "number": "010",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         },
         {
           "crn": "72806",
           "number": "011",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -6460,17 +10043,47 @@
         {
           "crn": "50899",
           "number": "001",
-          "instructor": "Zepeng Li"
+          "instructor": "Zepeng Li",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52688",
           "number": "002",
-          "instructor": "Olexiy Dvornikov"
+          "instructor": "Olexiy Dvornikov",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56337",
           "number": "003",
-          "instructor": "Olexiy Dvornikov"
+          "instructor": "Olexiy Dvornikov",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -6498,7 +10111,17 @@
         {
           "crn": "58060",
           "number": "001",
-          "instructor": "Olexiy Dvornikov"
+          "instructor": "Olexiy Dvornikov",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -6526,52 +10149,152 @@
         {
           "crn": "50900",
           "number": "001",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56210",
           "number": "002",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "51295",
           "number": "003",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52689",
           "number": "004",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57958",
           "number": "005",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52231",
           "number": "006",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56211",
           "number": "007",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52057",
           "number": "008",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54404",
           "number": "009",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57959",
           "number": "010",
-          "instructor": "Philip Von Doetinchem"
+          "instructor": "Philip Von Doetinchem",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -6599,12 +10322,32 @@
         {
           "crn": "50901",
           "number": "001",
-          "instructor": "Danny Marfatia"
+          "instructor": "Danny Marfatia",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "70370",
           "number": "002",
-          "instructor": "Keisuke Yoshihara"
+          "instructor": "Keisuke Yoshihara",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -6636,7 +10379,21 @@
         {
           "crn": "50902",
           "number": "001",
-          "instructor": "Michael Nassir"
+          "instructor": "Michael Nassir",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6664,7 +10421,17 @@
         {
           "crn": "52248",
           "number": "001",
-          "instructor": "Siqi Li"
+          "instructor": "Siqi Li",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6688,7 +10455,13 @@
         {
           "crn": "50903",
           "number": "001",
-          "instructor": "David Rubin"
+          "instructor": "David Rubin",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6712,7 +10485,13 @@
         {
           "crn": "50904",
           "number": "001",
-          "instructor": "Chester Vause"
+          "instructor": "Chester Vause",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6736,7 +10515,13 @@
         {
           "crn": "50905",
           "number": "001",
-          "instructor": "Eric Szarmes"
+          "instructor": "Eric Szarmes",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6760,7 +10545,13 @@
         {
           "crn": "69164",
           "number": "001",
-          "instructor": "Bo-Han Wu"
+          "instructor": "Bo-Han Wu",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6784,7 +10575,13 @@
         {
           "crn": "50906",
           "number": "001",
-          "instructor": "Thomas Browder"
+          "instructor": "Thomas Browder",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6812,7 +10609,17 @@
         {
           "crn": "55299",
           "number": "001",
-          "instructor": "Jelena Maricic"
+          "instructor": "Jelena Maricic",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6836,7 +10643,13 @@
         {
           "crn": "51433",
           "number": "001",
-          "instructor": "Sven Vahsen"
+          "instructor": "Sven Vahsen",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6860,7 +10673,13 @@
         {
           "crn": "68703",
           "number": "001",
-          "instructor": "Arkadiy Maksimovskiy"
+          "instructor": "Arkadiy Maksimovskiy",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -6884,7 +10703,13 @@
         {
           "crn": "57542",
           "number": "001",
-          "instructor": "Jonas Vibell"
+          "instructor": "Jonas Vibell",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -6916,12 +10741,32 @@
         {
           "crn": "53957",
           "number": "001",
-          "instructor": "Jonas Vibell"
+          "instructor": "Jonas Vibell",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58436",
           "number": "002",
-          "instructor": "Jonas Vibell"
+          "instructor": "Jonas Vibell",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -6945,12 +10790,24 @@
         {
           "crn": "55528",
           "number": "001",
-          "instructor": "Garrett Apuzen-Ito"
+          "instructor": "Garrett Apuzen-Ito",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "55529",
           "number": "002",
-          "instructor": "Deborah Eason"
+          "instructor": "Deborah Eason",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -6974,12 +10831,24 @@
         {
           "crn": "58291",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         },
         {
           "crn": "55533",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -7003,7 +10872,13 @@
         {
           "crn": "56218",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -7027,12 +10902,24 @@
         {
           "crn": "55110",
           "number": "004",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         },
         {
           "crn": "72477",
           "number": "005",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7056,7 +10943,13 @@
         {
           "crn": "55530",
           "number": "001",
-          "instructor": "Michael Cooney"
+          "instructor": "Michael Cooney",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -7080,7 +10973,13 @@
         {
           "crn": "72431",
           "number": "001",
-          "instructor": "Giuseppe Torri"
+          "instructor": "Giuseppe Torri",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -7104,7 +11003,13 @@
         {
           "crn": "53863",
           "number": "001",
-          "instructor": "Adel Youkhana"
+          "instructor": "Adel Youkhana",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7128,7 +11033,13 @@
         {
           "crn": "72128",
           "number": "001",
-          "instructor": "Maksim Kuznetsov"
+          "instructor": "Maksim Kuznetsov",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -7152,7 +11063,13 @@
         {
           "crn": "58287",
           "number": "001",
-          "instructor": "Haunani Kane"
+          "instructor": "Haunani Kane",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            }
+          ]
         }
       ]
     },
@@ -7180,12 +11097,32 @@
         {
           "crn": "53865",
           "number": "001",
-          "instructor": "Matthew Knope"
+          "instructor": "Matthew Knope",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58232",
           "number": "003",
-          "instructor": "Curtis Daehler"
+          "instructor": "Curtis Daehler",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -7209,7 +11146,13 @@
         {
           "crn": "69005",
           "number": "001",
-          "instructor": "Orville Baldos"
+          "instructor": "Orville Baldos",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7233,7 +11176,13 @@
         {
           "crn": "51053",
           "number": "001",
-          "instructor": "Kent Kobayashi"
+          "instructor": "Kent Kobayashi",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7257,7 +11206,13 @@
         {
           "crn": "52029",
           "number": "001",
-          "instructor": "Orville Baldos"
+          "instructor": "Orville Baldos",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7281,7 +11236,13 @@
         {
           "crn": "57819",
           "number": "001",
-          "instructor": "Tai Maaz"
+          "instructor": "Tai Maaz",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7305,7 +11266,13 @@
         {
           "crn": "57123",
           "number": "001",
-          "instructor": "Jing Yan"
+          "instructor": "Jing Yan",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7329,7 +11296,13 @@
         {
           "crn": "52390",
           "number": "001",
-          "instructor": "Young Cho"
+          "instructor": "Young Cho",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7353,7 +11326,13 @@
         {
           "crn": "52651",
           "number": "001",
-          "instructor": "Young Cho"
+          "instructor": "Young Cho",
+          "attributes": [
+            {
+              "code": "DY",
+              "desc": "Diversification: Lab (Science)"
+            }
+          ]
         }
       ]
     },
@@ -7381,17 +11360,47 @@
         {
           "crn": "55097",
           "number": "001",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "55098",
           "number": "002",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         },
         {
           "crn": "56264",
           "number": "003",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -7415,7 +11424,13 @@
         {
           "crn": "52934",
           "number": "001",
-          "instructor": "Masato Yoshizawa"
+          "instructor": "Masato Yoshizawa",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7439,7 +11454,13 @@
         {
           "crn": "56256",
           "number": "001",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     },
@@ -7463,7 +11484,13 @@
         {
           "crn": "57208",
           "number": "001",
-          "instructor": "Justin Walguarnery"
+          "instructor": "Justin Walguarnery",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            }
+          ]
         }
       ]
     }

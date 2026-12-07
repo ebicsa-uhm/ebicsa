@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.934Z",
+  "syncedAt": "2026-12-07T07:43:03.625Z",
   "courses": [
     {
       "code": "ANTH 486",
@@ -34,7 +34,17 @@
         {
           "crn": "66135",
           "number": "001",
-          "instructor": "Kyle Kajihiro"
+          "instructor": "Kyle Kajihiro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -62,12 +72,32 @@
         {
           "crn": "55921",
           "number": "001",
-          "instructor": "Lisette Flanary"
+          "instructor": "Lisette Flanary",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "71567",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -95,7 +125,17 @@
         {
           "crn": "53986",
           "number": "001",
-          "instructor": "Crivir Ivee Cruz"
+          "instructor": "Crivir Ivee Cruz",
+          "attributes": [
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -123,7 +163,17 @@
         {
           "crn": "72664",
           "number": "001",
-          "instructor": "Brandi-Jean Balutski"
+          "instructor": "Brandi-Jean Balutski",
+          "attributes": [
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -147,7 +197,13 @@
         {
           "crn": "69007",
           "number": "001",
-          "instructor": "Alyssa Kamanu"
+          "instructor": "Alyssa Kamanu",
+          "attributes": [
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -175,17 +231,47 @@
         {
           "crn": "50652",
           "number": "001",
-          "instructor": "Ethan Caldwell"
+          "instructor": "Ethan Caldwell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "50653",
           "number": "002",
-          "instructor": "Ethan Caldwell"
+          "instructor": "Ethan Caldwell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "50654",
           "number": "003",
-          "instructor": "Ethan Caldwell"
+          "instructor": "Ethan Caldwell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -213,7 +299,17 @@
         {
           "crn": "66228",
           "number": "001",
-          "instructor": "Tatiana Young"
+          "instructor": "Tatiana Young",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -245,7 +341,21 @@
         {
           "crn": "55133",
           "number": "001",
-          "instructor": "Ulla Hasager"
+          "instructor": "Ulla Hasager",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -277,7 +387,21 @@
         {
           "crn": "55121",
           "number": "001",
-          "instructor": "Paul Kutzen"
+          "instructor": "Paul Kutzen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -313,7 +437,25 @@
         {
           "crn": "70545",
           "number": "001",
-          "instructor": "Maile Arvin"
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -341,7 +483,17 @@
         {
           "crn": "66134",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -369,7 +521,17 @@
         {
           "crn": "54354",
           "number": "001",
-          "instructor": "Kyle Kajihiro"
+          "instructor": "Kyle Kajihiro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -397,22 +559,62 @@
         {
           "crn": "50663",
           "number": "001",
-          "instructor": "Cherese Kwan"
+          "instructor": "Cherese Kwan",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "55126",
           "number": "002",
-          "instructor": "Cheryl Gibby"
+          "instructor": "Cheryl Gibby",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "56791",
           "number": "003",
-          "instructor": "Fiorenzo Toncan"
+          "instructor": "Fiorenzo Toncan",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "56792",
           "number": "004",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -440,7 +642,17 @@
         {
           "crn": "69219",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -472,7 +684,21 @@
         {
           "crn": "54299",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -504,7 +730,21 @@
         {
           "crn": "58090",
           "number": "001",
-          "instructor": "Joseph Foukona"
+          "instructor": "Joseph Foukona",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -532,7 +772,17 @@
         {
           "crn": "58091",
           "number": "001",
-          "instructor": "Noah Dolim"
+          "instructor": "Noah Dolim",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -560,117 +810,347 @@
         {
           "crn": "53994",
           "number": "001",
-          "instructor": "Elisabeth Kaiama"
+          "instructor": "Elisabeth Kaiama",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "50703",
           "number": "002",
-          "instructor": "Noah Ryan"
+          "instructor": "Noah Ryan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "51657",
           "number": "003",
-          "instructor": "Jonathan Osorio"
+          "instructor": "Jonathan Osorio",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "51656",
           "number": "004",
-          "instructor": "Elisabeth Kaiama"
+          "instructor": "Elisabeth Kaiama",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "51658",
           "number": "005",
-          "instructor": "Noah Ryan"
+          "instructor": "Noah Ryan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "52908",
           "number": "006",
-          "instructor": "Beau Shishido"
+          "instructor": "Beau Shishido",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "53897",
           "number": "007",
-          "instructor": "Noah Ryan"
+          "instructor": "Noah Ryan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "52907",
           "number": "008",
-          "instructor": "Wyatt Souza"
+          "instructor": "Wyatt Souza",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "53436",
           "number": "009",
-          "instructor": "Wyatt Souza"
+          "instructor": "Wyatt Souza",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "54324",
           "number": "011",
-          "instructor": "Natasha Lopes"
+          "instructor": "Natasha Lopes",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "55365",
           "number": "012",
-          "instructor": "Natasha Lopes"
+          "instructor": "Natasha Lopes",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "55366",
           "number": "013",
-          "instructor": "Natasha Lopes"
+          "instructor": "Natasha Lopes",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "51661",
           "number": "014",
-          "instructor": "Elisabeth Kaiama"
+          "instructor": "Elisabeth Kaiama",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "55368",
           "number": "015",
-          "instructor": "Beau Shishido"
+          "instructor": "Beau Shishido",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "55367",
           "number": "016",
-          "instructor": "Natasha Lopes"
+          "instructor": "Natasha Lopes",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "51660",
           "number": "017",
-          "instructor": "Elisabeth Kaiama"
+          "instructor": "Elisabeth Kaiama",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "56163",
           "number": "018",
-          "instructor": "Beau Shishido"
+          "instructor": "Beau Shishido",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "69214",
           "number": "019",
-          "instructor": "Elisabeth Kaiama"
+          "instructor": "Elisabeth Kaiama",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "69215",
           "number": "020",
-          "instructor": "Kamahuialani Barbett"
+          "instructor": "Kamahuialani Barbett",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "57032",
           "number": "021",
-          "instructor": "Anne Au"
+          "instructor": "Anne Au",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "57033",
           "number": "022",
-          "instructor": "Brooke Hutchins"
+          "instructor": "Brooke Hutchins",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "57038",
           "number": "023",
-          "instructor": "Anne Au"
+          "instructor": "Anne Au",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "57035",
           "number": "024",
-          "instructor": "Tiele-Lauren Doudt"
+          "instructor": "Tiele-Lauren Doudt",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -698,7 +1178,17 @@
         {
           "crn": "71325",
           "number": "001",
-          "instructor": "Beau Shishido"
+          "instructor": "Beau Shishido",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -730,12 +1220,40 @@
         {
           "crn": "51151",
           "number": "001",
-          "instructor": "Lilikala Kame'eleihiwa"
+          "instructor": "Lilikala Kame'eleihiwa",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58101",
           "number": "002",
-          "instructor": "Lilikala Kame'eleihiwa"
+          "instructor": "Lilikala Kame'eleihiwa",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -763,7 +1281,17 @@
         {
           "crn": "54960",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -795,17 +1323,59 @@
         {
           "crn": "55044",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55045",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55046",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -837,12 +1407,40 @@
         {
           "crn": "57001",
           "number": "001",
-          "instructor": "Niklaus Schweizer"
+          "instructor": "Niklaus Schweizer",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "57541",
           "number": "002",
-          "instructor": "Niklaus Schweizer"
+          "instructor": "Niklaus Schweizer",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -866,12 +1464,24 @@
         {
           "crn": "56278",
           "number": "001",
-          "instructor": "Deidamia Monfort"
+          "instructor": "Deidamia Monfort",
+          "attributes": [
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "58187",
           "number": "002",
-          "instructor": "Kamomilani Wong"
+          "instructor": "Kamomilani Wong",
+          "attributes": [
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -899,7 +1509,17 @@
         {
           "crn": "69238",
           "number": "001",
-          "instructor": "Justin Stopa"
+          "instructor": "Justin Stopa",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -935,7 +1555,25 @@
         {
           "crn": "57034",
           "number": "001",
-          "instructor": "Vicky Enos"
+          "instructor": "Vicky Enos",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -963,12 +1601,32 @@
         {
           "crn": "55056",
           "number": "001",
-          "instructor": "Tammy Tabe"
+          "instructor": "Tammy Tabe",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "56248",
           "number": "002",
-          "instructor": "Ron Vave"
+          "instructor": "Ron Vave",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -996,7 +1654,17 @@
         {
           "crn": "57101",
           "number": "001",
-          "instructor": "Tammy Tabe"
+          "instructor": "Tammy Tabe",
+          "attributes": [
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1036,7 +1704,29 @@
         {
           "crn": "55341",
           "number": "001",
-          "instructor": "Bruce Watson"
+          "instructor": "Bruce Watson",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1064,7 +1754,17 @@
         {
           "crn": "53195",
           "number": "001",
-          "instructor": "Ulamila Cagivanua"
+          "instructor": "Ulamila Cagivanua",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1092,12 +1792,32 @@
         {
           "crn": "54442",
           "number": "001",
-          "instructor": "Aaron Donaldson"
+          "instructor": "Aaron Donaldson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "70117",
           "number": "002",
-          "instructor": "Ciera Lasconia"
+          "instructor": "Ciera Lasconia",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1125,7 +1845,17 @@
         {
           "crn": "55577",
           "number": "001",
-          "instructor": "Anne McCarrey"
+          "instructor": "Anne McCarrey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1153,7 +1883,17 @@
         {
           "crn": "55087",
           "number": "001",
-          "instructor": "Kent Sakoda"
+          "instructor": "Kent Sakoda",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1185,17 +1925,59 @@
         {
           "crn": "55414",
           "number": "001",
-          "instructor": "Lin Liu"
+          "instructor": "Lin Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55724",
           "number": "002",
-          "instructor": "Lin Liu"
+          "instructor": "Lin Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "72397",
           "number": "003",
-          "instructor": "Lin Liu"
+          "instructor": "Lin Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1223,7 +2005,17 @@
         {
           "crn": "66185",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1251,12 +2043,32 @@
         {
           "crn": "55880",
           "number": "001",
-          "instructor": "Rayna Fujii"
+          "instructor": "Rayna Fujii",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "66281",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1284,7 +2096,17 @@
         {
           "crn": "72479",
           "number": "001",
-          "instructor": "Tammy Tabe"
+          "instructor": "Tammy Tabe",
+          "attributes": [
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1312,7 +2134,17 @@
         {
           "crn": "70109",
           "number": "001",
-          "instructor": "Tatiana Young"
+          "instructor": "Tatiana Young",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1344,7 +2176,21 @@
         {
           "crn": "55531",
           "number": "001",
-          "instructor": "Ulla Hasager"
+          "instructor": "Ulla Hasager",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1380,7 +2226,25 @@
         {
           "crn": "70547",
           "number": "001",
-          "instructor": "Maile Arvin"
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1408,7 +2272,17 @@
         {
           "crn": "55231",
           "number": "001",
-          "instructor": "Jiyoung Lee"
+          "instructor": "Jiyoung Lee",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     }

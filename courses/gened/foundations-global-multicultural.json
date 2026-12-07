@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.926Z",
+  "syncedAt": "2026-12-07T07:43:03.613Z",
   "courses": [
     {
       "code": "AMST 150",
@@ -34,42 +34,122 @@
         {
           "crn": "52732",
           "number": "001",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         },
         {
           "crn": "53438",
           "number": "002",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         },
         {
           "crn": "52912",
           "number": "003",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         },
         {
           "crn": "53439",
           "number": "004",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         },
         {
           "crn": "54266",
           "number": "005",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         },
         {
           "crn": "55267",
           "number": "006",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         },
         {
           "crn": "55569",
           "number": "007",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         },
         {
           "crn": "70145",
           "number": "008",
-          "instructor": "Jeffrey Tripp"
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         }
       ]
     },
@@ -93,37 +173,79 @@
         {
           "crn": "51443",
           "number": "001",
-          "instructor": "Seth Quintus"
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "52407",
           "number": "002",
-          "instructor": "Seth Quintus"
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "52408",
           "number": "003",
-          "instructor": "Seth Quintus"
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "52409",
           "number": "004",
-          "instructor": "Seth Quintus"
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "52410",
           "number": "005",
-          "instructor": "Seth Quintus"
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "52411",
           "number": "006",
-          "instructor": "Seth Quintus"
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "58170",
           "number": "007",
-          "instructor": "Daniel Cusimano"
+          "instructor": "Daniel Cusimano",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         }
       ]
     },
@@ -147,57 +269,123 @@
         {
           "crn": "52412",
           "number": "002",
-          "instructor": "Alex Golub"
+          "instructor": "Alex Golub",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "52413",
           "number": "003",
-          "instructor": "Alex Golub"
+          "instructor": "Alex Golub",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "52416",
           "number": "006",
-          "instructor": "Alex Golub"
+          "instructor": "Alex Golub",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54278",
           "number": "007",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "58182",
           "number": "008",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "58183",
           "number": "009",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "58186",
           "number": "010",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "68878",
           "number": "011",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "58184",
           "number": "012",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "58185",
           "number": "013",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "72815",
           "number": "014",
-          "instructor": "Philip Broadhurst"
+          "instructor": "Philip Broadhurst",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -221,7 +409,13 @@
         {
           "crn": "66099",
           "number": "001",
-          "instructor": "Jonathan Padwe"
+          "instructor": "Jonathan Padwe",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -245,47 +439,68 @@
         {
           "crn": "54565",
           "number": "001",
-          "instructor": "John Szostak"
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54566",
           "number": "002",
-          "instructor": "John Szostak"
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54567",
           "number": "003",
-          "instructor": "John Szostak"
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "56199",
           "number": "004",
-          "instructor": "John Szostak"
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54568",
           "number": "005",
-          "instructor": "John Szostak"
-        },
-        {
-          "crn": "54569",
-          "number": "006",
-          "instructor": "John Szostak"
-        },
-        {
-          "crn": "56200",
-          "number": "007",
-          "instructor": "John Szostak"
-        },
-        {
-          "crn": "56201",
-          "number": "008",
-          "instructor": "John Szostak"
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "56171",
           "number": "009",
-          "instructor": "John Szostak"
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -309,7 +524,13 @@
         {
           "crn": "54180",
           "number": "001",
-          "instructor": "Deborah Eason"
+          "instructor": "Deborah Eason",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         }
       ]
     },
@@ -333,12 +554,24 @@
         {
           "crn": "54992",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54542",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -362,12 +595,24 @@
         {
           "crn": "54993",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         },
         {
           "crn": "56174",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         }
       ]
     },
@@ -391,82 +636,178 @@
         {
           "crn": "51877",
           "number": "001",
-          "instructor": "Lokalia Mayo"
+          "instructor": "Lokalia Mayo",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "52013",
           "number": "002",
-          "instructor": "Jonathan Honda"
+          "instructor": "Jonathan Honda",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "52190",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "52902",
           "number": "004",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "55166",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "57769",
           "number": "006",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "55167",
           "number": "007",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "56034",
           "number": "008",
-          "instructor": "Tracie Lopes"
+          "instructor": "Tracie Lopes",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54433",
           "number": "009",
-          "instructor": "Jessica Lono"
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "55168",
           "number": "010",
-          "instructor": "Jessica Lono"
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54430",
           "number": "011",
-          "instructor": "Jessica Lono"
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54431",
           "number": "012",
-          "instructor": "Jessica Lono"
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "56878",
           "number": "013",
-          "instructor": "Presley Ah Mook Sang"
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "56879",
           "number": "014",
-          "instructor": "Presley Ah Mook Sang"
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54432",
           "number": "015",
-          "instructor": "Presley Ah Mook Sang"
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "52725",
           "number": "016",
-          "instructor": "Presley Ah Mook Sang"
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -490,17 +831,35 @@
         {
           "crn": "54588",
           "number": "001",
-          "instructor": "Karen Jolly"
+          "instructor": "Karen Jolly",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "54589",
           "number": "002",
-          "instructor": "Karen Jolly"
+          "instructor": "Karen Jolly",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "68943",
           "number": "003",
-          "instructor": "Karen Jolly"
+          "instructor": "Karen Jolly",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         }
       ]
     },
@@ -524,22 +883,46 @@
         {
           "crn": "54552",
           "number": "001",
-          "instructor": "Wensheng Wang"
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "54553",
           "number": "002",
-          "instructor": "Wensheng Wang"
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "58026",
           "number": "003",
-          "instructor": "Wensheng Wang"
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "58044",
           "number": "004",
-          "instructor": "Wensheng Wang"
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -563,7 +946,13 @@
         {
           "crn": "56227",
           "number": "001",
-          "instructor": "Frank Zelko"
+          "instructor": "Frank Zelko",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         }
       ]
     },
@@ -587,22 +976,46 @@
         {
           "crn": "69009",
           "number": "001",
-          "instructor": "Patrick Patterson"
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "69010",
           "number": "002",
-          "instructor": "Patrick Patterson"
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "69020",
           "number": "003",
-          "instructor": "Patrick Patterson"
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         },
         {
           "crn": "69021",
           "number": "004",
-          "instructor": "Patrick Patterson"
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -626,7 +1039,13 @@
         {
           "crn": "57816",
           "number": "001",
-          "instructor": "Mario Cruz-Zayas"
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -650,7 +1069,13 @@
         {
           "crn": "54959",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -674,12 +1099,24 @@
         {
           "crn": "68933",
           "number": "001",
-          "instructor": "Katinka Hammerich"
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         },
         {
           "crn": "72736",
           "number": "002",
-          "instructor": "Katinka Hammerich"
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         }
       ]
     },
@@ -703,7 +1140,13 @@
         {
           "crn": "53279",
           "number": "001",
-          "instructor": "Andrea Kealoha"
+          "instructor": "Andrea Kealoha",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         }
       ]
     },
@@ -727,7 +1170,13 @@
         {
           "crn": "53959",
           "number": "001",
-          "instructor": "Andrew Kelly"
+          "instructor": "Andrew Kelly",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -751,7 +1200,13 @@
         {
           "crn": "56131",
           "number": "001",
-          "instructor": "Kacie Manabe"
+          "instructor": "Kacie Manabe",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -775,7 +1230,13 @@
         {
           "crn": "56268",
           "number": "001",
-          "instructor": "Margaret Walkover"
+          "instructor": "Margaret Walkover",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -799,12 +1260,24 @@
         {
           "crn": "55337",
           "number": "001",
-          "instructor": "Amanda Candens"
+          "instructor": "Amanda Candens",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         },
         {
           "crn": "66275",
           "number": "002",
-          "instructor": "Amanda Candens"
+          "instructor": "Amanda Candens",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         }
       ]
     },
@@ -828,12 +1301,24 @@
         {
           "crn": "51655",
           "number": "001",
-          "instructor": "Sofie Smith"
+          "instructor": "Sofie Smith",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         },
         {
           "crn": "57808",
           "number": "002",
-          "instructor": "Corwynn Madrone"
+          "instructor": "Corwynn Madrone",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         }
       ]
     },
@@ -857,7 +1342,13 @@
         {
           "crn": "57647",
           "number": "001",
-          "instructor": "Jonathan Pettit"
+          "instructor": "Jonathan Pettit",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -881,12 +1372,35 @@
         {
           "crn": "55092",
           "number": "001",
-          "instructor": "Jia Kang"
+          "instructor": "Jia Kang",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         },
         {
           "crn": "55093",
           "number": "002",
-          "instructor": "Baorui Xu"
+          "instructor": "Baorui Xu",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        },
+        {
+          "crn": "72827",
+          "number": "003",
+          "instructor": "Graham Crookes",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         }
       ]
     },
@@ -910,7 +1424,13 @@
         {
           "crn": "56269",
           "number": "001",
-          "instructor": "Margaret Walkover"
+          "instructor": "Margaret Walkover",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -934,7 +1454,13 @@
         {
           "crn": "53861",
           "number": "001",
-          "instructor": "Andrea Kealoha"
+          "instructor": "Andrea Kealoha",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
         }
       ]
     },
@@ -958,7 +1484,13 @@
         {
           "crn": "56229",
           "number": "001",
-          "instructor": "Frank Zelko"
+          "instructor": "Frank Zelko",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
         }
       ]
     },
@@ -982,7 +1514,13 @@
         {
           "crn": "58190",
           "number": "001",
-          "instructor": "Jonathan Pettit"
+          "instructor": "Jonathan Pettit",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -1006,7 +1544,13 @@
         {
           "crn": "53276",
           "number": "001",
-          "instructor": "Yang Xu"
+          "instructor": "Yang Xu",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     },
@@ -1030,7 +1574,13 @@
         {
           "crn": "55738",
           "number": "001",
-          "instructor": "So Yeon Kim"
+          "instructor": "So Yeon Kim",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
         }
       ]
     }

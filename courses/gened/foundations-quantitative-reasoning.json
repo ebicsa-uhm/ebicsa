@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.925Z",
+  "syncedAt": "2026-12-07T07:43:03.612Z",
   "courses": [
     {
       "code": "ANTH 220",
@@ -30,7 +30,13 @@
         {
           "crn": "66095",
           "number": "001",
-          "instructor": "Elizabeth Agey"
+          "instructor": "Elizabeth Agey",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -62,22 +68,78 @@
         {
           "crn": "55416",
           "number": "001",
-          "instructor": "Rina Carrillo"
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55417",
           "number": "002",
-          "instructor": "Rina Carrillo"
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "56219",
           "number": "004",
-          "instructor": "Rina Carrillo"
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "57616",
           "number": "007",
-          "instructor": "Rina Carrillo"
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -101,27 +163,57 @@
         {
           "crn": "55265",
           "number": "003",
-          "instructor": "Mohsen Ejrami"
+          "instructor": "Mohsen Ejrami",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "55266",
           "number": "004",
-          "instructor": "Wesley Lucas"
+          "instructor": "Wesley Lucas",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "55312",
           "number": "005",
-          "instructor": "Wesley Lucas"
+          "instructor": "Wesley Lucas",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "55313",
           "number": "006",
-          "instructor": "Shuning Zheng"
+          "instructor": "Shuning Zheng",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "68794",
           "number": "007",
-          "instructor": "Aojin Shi"
+          "instructor": "Aojin Shi",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -145,22 +237,46 @@
         {
           "crn": "54554",
           "number": "001",
-          "instructor": "Sanoe Burgess"
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "54555",
           "number": "002",
-          "instructor": "Sanoe Burgess"
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "54556",
           "number": "003",
-          "instructor": "Sanoe Burgess"
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "54557",
           "number": "004",
-          "instructor": "Sanoe Burgess"
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -184,7 +300,13 @@
         {
           "crn": "53961",
           "number": "001",
-          "instructor": "Kyle Berney"
+          "instructor": "Kyle Berney",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -208,27 +330,57 @@
         {
           "crn": "51651",
           "number": "001",
-          "instructor": "Max David Bacharach"
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "53663",
           "number": "002",
-          "instructor": "Max David Bacharach"
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "55405",
           "number": "003",
-          "instructor": "Max David Bacharach"
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "53664",
           "number": "004",
-          "instructor": "Max David Bacharach"
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "55427",
           "number": "005",
-          "instructor": "Max David Bacharach"
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -252,12 +404,24 @@
         {
           "crn": "51172",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "51993",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -281,57 +445,123 @@
         {
           "crn": "56186",
           "number": "001",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56187",
           "number": "002",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56188",
           "number": "003",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56189",
           "number": "004",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56190",
           "number": "005",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56943",
           "number": "006",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56191",
           "number": "007",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56192",
           "number": "008",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56193",
           "number": "009",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56194",
           "number": "010",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "56948",
           "number": "012",
-          "instructor": "Dale Myers"
+          "instructor": "Dale Myers",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -359,22 +589,62 @@
         {
           "crn": "52035",
           "number": "001",
-          "instructor": "Julian Hachmeister"
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52816",
           "number": "002",
-          "instructor": "Julian Hachmeister"
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50741",
           "number": "003",
-          "instructor": "Julian Hachmeister"
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "69017",
           "number": "004",
-          "instructor": "Julian Hachmeister"
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -402,47 +672,137 @@
         {
           "crn": "50743",
           "number": "001",
-          "instructor": "Karl Dovermann"
+          "instructor": "Karl Dovermann",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "51534",
           "number": "002",
-          "instructor": "Karl Dovermann"
+          "instructor": "Karl Dovermann",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "53208",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "53209",
           "number": "004",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "50744",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52032",
           "number": "006",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52036",
           "number": "007",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52714",
           "number": "008",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58087",
           "number": "009",
-          "instructor": "John Robertson"
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -466,12 +826,24 @@
         {
           "crn": "51147",
           "number": "001",
-          "instructor": "Mahealani Toyama"
+          "instructor": "Mahealani Toyama",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "51148",
           "number": "002",
-          "instructor": "Mahealani Toyama"
+          "instructor": "Mahealani Toyama",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -495,12 +867,24 @@
         {
           "crn": "53906",
           "number": "001",
-          "instructor": "Katherine Yang"
+          "instructor": "Katherine Yang",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "54474",
           "number": "002",
-          "instructor": "Katherine Yang"
+          "instructor": "Katherine Yang",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -524,17 +908,35 @@
         {
           "crn": "68750",
           "number": "001",
-          "instructor": "Andrew Sinnes"
+          "instructor": "Andrew Sinnes",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "68751",
           "number": "002",
-          "instructor": "Hyeon Baek"
+          "instructor": "Hyeon Baek",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         },
         {
           "crn": "68775",
           "number": "003",
-          "instructor": "Yihan Hu"
+          "instructor": "Yihan Hu",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -558,7 +960,13 @@
         {
           "crn": "56982",
           "number": "001",
-          "instructor": "Hakyung Sung"
+          "instructor": "Hakyung Sung",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     },
@@ -582,7 +990,13 @@
         {
           "crn": "57020",
           "number": "001",
-          "instructor": "Hannah Bacol"
+          "instructor": "Hannah Bacol",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
         }
       ]
     }

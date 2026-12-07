@@ -150,8 +150,14 @@ type CourseEntry = {
   title: string;
   credits: string;
   description: string;
+  /** Union of attribute codes seen on ANY section — display summary only.
+   *  Requirement matching must use the per-section attribs below. */
   attributes: Map<string, string>; // attrCode -> desc
-  sections: Map<string, { row: CourseRow; instructor: string }>;
+  sections: Map<string, {
+    row: CourseRow;
+    instructor: string;
+    attribs: Map<string, string>; // attrCode -> desc, for THIS crn only
+  }>;
 };
 
 // course code -> accumulated data
@@ -197,21 +203,32 @@ async function scanSubject(subjectCode: string) {
       courses.set(code, entry);
     }
 
-    for (const a of attribsByCrn.get(crn) ?? []) {
+    // Attributes are per-section (CRN): a WI tag on one section says nothing
+    // about its siblings, so keep them on the section record.
+    const sectionAttribs = attribsByCrn.get(crn) ?? [];
+    const sectionAttrMap = new Map<string, string>();
+    for (const a of sectionAttribs) {
       const attrCode = a.attrCode ?? a.code ?? '';
       if (attrCode) {
+        sectionAttrMap.set(attrCode, a.desc ?? '');
         entry.attributes.set(attrCode, a.desc ?? '');
         seenAttrCodes.add(attrCode);
       }
     }
 
     if (!entry.sections.has(crn)) {
-      entry.sections.set(crn, { row, instructor: instructorByCrn.get(crn) ?? '' });
+      entry.sections.set(crn, {
+        row,
+        instructor: instructorByCrn.get(crn) ?? '',
+        attribs: sectionAttrMap,
+      });
     }
   }
 }
 
-// bounded-concurrency subject scan
+// bounded-concurrency subject scan; failures are collected so an incomplete
+// snapshot aborts before any requirement JSON is overwritten.
+const failedSubjects: string[] = [];
 let idx = 0;
 async function worker() {
   while (idx < subjectCodes.length) {
@@ -219,12 +236,21 @@ async function worker() {
     try {
       await scanSubject(code);
     } catch (err) {
+      failedSubjects.push(code);
       console.warn(`  ! ${code}: ${(err as Error).message}`);
     }
     await sleep(DELAY_BETWEEN_SUBJECTS_MS);
   }
 }
 await Promise.all(Array.from({ length: SUBJECT_CONCURRENCY }, worker));
+
+if (failedSubjects.length > 0) {
+  console.error(
+    `\nABORTED: incomplete snapshot — ${failedSubjects.length} subject(s) failed ` +
+      `(${failedSubjects.join(', ')}). Existing GenEd exports left untouched.`,
+  );
+  process.exit(1);
+}
 
 console.log(`Scanned ${courses.size} unique courses across ${subjectCodes.length} subjects.`);
 
@@ -238,7 +264,12 @@ function matches(req: Requirement, attrCode: string, attrDesc: string, level: nu
   return !!req.descMatch && req.descMatch.test(attrDesc);
 }
 
-type RequirementHit = { course: CourseEntry; via: [string, string] };
+type RequirementHit = {
+  course: CourseEntry;
+  via: [string, string];
+  /** CRNs of the sections that actually carry the matched attribute. */
+  crns: string[];
+};
 const byRequirement = new Map<string, RequirementHit[]>(
   REQUIREMENTS.map((r) => [r.key, []]),
 );
@@ -246,11 +277,20 @@ const byRequirement = new Map<string, RequirementHit[]>(
 for (const course of courses.values()) {
   const level = courseNumber(course.code);
   for (const req of REQUIREMENTS) {
-    const hit = [...course.attributes.entries()].find(([code, desc]) =>
-      matches(req, code, desc, level),
-    );
-    if (hit) {
-      byRequirement.get(req.key)!.push({ course, via: hit });
+    // Match per section: only CRNs whose own Banner attributes satisfy the
+    // requirement count — a sibling section's tag doesn't transfer.
+    const matching = [...course.sections.entries()].flatMap(([crn, s]) => {
+      const hit = [...s.attribs.entries()].find(([code, desc]) =>
+        matches(req, code, desc, level),
+      );
+      return hit ? [{ crn, via: hit as [string, string] }] : [];
+    });
+    if (matching.length) {
+      byRequirement.get(req.key)!.push({
+        course,
+        via: matching[0].via,
+        crns: matching.map((m) => m.crn),
+      });
     }
   }
 }
@@ -266,7 +306,7 @@ for (const req of REQUIREMENTS) {
     a.course.code.localeCompare(b.course.code),
   );
 
-  const out = hits.map(({ course, via }) => ({
+  const out = hits.map(({ course, via, crns }) => ({
     code: course.code,
     title: course.title,
     credits: course.credits,
@@ -277,11 +317,20 @@ for (const req of REQUIREMENTS) {
       code,
       desc: desc || null,
     })),
-    sections: [...course.sections.entries()].map(([crn, s]) => ({
-      crn,
-      number: s.row.ssbsectSeqNumb1 ?? '',
-      instructor: s.instructor || null,
-    })),
+    // Only sections whose own attributes satisfy this requirement — a
+    // sibling CRN's tag must not imply this section qualifies.
+    sections: crns.map((crn) => {
+      const s = course.sections.get(crn)!;
+      return {
+        crn,
+        number: s.row.ssbsectSeqNumb1 ?? '',
+        instructor: s.instructor || null,
+        attributes: [...s.attribs.entries()].map(([code, desc]) => ({
+          code,
+          desc: desc || null,
+        })),
+      };
+    }),
   }));
 
   writeFileSync(

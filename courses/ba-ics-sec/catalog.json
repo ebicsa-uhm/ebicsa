@@ -8,7 +8,7 @@
     "campus": "MAN",
     "subject": "ICS"
   },
-  "syncedAt": "2026-12-04T01:07:51.948Z",
+  "syncedAt": "2026-12-07T07:26:02.130Z",
   "courses": [
     {
       "code": "ICS 111",
@@ -41,6 +41,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -49,6 +50,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 318A",
@@ -65,9 +67,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 22,
+            "enrolled": 23,
             "maxEnrollment": 40,
-            "seatsAvailable": 18,
+            "seatsAvailable": 17,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -81,6 +83,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -89,6 +92,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 900,
               "endMin": 975,
               "location": "UHM POST 318A",
@@ -121,6 +125,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -129,6 +134,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 318A",
@@ -161,6 +167,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -169,6 +176,7 @@
             },
             {
               "days": "WF",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 318A",
@@ -210,6 +218,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 318A",
@@ -218,6 +227,7 @@
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 318A",
@@ -259,6 +269,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -267,6 +278,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 319",
@@ -299,6 +311,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -307,6 +320,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 319",
@@ -323,9 +337,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 23,
+            "enrolled": 22,
             "maxEnrollment": 40,
-            "seatsAvailable": 17,
+            "seatsAvailable": 18,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -339,6 +353,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -347,6 +362,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 900,
               "endMin": 975,
               "location": "UHM POST 319",
@@ -388,6 +404,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM KUY 210",
@@ -396,6 +413,7 @@
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KUY 210",
@@ -412,9 +430,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 15,
+            "enrolled": 14,
             "maxEnrollment": 40,
-            "seatsAvailable": 25,
+            "seatsAvailable": 26,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -428,6 +446,7 @@
           "meetings": [
             {
               "days": "M",
+              "date": null,
               "startMin": 1080,
               "endMin": 1230,
               "location": "UHM KUY 210",
@@ -436,6 +455,7 @@
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 1170,
               "endMin": 1245,
               "location": "UHM POST 318A",
@@ -477,6 +497,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 318A",
@@ -485,6 +506,7 @@
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 126",
@@ -507,14 +529,14 @@
           "number": "002",
           "instructor": "Kyle Berney",
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 49,
+            "enrolled": 50,
             "maxEnrollment": 50,
-            "seatsAvailable": 1,
-            "waitlistAvailable": 19,
-            "waitlistCount": 1
+            "seatsAvailable": 0,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
           },
           "notes": null,
           "gradeModes": [
@@ -526,6 +548,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 840,
               "endMin": 940,
               "location": "UHM POST 318A",
@@ -567,6 +590,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 720,
               "endMin": 795,
               "location": "UHM POST 319",
@@ -599,6 +623,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM POST 319",
@@ -631,6 +656,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 319",
@@ -652,13 +678,13 @@
           "crn": "52016",
           "number": "001",
           "instructor": "Depeng Li",
-          "participation": "In-Person",
+          "participation": "Online Async",
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 36,
+            "enrolled": 37,
             "maxEnrollment": 80,
-            "seatsAvailable": 44,
+            "seatsAvailable": 43,
             "waitlistAvailable": 12,
             "waitlistCount": 0
           },
@@ -672,10 +698,11 @@
           "meetings": [
             {
               "days": "",
+              "date": null,
               "startMin": null,
               "endMin": null,
-              "location": "UHM ONLINE ASYNC",
-              "online": false,
+              "location": "Online sync",
+              "online": true,
               "scheduleCode": "LED"
             }
           ]
@@ -697,9 +724,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 40,
+            "enrolled": 41,
             "maxEnrollment": 70,
-            "seatsAvailable": 30,
+            "seatsAvailable": 29,
             "waitlistAvailable": 17,
             "waitlistCount": 0
           },
@@ -711,6 +738,7 @@
           "meetings": [
             {
               "days": "R",
+              "date": null,
               "startMin": 1080,
               "endMin": 1230,
               "location": "UHM POST 127",
@@ -736,9 +764,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 39,
+            "enrolled": 40,
             "maxEnrollment": 60,
-            "seatsAvailable": 21,
+            "seatsAvailable": 20,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -752,6 +780,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KUY 306",
@@ -773,13 +802,13 @@
           "crn": "52048",
           "number": "001",
           "instructor": "David Conner",
-          "participation": "In-Person",
+          "participation": "Online Async",
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 43,
+            "enrolled": 44,
             "maxEnrollment": 50,
-            "seatsAvailable": 7,
+            "seatsAvailable": 6,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -791,10 +820,11 @@
           "meetings": [
             {
               "days": "",
+              "date": null,
               "startMin": null,
               "endMin": null,
-              "location": "UHM ONLINE ASYNC",
-              "online": false,
+              "location": "Online sync",
+              "online": true,
               "scheduleCode": "LEC"
             }
           ]
@@ -812,15 +842,15 @@
           "crn": "68907",
           "number": "001",
           "instructor": "David Conner",
-          "participation": "In-Person",
+          "participation": "Online Async",
           "status": "Waitlist",
           "closed": false,
           "seats": {
             "enrolled": 40,
             "maxEnrollment": 40,
             "seatsAvailable": 0,
-            "waitlistAvailable": 10,
-            "waitlistCount": 0
+            "waitlistAvailable": 9,
+            "waitlistCount": 1
           },
           "notes": null,
           "gradeModes": [
@@ -830,10 +860,11 @@
           "meetings": [
             {
               "days": "",
+              "date": null,
               "startMin": null,
               "endMin": null,
-              "location": "UHM ONLINE ASYNC",
-              "online": false,
+              "location": "Online sync",
+              "online": true,
               "scheduleCode": "LEC"
             }
           ]
@@ -858,8 +889,8 @@
             "enrolled": 29,
             "maxEnrollment": 25,
             "seatsAvailable": -4,
-            "waitlistAvailable": 6,
-            "waitlistCount": 4
+            "waitlistAvailable": 5,
+            "waitlistCount": 5
           },
           "notes": null,
           "gradeModes": [
@@ -871,6 +902,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM BIL 335",
@@ -879,6 +911,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KELL 301",
@@ -898,8 +931,8 @@
             "enrolled": 25,
             "maxEnrollment": 25,
             "seatsAvailable": 0,
-            "waitlistAvailable": 10,
-            "waitlistCount": 0
+            "waitlistAvailable": 9,
+            "waitlistCount": 1
           },
           "notes": null,
           "gradeModes": [
@@ -911,6 +944,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM BIL 335",
@@ -919,6 +953,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 860,
               "location": "UHM KELL 301",
@@ -932,14 +967,14 @@
           "number": "003",
           "instructor": "Julian Hachmeister",
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 23,
+            "enrolled": 25,
             "maxEnrollment": 25,
-            "seatsAvailable": 2,
-            "waitlistAvailable": 10,
-            "waitlistCount": 0
+            "seatsAvailable": 0,
+            "waitlistAvailable": 9,
+            "waitlistCount": 1
           },
           "notes": null,
           "gradeModes": [
@@ -951,6 +986,7 @@
           "meetings": [
             {
               "days": "WF",
+              "date": null,
               "startMin": 480,
               "endMin": 555,
               "location": "UHM KELL 302",
@@ -959,6 +995,7 @@
             },
             {
               "days": "WF",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KELL 301",
@@ -975,9 +1012,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 12,
+            "enrolled": 14,
             "maxEnrollment": 25,
-            "seatsAvailable": 13,
+            "seatsAvailable": 11,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -991,6 +1028,7 @@
           "meetings": [
             {
               "days": "WF",
+              "date": null,
               "startMin": 480,
               "endMin": 555,
               "location": "UHM KELL 302",
@@ -999,6 +1037,7 @@
             },
             {
               "days": "WF",
+              "date": null,
               "startMin": 630,
               "endMin": 680,
               "location": "UHM KELL 301",
@@ -1040,6 +1079,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM BIL 335",
@@ -1065,9 +1105,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 23,
+            "enrolled": 25,
             "maxEnrollment": 30,
-            "seatsAvailable": 7,
+            "seatsAvailable": 5,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1082,6 +1122,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KELL 302",
@@ -1090,22 +1131,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 630,
               "endMin": 680,
               "location": "UHM KELL 301",
@@ -1122,9 +1166,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 20,
+            "enrolled": 21,
             "maxEnrollment": 30,
-            "seatsAvailable": 10,
+            "seatsAvailable": 9,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1139,6 +1183,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KELL 302",
@@ -1147,22 +1192,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM KELL 301",
@@ -1179,9 +1227,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 13,
+            "enrolled": 14,
             "maxEnrollment": 30,
-            "seatsAvailable": 17,
+            "seatsAvailable": 16,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1196,6 +1244,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 630,
               "endMin": 680,
               "location": "UHM KELL 303",
@@ -1204,22 +1253,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 510,
               "endMin": 560,
               "location": "UHM KELL 401",
@@ -1253,6 +1305,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 630,
               "endMin": 680,
               "location": "UHM KELL 303",
@@ -1261,22 +1314,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 720,
               "endMin": 770,
               "location": "UHM KELL 403",
@@ -1293,9 +1349,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 22,
+            "enrolled": 21,
             "maxEnrollment": 30,
-            "seatsAvailable": 8,
+            "seatsAvailable": 9,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1310,6 +1366,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM WAT 114",
@@ -1318,22 +1375,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KELL 403",
@@ -1367,6 +1427,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM BIL 335",
@@ -1375,22 +1436,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KUY 310",
@@ -1407,9 +1471,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 21,
+            "enrolled": 20,
             "maxEnrollment": 30,
-            "seatsAvailable": 9,
+            "seatsAvailable": 10,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1424,6 +1488,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM BIL 335",
@@ -1432,22 +1497,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM WEB 103",
@@ -1467,8 +1535,8 @@
             "enrolled": 30,
             "maxEnrollment": 30,
             "seatsAvailable": 0,
-            "waitlistAvailable": 8,
-            "waitlistCount": 12
+            "waitlistAvailable": 7,
+            "waitlistCount": 13
           },
           "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
           "gradeModes": [
@@ -1481,6 +1549,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KELL 303",
@@ -1489,22 +1558,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM KUY 310",
@@ -1518,12 +1590,12 @@
           "number": "009",
           "instructor": "John Robertson",
           "participation": "In-Person",
-          "status": "Full",
+          "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 30,
+            "enrolled": 29,
             "maxEnrollment": 30,
-            "seatsAvailable": 0,
+            "seatsAvailable": 1,
             "waitlistAvailable": 0,
             "waitlistCount": 10
           },
@@ -1538,6 +1610,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KELL 303",
@@ -1546,22 +1619,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-24",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-14",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 810,
               "endMin": 860,
               "location": "UHM KELL 301",
@@ -1587,63 +1663,6 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 20,
-            "maxEnrollment": 30,
-            "seatsAvailable": 10,
-            "waitlistAvailable": 20,
-            "waitlistCount": 0
-          },
-          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
-          "gradeModes": [
-            "Audit",
-            "Credit/No Credit",
-            "Letter Plus + Minus",
-            "Credit By Exam"
-          ],
-          "attributes": "Non-introductory",
-          "meetings": [
-            {
-              "days": "MWF",
-              "startMin": 570,
-              "endMin": 620,
-              "location": "UHM KELL 303",
-              "online": false,
-              "scheduleCode": "LEC"
-            },
-            {
-              "days": "W",
-              "startMin": 1080,
-              "endMin": 1155,
-              "location": "UHM TBA TBA",
-              "online": false,
-              "scheduleCode": "LEC"
-            },
-            {
-              "days": "W",
-              "startMin": 1080,
-              "endMin": 1155,
-              "location": "UHM TBA TBA",
-              "online": false,
-              "scheduleCode": "LEC"
-            },
-            {
-              "days": "R",
-              "startMin": 540,
-              "endMin": 590,
-              "location": "UHM KELL 402",
-              "online": false,
-              "scheduleCode": "LEC"
-            }
-          ]
-        },
-        {
-          "crn": "50746",
-          "number": "002",
-          "instructor": null,
-          "participation": "In-Person",
-          "status": "Open",
-          "closed": false,
-          "seats": {
             "enrolled": 21,
             "maxEnrollment": 30,
             "seatsAvailable": 9,
@@ -1661,6 +1680,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KELL 303",
@@ -1669,22 +1689,86 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "R",
+              "date": null,
+              "startMin": 540,
+              "endMin": 590,
+              "location": "UHM KELL 402",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "50746",
+          "number": "002",
+          "instructor": null,
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 22,
+            "maxEnrollment": 30,
+            "seatsAvailable": 8,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus",
+            "Credit By Exam"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MWF",
+              "date": null,
+              "startMin": 570,
+              "endMin": 620,
+              "location": "UHM KELL 303",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "date": "2027-02-17",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "W",
+              "date": "2027-04-07",
+              "startMin": 1080,
+              "endMin": 1155,
+              "location": "TBA",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "R",
+              "date": null,
               "startMin": 810,
               "endMin": 860,
               "location": "UHM KUY 210",
@@ -1718,6 +1802,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM KELL 303",
@@ -1726,22 +1811,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "R",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM MOORE 119",
@@ -1775,6 +1863,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM KELL 303",
@@ -1783,22 +1872,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "R",
+              "date": null,
               "startMin": 720,
               "endMin": 770,
               "location": "UHM KELL 403",
@@ -1832,6 +1924,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 810,
               "endMin": 860,
               "location": "UHM KELL 302",
@@ -1840,22 +1933,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 630,
               "endMin": 680,
               "location": "UHM KELL 401",
@@ -1889,6 +1985,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 810,
               "endMin": 860,
               "location": "UHM KELL 302",
@@ -1897,22 +1994,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM KELL 401",
@@ -1946,6 +2046,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM KELL 303",
@@ -1954,22 +2055,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 510,
               "endMin": 560,
               "location": "UHM KELL 402",
@@ -2003,6 +2107,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM KELL 303",
@@ -2011,22 +2116,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 570,
               "endMin": 620,
               "location": "UHM KELL 402",
@@ -2040,12 +2148,12 @@
           "number": "009",
           "instructor": "Daniel Erman",
           "participation": "In-Person",
-          "status": "Full",
+          "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 30,
+            "enrolled": 29,
             "maxEnrollment": 30,
-            "seatsAvailable": 0,
+            "seatsAvailable": 1,
             "waitlistAvailable": 0,
             "waitlistCount": 20
           },
@@ -2060,6 +2168,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 720,
               "endMin": 795,
               "location": "UHM KELL 303",
@@ -2068,22 +2177,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 630,
               "endMin": 680,
               "location": "UHM KELL 402",
@@ -2103,8 +2215,8 @@
             "enrolled": 30,
             "maxEnrollment": 30,
             "seatsAvailable": 0,
-            "waitlistAvailable": 4,
-            "waitlistCount": 16
+            "waitlistAvailable": 5,
+            "waitlistCount": 15
           },
           "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
           "gradeModes": [
@@ -2117,6 +2229,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 720,
               "endMin": 795,
               "location": "UHM KELL 303",
@@ -2125,22 +2238,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 810,
               "endMin": 860,
               "location": "UHM KELL 402",
@@ -2174,6 +2290,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KELL 302",
@@ -2182,22 +2299,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM KELL 402",
@@ -2231,6 +2351,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KELL 302",
@@ -2239,22 +2360,25 @@
             },
             {
               "days": "W",
+              "date": "2027-02-17",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "W",
+              "date": "2027-04-07",
               "startMin": 1080,
               "endMin": 1155,
-              "location": "UHM TBA TBA",
+              "location": "TBA",
               "online": false,
               "scheduleCode": "LEC"
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM KELL 402",
@@ -2280,9 +2404,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 7,
+            "enrolled": 6,
             "maxEnrollment": 25,
-            "seatsAvailable": 18,
+            "seatsAvailable": 19,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -2296,6 +2420,7 @@
           "meetings": [
             {
               "days": "MWF",
+              "date": null,
               "startMin": 690,
               "endMin": 740,
               "location": "UHM KELL 414",
@@ -2304,6 +2429,7 @@
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 750,
               "endMin": 800,
               "location": "UHM KELL 414",

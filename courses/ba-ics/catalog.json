@@ -8,7 +8,7 @@
     "campus": "MAN",
     "subject": "ICS"
   },
-  "syncedAt": "2026-12-04T01:07:51.946Z",
+  "syncedAt": "2026-12-07T07:26:02.127Z",
   "courses": [
     {
       "code": "ICS 111",
@@ -41,6 +41,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -49,6 +50,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 318A",
@@ -65,9 +67,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 22,
+            "enrolled": 23,
             "maxEnrollment": 40,
-            "seatsAvailable": 18,
+            "seatsAvailable": 17,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -81,6 +83,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -89,6 +92,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 900,
               "endMin": 975,
               "location": "UHM POST 318A",
@@ -121,6 +125,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -129,6 +134,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 318A",
@@ -161,6 +167,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM SPAL 155",
@@ -169,6 +176,7 @@
             },
             {
               "days": "WF",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 318A",
@@ -210,6 +218,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 318A",
@@ -218,6 +227,7 @@
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 318A",
@@ -259,6 +269,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -267,6 +278,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 990,
               "endMin": 1065,
               "location": "UHM POST 319",
@@ -299,6 +311,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -307,6 +320,7 @@
             },
             {
               "days": "TR",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM POST 319",
@@ -323,9 +337,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 23,
+            "enrolled": 22,
             "maxEnrollment": 40,
-            "seatsAvailable": 17,
+            "seatsAvailable": 18,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -339,6 +353,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM KUY 101",
@@ -347,6 +362,7 @@
             },
             {
               "days": "MW",
+              "date": null,
               "startMin": 900,
               "endMin": 975,
               "location": "UHM POST 319",
@@ -388,6 +404,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM KUY 210",
@@ -396,6 +413,7 @@
             },
             {
               "days": "T",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KUY 210",
@@ -412,9 +430,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 15,
+            "enrolled": 14,
             "maxEnrollment": 40,
-            "seatsAvailable": 25,
+            "seatsAvailable": 26,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -428,6 +446,7 @@
           "meetings": [
             {
               "days": "M",
+              "date": null,
               "startMin": 1080,
               "endMin": 1230,
               "location": "UHM KUY 210",
@@ -436,6 +455,7 @@
             },
             {
               "days": "W",
+              "date": null,
               "startMin": 1170,
               "endMin": 1245,
               "location": "UHM POST 318A",
@@ -477,6 +497,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 318A",
@@ -485,6 +506,7 @@
             },
             {
               "days": "F",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 126",
@@ -507,14 +529,14 @@
           "number": "002",
           "instructor": "Kyle Berney",
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 49,
+            "enrolled": 50,
             "maxEnrollment": 50,
-            "seatsAvailable": 1,
-            "waitlistAvailable": 19,
-            "waitlistCount": 1
+            "seatsAvailable": 0,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
           },
           "notes": null,
           "gradeModes": [
@@ -526,6 +548,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 840,
               "endMin": 940,
               "location": "UHM POST 318A",
@@ -551,9 +574,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 16,
+            "enrolled": 17,
             "maxEnrollment": 75,
-            "seatsAvailable": 59,
+            "seatsAvailable": 58,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -567,6 +590,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM MSB 114",
@@ -592,9 +616,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 27,
+            "enrolled": 28,
             "maxEnrollment": 50,
-            "seatsAvailable": 23,
+            "seatsAvailable": 22,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -608,6 +632,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM KUY 306",
@@ -649,6 +674,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 720,
               "endMin": 795,
               "location": "UHM POST 319",
@@ -681,6 +707,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 630,
               "endMin": 705,
               "location": "UHM POST 319",
@@ -713,6 +740,7 @@
           "meetings": [
             {
               "days": "TR",
+              "date": null,
               "startMin": 540,
               "endMin": 615,
               "location": "UHM POST 319",
@@ -734,13 +762,13 @@
           "crn": "52016",
           "number": "001",
           "instructor": "Depeng Li",
-          "participation": "In-Person",
+          "participation": "Online Async",
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 36,
+            "enrolled": 37,
             "maxEnrollment": 80,
-            "seatsAvailable": 44,
+            "seatsAvailable": 43,
             "waitlistAvailable": 12,
             "waitlistCount": 0
           },
@@ -754,10 +782,11 @@
           "meetings": [
             {
               "days": "",
+              "date": null,
               "startMin": null,
               "endMin": null,
-              "location": "UHM ONLINE ASYNC",
-              "online": false,
+              "location": "Online sync",
+              "online": true,
               "scheduleCode": "LED"
             }
           ]
@@ -779,9 +808,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 40,
+            "enrolled": 41,
             "maxEnrollment": 70,
-            "seatsAvailable": 30,
+            "seatsAvailable": 29,
             "waitlistAvailable": 17,
             "waitlistCount": 0
           },
@@ -793,6 +822,7 @@
           "meetings": [
             {
               "days": "R",
+              "date": null,
               "startMin": 1080,
               "endMin": 1230,
               "location": "UHM POST 127",
@@ -818,9 +848,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 39,
+            "enrolled": 40,
             "maxEnrollment": 60,
-            "seatsAvailable": 21,
+            "seatsAvailable": 20,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -834,6 +864,7 @@
           "meetings": [
             {
               "days": "MW",
+              "date": null,
               "startMin": 810,
               "endMin": 885,
               "location": "UHM KUY 306",

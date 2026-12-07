@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.939Z",
+  "syncedAt": "2026-12-07T07:43:03.633Z",
   "courses": [
     {
       "code": "ARAB 202",
@@ -34,7 +34,17 @@
         {
           "crn": "68641",
           "number": "001",
-          "instructor": "Adly Mirza"
+          "instructor": "Adly Mirza",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -58,37 +68,79 @@
         {
           "crn": "53992",
           "number": "001",
-          "instructor": "Gisella Tomita"
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "54294",
           "number": "002",
-          "instructor": "Gisella Tomita"
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "55789",
           "number": "003",
-          "instructor": "Jonathan Reynolds"
+          "instructor": "Jonathan Reynolds",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "55307",
           "number": "004",
-          "instructor": "Jonathan Reynolds"
+          "instructor": "Jonathan Reynolds",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57605",
           "number": "005",
-          "instructor": "Zohaib Qureshi"
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57606",
           "number": "006",
-          "instructor": "Zohaib Qureshi"
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57607",
           "number": "007",
-          "instructor": "Jonathan Reynolds"
+          "instructor": "Jonathan Reynolds",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -116,22 +168,62 @@
         {
           "crn": "56903",
           "number": "001",
-          "instructor": "Zohaib Qureshi"
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56074",
           "number": "002",
-          "instructor": "Zohaib Qureshi"
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56075",
           "number": "003",
-          "instructor": "Gisella Tomita"
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56904",
           "number": "004",
-          "instructor": "Gisella Tomita"
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -155,7 +247,13 @@
         {
           "crn": "57735",
           "number": "001",
-          "instructor": "Chhany Sak-Humphry"
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -179,7 +277,13 @@
         {
           "crn": "55576",
           "number": "001",
-          "instructor": "Chhany Sak-Humphry"
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -203,7 +307,13 @@
         {
           "crn": "55514",
           "number": "001",
-          "instructor": "Chhany Sak-Humphry"
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -227,7 +337,13 @@
         {
           "crn": "55575",
           "number": "001",
-          "instructor": "Chhany Sak-Humphry"
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -251,7 +367,13 @@
         {
           "crn": "55276",
           "number": "001",
-          "instructor": "Chhany Sak-Humphry"
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -275,7 +397,13 @@
         {
           "crn": "56226",
           "number": "001",
-          "instructor": "Chhany Sak-Humphry"
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -303,7 +431,17 @@
         {
           "crn": "66104",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -327,7 +465,13 @@
         {
           "crn": "56110",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -351,12 +495,24 @@
         {
           "crn": "54969",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57223",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -384,12 +540,32 @@
         {
           "crn": "54970",
           "number": "001",
-          "instructor": "Jing Wu"
+          "instructor": "Jing Wu",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54971",
           "number": "002",
-          "instructor": "Jing Wu"
+          "instructor": "Jing Wu",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -413,12 +589,24 @@
         {
           "crn": "51298",
           "number": "001",
-          "instructor": "Agaton Pasion"
+          "instructor": "Agaton Pasion",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52418",
           "number": "002",
-          "instructor": "Agaton Pasion"
+          "instructor": "Agaton Pasion",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -442,22 +630,46 @@
         {
           "crn": "52419",
           "number": "001",
-          "instructor": "Imelda Gasmen"
+          "instructor": "Imelda Gasmen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52050",
           "number": "002",
-          "instructor": "Precious Mae Arao"
+          "instructor": "Precious Mae Arao",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57722",
           "number": "003",
-          "instructor": "Angeli Callo"
+          "instructor": "Angeli Callo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57723",
           "number": "004",
-          "instructor": "Marvin Balagulan"
+          "instructor": "Marvin Balagulan",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -485,7 +697,17 @@
         {
           "crn": "51299",
           "number": "001",
-          "instructor": "Angeli Callo"
+          "instructor": "Angeli Callo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -513,7 +735,17 @@
         {
           "crn": "51168",
           "number": "001",
-          "instructor": "Precious Mae Arao"
+          "instructor": "Precious Mae Arao",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -537,22 +769,46 @@
         {
           "crn": "53940",
           "number": "001",
-          "instructor": "Joan Debrah"
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51297",
           "number": "002",
-          "instructor": "Joan Debrah"
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53723",
           "number": "003",
-          "instructor": "Joan Debrah"
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "54305",
           "number": "004",
-          "instructor": "Joan Debrah"
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -576,32 +832,68 @@
         {
           "crn": "51774",
           "number": "001",
-          "instructor": "Didier Lenglare"
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53484",
           "number": "002",
-          "instructor": "Didier Lenglare"
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51899",
           "number": "003",
-          "instructor": "Didier Lenglare"
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53941",
           "number": "004",
-          "instructor": "Nathalie Segeral"
+          "instructor": "Nathalie Segeral",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57024",
           "number": "005",
-          "instructor": "Nathalie Segeral"
+          "instructor": "Nathalie Segeral",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "50659",
           "number": "006",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -629,12 +921,32 @@
         {
           "crn": "54987",
           "number": "001",
-          "instructor": "Jacob Huss"
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55326",
           "number": "002",
-          "instructor": "Jacob Huss"
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -662,17 +974,47 @@
         {
           "crn": "54988",
           "number": "001",
-          "instructor": "Jacob Huss"
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54989",
           "number": "002",
-          "instructor": "Didier Lenglare"
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54990",
           "number": "003",
-          "instructor": "Jacob Huss"
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -696,7 +1038,13 @@
         {
           "crn": "51968",
           "number": "001",
-          "instructor": "Katinka Hammerich"
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -720,12 +1068,24 @@
         {
           "crn": "51901",
           "number": "001",
-          "instructor": "Anna Hawajska-Waters"
+          "instructor": "Anna Hawajska-Waters",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52014",
           "number": "002",
-          "instructor": "Anna Hawajska-Waters"
+          "instructor": "Anna Hawajska-Waters",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -753,7 +1113,17 @@
         {
           "crn": "51769",
           "number": "001",
-          "instructor": "Anna Hawajska-Waters"
+          "instructor": "Anna Hawajska-Waters",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -781,7 +1151,17 @@
         {
           "crn": "52920",
           "number": "001",
-          "instructor": "Maryann Overstreet"
+          "instructor": "Maryann Overstreet",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -809,7 +1189,17 @@
         {
           "crn": "66273",
           "number": "001",
-          "instructor": "Lloyd Hamasaki"
+          "instructor": "Lloyd Hamasaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -833,37 +1223,79 @@
         {
           "crn": "52191",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51543",
           "number": "002",
-          "instructor": "Piikea Lopes"
+          "instructor": "Piikea Lopes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "50670",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51672",
           "number": "004",
-          "instructor": "Piikea Lopes"
+          "instructor": "Piikea Lopes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51673",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52903",
           "number": "006",
-          "instructor": "Johanna Stone"
+          "instructor": "Johanna Stone",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "54255",
           "number": "007",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -887,62 +1319,134 @@
         {
           "crn": "50671",
           "number": "001",
-          "instructor": "Johanna Stone"
+          "instructor": "Johanna Stone",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52424",
           "number": "002",
-          "instructor": "Kealohi Foster"
+          "instructor": "Kealohi Foster",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "55169",
           "number": "003",
-          "instructor": "Jonathan Honda"
+          "instructor": "Jonathan Honda",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52192",
           "number": "004",
-          "instructor": "Johanna Stone"
+          "instructor": "Johanna Stone",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "56035",
           "number": "005",
-          "instructor": "Kealohi Foster"
+          "instructor": "Kealohi Foster",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51544",
           "number": "006",
-          "instructor": "Lokalia Mayo"
+          "instructor": "Lokalia Mayo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52724",
           "number": "007",
-          "instructor": "Piikea Lopes"
+          "instructor": "Piikea Lopes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "54443",
           "number": "008",
-          "instructor": "Kealohi Foster"
+          "instructor": "Kealohi Foster",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57770",
           "number": "009",
-          "instructor": "Lokalia Mayo"
+          "instructor": "Lokalia Mayo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57779",
           "number": "010",
-          "instructor": "Ron Solis"
+          "instructor": "Ron Solis",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "56881",
           "number": "011",
-          "instructor": "Jonathan Honda"
+          "instructor": "Jonathan Honda",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53432",
           "number": "012",
-          "instructor": "Jeffrey Chun-Lum"
+          "instructor": "Jeffrey Chun-Lum",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -970,17 +1474,47 @@
         {
           "crn": "51674",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "51675",
           "number": "002",
-          "instructor": "Ralph Koga"
+          "instructor": "Ralph Koga",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52193",
           "number": "003",
-          "instructor": "Christian Tabor"
+          "instructor": "Christian Tabor",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1008,37 +1542,107 @@
         {
           "crn": "51776",
           "number": "001",
-          "instructor": "Matthew Wong"
+          "instructor": "Matthew Wong",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52194",
           "number": "002",
-          "instructor": "Christian Tabor"
+          "instructor": "Christian Tabor",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52734",
           "number": "003",
-          "instructor": "Matthew Wong"
+          "instructor": "Matthew Wong",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54444",
           "number": "004",
-          "instructor": "Christian Tabor"
+          "instructor": "Christian Tabor",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57783",
           "number": "005",
-          "instructor": "Alicia Miyagusuku"
+          "instructor": "Alicia Miyagusuku",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52728",
           "number": "006",
-          "instructor": "Matthew Wong"
+          "instructor": "Matthew Wong",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "51676",
           "number": "007",
-          "instructor": "Alicia Miyagusuku"
+          "instructor": "Alicia Miyagusuku",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1062,7 +1666,13 @@
         {
           "crn": "54406",
           "number": "001",
-          "instructor": "Sai Bhatawadekar"
+          "instructor": "Sai Bhatawadekar",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1090,7 +1700,17 @@
         {
           "crn": "55269",
           "number": "001",
-          "instructor": "Sai Bhatawadekar"
+          "instructor": "Sai Bhatawadekar",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1114,12 +1734,24 @@
         {
           "crn": "55275",
           "number": "001",
-          "instructor": "Clemen Montero"
+          "instructor": "Clemen Montero",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "66148",
           "number": "002",
-          "instructor": "Nadezna Ortega"
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1143,12 +1775,24 @@
         {
           "crn": "56800",
           "number": "001",
-          "instructor": "Clemen Montero"
+          "instructor": "Clemen Montero",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "66149",
           "number": "002",
-          "instructor": "Dean Domingo"
+          "instructor": "Dean Domingo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1176,7 +1820,17 @@
         {
           "crn": "66167",
           "number": "001",
-          "instructor": "Dean Domingo"
+          "instructor": "Dean Domingo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1204,7 +1858,17 @@
         {
           "crn": "57724",
           "number": "001",
-          "instructor": "Dean Domingo"
+          "instructor": "Dean Domingo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1232,12 +1896,32 @@
         {
           "crn": "66105",
           "number": "001",
-          "instructor": "Rachel Hughes"
+          "instructor": "Rachel Hughes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "66106",
           "number": "002",
-          "instructor": "Rachel Hughes"
+          "instructor": "Rachel Hughes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1261,12 +1945,24 @@
         {
           "crn": "57680",
           "number": "001",
-          "instructor": "Marie Christine Garneau"
+          "instructor": "Marie Christine Garneau",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "57682",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1294,42 +1990,122 @@
         {
           "crn": "54994",
           "number": "001",
-          "instructor": "Nami Ishikawa"
+          "instructor": "Nami Ishikawa",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "54995",
           "number": "002",
-          "instructor": "Tomoko Iwai"
+          "instructor": "Tomoko Iwai",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "54996",
           "number": "003",
-          "instructor": "Tomoko Iwai"
+          "instructor": "Tomoko Iwai",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "54997",
           "number": "004",
-          "instructor": "Shiro O"
+          "instructor": "Shiro O",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "54998",
           "number": "005",
-          "instructor": "Hiromi Uchida"
+          "instructor": "Hiromi Uchida",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55306",
           "number": "006",
-          "instructor": "Hiromi Uchida"
+          "instructor": "Hiromi Uchida",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "54999",
           "number": "007",
-          "instructor": "Marisa Guerrero"
+          "instructor": "Marisa Guerrero",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55000",
           "number": "008",
-          "instructor": "Asuka Miyamoto"
+          "instructor": "Asuka Miyamoto",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1357,52 +2133,152 @@
         {
           "crn": "55001",
           "number": "001",
-          "instructor": "Patrick Woo"
+          "instructor": "Patrick Woo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55303",
           "number": "002",
-          "instructor": "Patrick Woo"
+          "instructor": "Patrick Woo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55304",
           "number": "003",
-          "instructor": "Luowei Liao"
+          "instructor": "Luowei Liao",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55002",
           "number": "004",
-          "instructor": "Yurie Moriwaki"
+          "instructor": "Yurie Moriwaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55003",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55004",
           "number": "006",
-          "instructor": "Brett Mohar"
+          "instructor": "Brett Mohar",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "57749",
           "number": "007",
-          "instructor": "Yuya Sano"
+          "instructor": "Yuya Sano",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55005",
           "number": "008",
-          "instructor": "Yumiko Tateyama"
+          "instructor": "Yumiko Tateyama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55006",
           "number": "009",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55305",
           "number": "010",
-          "instructor": "Yumiko Tateyama"
+          "instructor": "Yumiko Tateyama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1434,27 +2310,97 @@
         {
           "crn": "55007",
           "number": "001",
-          "instructor": "Yumiko Tateyama"
+          "instructor": "Yumiko Tateyama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55008",
           "number": "002",
-          "instructor": "Yu Murakami"
+          "instructor": "Yu Murakami",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55009",
           "number": "003",
-          "instructor": "Keisuke Harada"
+          "instructor": "Keisuke Harada",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55010",
           "number": "004",
-          "instructor": "Yu Murakami"
+          "instructor": "Yu Murakami",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55011",
           "number": "005",
-          "instructor": "Emi Murayama"
+          "instructor": "Emi Murayama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1486,32 +2432,116 @@
         {
           "crn": "55012",
           "number": "001",
-          "instructor": "Stewart Curry"
+          "instructor": "Stewart Curry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55013",
           "number": "002",
-          "instructor": "Stewart Curry"
+          "instructor": "Stewart Curry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55014",
           "number": "003",
-          "instructor": "Miki Ogasawara"
+          "instructor": "Miki Ogasawara",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55015",
           "number": "004",
-          "instructor": "Miki Ogasawara"
+          "instructor": "Miki Ogasawara",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55016",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         },
         {
           "crn": "55017",
           "number": "006",
-          "instructor": "Yu Murakami"
+          "instructor": "Yu Murakami",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -1535,17 +2565,35 @@
         {
           "crn": "54936",
           "number": "001",
-          "instructor": "Hye Young Smith"
+          "instructor": "Hye Young Smith",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "54937",
           "number": "002",
-          "instructor": "Hye Young Smith"
+          "instructor": "Hye Young Smith",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "68942",
           "number": "003",
-          "instructor": "Soobin Kim"
+          "instructor": "Soobin Kim",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1569,17 +2617,35 @@
         {
           "crn": "55029",
           "number": "001",
-          "instructor": "Hyunsun Chung"
+          "instructor": "Hyunsun Chung",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "55030",
           "number": "002",
-          "instructor": "Hyunsun Chung"
+          "instructor": "Hyunsun Chung",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "55032",
           "number": "004",
-          "instructor": "Chanyoung Park"
+          "instructor": "Chanyoung Park",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1607,7 +2673,17 @@
         {
           "crn": "55033",
           "number": "001",
-          "instructor": "Young Eun Lee"
+          "instructor": "Young Eun Lee",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1635,17 +2711,47 @@
         {
           "crn": "55034",
           "number": "001",
-          "instructor": "Eunjin Gye"
+          "instructor": "Eunjin Gye",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55035",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55036",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1669,12 +2775,24 @@
         {
           "crn": "66274",
           "number": "002",
-          "instructor": "Aaron Ortner"
+          "instructor": "Aaron Ortner",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "72780",
           "number": "003",
-          "instructor": "Lloyd Hamasaki"
+          "instructor": "Lloyd Hamasaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1702,7 +2820,17 @@
         {
           "crn": "56742",
           "number": "001",
-          "instructor": "Lloyd Hamasaki"
+          "instructor": "Lloyd Hamasaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1726,7 +2854,13 @@
         {
           "crn": "68833",
           "number": "001",
-          "instructor": "Spencer Reemelin"
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1750,7 +2884,13 @@
         {
           "crn": "51169",
           "number": "001",
-          "instructor": "Anastasia Kostetskaya"
+          "instructor": "Anastasia Kostetskaya",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1778,7 +2918,17 @@
         {
           "crn": "56082",
           "number": "001",
-          "instructor": "Anastasia Kostetskaya"
+          "instructor": "Anastasia Kostetskaya",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -1802,7 +2952,13 @@
         {
           "crn": "72399",
           "number": "001",
-          "instructor": "John Mayer"
+          "instructor": "John Mayer",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1826,17 +2982,35 @@
         {
           "crn": "57728",
           "number": "001",
-          "instructor": "John Mayer"
+          "instructor": "John Mayer",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "54598",
           "number": "002",
-          "instructor": "Edward Danielson"
+          "instructor": "Edward Danielson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52719",
           "number": "003",
-          "instructor": "Salamasina Fuimaono"
+          "instructor": "Salamasina Fuimaono",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1868,12 +3042,40 @@
         {
           "crn": "54599",
           "number": "001",
-          "instructor": "Edward Danielson"
+          "instructor": "Edward Danielson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54600",
           "number": "002",
-          "instructor": "Edward Danielson"
+          "instructor": "Edward Danielson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1897,7 +3099,13 @@
         {
           "crn": "56319",
           "number": "001",
-          "instructor": "Jesse Knutson"
+          "instructor": "Jesse Knutson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1921,47 +3129,101 @@
         {
           "crn": "50996",
           "number": "001",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "50995",
           "number": "002",
-          "instructor": "Laura O'Rourke"
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51542",
           "number": "003",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51442",
           "number": "004",
-          "instructor": "Laura O'Rourke"
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52015",
           "number": "005",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52046",
           "number": "006",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53245",
           "number": "007",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53721",
           "number": "008",
-          "instructor": "Laura O'Rourke"
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "55711",
           "number": "009",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -1985,67 +3247,145 @@
         {
           "crn": "56804",
           "number": "001",
-          "instructor": "Luisa Kou"
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "50998",
           "number": "002",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "50997",
           "number": "003",
-          "instructor": "Rae Heather Nylen"
+          "instructor": "Rae Heather Nylen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "50999",
           "number": "004",
-          "instructor": "Ivonne Fitzgerald"
+          "instructor": "Ivonne Fitzgerald",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51000",
           "number": "005",
-          "instructor": "Luisa Kou"
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51001",
           "number": "006",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "51768",
           "number": "007",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52205",
           "number": "008",
-          "instructor": "Rae Heather Nylen"
+          "instructor": "Rae Heather Nylen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "52238",
           "number": "009",
-          "instructor": "Ivonne Fitzgerald"
+          "instructor": "Ivonne Fitzgerald",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53569",
           "number": "010",
-          "instructor": "Kimberly Galante"
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "53722",
           "number": "011",
-          "instructor": "Rae Heather Nylen"
+          "instructor": "Rae Heather Nylen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "55298",
           "number": "012",
-          "instructor": "Ivonne Fitzgerald"
+          "instructor": "Ivonne Fitzgerald",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "56180",
           "number": "013",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -2073,37 +3413,107 @@
         {
           "crn": "55063",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "57698",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54948",
           "number": "003",
-          "instructor": "Jose Tome"
+          "instructor": "Jose Tome",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54949",
           "number": "004",
-          "instructor": "Jose Tome"
+          "instructor": "Jose Tome",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55064",
           "number": "005",
-          "instructor": "Luisa Kou"
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "54950",
           "number": "006",
-          "instructor": "Jose Tome"
+          "instructor": "Jose Tome",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "68860",
           "number": "007",
-          "instructor": "Luisa Kou"
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2131,47 +3541,137 @@
         {
           "crn": "56079",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55065",
           "number": "002",
-          "instructor": "Mario Cruz-Zayas"
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55066",
           "number": "003",
-          "instructor": "Spencer Reemelin"
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55067",
           "number": "004",
-          "instructor": "Mario Cruz-Zayas"
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55068",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55069",
           "number": "006",
-          "instructor": "Spencer Reemelin"
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55070",
           "number": "007",
-          "instructor": "Mario Cruz-Zayas"
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55322",
           "number": "008",
-          "instructor": "Spencer Reemelin"
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "56182",
           "number": "010",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2199,12 +3699,32 @@
         {
           "crn": "57729",
           "number": "001",
-          "instructor": "Chinoko Shirakura"
+          "instructor": "Chinoko Shirakura",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "58207",
           "number": "002",
-          "instructor": "Chinoko Shirakura"
+          "instructor": "Chinoko Shirakura",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2232,7 +3752,17 @@
         {
           "crn": "66152",
           "number": "001",
-          "instructor": "Sione Manupuna Funaki"
+          "instructor": "Sione Manupuna Funaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -2256,12 +3786,24 @@
         {
           "crn": "55089",
           "number": "001",
-          "instructor": "Jennie Tran"
+          "instructor": "Jennie Tran",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         },
         {
           "crn": "58034",
           "number": "002",
-          "instructor": "Mai-Han Nguyen"
+          "instructor": "Mai-Han Nguyen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
         }
       ]
     },
@@ -2289,7 +3831,17 @@
         {
           "crn": "55091",
           "number": "001",
-          "instructor": "Jennie Tran"
+          "instructor": "Jennie Tran",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     }

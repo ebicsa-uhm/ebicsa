@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.930Z",
+  "syncedAt": "2026-12-07T07:43:03.619Z",
   "courses": [
     {
       "code": "AMST 211",
@@ -34,22 +34,62 @@
         {
           "crn": "54537",
           "number": "001",
-          "instructor": "Alexander Prosi"
+          "instructor": "Alexander Prosi",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54538",
           "number": "002",
-          "instructor": "Alexander Prosi"
+          "instructor": "Alexander Prosi",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "69134",
           "number": "003",
-          "instructor": "Scott Muhlestein"
+          "instructor": "Scott Muhlestein",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "69135",
           "number": "004",
-          "instructor": "Scott Muhlestein"
+          "instructor": "Scott Muhlestein",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -77,12 +117,32 @@
         {
           "crn": "54539",
           "number": "001",
-          "instructor": "Lucas Dembart"
+          "instructor": "Lucas Dembart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54540",
           "number": "002",
-          "instructor": "Lucas Dembart"
+          "instructor": "Lucas Dembart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -106,7 +166,13 @@
         {
           "crn": "54279",
           "number": "001",
-          "instructor": "James Bayman"
+          "instructor": "James Bayman",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -130,12 +196,24 @@
         {
           "crn": "57379",
           "number": "001",
-          "instructor": "Jiawei Liu"
+          "instructor": "Jiawei Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "56738",
           "number": "002",
-          "instructor": "Jan Brunson"
+          "instructor": "Jan Brunson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -159,7 +237,13 @@
         {
           "crn": "54280",
           "number": "001",
-          "instructor": "Guido Pigliasco"
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -183,7 +267,13 @@
         {
           "crn": "58168",
           "number": "001",
-          "instructor": "James Bayman"
+          "instructor": "James Bayman",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -207,7 +297,13 @@
         {
           "crn": "55991",
           "number": "001",
-          "instructor": "Bailie Smith"
+          "instructor": "Bailie Smith",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -235,7 +331,17 @@
         {
           "crn": "68941",
           "number": "001",
-          "instructor": "Laura O'Rourke"
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -263,7 +369,17 @@
         {
           "crn": "66096",
           "number": "001",
-          "instructor": "Christian Peterson"
+          "instructor": "Christian Peterson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
         }
       ]
     },
@@ -287,7 +403,13 @@
         {
           "crn": "66107",
           "number": "001",
-          "instructor": "Rita Ryan"
+          "instructor": "Rita Ryan",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -311,7 +433,13 @@
         {
           "crn": "58271",
           "number": "001",
-          "instructor": "Patrick Kirch"
+          "instructor": "Patrick Kirch",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -335,7 +463,13 @@
         {
           "crn": "56830",
           "number": "001",
-          "instructor": "Summer Moore"
+          "instructor": "Summer Moore",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -359,7 +493,13 @@
         {
           "crn": "66097",
           "number": "001",
-          "instructor": "Christian Peterson"
+          "instructor": "Christian Peterson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -383,7 +523,13 @@
         {
           "crn": "68743",
           "number": "001",
-          "instructor": "Jonathan Padwe"
+          "instructor": "Jonathan Padwe",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -411,7 +557,17 @@
         {
           "crn": "66135",
           "number": "001",
-          "instructor": "Kyle Kajihiro"
+          "instructor": "Kyle Kajihiro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -435,7 +591,13 @@
         {
           "crn": "58209",
           "number": "001",
-          "instructor": "Alex Golub"
+          "instructor": "Alex Golub",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -463,7 +625,17 @@
         {
           "crn": "72737",
           "number": "001",
-          "instructor": "Kate Zhou"
+          "instructor": "Kate Zhou",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -487,7 +659,13 @@
         {
           "crn": "50372",
           "number": "001",
-          "instructor": "Cathryn Clayton"
+          "instructor": "Cathryn Clayton",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -511,7 +689,13 @@
         {
           "crn": "52711",
           "number": "001",
-          "instructor": "Lonny Carlile"
+          "instructor": "Lonny Carlile",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -539,7 +723,17 @@
         {
           "crn": "72653",
           "number": "001",
-          "instructor": "Petrice Flowers"
+          "instructor": "Petrice Flowers",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -563,7 +757,13 @@
         {
           "crn": "57230",
           "number": "001",
-          "instructor": "Chiyeon Hwang"
+          "instructor": "Chiyeon Hwang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -587,7 +787,13 @@
         {
           "crn": "69067",
           "number": "001",
-          "instructor": "Shuxian Luo"
+          "instructor": "Shuxian Luo",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -611,7 +817,13 @@
         {
           "crn": "68659",
           "number": "001",
-          "instructor": "Damien Farrant"
+          "instructor": "Damien Farrant",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -635,37 +847,79 @@
         {
           "crn": "53189",
           "number": "001",
-          "instructor": "Vernon Roley"
+          "instructor": "Vernon Roley",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "52019",
           "number": "002",
-          "instructor": "Vernon Roley"
+          "instructor": "Vernon Roley",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "52910",
           "number": "003",
-          "instructor": "Muhammad Talal Khan"
+          "instructor": "Muhammad Talal Khan",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53267",
           "number": "004",
-          "instructor": "Dickon Corrado"
+          "instructor": "Dickon Corrado",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53558",
           "number": "005",
-          "instructor": "Lawrence Schiff"
+          "instructor": "Lawrence Schiff",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "56014",
           "number": "006",
-          "instructor": "Jiakai Chen"
+          "instructor": "Jiakai Chen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "68797",
           "number": "007",
-          "instructor": "Adam Stauffer"
+          "instructor": "Adam Stauffer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -689,7 +943,13 @@
         {
           "crn": "70114",
           "number": "001",
-          "instructor": "Alexandra Kisitu"
+          "instructor": "Alexandra Kisitu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -713,12 +973,24 @@
         {
           "crn": "52252",
           "number": "001",
-          "instructor": "Jingyi Gu"
+          "instructor": "Jingyi Gu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "55251",
           "number": "002",
-          "instructor": "Joanne Loos"
+          "instructor": "Joanne Loos",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -742,12 +1014,24 @@
         {
           "crn": "55333",
           "number": "001",
-          "instructor": "Kapono Gaughen"
+          "instructor": "Kapono Gaughen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "68921",
           "number": "002",
-          "instructor": "Yao Lyu"
+          "instructor": "Yao Lyu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -771,7 +1055,13 @@
         {
           "crn": "68922",
           "number": "001",
-          "instructor": "Hanae Kramer"
+          "instructor": "Hanae Kramer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -795,7 +1085,13 @@
         {
           "crn": "57067",
           "number": "001",
-          "instructor": "Daniel Smith"
+          "instructor": "Daniel Smith",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -819,7 +1115,13 @@
         {
           "crn": "55252",
           "number": "001",
-          "instructor": "Su-Chin Wu"
+          "instructor": "Su-Chin Wu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -843,7 +1145,13 @@
         {
           "crn": "55898",
           "number": "001",
-          "instructor": "Kayla Soma Tsutsuse"
+          "instructor": "Kayla Soma Tsutsuse",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -871,7 +1179,17 @@
         {
           "crn": "55594",
           "number": "001",
-          "instructor": "Jay Stout"
+          "instructor": "Jay Stout",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -895,7 +1213,13 @@
         {
           "crn": "54974",
           "number": "001",
-          "instructor": "Min-Sun Kim"
+          "instructor": "Min-Sun Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -919,7 +1243,13 @@
         {
           "crn": "54975",
           "number": "001",
-          "instructor": "Krystyna Aune"
+          "instructor": "Krystyna Aune",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -943,7 +1273,13 @@
         {
           "crn": "54976",
           "number": "001",
-          "instructor": "Emiko Taniguchi-Dorios"
+          "instructor": "Emiko Taniguchi-Dorios",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -971,7 +1307,17 @@
         {
           "crn": "55901",
           "number": "001",
-          "instructor": "Min-Sun Kim"
+          "instructor": "Min-Sun Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -995,7 +1341,13 @@
         {
           "crn": "68944",
           "number": "001",
-          "instructor": "Kayla Soma Tsutsuse"
+          "instructor": "Kayla Soma Tsutsuse",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1019,32 +1371,68 @@
         {
           "crn": "50596",
           "number": "001",
-          "instructor": "John Lynham"
+          "instructor": "John Lynham",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53240",
           "number": "002",
-          "instructor": "John Lynham"
+          "instructor": "John Lynham",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "52371",
           "number": "003",
-          "instructor": "Ornella Darova"
+          "instructor": "Ornella Darova",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53241",
           "number": "004",
-          "instructor": "David Ching"
+          "instructor": "David Ching",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "52370",
           "number": "005",
-          "instructor": "David Ching"
+          "instructor": "David Ching",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "52372",
           "number": "006",
-          "instructor": "David Ching"
+          "instructor": "David Ching",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1068,22 +1456,46 @@
         {
           "crn": "55401",
           "number": "001",
-          "instructor": "Xiaojun Wang"
+          "instructor": "Xiaojun Wang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "55729",
           "number": "002",
-          "instructor": "Christopher Burkart"
+          "instructor": "Christopher Burkart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "50597",
           "number": "003",
-          "instructor": "Christopher Burkart"
+          "instructor": "Christopher Burkart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53301",
           "number": "004",
-          "instructor": "Sisi Zhang"
+          "instructor": "Sisi Zhang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1107,12 +1519,24 @@
         {
           "crn": "52882",
           "number": "001",
-          "instructor": "Xiaojun Wang"
+          "instructor": "Xiaojun Wang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "50598",
           "number": "002",
-          "instructor": "Thomas Scheiding"
+          "instructor": "Thomas Scheiding",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1136,12 +1560,24 @@
         {
           "crn": "51914",
           "number": "001",
-          "instructor": "Christopher Burkart"
+          "instructor": "Christopher Burkart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "50599",
           "number": "002",
-          "instructor": "Sisi Zhang"
+          "instructor": "Sisi Zhang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1169,7 +1605,17 @@
         {
           "crn": "55403",
           "number": "001",
-          "instructor": "Steven Bond-Smith"
+          "instructor": "Steven Bond-Smith",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1193,17 +1639,35 @@
         {
           "crn": "51937",
           "number": "001",
-          "instructor": "Timothy Halliday"
+          "instructor": "Timothy Halliday",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "50600",
           "number": "002",
-          "instructor": "Teresa Molina"
+          "instructor": "Teresa Molina",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "57135",
           "number": "003",
-          "instructor": "David Ching"
+          "instructor": "David Ching",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1227,7 +1691,13 @@
         {
           "crn": "57136",
           "number": "001",
-          "instructor": "Inessa Love"
+          "instructor": "Inessa Love",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1251,7 +1721,13 @@
         {
           "crn": "57882",
           "number": "001",
-          "instructor": "Michael Roberts"
+          "instructor": "Michael Roberts",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1275,12 +1751,24 @@
         {
           "crn": "57137",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "57218",
           "number": "002",
-          "instructor": null
+          "instructor": "Gunter Meissner",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1304,7 +1792,13 @@
         {
           "crn": "68899",
           "number": "001",
-          "instructor": "Christopher Burkart"
+          "instructor": "Christopher Burkart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1328,7 +1822,13 @@
         {
           "crn": "68901",
           "number": "001",
-          "instructor": "Ornella Darova"
+          "instructor": "Ornella Darova",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1352,7 +1852,13 @@
         {
           "crn": "54293",
           "number": "001",
-          "instructor": "Timothy Halliday"
+          "instructor": "Timothy Halliday",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1376,7 +1882,13 @@
         {
           "crn": "55404",
           "number": "001",
-          "instructor": "Inessa Love"
+          "instructor": "Inessa Love",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1404,7 +1916,17 @@
         {
           "crn": "68902",
           "number": "001",
-          "instructor": "Teresa Molina"
+          "instructor": "Teresa Molina",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -1436,52 +1958,192 @@
         {
           "crn": "51335",
           "number": "001",
-          "instructor": "Wendell Perry"
+          "instructor": "Wendell Perry",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "52031",
           "number": "002",
-          "instructor": "Kaeokulani Vasconcellos"
+          "instructor": "Kaeokulani Vasconcellos",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54301",
           "number": "003",
-          "instructor": "Mark McCormick"
+          "instructor": "Mark McCormick",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "53809",
           "number": "004",
-          "instructor": "Michael Cawdery"
+          "instructor": "Michael Cawdery",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54073",
           "number": "005",
-          "instructor": "William Wolff"
+          "instructor": "William Wolff",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57351",
           "number": "006",
-          "instructor": "Mark McCormick"
+          "instructor": "Mark McCormick",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57390",
           "number": "007",
-          "instructor": "Dawn Furushima"
+          "instructor": "Dawn Furushima",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57433",
           "number": "008",
-          "instructor": "Jordan Antonio"
+          "instructor": "Jordan Antonio",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57820",
           "number": "009",
-          "instructor": "Manca Sustarsic"
+          "instructor": "Manca Sustarsic",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57821",
           "number": "010",
-          "instructor": "James Parker"
+          "instructor": "James Parker",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1513,47 +2175,173 @@
         {
           "crn": "53682",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54094",
           "number": "002",
-          "instructor": "Hannah Tavares"
+          "instructor": "Hannah Tavares",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56962",
           "number": "003",
-          "instructor": "Varaporn Mann"
+          "instructor": "Varaporn Mann",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57179",
           "number": "004",
-          "instructor": "Kaori Burkart"
+          "instructor": "Kaori Burkart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57352",
           "number": "005",
-          "instructor": "Akie Kozuka"
+          "instructor": "Akie Kozuka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57389",
           "number": "006",
-          "instructor": "Aya Kouao"
+          "instructor": "Aya Kouao",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57434",
           "number": "007",
-          "instructor": "Betsie Cutrer"
+          "instructor": "Betsie Cutrer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58225",
           "number": "008",
-          "instructor": "Akie Kozuka"
+          "instructor": "Akie Kozuka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58226",
           "number": "009",
-          "instructor": "Yuko Ida"
+          "instructor": "Yuko Ida",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1589,7 +2377,25 @@
         {
           "crn": "69116",
           "number": "001",
-          "instructor": "Katherine Li"
+          "instructor": "Katherine Li",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1625,7 +2431,25 @@
         {
           "crn": "68968",
           "number": "001",
-          "instructor": "Alexander Means"
+          "instructor": "Alexander Means",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1653,52 +2477,152 @@
         {
           "crn": "54963",
           "number": "001",
-          "instructor": "Sean Richardson"
+          "instructor": "Sean Richardson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54961",
           "number": "002",
-          "instructor": "Shayna Ashley"
+          "instructor": "Shayna Ashley",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54962",
           "number": "003",
-          "instructor": "Lea Ann Kruse"
+          "instructor": "Lea Ann Kruse",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54964",
           "number": "004",
-          "instructor": "Lea Ann Kruse"
+          "instructor": "Lea Ann Kruse",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54546",
           "number": "005",
-          "instructor": "Davie Yarborough"
+          "instructor": "Davie Yarborough",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55718",
           "number": "006",
-          "instructor": "Davie Yarborough"
+          "instructor": "Davie Yarborough",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56253",
           "number": "007",
-          "instructor": "Kathleen Gauci"
+          "instructor": "Kathleen Gauci",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56336",
           "number": "008",
-          "instructor": "Kathleen Gauci"
+          "instructor": "Kathleen Gauci",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "70728",
           "number": "009",
-          "instructor": "Rebecca Luning"
+          "instructor": "Rebecca Luning",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "71109",
           "number": "010",
-          "instructor": "Taryn Nakagawa"
+          "instructor": "Taryn Nakagawa",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1730,7 +2654,21 @@
         {
           "crn": "50619",
           "number": "001",
-          "instructor": "Kristen Scholly"
+          "instructor": "Kristen Scholly",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -1754,7 +2692,13 @@
         {
           "crn": "53199",
           "number": "001",
-          "instructor": "So Hyeon Lee"
+          "instructor": "So Hyeon Lee",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1782,17 +2726,47 @@
         {
           "crn": "50652",
           "number": "001",
-          "instructor": "Ethan Caldwell"
+          "instructor": "Ethan Caldwell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "50653",
           "number": "002",
-          "instructor": "Ethan Caldwell"
+          "instructor": "Ethan Caldwell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "50654",
           "number": "003",
-          "instructor": "Ethan Caldwell"
+          "instructor": "Ethan Caldwell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1816,7 +2790,13 @@
         {
           "crn": "55558",
           "number": "001",
-          "instructor": "Kaeokulani Vasconcellos"
+          "instructor": "Kaeokulani Vasconcellos",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1844,7 +2824,17 @@
         {
           "crn": "66228",
           "number": "001",
-          "instructor": "Tatiana Young"
+          "instructor": "Tatiana Young",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1868,7 +2858,13 @@
         {
           "crn": "53464",
           "number": "001",
-          "instructor": "Ethan Caldwell"
+          "instructor": "Ethan Caldwell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1896,7 +2892,17 @@
         {
           "crn": "57898",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -1920,7 +2926,13 @@
         {
           "crn": "68617",
           "number": "001",
-          "instructor": "Kealii Kukahiko"
+          "instructor": "Kealii Kukahiko",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -1952,7 +2964,21 @@
         {
           "crn": "55121",
           "number": "001",
-          "instructor": "Paul Kutzen"
+          "instructor": "Paul Kutzen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -1980,7 +3006,17 @@
         {
           "crn": "68723",
           "number": "001",
-          "instructor": "Monisha Das Gupta"
+          "instructor": "Monisha Das Gupta",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2016,7 +3052,25 @@
         {
           "crn": "70545",
           "number": "001",
-          "instructor": "Maile Arvin"
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2044,7 +3098,17 @@
         {
           "crn": "66134",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -2068,7 +3132,13 @@
         {
           "crn": "58350",
           "number": "001",
-          "instructor": "Mire Koikari"
+          "instructor": "Mire Koikari",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2100,7 +3170,21 @@
         {
           "crn": "54340",
           "number": "001",
-          "instructor": "Anthony Castanha"
+          "instructor": "Anthony Castanha",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2128,7 +3212,17 @@
         {
           "crn": "54354",
           "number": "001",
-          "instructor": "Kyle Kajihiro"
+          "instructor": "Kyle Kajihiro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -2156,7 +3250,17 @@
         {
           "crn": "57991",
           "number": "001",
-          "instructor": "Daniel Spencer"
+          "instructor": "Daniel Spencer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2180,7 +3284,13 @@
         {
           "crn": "56978",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2208,7 +3318,17 @@
         {
           "crn": "69219",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -2232,7 +3352,13 @@
         {
           "crn": "71197",
           "number": "001",
-          "instructor": "Hong Jiang"
+          "instructor": "Hong Jiang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2264,7 +3390,21 @@
         {
           "crn": "69222",
           "number": "001",
-          "instructor": "Marina Karides"
+          "instructor": "Marina Karides",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2288,7 +3428,13 @@
         {
           "crn": "56178",
           "number": "001",
-          "instructor": "Orhon Myadar"
+          "instructor": "Orhon Myadar",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2312,7 +3458,13 @@
         {
           "crn": "55586",
           "number": "001",
-          "instructor": "Summer Moore"
+          "instructor": "Summer Moore",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2336,7 +3488,13 @@
         {
           "crn": "57994",
           "number": "001",
-          "instructor": "Yuqin Jiang"
+          "instructor": "Yuqin Jiang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2360,12 +3518,24 @@
         {
           "crn": "53867",
           "number": "001",
-          "instructor": "Kathleen O'Dell"
+          "instructor": "Kathleen O'Dell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53868",
           "number": "002",
-          "instructor": "Kathleen O'Dell"
+          "instructor": "Kathleen O'Dell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2389,7 +3559,13 @@
         {
           "crn": "53869",
           "number": "001",
-          "instructor": "Rheta Kuwahara"
+          "instructor": "Rheta Kuwahara",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2413,7 +3589,13 @@
         {
           "crn": "53870",
           "number": "001",
-          "instructor": "Rheta Kuwahara"
+          "instructor": "Rheta Kuwahara",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2437,7 +3619,13 @@
         {
           "crn": "56780",
           "number": "001",
-          "instructor": "John Souza"
+          "instructor": "John Souza",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2465,7 +3653,17 @@
         {
           "crn": "69161",
           "number": "001",
-          "instructor": "Loriena Yancura"
+          "instructor": "Loriena Yancura",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2489,12 +3687,24 @@
         {
           "crn": "53871",
           "number": "001",
-          "instructor": "Vishwani Ram-Souza"
+          "instructor": "Vishwani Ram-Souza",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53872",
           "number": "002",
-          "instructor": "Vishwani Ram-Souza"
+          "instructor": "Vishwani Ram-Souza",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2522,7 +3732,17 @@
         {
           "crn": "53876",
           "number": "001",
-          "instructor": "Loriena Yancura"
+          "instructor": "Loriena Yancura",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -2546,7 +3766,13 @@
         {
           "crn": "68765",
           "number": "001",
-          "instructor": "Nathan Hardy"
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2570,7 +3796,13 @@
         {
           "crn": "68801",
           "number": "001",
-          "instructor": "Barbara DeBaryshe"
+          "instructor": "Barbara DeBaryshe",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2594,7 +3826,13 @@
         {
           "crn": "53452",
           "number": "001",
-          "instructor": "Youjeong Kim"
+          "instructor": "Youjeong Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2626,27 +3864,97 @@
         {
           "crn": "56088",
           "number": "001",
-          "instructor": "Shoshana Cohen"
+          "instructor": "Shoshana Cohen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56089",
           "number": "002",
-          "instructor": "Crystal Hafoka"
+          "instructor": "Crystal Hafoka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56090",
           "number": "003",
-          "instructor": "Erin Centeio"
+          "instructor": "Erin Centeio",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58063",
           "number": "004",
-          "instructor": "Kiana-Marie Fuller"
+          "instructor": "Kiana-Marie Fuller",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57285",
           "number": "005",
-          "instructor": "Shoshana Cohen"
+          "instructor": "Shoshana Cohen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2674,7 +3982,17 @@
         {
           "crn": "68936",
           "number": "001",
-          "instructor": "Laura O'Rourke"
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -2702,82 +4020,242 @@
         {
           "crn": "54954",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54955",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54956",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54957",
           "number": "004",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54958",
           "number": "005",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55039",
           "number": "006",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55040",
           "number": "007",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55041",
           "number": "008",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55042",
           "number": "009",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55043",
           "number": "010",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56986",
           "number": "011",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56987",
           "number": "012",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66285",
           "number": "013",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66286",
           "number": "014",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66287",
           "number": "015",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "66288",
           "number": "016",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2805,7 +4283,17 @@
         {
           "crn": "54960",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -2837,17 +4325,59 @@
         {
           "crn": "55044",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55045",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55046",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2875,7 +4405,17 @@
         {
           "crn": "50732",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2899,7 +4439,13 @@
         {
           "crn": "68053",
           "number": "001",
-          "instructor": "Andrew Cheng"
+          "instructor": "Andrew Cheng",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2927,7 +4473,17 @@
         {
           "crn": "68054",
           "number": "001",
-          "instructor": "Kamil Deen"
+          "instructor": "Kamil Deen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -2951,7 +4507,13 @@
         {
           "crn": "66117",
           "number": "001",
-          "instructor": "Milomir Ognjanovic"
+          "instructor": "Milomir Ognjanovic",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -2979,7 +4541,17 @@
         {
           "crn": "52911",
           "number": "001",
-          "instructor": "David Haymer"
+          "instructor": "David Haymer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3003,17 +4575,35 @@
         {
           "crn": "50797",
           "number": "001",
-          "instructor": "Christopher Cannon"
+          "instructor": "Christopher Cannon",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "50798",
           "number": "002",
-          "instructor": "Christopher Cannon"
+          "instructor": "Christopher Cannon",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "66171",
           "number": "003",
-          "instructor": "Bingxin Leng"
+          "instructor": "Bingxin Leng",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3037,17 +4627,35 @@
         {
           "crn": "55051",
           "number": "001",
-          "instructor": "Yiqi Li"
+          "instructor": "Yiqi Li",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "55052",
           "number": "002",
-          "instructor": "Yiqi Li"
+          "instructor": "Yiqi Li",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "66176",
           "number": "003",
-          "instructor": "Tianqi Zhu"
+          "instructor": "Tianqi Zhu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3075,7 +4683,17 @@
         {
           "crn": "55247",
           "number": "001",
-          "instructor": "Poonam Keral"
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -3099,7 +4717,13 @@
         {
           "crn": "54367",
           "number": "001",
-          "instructor": "Poonam Keral"
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3131,7 +4755,21 @@
         {
           "crn": "56029",
           "number": "001",
-          "instructor": "Micah Fisher"
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3163,7 +4801,21 @@
         {
           "crn": "57022",
           "number": "001",
-          "instructor": "Micah Fisher"
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3195,7 +4847,21 @@
         {
           "crn": "71449",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3227,7 +4893,21 @@
         {
           "crn": "56108",
           "number": "001",
-          "instructor": "Maya Soetoro"
+          "instructor": "Maya Soetoro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3255,7 +4935,17 @@
         {
           "crn": "68929",
           "number": "001",
-          "instructor": "Petrice Flowers"
+          "instructor": "Petrice Flowers",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3287,7 +4977,21 @@
         {
           "crn": "72635",
           "number": "002",
-          "instructor": "Borjana Lubura-Winchester"
+          "instructor": "Borjana Lubura-Winchester",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3315,12 +5019,32 @@
         {
           "crn": "55056",
           "number": "001",
-          "instructor": "Tammy Tabe"
+          "instructor": "Tammy Tabe",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "56248",
           "number": "002",
-          "instructor": "Ron Vave"
+          "instructor": "Ron Vave",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -3348,7 +5072,17 @@
         {
           "crn": "54597",
           "number": "001",
-          "instructor": "Carol Carl"
+          "instructor": "Carol Carl",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3380,7 +5114,21 @@
         {
           "crn": "57615",
           "number": "001",
-          "instructor": "Julianne Walsh"
+          "instructor": "Julianne Walsh",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3404,7 +5152,13 @@
         {
           "crn": "52646",
           "number": "001",
-          "instructor": "Denise Nelson"
+          "instructor": "Denise Nelson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3432,12 +5186,32 @@
         {
           "crn": "50915",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "52242",
           "number": "002",
-          "instructor": "Emma French"
+          "instructor": "Emma French",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3461,22 +5235,46 @@
         {
           "crn": "52916",
           "number": "001",
-          "instructor": "Lian Thang"
+          "instructor": "Lian Thang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "56130",
           "number": "002",
-          "instructor": "Ryan Roden"
+          "instructor": "Ryan Roden",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "57416",
           "number": "003",
-          "instructor": "Debbie Samaniego"
+          "instructor": "Debbie Samaniego",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "68671",
           "number": "004",
-          "instructor": "Josiah Rodriguez"
+          "instructor": "Josiah Rodriguez",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3500,7 +5298,13 @@
         {
           "crn": "72473",
           "number": "001",
-          "instructor": "Kate Zhou"
+          "instructor": "Kate Zhou",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3528,7 +5332,17 @@
         {
           "crn": "53195",
           "number": "001",
-          "instructor": "Ulamila Cagivanua"
+          "instructor": "Ulamila Cagivanua",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -3556,12 +5370,32 @@
         {
           "crn": "54442",
           "number": "001",
-          "instructor": "Aaron Donaldson"
+          "instructor": "Aaron Donaldson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "70117",
           "number": "002",
-          "instructor": "Ciera Lasconia"
+          "instructor": "Ciera Lasconia",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -3585,12 +5419,24 @@
         {
           "crn": "52901",
           "number": "001",
-          "instructor": "Sankaran Krishna"
+          "instructor": "Sankaran Krishna",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "68672",
           "number": "002",
-          "instructor": "Nevzat Soguk"
+          "instructor": "Nevzat Soguk",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3618,7 +5464,17 @@
         {
           "crn": "72474",
           "number": "001",
-          "instructor": "Kate Zhou"
+          "instructor": "Kate Zhou",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3642,7 +5498,13 @@
         {
           "crn": "57512",
           "number": "001",
-          "instructor": "Nelum Uttamadasa Rakinawasan"
+          "instructor": "Nelum Uttamadasa Rakinawasan",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3666,7 +5528,13 @@
         {
           "crn": "72395",
           "number": "001",
-          "instructor": "Jairus Grove"
+          "instructor": "Jairus Grove",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3698,7 +5566,21 @@
         {
           "crn": "57021",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3722,12 +5604,24 @@
         {
           "crn": "51915",
           "number": "001",
-          "instructor": "Hannah Hyman"
+          "instructor": "Hannah Hyman",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53483",
           "number": "002",
-          "instructor": "Richard Murphy"
+          "instructor": "Richard Murphy",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3751,7 +5645,13 @@
         {
           "crn": "54424",
           "number": "001",
-          "instructor": "Mire Koikari"
+          "instructor": "Mire Koikari",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3775,7 +5675,13 @@
         {
           "crn": "58323",
           "number": "001",
-          "instructor": "Nicole Grove"
+          "instructor": "Nicole Grove",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3803,7 +5709,17 @@
         {
           "crn": "57513",
           "number": "001",
-          "instructor": "Debora Halbert"
+          "instructor": "Debora Halbert",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -3827,7 +5743,13 @@
         {
           "crn": "56147",
           "number": "001",
-          "instructor": "Katharina Heyer"
+          "instructor": "Katharina Heyer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3851,7 +5773,13 @@
         {
           "crn": "54358",
           "number": "001",
-          "instructor": "Katharina Heyer"
+          "instructor": "Katharina Heyer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3883,7 +5811,21 @@
         {
           "crn": "68686",
           "number": "001",
-          "instructor": "Debora Halbert"
+          "instructor": "Debora Halbert",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -3907,7 +5849,13 @@
         {
           "crn": "70797",
           "number": "001",
-          "instructor": "Kaiqing Su"
+          "instructor": "Kaiqing Su",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3931,7 +5879,13 @@
         {
           "crn": "58337",
           "number": "001",
-          "instructor": "Felix Mantz"
+          "instructor": "Felix Mantz",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3955,7 +5909,13 @@
         {
           "crn": "72728",
           "number": "001",
-          "instructor": "Hannah Hyman"
+          "instructor": "Hannah Hyman",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -3979,12 +5939,24 @@
         {
           "crn": "53196",
           "number": "001",
-          "instructor": "Bruce Watson"
+          "instructor": "Bruce Watson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "56148",
           "number": "002",
-          "instructor": "Shree Deshpande"
+          "instructor": "Shree Deshpande",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4008,12 +5980,24 @@
         {
           "crn": "51809",
           "number": "001",
-          "instructor": "Nevzat Soguk"
+          "instructor": "Nevzat Soguk",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "52686",
           "number": "002",
-          "instructor": "Nicole Grove"
+          "instructor": "Nicole Grove",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4045,7 +6029,21 @@
         {
           "crn": "68682",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4069,7 +6067,13 @@
         {
           "crn": "52660",
           "number": "001",
-          "instructor": "Lawrence Nitz"
+          "instructor": "Lawrence Nitz",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4093,7 +6097,13 @@
         {
           "crn": "52659",
           "number": "001",
-          "instructor": "Lawrence Nitz"
+          "instructor": "Lawrence Nitz",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4121,7 +6131,17 @@
         {
           "crn": "58144",
           "number": "001",
-          "instructor": "Sankaran Krishna"
+          "instructor": "Sankaran Krishna",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4145,17 +6165,35 @@
         {
           "crn": "50942",
           "number": "001",
-          "instructor": "Christina Moyer"
+          "instructor": "Christina Moyer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "50943",
           "number": "002",
-          "instructor": "Akihiko Masuda"
+          "instructor": "Akihiko Masuda",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "56006",
           "number": "003",
-          "instructor": "Christina Moyer"
+          "instructor": "Christina Moyer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4183,37 +6221,107 @@
         {
           "crn": "52703",
           "number": "001",
-          "instructor": "Sakaria Auelua-Toomey"
+          "instructor": "Sakaria Auelua-Toomey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52704",
           "number": "002",
-          "instructor": "Sakaria Auelua-Toomey"
+          "instructor": "Sakaria Auelua-Toomey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52705",
           "number": "003",
-          "instructor": "Sakaria Auelua-Toomey"
+          "instructor": "Sakaria Auelua-Toomey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52706",
           "number": "004",
-          "instructor": "Sakaria Auelua-Toomey"
+          "instructor": "Sakaria Auelua-Toomey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52707",
           "number": "005",
-          "instructor": "Sakaria Auelua-Toomey"
+          "instructor": "Sakaria Auelua-Toomey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "52708",
           "number": "006",
-          "instructor": "Sakaria Auelua-Toomey"
+          "instructor": "Sakaria Auelua-Toomey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "55722",
           "number": "007",
-          "instructor": "Kayla Soma Tsutsuse"
+          "instructor": "Kayla Soma Tsutsuse",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -4241,12 +6349,32 @@
         {
           "crn": "52404",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         },
         {
           "crn": "53955",
           "number": "002",
-          "instructor": "I sak Kim"
+          "instructor": "I sak Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -4274,7 +6402,17 @@
         {
           "crn": "55201",
           "number": "001",
-          "instructor": "Ashley Maynard"
+          "instructor": "Ashley Maynard",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -4302,7 +6440,17 @@
         {
           "crn": "53220",
           "number": "001",
-          "instructor": "Joni Sasaki"
+          "instructor": "Joni Sasaki",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -4330,7 +6478,17 @@
         {
           "crn": "56179",
           "number": "001",
-          "instructor": "Holly Turner"
+          "instructor": "Holly Turner",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -4358,7 +6516,17 @@
         {
           "crn": "55228",
           "number": "001",
-          "instructor": "Krista Haapanen"
+          "instructor": "Krista Haapanen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
         }
       ]
     },
@@ -4386,37 +6554,107 @@
         {
           "crn": "56911",
           "number": "001",
-          "instructor": "Sean Richardson"
+          "instructor": "Sean Richardson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56912",
           "number": "002",
-          "instructor": "Shayna Ashley"
+          "instructor": "Shayna Ashley",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56913",
           "number": "003",
-          "instructor": "Lea Ann Kruse"
+          "instructor": "Lea Ann Kruse",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56914",
           "number": "004",
-          "instructor": "Lea Ann Kruse"
+          "instructor": "Lea Ann Kruse",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56915",
           "number": "005",
-          "instructor": "Davie Yarborough"
+          "instructor": "Davie Yarborough",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "71754",
           "number": "009",
-          "instructor": "Rebecca Luning"
+          "instructor": "Rebecca Luning",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "71756",
           "number": "010",
-          "instructor": "Taryn Nakagawa"
+          "instructor": "Taryn Nakagawa",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4440,7 +6678,43 @@
         {
           "crn": "68720",
           "number": "001",
-          "instructor": "Lea Ann Lucas"
+          "instructor": "Lea Ann Lucas",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PSY 324",
+      "title": "Psychology of Emotion",
+      "credits": "3",
+      "level": 324,
+      "description": "Survey of traditional views and leading theories, and research in related topics. Pre: 100. Recommended: 220 or 322. DS",
+      "matchedAttribute": {
+        "code": "DS",
+        "desc": "Diversification: Social Sci"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72797",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4464,7 +6738,13 @@
         {
           "crn": "53956",
           "number": "001",
-          "instructor": "I sak Kim"
+          "instructor": "I sak Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4488,7 +6768,13 @@
         {
           "crn": "55229",
           "number": "001",
-          "instructor": "Taylor Stacy"
+          "instructor": "Taylor Stacy",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4512,7 +6798,13 @@
         {
           "crn": "55230",
           "number": "001",
-          "instructor": "Stephen Fox"
+          "instructor": "Stephen Fox",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4536,7 +6828,13 @@
         {
           "crn": "68702",
           "number": "001",
-          "instructor": "Christina Moyer"
+          "instructor": "Christina Moyer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4560,7 +6858,13 @@
         {
           "crn": "52009",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4584,17 +6888,35 @@
         {
           "crn": "58327",
           "number": "001",
-          "instructor": "Christopher Cannon"
+          "instructor": "Christopher Cannon",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "58326",
           "number": "002",
-          "instructor": "Christopher Cannon"
+          "instructor": "Christopher Cannon",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "70113",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4618,7 +6940,13 @@
         {
           "crn": "55557",
           "number": "001",
-          "instructor": "I sak Kim"
+          "instructor": "I sak Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4650,27 +6978,89 @@
         {
           "crn": "55250",
           "number": "001",
-          "instructor": "Scott Sinnett"
+          "instructor": "Scott Sinnett",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57388",
           "number": "002",
-          "instructor": "I sak Kim"
+          "instructor": "I sak Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "54282",
           "number": "003",
-          "instructor": "Joni Sasaki"
+          "instructor": "Joni Sasaki",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57748",
           "number": "004",
-          "instructor": "I sak Kim"
+          "instructor": "I sak Kim",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "68701",
           "number": "006",
-          "instructor": "Scott Sinnett"
+          "instructor": "Scott Sinnett",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4698,7 +7088,17 @@
         {
           "crn": "54283",
           "number": "001",
-          "instructor": "Yiyuan Xu"
+          "instructor": "Yiyuan Xu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4726,17 +7126,47 @@
         {
           "crn": "56382",
           "number": "002",
-          "instructor": "Sakaria Auelua-Toomey"
+          "instructor": "Sakaria Auelua-Toomey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "56852",
           "number": "003",
-          "instructor": "Charlene Baker"
+          "instructor": "Charlene Baker",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "68788",
           "number": "004",
-          "instructor": "Christina Moyer"
+          "instructor": "Christina Moyer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4760,7 +7190,13 @@
         {
           "crn": "58266",
           "number": "001",
-          "instructor": "Janet Latner"
+          "instructor": "Janet Latner",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -4788,27 +7224,77 @@
         {
           "crn": "58265",
           "number": "001",
-          "instructor": "Janet Latner"
+          "instructor": "Janet Latner",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58422",
           "number": "002",
-          "instructor": "Janet Latner"
+          "instructor": "Janet Latner",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "57364",
           "number": "003",
-          "instructor": "Patrick Goh"
+          "instructor": "Patrick Goh",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58228",
           "number": "004",
-          "instructor": "Dale Fryxell"
+          "instructor": "Dale Fryxell",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58229",
           "number": "005",
-          "instructor": null
+          "instructor": "Caroline Acra",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4836,7 +7322,17 @@
         {
           "crn": "58442",
           "number": "001",
-          "instructor": "Krista Haapanen"
+          "instructor": "Krista Haapanen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4864,35 +7360,17 @@
         {
           "crn": "55577",
           "number": "001",
-          "instructor": "Anne McCarrey"
-        }
-      ]
-    },
-    {
-      "code": "SLS 250",
-      "title": "Topics Learn Use Second Langs",
-      "credits": "3",
-      "level": 250,
-      "description": "Reviews practices of second language learning, use, and maintenance. Introductory exploration and analysis of selected topics with a specific theme indicated by course title listed in the class schedule. Repeatable one time for different topics, up to six credits with consent. DS",
-      "matchedAttribute": {
-        "code": "DS",
-        "desc": "Diversification: Social Sci"
-      },
-      "attributes": [
-        {
-          "code": "DS",
-          "desc": "Diversification: Social Sci"
-        },
-        {
-          "code": "WI",
-          "desc": "Writing Intensive"
-        }
-      ],
-      "sections": [
-        {
-          "crn": "69023",
-          "number": "001",
-          "instructor": "Graham Crookes"
+          "instructor": "Anne McCarrey",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -4920,7 +7398,17 @@
         {
           "crn": "57689",
           "number": "001",
-          "instructor": "Ayoung Chung"
+          "instructor": "Ayoung Chung",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4948,7 +7436,17 @@
         {
           "crn": "55203",
           "number": "001",
-          "instructor": "Milang Shin"
+          "instructor": "Milang Shin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -4976,7 +7474,17 @@
         {
           "crn": "55087",
           "number": "001",
-          "instructor": "Kent Sakoda"
+          "instructor": "Kent Sakoda",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -5000,22 +7508,46 @@
         {
           "crn": "55648",
           "number": "001",
-          "instructor": "Krysia Mossakowski"
+          "instructor": "Krysia Mossakowski",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "50973",
           "number": "002",
-          "instructor": "Le Lin"
+          "instructor": "Le Lin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "56060",
           "number": "003",
-          "instructor": "Sachi Edwards"
+          "instructor": "Sachi Edwards",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "57025",
           "number": "004",
-          "instructor": "Sachi Edwards"
+          "instructor": "Sachi Edwards",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5039,7 +7571,13 @@
         {
           "crn": "55112",
           "number": "001",
-          "instructor": "Kaeokulani Vasconcellos"
+          "instructor": "Kaeokulani Vasconcellos",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5063,7 +7601,13 @@
         {
           "crn": "66172",
           "number": "001",
-          "instructor": "Katherine Irwin"
+          "instructor": "Katherine Irwin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5095,17 +7639,59 @@
         {
           "crn": "55414",
           "number": "001",
-          "instructor": "Lin Liu"
+          "instructor": "Lin Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "55724",
           "number": "002",
-          "instructor": "Lin Liu"
+          "instructor": "Lin Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "72397",
           "number": "003",
-          "instructor": "Lin Liu"
+          "instructor": "Lin Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5129,12 +7715,24 @@
         {
           "crn": "50974",
           "number": "001",
-          "instructor": "Lin Liu"
+          "instructor": "Lin Liu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53724",
           "number": "002",
-          "instructor": "Omar Bird"
+          "instructor": "Omar Bird",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5158,7 +7756,13 @@
         {
           "crn": "56237",
           "number": "001",
-          "instructor": "Alexandra Kisitu"
+          "instructor": "Alexandra Kisitu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5186,7 +7790,17 @@
         {
           "crn": "56235",
           "number": "001",
-          "instructor": "Le Lin"
+          "instructor": "Le Lin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5214,7 +7828,17 @@
         {
           "crn": "57031",
           "number": "001",
-          "instructor": "Hannah Bacol"
+          "instructor": "Hannah Bacol",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5238,7 +7862,13 @@
         {
           "crn": "50975",
           "number": "001",
-          "instructor": "Keith Scott"
+          "instructor": "Keith Scott",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5262,7 +7892,13 @@
         {
           "crn": "51647",
           "number": "001",
-          "instructor": "David Johnson"
+          "instructor": "David Johnson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5286,7 +7922,13 @@
         {
           "crn": "52924",
           "number": "001",
-          "instructor": "Katherine Irwin"
+          "instructor": "Katherine Irwin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5310,7 +7952,13 @@
         {
           "crn": "66177",
           "number": "001",
-          "instructor": "Ashley Rubin"
+          "instructor": "Ashley Rubin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5334,7 +7982,13 @@
         {
           "crn": "57030",
           "number": "001",
-          "instructor": "Alexandra Kisitu"
+          "instructor": "Alexandra Kisitu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5358,7 +8012,13 @@
         {
           "crn": "57622",
           "number": "001",
-          "instructor": "Margaret Walkover"
+          "instructor": "Margaret Walkover",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5382,7 +8042,13 @@
         {
           "crn": "66178",
           "number": "001",
-          "instructor": "Alexandra Kisitu"
+          "instructor": "Alexandra Kisitu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5410,7 +8076,17 @@
         {
           "crn": "56260",
           "number": "001",
-          "instructor": "Noreen Kohl"
+          "instructor": "Noreen Kohl",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -5438,7 +8114,17 @@
         {
           "crn": "66179",
           "number": "001",
-          "instructor": "Keith Scott"
+          "instructor": "Keith Scott",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5466,7 +8152,17 @@
         {
           "crn": "66180",
           "number": "001",
-          "instructor": "Noreen Kohl"
+          "instructor": "Noreen Kohl",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
         }
       ]
     },
@@ -5490,7 +8186,13 @@
         {
           "crn": "56236",
           "number": "001",
-          "instructor": "Hannah Bacol"
+          "instructor": "Hannah Bacol",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5518,7 +8220,17 @@
         {
           "crn": "57039",
           "number": "001",
-          "instructor": "David Johnson"
+          "instructor": "David Johnson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5542,7 +8254,13 @@
         {
           "crn": "66181",
           "number": "001",
-          "instructor": "Krysia Mossakowski"
+          "instructor": "Krysia Mossakowski",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5570,7 +8288,17 @@
         {
           "crn": "66185",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -5594,7 +8322,13 @@
         {
           "crn": "70144",
           "number": "001",
-          "instructor": "Yan Luo"
+          "instructor": "Yan Luo",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5618,7 +8352,13 @@
         {
           "crn": "57046",
           "number": "001",
-          "instructor": "Yue Sun"
+          "instructor": "Yue Sun",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5642,7 +8382,13 @@
         {
           "crn": "72818",
           "number": "003",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5666,7 +8412,13 @@
         {
           "crn": "58432",
           "number": "001",
-          "instructor": "Chantelle Awana"
+          "instructor": "Chantelle Awana",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5690,12 +8442,24 @@
         {
           "crn": "51906",
           "number": "001",
-          "instructor": "Rumi Heine"
+          "instructor": "Rumi Heine",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "53980",
           "number": "002",
-          "instructor": "Rachelle Reed"
+          "instructor": "Rachelle Reed",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5723,12 +8487,32 @@
         {
           "crn": "55880",
           "number": "001",
-          "instructor": "Rayna Fujii"
+          "instructor": "Rayna Fujii",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         },
         {
           "crn": "66281",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -5756,7 +8540,17 @@
         {
           "crn": "70109",
           "number": "001",
-          "instructor": "Tatiana Young"
+          "instructor": "Tatiana Young",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -5784,12 +8578,32 @@
         {
           "crn": "58292",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         },
         {
           "crn": "58303",
           "number": "002",
-          "instructor": "Emma French"
+          "instructor": "Emma French",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5817,7 +8631,17 @@
         {
           "crn": "55534",
           "number": "001",
-          "instructor": "Poonam Keral"
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -5845,7 +8669,17 @@
         {
           "crn": "58295",
           "number": "001",
-          "instructor": "Ryan Moran"
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -5877,7 +8711,21 @@
         {
           "crn": "72478",
           "number": "001",
-          "instructor": "Micah Fisher"
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5909,7 +8757,21 @@
         {
           "crn": "57158",
           "number": "001",
-          "instructor": "Carolyn Stephenson"
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -5933,7 +8795,13 @@
         {
           "crn": "56215",
           "number": "001",
-          "instructor": "Bailie Smith"
+          "instructor": "Bailie Smith",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5957,7 +8825,13 @@
         {
           "crn": "72433",
           "number": "001",
-          "instructor": "Felix Mantz"
+          "instructor": "Felix Mantz",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -5981,7 +8855,13 @@
         {
           "crn": "54388",
           "number": "001",
-          "instructor": "Poonam Keral"
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6005,7 +8885,13 @@
         {
           "crn": "68660",
           "number": "001",
-          "instructor": "Damien Farrant"
+          "instructor": "Damien Farrant",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6041,7 +8927,25 @@
         {
           "crn": "70547",
           "number": "001",
-          "instructor": "Maile Arvin"
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6065,7 +8969,13 @@
         {
           "crn": "51002",
           "number": "001",
-          "instructor": "Natalia Tuipulotu"
+          "instructor": "Natalia Tuipulotu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6093,12 +9003,32 @@
         {
           "crn": "55074",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         },
         {
           "crn": "57005",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
         }
       ]
     },
@@ -6122,12 +9052,24 @@
         {
           "crn": "55075",
           "number": "001",
-          "instructor": "David Nisthal"
+          "instructor": "David Nisthal",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         },
         {
           "crn": "57006",
           "number": "002",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6159,7 +9101,21 @@
         {
           "crn": "52690",
           "number": "001",
-          "instructor": "Marcus Peng"
+          "instructor": "Marcus Peng",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6187,7 +9143,17 @@
         {
           "crn": "55389",
           "number": "001",
-          "instructor": "Daniel Spencer"
+          "instructor": "Daniel Spencer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6215,7 +9181,17 @@
         {
           "crn": "55231",
           "number": "001",
-          "instructor": "Jiyoung Lee"
+          "instructor": "Jiyoung Lee",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
         }
       ]
     },
@@ -6239,7 +9215,13 @@
         {
           "crn": "72312",
           "number": "001",
-          "instructor": "Alexandra Kisitu"
+          "instructor": "Alexandra Kisitu",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6267,7 +9249,17 @@
         {
           "crn": "55234",
           "number": "001",
-          "instructor": null
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6291,7 +9283,13 @@
         {
           "crn": "66206",
           "number": "001",
-          "instructor": "Hannah Hyman"
+          "instructor": "Hannah Hyman",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6319,7 +9317,17 @@
         {
           "crn": "66207",
           "number": "001",
-          "instructor": "Monisha Das Gupta"
+          "instructor": "Monisha Das Gupta",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -6347,7 +9355,17 @@
         {
           "crn": "55996",
           "number": "001",
-          "instructor": "Lisa Vallin"
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
         }
       ]
     },
@@ -6379,7 +9397,21 @@
         {
           "crn": "72729",
           "number": "001",
-          "instructor": "Marina Karides"
+          "instructor": "Marina Karides",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
         }
       ]
     },
@@ -6403,7 +9435,13 @@
         {
           "crn": "55099",
           "number": "001",
-          "instructor": "Mire Koikari"
+          "instructor": "Mire Koikari",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6427,7 +9465,13 @@
         {
           "crn": "57560",
           "number": "001",
-          "instructor": "Stephanie Teves"
+          "instructor": "Stephanie Teves",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6451,7 +9495,13 @@
         {
           "crn": "57574",
           "number": "001",
-          "instructor": "Mire Koikari"
+          "instructor": "Mire Koikari",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     },
@@ -6475,7 +9525,13 @@
         {
           "crn": "68726",
           "number": "001",
-          "instructor": "Chiyeon Hwang"
+          "instructor": "Chiyeon Hwang",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            }
+          ]
         }
       ]
     }

@@ -8,6 +8,7 @@
 // All database reads for courses will be here (team rule: DB code goes in src/lib/db/<feature>.ts).
 // Used by /api/chat now; other features (course browser, schedule builder) can reuse these functions later.
 import { prisma } from '@/lib/prisma'; // the one shared Prisma client; '@/' is a shortcut for 'src/' (set in tsconfig.json)
+import { CATALOG_TERM } from '@/data/courseCatalog';
 
 // most course codes we'll look up for one question, so a pasted list of 50 codes can't make a giant DB query / Gemini prompt
 const MAX_COURSES_PER_QUESTION = 5;
@@ -52,7 +53,15 @@ export const getCoursesByCodes = async (codes: string[]) => {
 
   return prisma.course.findMany({
     where: { code: { in: codes } },                     // SQL: WHERE code IN ('ICS 311', 'ICS 212')
-    include: { sections: { include: { meetings: true } } }, // also grab Section rows, and each section's Meeting rows (nested include)
+    // Only current-term, non-retired sections: reseeding retires sections
+    // Banner no longer lists instead of deleting them (saved schedules keep
+    // their references).
+    include: {
+      sections: {
+        where: { term: CATALOG_TERM, active: true },
+        include: { meetings: true },
+      },
+    },
     orderBy: { code: 'asc' },                           // a stable order, so replies don't shuffle the cards around
   });
 };

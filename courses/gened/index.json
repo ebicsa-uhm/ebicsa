@@ -3,9 +3,9 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-03T23:46:07.939Z",
+  "syncedAt": "2026-12-07T07:43:03.634Z",
   "subjectsScanned": 160,
-  "coursesScanned": 2385,
+  "coursesScanned": 2384,
   "requirements": {
     "foundations-written-communication": {
       "title": "Foundations: Written Communication (FW)",
@@ -55,7 +55,7 @@
     "focus-writing-intensive": {
       "title": "Focus: Writing Intensive (W/WI)",
       "note": "5 courses, at least two at 300/400-level",
-      "count": 314
+      "count": 313
     },
     "hawaiian-second-language": {
       "title": "Hawaiian or Second Language",

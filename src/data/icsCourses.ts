@@ -7,7 +7,12 @@
  * sections without seat data default to Open.
  */
 
-export type Participation = 'In-Person' | 'Hybrid' | 'Online';
+export type Participation =
+  | 'In-Person'
+  | 'Hybrid'
+  | 'Online'
+  | 'Online Async'
+  | 'TBA';
 
 export type IcsCourse = {
   code: string;
@@ -1692,15 +1697,16 @@ export const icsCourses: IcsCourse[] = [
 export const courseParticipation = (course: IcsCourse): Participation =>
   course.participation ?? 'In-Person';
 
-export type SectionStatus = 'Open' | 'Waitlist' | 'Closed' | 'Full';
+export type SectionStatus = 'Open' | 'Waitlist' | 'Closed' | 'Full' | 'Unknown';
 
-/** Section availability status. seatsOpen > 0 or unknown -> 'Open';
+/** Section availability status. Missing seat-count data -> 'Unknown' (the
+ *  sync had no count row for the CRN); seatsOpen > 0 -> 'Open';
  *  seatsOpen == 0 -> 'Waitlist' when the waitlist has space, else 'Full'.
- *  'Closed' is reserved for sections closed to enrollment (no seat data
- *  produces it yet). */
+ *  'Closed' is reserved for sections closed to enrollment. */
 export const sectionStatus = (course: IcsCourse): SectionStatus => {
   if (course.closed) return 'Closed';
-  if (course.seatsOpen === undefined || course.seatsOpen > 0) return 'Open';
+  if (course.seatsOpen === undefined) return 'Unknown';
+  if (course.seatsOpen > 0) return 'Open';
   return (course.waitlistOpen ?? 0) > 0 ? 'Waitlist' : 'Full';
 };
 
@@ -1718,6 +1724,20 @@ export const courseLevel = (code: string): string => {
 export const courseNumber = (code: string): number => {
   const n = parseInt(code.split(' ')[1] ?? '', 10);
   return Number.isNaN(n) ? -1 : n;
+};
+
+/** Pathway/requirement codes may be suffix-less ('ICS 691') while Banner
+ *  schedules suffixed variants ('ICS 691B', 'ICS 691E'). A suffix-less
+ *  requirement matches any same-subject variant; a requirement that DOES
+ *  carry a suffix ('ICS 691B') stays exact. */
+export const pathwayCodeMatches = (requirement: string, code: string): boolean => {
+  if (requirement === code) return true;
+  const [reqSubject, reqNumber] = requirement.split(' ');
+  const [subject] = code.split(' ');
+  if (reqSubject !== subject || !reqNumber || /[A-Za-z]$/.test(reqNumber)) {
+    return false;
+  }
+  return courseNumber(requirement) === courseNumber(code);
 };
 
 export type CourseStatus = 'Core' | 'Undergraduate' | 'Graduate' | 'Noncredit';
@@ -1866,7 +1886,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
           'ICS 222',
           'ICS 355',
         ],
-        hint: 'ICS 312 or ICS 331, ICS 313 or ICS 361, ICS 351 or ICS 451 — plus ICS 222 and ICS 355',
+        hint: 'Choose one course from two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451 — plus ICS 222 and ICS 355',
       },
       {
         title: 'Concentration',
@@ -2110,7 +2130,8 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       { title: 'Shared Core', courses: SHARED_PATHWAY_COURSES },
       {
         title: 'Undergraduate Pick (1)',
-        courses: ['ICS 423', 'ICS 426', 'ICS 455', 'ICS 495', 'ECE 406'],
+        courses: ['ICS 423', 'ICS 426', 'ICS 455', 'ICS 495'],
+        hint: 'BAM double-count choices per UH: ICS 423, 426, 455, or 495',
       },
       {
         title: 'Graduate Picks (up to 2)',
