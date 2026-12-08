@@ -1,7 +1,7 @@
 // Server-side chat endpoint. The widget POSTs the conversation here; we ask Gemini and send back the reply
 // This file runs ONLY on the server, so GEMINI_API_KEY is never sent to the browser
 import { GoogleGenAI } from '@google/genai'
-import type { AssistantReply, Course, Message } from '@/components/chat/types'
+import type { AssistantReply, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes, getPathwayCourses } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB (+ Issue 37: the pathway's courses)
 import { buildCourseContext, buildCompletedContext, buildPathwayContext, buildCourseCards, findPathway } from '@/lib/chat-course-context'; // course data + completed courses + degree pathway → text for Gemini
