@@ -203,8 +203,7 @@ export async function POST(request: Request) {
     const profile = await getMyProfile();                                  // { name, major, expectedGrad }; major is a key like 'ba-ics', or null
     const pathway = findPathway(profile.major);                            // the matching DEGREE_PATHWAYS entry, or undefined
     const pathwayCourses = await getPathwayCourses(pathway?.courses ?? []); // ?. + ?? = "no pathway -> empty list", which skips the DB query
-    const pathwayContext = buildPathwayContext(pathway, pathwayCourses);   // requirement groups + prerequisites, or "not set"
-
+    const pathwayContext = buildPathwayContext(pathway, pathwayCourses, completed); // + completed: so each pathway course shows its status
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
       : { type: 'model_output' as const, content: [{ type: 'text' as const, text: m.text }] },
@@ -250,3 +249,4 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Chat failed' }, { status: 500 }); // 500 makes response.ok false, so the widget shows its error bubble
   }
 }
+

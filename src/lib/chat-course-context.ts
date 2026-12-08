@@ -93,12 +93,26 @@ export const buildCompletedContext = (completed: CompletedForChat[]): string => 
 export const findPathway = (majorKey: string | null): DegreePathway | undefined =>
   DEGREE_PATHWAYS.find((pathway) => pathway.key === majorKey); // .find returns the FIRST item where the check is true, or undefined
 
-// one requirement group as a line, e.g. "- Required Options: ICS 312, ICS 331, ... (rule: One course in each pair: 312/331, ...)"
+// Issue 37 review: a course's status, worked out in CODE from the student's rows, so Gemini never has to guess it.
+// completed = a Map of courseCode -> grade (null when they only ticked the box), e.g. "completed, grade A"
+const courseStatus = (code: string, completed: Map<string, string | null>): string => {
+  if (!completed.has(code)) return 'not completed';          // .has = "is this key in the Map?"
+  const grade = completed.get(code);                          // .get = the value stored for that key
+  return grade ? `completed, grade ${grade}` : 'completed, grade not recorded';
+};
+
+// one requirement group as a line, with each course's status, e.g.
+// "- Core Courses: ICS 111 [completed, grade A], ICS 212 [not completed], ... (rule: ...)"
 // The rule (hint) is what tells Gemini a group is a CHOICE, not "take all of these"
-const describeRequirement = (group: NonNullable<DegreePathway['requirements']>[number]): string => { // NonNullable removes the `undefined` from the optional field, [number] = one group
-  if (group.text) return `- ${group.title}: ${group.text}`;            // free-text groups (e.g. MATH courses outside the ICS catalog) have no course list
-  const courses = group.courses?.join(', ') ?? 'none listed';          // ?. = skip .join if courses is missing
-  const rule = group.hint ? ` (rule: ${group.hint})` : '';             // only add the rule when the group has one
+const describeRequirement = (
+  group: NonNullable<DegreePathway['requirements']>[number], // NonNullable removes the `undefined` from the optional field, [number] = one group
+  completed: Map<string, string | null>,                     // NEW: needed to label each course
+): string => {
+  if (group.text) return `- ${group.title}: ${group.text}`;  // free-text groups (e.g. MATH courses outside the ICS catalog) have no course list
+  const courses = group.courses
+    ?.map((code) => `${code} [${courseStatus(code, completed)}]`) // "ICS 111 [completed, grade A]"
+    .join(', ') ?? 'NOT IN OUR DATA (needs confirmation; do not assume there are none)';                                  // ?. = skip if the group has no course list
+  const rule = group.hint ? ` (rule: ${group.hint})` : '';         // only add the rule when the group has one
   return `- ${group.title}: ${courses}${rule}`;
 };
 
@@ -108,7 +122,11 @@ const describePathwayCourse = (course: PathwayCourse): string =>
 
 // the STUDENT'S DEGREE PATHWAY block for Gemini: the pathway's requirement groups + every pathway course's prerequisites.
 // The prerequisites are here because "what should I take next?" names no courses, so COURSE DATA would be empty
-export const buildPathwayContext = (pathway: DegreePathway | undefined, courses: PathwayCourse[]): string => {
+export const buildPathwayContext = (
+  pathway: DegreePathway | undefined,
+  courses: PathwayCourse[],
+  completed: CompletedForChat[],        // NEW: the student's completed rows (same type buildCompletedContext uses)
+): string => {
   if (!pathway) {
     // no major saved, or the saved key isn't a pathway anymore: say so plainly so Gemini sends them to the Profile page instead of guessing a degree
     return "STUDENT'S DEGREE PATHWAY: not set. The student has not chosen a major on their Profile page, so you do not know their degree requirements.";
@@ -118,9 +136,16 @@ export const buildPathwayContext = (pathway: DegreePathway | undefined, courses:
   if (pathway.description) lines.push(pathway.description);              // explains BAM "double-count" pathways, which are NOT the whole B.S.
   if (pathway.note) lines.push(`Note: ${pathway.note}`);                  // no pathway has a note today, but the field exists, so pass it on if one is added
 
+  // the 3 BAM keys start with 'bs-ms' and only list the double-count courses, not the whole B.S. degree
+  if (pathway.key.startsWith('bs-ms')) {
+    lines.push('Scope: this is only the BAM double-count pathway, not the full B.S. degree. Describe results as progress through this tracked pathway.');
+  }
+  // courseCode -> grade, so courseStatus can look each course up quickly. new Map([[key, value], ...]) builds it from pairs
+  const completedMap = new Map(completed.map((row) => [row.courseCode, row.grade] as const)); // as const = "exactly a [key, value] pair"
+
   // the grouped requirements (core / choose-one / electives) are much clearer than the flat course list, so prefer them
   if (pathway.requirements && pathway.requirements.length > 0) {
-    lines.push('Requirements:', ...pathway.requirements.map(describeRequirement)); // ... spreads each group's line into the array
+    lines.push('Requirements (status from STUDENT\'S COMPLETED COURSES):', ...pathway.requirements.map((group) => describeRequirement(group, completedMap)));
   } else {
     lines.push(`Courses: ${pathway.courses.join(', ')}`);                 // fallback for a pathway without groups
   }
