@@ -30,7 +30,7 @@ const describeCourse = (course: CourseWithSections): string => {
   const lines = [                                                      // an array of lines we join with newlines at the end
     `${course.code}: ${course.title}`,                                 // "ICS 311: Algorithms"
     `  Credits: ${course.credits}`,
-    `  Prerequisites: ${course.prereqText ?? 'none listed'}`,          // prereqText is optional (String?), so give a fallback
+    `  Prerequisites: ${course.prereqText ?? 'NOT IN OUR DATA (needs confirmation; do not assume there are none)'}`,          // prereqText is optional (String?), so give a fallback
     `  Status: ${course.status}`,                                      // Core | Undergraduate | Graduate | Noncredit
   ];
   if (course.description) lines.push(`  Description: ${course.description}`); // only add optional fields when they have a value
@@ -111,14 +111,14 @@ const describeRequirement = (
   if (group.text) return `- ${group.title}: ${group.text}`;  // free-text groups (e.g. MATH courses outside the ICS catalog) have no course list
   const courses = group.courses
     ?.map((code) => `${code} [${courseStatus(code, completed)}]`) // "ICS 111 [completed, grade A]"
-    .join(', ') ?? 'NOT IN OUR DATA (needs confirmation; do not assume there are none)';                                  // ?. = skip if the group has no course list
+    .join(', ') ?? 'none listed';                                  // ?. = skip if the group has no course list
   const rule = group.hint ? ` (rule: ${group.hint})` : '';         // only add the rule when the group has one
   return `- ${group.title}: ${courses}${rule}`;
 };
 
 // one pathway course with its prerequisites, e.g. "ICS 311: Algorithms. Prerequisites: ICS 211 and ICS 241, ..."
 const describePathwayCourse = (course: PathwayCourse): string =>
-  `${course.code}: ${course.title}. Prerequisites: ${course.prereqText ?? 'none listed'}`; // prereqText is String? in the schema, so it can be null
+  `${course.code}: ${course.title}. Prerequisites: ${course.prereqText ?? 'NOT IN OUR DATA (needs confirmation; do not assume there are none)'}`; // prereqText is String? in the schema, so it can be null
 
 // the STUDENT'S DEGREE PATHWAY block for Gemini: the pathway's requirement groups + every pathway course's prerequisites.
 // The prerequisites are here because "what should I take next?" names no courses, so COURSE DATA would be empty
