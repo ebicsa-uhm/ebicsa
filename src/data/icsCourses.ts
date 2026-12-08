@@ -4,8 +4,9 @@
  * so the same course code can appear multiple times with different times.
  * Seat availability is captured per section via optional seatsOpen /
  * waitlistOpen counts (used to derive Open / Waitlist / Full status);
- * sections without seat data default to Open.
+ * sections without seat data are 'Unknown' (see src/lib/seat-status.ts).
  */
+import { seatStatus, type SeatStatus } from '../lib/seat-status';
 
 export type Participation =
   | 'In-Person'
@@ -1697,18 +1698,11 @@ export const icsCourses: IcsCourse[] = [
 export const courseParticipation = (course: IcsCourse): Participation =>
   course.participation ?? 'In-Person';
 
-export type SectionStatus = 'Open' | 'Waitlist' | 'Closed' | 'Full' | 'Unknown';
+export type SectionStatus = SeatStatus;
 
-/** Section availability status. Missing seat-count data -> 'Unknown' (the
- *  sync had no count row for the CRN); seatsOpen > 0 -> 'Open';
- *  seatsOpen == 0 -> 'Waitlist' when the waitlist has space, else 'Full'.
- *  'Closed' is reserved for sections closed to enrollment. */
-export const sectionStatus = (course: IcsCourse): SectionStatus => {
-  if (course.closed) return 'Closed';
-  if (course.seatsOpen === undefined) return 'Unknown';
-  if (course.seatsOpen > 0) return 'Open';
-  return (course.waitlistOpen ?? 0) > 0 ? 'Waitlist' : 'Full';
-};
+/** Section availability status — the shared rule in src/lib/seat-status.ts
+ *  (Closed / Unknown / Open / Waitlist / Full). */
+export const sectionStatus = (course: IcsCourse): SectionStatus => seatStatus(course);
 
 /** Returns the catalog level group for a course code like "ICS 311". */
 export const courseLevel = (code: string): string => {

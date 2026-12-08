@@ -255,10 +255,13 @@ export function extractPrereqs(
   // Banner writes bare numbers inside "Pre:" clauses when they mean a course
   // in the same alpha ("Pre: 323 and 409" under ACC 418). Expand them so the
   // display reads "ACC 323 and ACC 409" instead of ambiguous bare numbers.
+  // Level ranges ("100- or 200-level POLS course") are NOT course numbers —
+  // "NNN-level" and "NNN- or" are left as written so ambiguous wording
+  // survives. Course-number ranges ("MUS 121-126") still expand.
   if (subject) {
     const expand = (clauseText: string) =>
       clauseText.replace(
-        /(^|[\s,;(])(\d{3}[A-Z]?)\b/g,
+        /(^|[\s,;(])(\d{3}[A-Z]?)\b(?!-(?:level|\s))/g,
         (match, lead: string, num: string, offset: number) => {
           // Skip numbers already part of an explicit alpha code — i.e. an
           // uppercase alpha token immediately before them in the clause.

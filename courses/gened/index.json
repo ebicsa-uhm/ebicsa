@@ -3,9 +3,9 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.184Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "subjectsScanned": 160,
-  "coursesScanned": 2384,
+  "coursesScanned": 2381,
   "requirements": {
     "foundations-written-communication": {
       "title": "Foundations: Written Communication (FW)",
@@ -25,7 +25,7 @@
     "diversification-arts-humanities-literatures": {
       "title": "Diversification: Arts, Humanities & Literatures (DA/DH/DL)",
       "note": "6 credits from 2 categories",
-      "count": 379
+      "count": 376
     },
     "diversification-social-sciences": {
       "title": "Diversification: Social Sciences (DS)",

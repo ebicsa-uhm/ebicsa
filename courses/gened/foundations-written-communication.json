@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.160Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "courses": [
     {
       "code": "AMST 111",
@@ -247,31 +247,9 @@
       ],
       "sections": [
         {
-          "crn": "50626",
-          "number": "001",
-          "instructor": "Cornelius Rubsamen",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
           "crn": "50627",
           "number": "002",
           "instructor": "Scott Kaalele",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
-          "crn": "54087",
-          "number": "003",
-          "instructor": "Cornelius Rubsamen",
           "attributes": [
             {
               "code": "FW",
@@ -335,17 +313,6 @@
           ]
         },
         {
-          "crn": "51666",
-          "number": "009",
-          "instructor": "Lauren Uchimura",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
           "crn": "57900",
           "number": "010",
           "instructor": "Juyun Choi",
@@ -359,7 +326,7 @@
         {
           "crn": "51178",
           "number": "011",
-          "instructor": null,
+          "instructor": "Lauren Uchimura",
           "attributes": [
             {
               "code": "FW",
@@ -401,17 +368,6 @@
           ]
         },
         {
-          "crn": "52045",
-          "number": "015",
-          "instructor": "Anna Kalabukhova",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
           "crn": "53793",
           "number": "016",
           "instructor": "Juyun Choi",
@@ -426,28 +382,6 @@
           "crn": "50630",
           "number": "017",
           "instructor": "Anna Kalabukhova",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
-          "crn": "53294",
-          "number": "018",
-          "instructor": "Joshua Lazarus",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
-          "crn": "52367",
-          "number": "019",
-          "instructor": "Siobhan Kuong Hie Brimhall",
           "attributes": [
             {
               "code": "FW",
@@ -544,17 +478,6 @@
           ]
         },
         {
-          "crn": "57367",
-          "number": "028",
-          "instructor": "Katherinna Marhoefer",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
           "crn": "56956",
           "number": "029",
           "instructor": "Rachel Tanaka",
@@ -632,6 +555,17 @@
           ]
         },
         {
+          "crn": "55719",
+          "number": "036",
+          "instructor": "Lexi Kinoshita",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
           "crn": "55720",
           "number": "037",
           "instructor": "Jade Lum",
@@ -668,39 +602,6 @@
           "crn": "58501",
           "number": "040",
           "instructor": "Steven Holmes",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
-          "crn": "68767",
-          "number": "041",
-          "instructor": "Cornelius Rubsamen",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
-          "crn": "68826",
-          "number": "042",
-          "instructor": "David Terada",
-          "attributes": [
-            {
-              "code": "FW",
-              "desc": "Foundations: Written Comm"
-            }
-          ]
-        },
-        {
-          "crn": "68827",
-          "number": "043",
-          "instructor": "Kylee Thomas",
           "attributes": [
             {
               "code": "FW",

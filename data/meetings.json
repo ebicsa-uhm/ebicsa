@@ -3900,16 +3900,6 @@
     "term": "202730"
   },
   {
-    "days": "MW",
-    "date": null,
-    "startMin": 900,
-    "endMin": 975,
-    "location": "UHM ART 101",
-    "online": false,
-    "crn": "69018",
-    "term": "202730"
-  },
-  {
     "days": "TR",
     "date": null,
     "startMin": 630,
@@ -10742,16 +10732,6 @@
   {
     "days": "MWF",
     "date": null,
-    "startMin": 450,
-    "endMin": 500,
-    "location": "UHM SAKAM C201",
-    "online": false,
-    "crn": "50626",
-    "term": "202730"
-  },
-  {
-    "days": "MWF",
-    "date": null,
     "startMin": 510,
     "endMin": 560,
     "location": "UHM KUY 213",
@@ -10802,16 +10782,6 @@
   {
     "days": "MWF",
     "date": null,
-    "startMin": 690,
-    "endMin": 740,
-    "location": "UHM KELL 403",
-    "online": false,
-    "crn": "51666",
-    "term": "202730"
-  },
-  {
-    "days": "MWF",
-    "date": null,
     "startMin": 630,
     "endMin": 680,
     "location": "UHM WAT 113",
@@ -10822,41 +10792,11 @@
   {
     "days": "MWF",
     "date": null,
-    "startMin": 750,
-    "endMin": 800,
-    "location": "UHM HOLM 248",
-    "online": false,
-    "crn": "52045",
-    "term": "202730"
-  },
-  {
-    "days": "MWF",
-    "date": null,
-    "startMin": 870,
-    "endMin": 920,
-    "location": "UHM SAKAM A101",
-    "online": false,
-    "crn": "52367",
-    "term": "202730"
-  },
-  {
-    "days": "MWF",
-    "date": null,
     "startMin": 570,
     "endMin": 620,
     "location": "UHM KELL 414",
     "online": false,
     "crn": "52620",
-    "term": "202730"
-  },
-  {
-    "days": "MWF",
-    "date": null,
-    "startMin": 810,
-    "endMin": 860,
-    "location": "UHM SAKAM B103",
-    "online": false,
-    "crn": "53294",
     "term": "202730"
   },
   {
@@ -10890,16 +10830,6 @@
     "term": "202730"
   },
   {
-    "days": "MWF",
-    "date": null,
-    "startMin": 570,
-    "endMin": 620,
-    "location": "UHM SAKAM B102",
-    "online": false,
-    "crn": "54087",
-    "term": "202730"
-  },
-  {
     "days": "TR",
     "date": null,
     "startMin": 720,
@@ -10907,6 +10837,16 @@
     "location": "UHM KUY 309",
     "online": false,
     "crn": "55707",
+    "term": "202730"
+  },
+  {
+    "days": "MWF",
+    "date": null,
+    "startMin": 690,
+    "endMin": 740,
+    "location": null,
+    "online": true,
+    "crn": "55719",
     "term": "202730"
   },
   {
@@ -11060,16 +11000,6 @@
     "term": "202730"
   },
   {
-    "days": "TR",
-    "date": null,
-    "startMin": 720,
-    "endMin": 795,
-    "location": "UHM KUY 303",
-    "online": false,
-    "crn": "57367",
-    "term": "202730"
-  },
-  {
     "days": "MWF",
     "date": null,
     "startMin": 630,
@@ -11130,16 +11060,6 @@
     "term": "202730"
   },
   {
-    "days": "MWF",
-    "date": null,
-    "startMin": 510,
-    "endMin": 560,
-    "location": "UHM SAKAM B102",
-    "online": false,
-    "crn": "68767",
-    "term": "202730"
-  },
-  {
     "days": "",
     "date": null,
     "startMin": null,
@@ -11157,26 +11077,6 @@
     "location": "UHM KUY 407",
     "online": false,
     "crn": "68771",
-    "term": "202730"
-  },
-  {
-    "days": "MWF",
-    "date": null,
-    "startMin": 630,
-    "endMin": 680,
-    "location": "UHM MSB 307",
-    "online": false,
-    "crn": "68826",
-    "term": "202730"
-  },
-  {
-    "days": "MWF",
-    "date": null,
-    "startMin": 630,
-    "endMin": 680,
-    "location": "UHM KELL 414",
-    "online": false,
-    "crn": "68827",
     "term": "202730"
   },
   {
@@ -11467,16 +11367,6 @@
     "location": "UHM SAKAM B102",
     "online": false,
     "crn": "53733",
-    "term": "202730"
-  },
-  {
-    "days": "MW",
-    "date": null,
-    "startMin": 810,
-    "endMin": 885,
-    "location": "UHM SAKAM C103",
-    "online": false,
-    "crn": "68835",
     "term": "202730"
   },
   {
@@ -18760,16 +18650,6 @@
     "term": "202730"
   },
   {
-    "days": "MWF",
-    "date": null,
-    "startMin": 810,
-    "endMin": 860,
-    "location": "UHM MB 108",
-    "online": false,
-    "crn": "54645",
-    "term": "202730"
-  },
-  {
     "days": "R",
     "date": null,
     "startMin": 930,
@@ -19604,7 +19484,7 @@
     "date": null,
     "startMin": 630,
     "endMin": 705,
-    "location": "TBA",
+    "location": "UHM BUSAD D105",
     "online": false,
     "crn": "72828",
     "term": "202730"
@@ -19674,7 +19554,7 @@
     "date": null,
     "startMin": 720,
     "endMin": 780,
-    "location": "UHM BIOMD C104",
+    "location": "UHM BIOMD D205",
     "online": false,
     "crn": "55379",
     "term": "202730"
@@ -19684,7 +19564,7 @@
     "date": null,
     "startMin": 540,
     "endMin": 615,
-    "location": "UHM BIOMD D205",
+    "location": "UHM BIOMD D207",
     "online": false,
     "crn": "53207",
     "term": "202730"
@@ -22204,7 +22084,7 @@
     "date": null,
     "startMin": 810,
     "endMin": 885,
-    "location": "UHM MOORE 204",
+    "location": "UHM STJHN 15",
     "online": false,
     "crn": "55577",
     "term": "202730"

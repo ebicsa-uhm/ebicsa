@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.180Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "courses": [
     {
       "code": "ACC 418",
@@ -10148,7 +10148,7 @@
         {
           "crn": "52188",
           "number": "001",
-          "instructor": null,
+          "instructor": "Rhena Singh",
           "attributes": [
             {
               "code": "ETH",
@@ -10182,7 +10182,7 @@
         {
           "crn": "72267",
           "number": "001",
-          "instructor": "Yoko Zak",
+          "instructor": "Rhena Singh",
           "attributes": [
             {
               "code": "WI",

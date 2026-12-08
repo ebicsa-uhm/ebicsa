@@ -8,7 +8,7 @@
     "campus": "MAN",
     "subject": "ICS"
   },
-  "syncedAt": "2026-12-07T07:26:02.135Z",
+  "syncedAt": "2026-12-08T21:23:38.039Z",
   "courses": [
     {
       "code": "ICS 111",
@@ -202,9 +202,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 32,
+            "enrolled": 31,
             "maxEnrollment": 40,
-            "seatsAvailable": 8,
+            "seatsAvailable": 9,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -295,9 +295,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 24,
+            "enrolled": 25,
             "maxEnrollment": 40,
-            "seatsAvailable": 16,
+            "seatsAvailable": 15,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -337,9 +337,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 22,
+            "enrolled": 21,
             "maxEnrollment": 40,
-            "seatsAvailable": 18,
+            "seatsAvailable": 19,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -388,9 +388,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 12,
+            "enrolled": 13,
             "maxEnrollment": 40,
-            "seatsAvailable": 28,
+            "seatsAvailable": 27,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -764,9 +764,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 7,
+            "enrolled": 8,
             "maxEnrollment": 20,
-            "seatsAvailable": 13,
+            "seatsAvailable": 12,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -803,12 +803,12 @@
           "number": "001",
           "instructor": "Nurit Kirshenbaum",
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 29,
+            "enrolled": 30,
             "maxEnrollment": 30,
-            "seatsAvailable": 1,
+            "seatsAvailable": 0,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -946,9 +946,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 17,
+            "enrolled": 18,
             "maxEnrollment": 20,
-            "seatsAvailable": 3,
+            "seatsAvailable": 2,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -1018,12 +1018,12 @@
           "number": "002",
           "instructor": null,
           "participation": "In-Person",
-          "status": "Waitlist",
+          "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 35,
+            "enrolled": 34,
             "maxEnrollment": 35,
-            "seatsAvailable": 0,
+            "seatsAvailable": 1,
             "waitlistAvailable": 16,
             "waitlistCount": 4
           },
@@ -1084,14 +1084,14 @@
           "number": "004",
           "instructor": null,
           "participation": "In-Person",
-          "status": "Waitlist",
+          "status": "Full",
           "closed": false,
           "seats": {
             "enrolled": 35,
             "maxEnrollment": 35,
             "seatsAvailable": 0,
-            "waitlistAvailable": 1,
-            "waitlistCount": 19
+            "waitlistAvailable": 0,
+            "waitlistCount": 20
           },
           "notes": null,
           "gradeModes": [
@@ -1120,9 +1120,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 1,
+            "enrolled": 4,
             "maxEnrollment": 30,
-            "seatsAvailable": 29,
+            "seatsAvailable": 26,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },

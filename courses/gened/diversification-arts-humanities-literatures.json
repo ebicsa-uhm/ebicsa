@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.165Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "courses": [
     {
       "code": "AMST 201",
@@ -2276,36 +2276,6 @@
           "crn": "70828",
           "number": "001",
           "instructor": "Suzette Scotti",
-          "attributes": [
-            {
-              "code": "DH",
-              "desc": "Diversification: Humanities"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "ART 473",
-      "title": "Art of 1st Half 20th Century",
-      "credits": "3",
-      "level": 473,
-      "description": "Development of modern art in Europe 1900-1939. Pre: 176 or consent. DH",
-      "matchedAttribute": {
-        "code": "DH",
-        "desc": "Diversification: Humanities"
-      },
-      "attributes": [
-        {
-          "code": "DH",
-          "desc": "Diversification: Humanities"
-        }
-      ],
-      "sections": [
-        {
-          "crn": "69018",
-          "number": "001",
-          "instructor": "Henry McMahon",
           "attributes": [
             {
               "code": "DH",
@@ -6723,36 +6693,6 @@
           "crn": "53733",
           "number": "001",
           "instructor": "Emily West",
-          "attributes": [
-            {
-              "code": "DL",
-              "desc": "Diversification: Literatures"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "ENG 335",
-      "title": "British Literature After 1900",
-      "credits": "3",
-      "level": 335,
-      "description": "Basic concepts and representative texts for the study of prose, poetry, and drama in English from 1900 to the present. Pre: one ENG DL course or consent. DL",
-      "matchedAttribute": {
-        "code": "DL",
-        "desc": "Diversification: Literatures"
-      },
-      "attributes": [
-        {
-          "code": "DL",
-          "desc": "Diversification: Literatures"
-        }
-      ],
-      "sections": [
-        {
-          "crn": "68835",
-          "number": "001",
-          "instructor": "Nandini Chandra",
           "attributes": [
             {
               "code": "DL",
@@ -11721,36 +11661,6 @@
           "crn": "53235",
           "number": "001",
           "instructor": "Dean Taba",
-          "attributes": [
-            {
-              "code": "DA",
-              "desc": "Diversification: Arts"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "code": "MUS 410M",
-      "title": "Ens: Contemporary Music",
-      "credits": "1",
-      "level": 410,
-      "description": "Performance of literature for ensembles and performing groups of various sizes and kinds; (B) Hawaiian chorus; (C) University Chamber Singers; (D) piano-vocal collaboration; (E) composer-performer collaboration; (F) chamber music; (G) guitar; (K) jazz; (M) contemporary music; (N) theater music; (O) percussion; (P) digital and electronic musical arts; (Q) piano-instrumental collaboration; (R) saxophone choir. Repeatable unlimited times, repeatable five times for (R). A-F only for (E), (Q), and (R). MUS majors only for (E). Pre: 2 credits of 289, or 4 credits of 232, or consent for (E); audition or consent for all other alphas. (Spring only for (R)) DA",
-      "matchedAttribute": {
-        "code": "DA",
-        "desc": "Diversification: Arts"
-      },
-      "attributes": [
-        {
-          "code": "DA",
-          "desc": "Diversification: Arts"
-        }
-      ],
-      "sections": [
-        {
-          "crn": "54645",
-          "number": "001",
-          "instructor": "Thomas Osborne",
           "attributes": [
             {
               "code": "DA",

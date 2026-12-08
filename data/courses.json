@@ -2016,20 +2016,6 @@
     "stub": false
   },
   {
-    "code": "ART 473",
-    "subject": "ART",
-    "number": "473",
-    "title": "Art of 1st Half 20th Century",
-    "credits": "3",
-    "description": "Development of modern art in Europe 1900-1939. Pre: 176 or consent. DH",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Humanities",
-    "notes": null,
-    "status": "Undergraduate",
-    "prereqText": "ART 176 or consent",
-    "stub": false
-  },
-  {
     "code": "ART 474B",
     "subject": "ART",
     "number": "474B",
@@ -2418,7 +2404,7 @@
     "attributes": "Diversification: Social Sci, Oral Communication",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "ASAN 100- or ASAN 200-level DS course, or consent",
+    "prereqText": "100- or 200-level DS course, or consent",
     "stub": false
   },
   {
@@ -4406,7 +4392,7 @@
     "attributes": "Diversification: Social Sci",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "SOC 100 or a COA 200-level sociology course, or consent",
+    "prereqText": "SOC 100 or a 200-level sociology course, or consent",
     "stub": false
   },
   {
@@ -6230,20 +6216,6 @@
     "stub": false
   },
   {
-    "code": "ENG 335",
-    "subject": "ENG",
-    "number": "335",
-    "title": "British Literature After 1900",
-    "credits": "3",
-    "description": "Basic concepts and representative texts for the study of prose, poetry, and drama in English from 1900 to the present. Pre: one ENG DL course or consent. DL",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Literatures",
-    "notes": null,
-    "status": "Undergraduate",
-    "prereqText": "one ENG DL course or consent",
-    "stub": false
-  },
-  {
     "code": "ENG 336",
     "subject": "ENG",
     "number": "336",
@@ -6408,7 +6380,7 @@
     "attributes": "Diversification: Literatures, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "ENG 320 and one other ENG 300-level ENG course; or consent",
+    "prereqText": "ENG 320 and one other 300-level ENG course; or consent",
     "stub": false
   },
   {
@@ -6464,7 +6436,7 @@
     "attributes": "Diversification: Literatures, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "ENG 320 and one other ENG 300-level ENG course; or consent",
+    "prereqText": "ENG 320 and one other 300-level ENG course; or consent",
     "stub": false
   },
   {
@@ -8452,7 +8424,7 @@
     "attributes": "Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any HIST 300- or HIST 400-level HIST course",
+    "prereqText": "any 300- or 400-level HIST course",
     "stub": false
   },
   {
@@ -10272,7 +10244,7 @@
     "attributes": "Oral Communication",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "one MATH 400-level mathematics course or consent",
+    "prereqText": "one 400-level mathematics course or consent",
     "stub": false
   },
   {
@@ -11242,20 +11214,6 @@
     "stub": false
   },
   {
-    "code": "MUS 410M",
-    "subject": "MUS",
-    "number": "410M",
-    "title": "Ens: Contemporary Music",
-    "credits": "1",
-    "description": "Performance of literature for ensembles and performing groups of various sizes and kinds; (B) Hawaiian chorus; (C) University Chamber Singers; (D) piano-vocal collaboration; (E) composer-performer collaboration; (F) chamber music; (G) guitar; (K) jazz; (M) contemporary music; (N) theater music; (O) percussion; (P) digital and electronic musical arts; (Q) piano-instrumental collaboration; (R) saxophone choir. Repeatable unlimited times, repeatable five times for (R). A-F only for (E), (Q), and (R). MUS majors only for (E). Pre: 2 credits of 289, or 4 credits of 232, or consent for (E); audition or consent for all other alphas. (Spring only for (R)) DA",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "notes": null,
-    "status": "Undergraduate",
-    "prereqText": "2 credits of MUS 289, or 4 credits of MUS 232, or consent for (E); audition or consent for all other alphas",
-    "stub": false
-  },
-  {
     "code": "MUS 410Q",
     "subject": "MUS",
     "number": "410Q",
@@ -11756,7 +11714,7 @@
     "attributes": "Diversification: Social Sci, Contemporary Ethical Issues, Oral Communication",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any social science PACE 100- or PACE 200-level course or consent",
+    "prereqText": "any social science 100- or 200-level course or consent",
     "stub": false
   },
   {
@@ -11784,7 +11742,7 @@
     "attributes": "Diversification: Social Sci, Contemporary Ethical Issues, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any social science PACE 100- or PACE 200-level course or consent",
+    "prereqText": "any social science 100- or 200-level course or consent",
     "stub": false
   },
   {
@@ -11798,7 +11756,7 @@
     "attributes": "Diversification: Social Sci, Contemporary Ethical Issues, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "Any PACE 100- or PACE 200-level POLS course; or consent",
+    "prereqText": "Any 100- or 200-level POLS course; or consent",
     "stub": false
   },
   {
@@ -11840,7 +11798,7 @@
     "attributes": "Diversification: Social Sci, Contemporary Ethical Issues, Oral Communication",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any PACE 200-level DS course",
+    "prereqText": "any 200-level DS course",
     "stub": false
   },
   {
@@ -11854,7 +11812,7 @@
     "attributes": "Diversification: Social Sci, Oral Communication",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "PACE 100- or PACE 200-level DS course, or consent",
+    "prereqText": "100- or 200-level DS course, or consent",
     "stub": false
   },
   {
@@ -11896,7 +11854,7 @@
     "attributes": "Contemporary Ethical Issues, Hawaiian Asian & Pacific Issue, Oral Communication, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any PACE 100- or PACE 200-level DS course",
+    "prereqText": "any 100- or 200-level DS course",
     "stub": false
   },
   {
@@ -12988,7 +12946,7 @@
     "attributes": "Diversification: Social Sci, Hawaiian Asian & Pacific Issue",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any POLS 100- or POLS 200-level POLS course, or consent",
+    "prereqText": "any 100- or 200-level POLS course, or consent",
     "stub": false
   },
   {
@@ -13002,7 +12960,7 @@
     "attributes": "Diversification: Social Sci, Hawaiian Asian & Pacific Issue",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any POLS 100- or POLS 200-level POLS course or consent",
+    "prereqText": "any 100- or 200-level POLS course or consent",
     "stub": false
   },
   {
@@ -13086,7 +13044,7 @@
     "attributes": "Diversification: Social Sci",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any POLS 100- or POLS 200-level POLS course, or consent",
+    "prereqText": "any 100- or 200-level POLS course, or consent",
     "stub": false
   },
   {
@@ -13254,7 +13212,7 @@
     "attributes": "Diversification: Social Sci, Contemporary Ethical Issues, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any POLS 100- or POLS 200-level POLS course, or consent",
+    "prereqText": "any 100- or 200-level POLS course, or consent",
     "stub": false
   },
   {
@@ -14108,7 +14066,7 @@
     "attributes": "Diversification: Social Sci",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "SOC 100 or any SOC 200-level SOC course, or WS 151 or WS 202, or POLS 110; or consent",
+    "prereqText": "SOC 100 or any 200-level SOC course, or WS 151 or WS 202, or POLS 110; or consent",
     "stub": false
   },
   {
@@ -14192,7 +14150,7 @@
     "attributes": "Diversification: Social Sci",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "SOC 100 or a SOC 200-level SOC course, or consent",
+    "prereqText": "SOC 100 or a 200-level SOC course, or consent",
     "stub": false
   },
   {
@@ -14220,7 +14178,7 @@
     "attributes": "Diversification: Social Sci",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "SOC 100 or a SOC 200-level SOC course",
+    "prereqText": "SOC 100 or a 200-level SOC course",
     "stub": false
   },
   {
@@ -14262,7 +14220,7 @@
     "attributes": "Diversification: Social Sci, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "SOC 100 or any SOC 200-level SOC course, or consent",
+    "prereqText": "SOC 100 or any 200-level SOC course, or consent",
     "stub": false
   },
   {
@@ -14276,7 +14234,7 @@
     "attributes": "Diversification: Social Sci, Textbook Cost $0",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "SOC 100 or any SOC 200-level SOC course, or WGSS 151 or any SOC 200- or SOC 300-level WGSS course; or consent",
+    "prereqText": "SOC 100 or any 200-level SOC course, or WGSS 151 or any 200- or 300-level WGSS course; or consent",
     "stub": false
   },
   {
@@ -14808,7 +14766,7 @@
     "attributes": "Diversification: Social Sci, Contemporary Ethical Issues, Writing Intensive",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "any social science SUST 100- or SUST 200-level course or consent",
+    "prereqText": "any social science 100- or 200-level course or consent",
     "stub": false
   },
   {
@@ -16012,7 +15970,7 @@
     "attributes": "Diversification: Social Sci",
     "notes": null,
     "status": "Undergraduate",
-    "prereqText": "WGSS 151 or WGSS 202, or SOC 100 or any WGSS 200-level SOC course, or POLS 110; or consent",
+    "prereqText": "WGSS 151 or WGSS 202, or SOC 100 or any 200-level SOC course, or POLS 110; or consent",
     "stub": false
   },
   {

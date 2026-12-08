@@ -4,7 +4,7 @@
 import type { IcsCourse } from './icsCourses';
 
 export const catalogTerm = '202730';
-export const catalogSyncedAt = '2026-12-07T07:26:02.122Z';
+export const catalogSyncedAt = '2026-12-08T21:23:38.032Z';
 
 export const icsCourses: IcsCourse[] = [
   {
@@ -48,7 +48,7 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "T 9:00 AM - 10:15 AM, UHM ART 132 + R 10:30 AM - 11:45 AM, UHM POST 318A + Online async",
     "faculty": "Michael-Brian Ogawa",
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -78,7 +78,7 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "T 9:00 AM - 10:15 AM, UHM ART 132 + F 10:30 AM - 11:45 AM, UHM POST 318A + Online async",
     "faculty": "Michael-Brian Ogawa",
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
-    "seatsOpen": 24,
+    "seatsOpen": 23,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -123,7 +123,7 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "T 9:00 AM - 10:15 AM, UHM ART 132 + W 10:30 AM - 11:45 AM, UHM POST 318A + Online async",
     "faculty": "Michael-Brian Ogawa",
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
-    "seatsOpen": 16,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -138,7 +138,7 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM POST 318B",
     "faculty": "Kyungim Baek",
     "description": "Basic concepts needed to write computer programs. Simple program design and implementation using a specific programming language; (C) C; (D) through animations; (P) Python. Each alpha repeatable unlimited times, but credit earned one time only. ((P) Cross-listed as DATA 110P)",
-    "seatsOpen": 27,
+    "seatsOpen": 26,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -222,7 +222,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Kyle Berney",
     "description": "Includes logic, sets, functions, matrices, algorithmic concepts, mathematical reasoning, recursion, counting techniques, and probability theory. Pre: MATH 215 or 241 or 251A. FQ",
     "prerequisites": "MATH 215, 241, or 251A (C or better)",
-    "seatsOpen": 8,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -262,7 +262,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Kyle Berney",
     "description": "(3 Lec, 1 3-hr. Lab) Reinforce and strengthen problem-solving skills using abstract data types and introduce software development practices. Emphasize the use of searching and sorting algorithms and their complexity, recursion, object-oriented programming, and data structures. Pre: 111 or consent.",
     "prerequisites": "ICS 111 (C or better)",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -282,7 +282,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Kyle Berney",
     "description": "(3 Lec, 1 3-hr. Lab) Reinforce and strengthen problem-solving skills using abstract data types and introduce software development practices. Emphasize the use of searching and sorting algorithms and their complexity, recursion, object-oriented programming, and data structures. Pre: 111 or consent.",
     "prerequisites": "ICS 111 (C or better)",
-    "seatsOpen": 18,
+    "seatsOpen": 19,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -302,7 +302,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Katy Tarrit Mirakhorli",
     "description": "Program organization paradigms, programming environments, implementation of a module from specifications, the C and C++ programming languages. Pre: 211 or consent.",
     "prerequisites": "ICS 211 (C or better)",
-    "seatsOpen": 28,
+    "seatsOpen": 27,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -374,7 +374,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Peter-Michael Seidel",
     "description": "Machine organization, machine instructions, addressing modes, assembler language, subroutine linkage, linking to higher-level languages, interface to operating systems, introduction to assemblers, loaders and compilers. Pre: (212 or ECE 205) (or concurrent), (311 or ECE 367), and 314; or consent.",
     "prerequisites": "ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C or concurrent), and ICS 314 (C)",
-    "seatsOpen": 58,
+    "seatsOpen": 57,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -390,7 +390,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Kimberly Binsted",
     "description": "Syntax, semantics, control structures, variable binding and scopes, data and control abstractions. Programming in functional (LISP) and logic (Prolog) programming styles. Pre: (212 or ECE 205), (311 or ECE 367), and 314; or consent.",
     "prerequisites": "ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C), and ICS 314 (C)",
-    "seatsOpen": 22,
+    "seatsOpen": 21,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -454,7 +454,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Depeng Li",
     "description": "Introduction to relational database systems, data modeling, query processing, transaction processing, storage, and indexing. Pre: (311 or ECE 367) and 314, or consent.",
     "prerequisites": "ICS 311 or ECE 367 (C) and ICS 314 (C)",
-    "seatsOpen": 43,
+    "seatsOpen": 42,
     "waitlistOpen": 12,
     "closed": false
   },
@@ -486,7 +486,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Peter-Michael Seidel",
     "description": "Security and trust in computers, networks, and society. Security models. Access and authorization. Availability and Denial-of-Service. Trust processes and network interactions. Pre: 241 or (MATH 301 and 372).",
     "prerequisites": "ICS 241 or MATH 301 & 372 (C or better)",
-    "seatsOpen": 20,
+    "seatsOpen": 19,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -557,7 +557,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Information flow, confinement, information assurance, malicious programs, vulnerability analysis, network security, writing secure programs. A-F only. Pre: 355 or consent. (Once a year)",
     "prerequisites": "ICS 355 (C or better)",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -572,7 +572,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Kyungim Baek",
     "description": "Introduction to critical statistical and probabilistic concepts that underlie data science as well as tools that play a central role in the daily work of a data scientist. A-F only. Pre: 211 or consent. (Cross-listed as DATA 434)",
     "prerequisites": "ICS 211 (C or better)",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -604,7 +604,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Nurit Kirshenbaum",
     "description": "Techniques to stimulate intelligence in video games: movement, pathfinding with A* search, decision/behavior trees, state machines, machine learning, tactics. Extend games with your own AI implementations; experience “shootout” contests for the best AI algorithm/implementation. Pre: (212 or ECE 205) and (311 or ECE 367) and 314 and (PHYS 151 or PHYS 170). (Alt. years)",
     "prerequisites": "ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C), ICS 314 (C), and PHYS 151 or 170 (D- or better)",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -640,7 +640,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Martha Crosby",
     "description": "Introduces basic concepts, central problems, and methods from cognitive science. Identifies contributions from disciplines such as cognitive psychology, linguistics, artificial intelligence, philosophy, and neuroscience. Pre: (311 or ECE 367) and 314, or consent.",
     "prerequisites": "ICS 311 or ECE 367 (C) and ICS 314 (C)",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -737,7 +737,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Italo De Oliveira Santos",
     "description": "Project-based course where students work in teams on a software project. Knowledge acquired in the computer science curriculum will be applied to design and implement a software product with potential real-world applicability. Repeatable one time. CS majors only. Senior standing or higher. A-F only. Pre: (311 or ECE 367) and 314.",
     "prerequisites": "ICS 311 or ECE 367 (C) and ICS 314 (C)",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -753,7 +753,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Nodar Sitchinava",
     "description": "Analysis and design of algorithms: modeling, comparison, measures, applications. Pre: graduate standing, or consent.",
     "prerequisites": "Graduate standing or consent",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -785,7 +785,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Peter Sadowski",
     "description": "Introduction to key theoretical concepts of machine learning. Practical experience with decision free methods, artificial neural networks. Bayesian belief networks and contemporary statistical methods including regression, clustering and classification. Pre: consent. (Once a year)",
     "prerequisites": "Consent",
-    "seatsOpen": -2,
+    "seatsOpen": -3,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -801,7 +801,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Nurit Kirshenbaum",
     "description": "Studies of human performance in designing and using information systems. Emphasizes concepts and methodologies from human factors, psychology, and software engineering relating to human performance. Pre: graduate standing, or consent.",
     "prerequisites": "Graduate standing or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -897,7 +897,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Mehdi Tarrit Mirakhorli",
     "description": "Reflects special interests of faculty in various areas of computer science. (B) area 1; (C) area 2; (D) area 3; (E) area 4; (G) general. Repeatable unlimited times in different topics and different areas. Pre: consent.",
     "prerequisites": "Consent",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -976,7 +976,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
     "prerequisites": "MATH 140X or placement exam",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -996,7 +996,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Julian Hachmeister",
     "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
     "prerequisites": "MATH 140X or placement exam",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1016,7 +1016,7 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Julian Hachmeister",
     "description": "Differential calculus for functions in several variables and curves, systems of ordinary differential equations, series approximation of functions, continuous probability, exposure to use of calculus in the literature. Pre: 215 or consent.",
     "prerequisites": "MATH 215 or consent",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1102,8 +1102,8 @@ export const icsCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "seatsOpen": 1,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -1123,7 +1123,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -1187,7 +1187,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -1210,7 +1210,7 @@ export const icsCourses: IcsCourse[] = [
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
     "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -1269,7 +1269,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -1289,7 +1289,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -1331,7 +1331,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -1352,8 +1352,8 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "seatsOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -1374,7 +1374,7 @@ export const icsCourses: IcsCourse[] = [
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 5,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -1415,7 +1415,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -1506,7 +1506,7 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "MWF 1:30 PM - 2:20 PM, UHM KELL 303",
     "description": "Introduction to linear algebra, application of eigenvalue techniques to the solution of differential equations. Students may receive credit for only one of 307 or 311. Pre: 242 or 252A, or consent.",
     "prerequisites": "MATH 242 or MATH 252A, or consent",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 16,
     "closed": false
   },
@@ -1537,7 +1537,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Introduction to linear algebra, application of eigenvalue techniques to the solution of differential equations. Students may receive credit for only one of 307 or 311. Pre: 242 or 252A, or consent.",
     "prerequisites": "MATH 242 or MATH 252A, or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -1551,7 +1551,7 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM PHYSCI 311",
     "description": "Introduction to linear algebra, application of eigenvalue techniques to the solution of differential equations. Students may receive credit for only one of 307 or 311. Pre: 242 or 252A, or consent.",
     "prerequisites": "MATH 242 or MATH 252A, or consent",
-    "seatsOpen": 29,
+    "seatsOpen": 26,
     "waitlistOpen": 20,
     "closed": false
   },

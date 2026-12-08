@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.178Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "courses": [
     {
       "code": "AMST 349",
@@ -4353,7 +4353,7 @@
         {
           "crn": "57005",
           "number": "002",
-          "instructor": null,
+          "instructor": "Kristin Kaniaupio",
           "attributes": [
             {
               "code": "DS",
