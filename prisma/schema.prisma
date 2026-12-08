@@ -63,6 +63,8 @@ model Section {
   attributes    String?   // section-level Banner attributes, e.g. "WI, FQ" — may differ per CRN
   attrCodes     String?   // JSON array of Banner attribute codes for this section
   gradeMode     String?   // section-level grade modes (may differ per CRN)
+  seatsOpen     Int?      // Banner seats available; null = no seat-count data (status "Unknown")
+  waitlistOpen  Int?      // Banner waitlist space available; status rule lives in src/lib/seat-status.ts
   course        Course    @relation(fields: [courseId], references: [id])
   courseId      Int
   meetings      Meeting[]
