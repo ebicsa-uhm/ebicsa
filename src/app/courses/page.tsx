@@ -17,6 +17,7 @@ import {
 import { GridFill, List } from 'react-bootstrap-icons';
 import { parseMeetings } from '@/lib/parse-meetings';
 import { allCourses, CATALOG_SYNCED_AT, CATALOG_TERM } from '@/data/courseCatalog';
+import { termLabel } from '@/lib/catalog-term';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import {
   courseLevel,
@@ -900,9 +901,9 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
           {allCourses.length} listings)
         </p>
         <p className="text-muted small">
-          Term {CATALOG_TERM}
+          {termLabel(CATALOG_TERM)} (Banner term {CATALOG_TERM})
           {CATALOG_SYNCED_AT &&
-            ` · Catalog last synced ${new Date(CATALOG_SYNCED_AT).toLocaleString()}`}
+            ` · Complete snapshot as of ${new Date(CATALOG_SYNCED_AT).toLocaleString()} · refreshed weekly`}
         </p>
       </Container>
     </main>

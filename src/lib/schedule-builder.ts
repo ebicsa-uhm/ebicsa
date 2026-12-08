@@ -1,6 +1,7 @@
 import { courseParticipation } from '../data/icsCourses';
-import { icsCourses } from '../data/generated-ics-courses';
+import { catalogTerm, icsCourses } from '../data/generated-ics-courses';
 import type { IcsCourse } from '../data/icsCourses';
+import { termLabel } from './catalog-term';
 
 const dayNames = {
   M: 'Mon',
@@ -12,7 +13,9 @@ const dayNames = {
   U: 'Sun',
 } as const;
 const resultLimit = 50;
-export const ICS_COURSE_TERM = 'Spring 2027';
+// Derived from the published catalog's Banner term so saved schedules'
+// plannedTerm always matches the data (e.g. 202730 -> "Spring 2027").
+export const ICS_COURSE_TERM = termLabel(catalogTerm);
 
 const termStarts = [
   { season: 'Spring', month: 0 },

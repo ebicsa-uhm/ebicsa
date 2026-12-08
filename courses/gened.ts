@@ -20,9 +20,10 @@
  *   scraper also matches attribute descriptions containing "language".
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { courseNumber } from '../src/data/icsCourses';
+import { beginPart, finishPart, stageFile } from './staging';
 import {
   apiGet,
   scope,
@@ -42,9 +43,12 @@ import type {
 
 const TERM_CODE = process.argv[2] ?? '202730'; // Spring 2027
 const CAMPUS_CODE = 'MAN';
-const OUT_DIR = join(process.cwd(), 'courses', 'gened');
+const OUT_DIR = process.env.SYNC_GENED_REQ_DIR ?? join(process.cwd(), 'courses', 'gened');
 const SUBJECT_CONCURRENCY = 4;
 const DELAY_BETWEEN_SUBJECTS_MS = 150;
+
+// Staged part of the published catalog — see courses/staging.ts.
+beginPart('requirements');
 
 type Requirement = {
   key: string;
@@ -299,6 +303,8 @@ for (const course of courses.values()) {
 
 mkdirSync(OUT_DIR, { recursive: true });
 
+const SYNCED_AT = new Date().toISOString();
+const stagedFiles: string[] = [];
 const index: Record<string, { title: string; note?: string; count: number }> = {};
 
 for (const req of REQUIREMENTS) {
@@ -333,30 +339,30 @@ for (const req of REQUIREMENTS) {
     }),
   }));
 
-  writeFileSync(
+  stagedFiles.push(stageFile(
     join(OUT_DIR, `${req.key}.json`),
     `${JSON.stringify(
       {
         requirement: { key: req.key, title: req.title, note: req.note ?? null },
         term: { code: TERM_CODE, campus: CAMPUS_CODE },
-        syncedAt: new Date().toISOString(),
+        syncedAt: SYNCED_AT,
         courses: out,
       },
       null,
       2,
     )}\n`,
-  );
+  ));
 
   index[req.key] = { title: req.title, note: req.note, count: out.length };
   console.log(`${req.key}: ${out.length} courses`);
 }
 
-writeFileSync(
+stagedFiles.push(stageFile(
   join(OUT_DIR, 'index.json'),
   `${JSON.stringify(
     {
       term: { code: TERM_CODE, campus: CAMPUS_CODE },
-      syncedAt: new Date().toISOString(),
+      syncedAt: SYNCED_AT,
       subjectsScanned: subjectCodes.length,
       coursesScanned: courses.size,
       requirements: index,
@@ -364,7 +370,14 @@ writeFileSync(
     null,
     2,
   )}\n`,
-);
+));
+finishPart({
+  part: 'requirements',
+  term: TERM_CODE,
+  syncedAt: SYNCED_AT,
+  rows: Object.values(index).reduce((n, r) => n + r.count, 0),
+  files: stagedFiles,
+});
 
 // attribute codes seen that look GenEd-ish but aren't in our map — for review
 const KNOWN = new Set(REQUIREMENTS.flatMap((r) => r.codes));
@@ -372,6 +385,6 @@ const unknownGenEd = [...seenAttrCodes].filter(
   (c) => !KNOWN.has(c) && /^[A-Z]{1,4}\d?$/.test(c) && !['NI', 'IDAP', 'TXT0'].includes(c),
 );
 console.log(
-  `\nDone -> ${OUT_DIR}/\n` +
+  `\nStaged -> ${OUT_DIR}/*.json.next (run courses/publish.ts to promote)\n` +
     `Unmapped attribute codes seen (review if GenEd): ${unknownGenEd.join(', ') || 'none'}`,
 );

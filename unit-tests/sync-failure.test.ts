@@ -5,18 +5,21 @@ import { createServer, type Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { publish } from '../courses/staging';
 
 /**
  * Failed-refresh fixture: runs courses/sync.ts against a stub Banner API.
- * Scenario: a valid snapshot is written, then a second run where the MATH
- * (related-courses) subject fails must exit nonzero and leave every
- * previously written file byte-identical.
+ * Scenario: a valid snapshot is staged and published, then later runs where
+ * the MATH (related-courses) subject fails, or ICS returns an empty-but-
+ * successful response while MATH/ECE still have rows, must exit nonzero,
+ * stage nothing publishable, and leave every live file byte-identical.
  */
 
-const TERM = '209901';
+const TERM = '209930';
 let server: Server;
 let baseUrl: string;
 let failMath = false;
+let emptyIcs = false;
 
 const ICS_COURSE = {
   ssbsectCrn1: '90001',
@@ -86,6 +89,11 @@ beforeAll(async () => {
       res.writeHead(500).end('boom');
       return;
     }
+    if (emptyIcs && subject === 'ICS') {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end('[]');
+      return;
+    }
     res.writeHead(200, { 'content-type': 'application/json' });
     res.end(JSON.stringify(rowsFor(url.pathname.replace(/^\/api/, ''), subject)));
   });
@@ -121,6 +129,7 @@ function runSync(outDir: string): Promise<{
           BANNER_API_BASE: baseUrl,
           SYNC_GENERATED_FILE: generatedFile,
           SYNC_PATHWAYS_DIR: outDir,
+          SYNC_STAGING_DIR: join(outDir, '.staging'),
         },
       },
     );
@@ -144,13 +153,18 @@ const hash = (path: string) =>
   createHash('sha256').update(readFileSync(path)).digest('hex');
 
 describe('courses/sync.ts failed-refresh safety', () => {
-  it('keeps the last good files when a subject fails', async () => {
+  it('keeps the last good files when a subject fails or ICS comes back empty', async () => {
     const outDir = mkdtempSync(join(tmpdir(), 'sync-fixture-'));
+    const stagingDir = join(outDir, '.staging');
 
-    // 1. Successful run writes a valid snapshot.
+    // 1. Successful run stages a snapshot; nothing is live until publish.
     failMath = false;
+    emptyIcs = false;
     const first = await runSync(outDir);
     expect(first.status, first.stderr + first.stdout).toBe(0);
+    expect(existsSync(first.generatedFile)).toBe(false);
+    expect(existsSync(`${first.generatedFile}.next`)).toBe(true);
+    expect(publish(stagingDir, ['ics']).ok).toBe(true);
     expect(existsSync(first.generatedFile)).toBe(true);
     const generatedHash = hash(first.generatedFile);
     expect(readFileSync(first.generatedFile, 'utf8')).toContain('ICS 311');
@@ -159,13 +173,25 @@ describe('courses/sync.ts failed-refresh safety', () => {
     expect(existsSync(join(pathwayDir, 'catalog.json'))).toBe(true);
     const catalogHash = hash(join(pathwayDir, 'catalog.json'));
 
-    // 2. Second run with the related MATH subject failing must abort.
+    // 2. A run with the related MATH subject failing must abort and leave
+    //    nothing publishable.
     failMath = true;
     const second = await runSync(outDir);
     expect(second.status).not.toBe(0);
     expect(second.stderr + second.stdout).toContain('ABORTED');
+    expect(publish(stagingDir, ['ics']).ok).toBe(false);
 
-    // 3. Every previously written file survives byte-identical.
+    // 3. ICS returning an empty successful response while MATH/ECE still
+    //    have rows is an incomplete ICS snapshot too.
+    failMath = false;
+    emptyIcs = true;
+    const third = await runSync(outDir);
+    expect(third.status).not.toBe(0);
+    expect(third.stderr + third.stdout).toContain('zero ICS sections returned');
+    expect(publish(stagingDir, ['ics']).ok).toBe(false);
+    emptyIcs = false;
+
+    // 4. Every previously published file survives byte-identical.
     expect(hash(first.generatedFile)).toBe(generatedHash);
     expect(hash(join(pathwayDir, 'catalog.json'))).toBe(catalogHash);
   });

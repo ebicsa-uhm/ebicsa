@@ -16,7 +16,7 @@
  *   (generated-ics-courses.ts) which also merges curated prerequisites.
  */
 
-import { mkdirSync, renameSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   apiGet,
@@ -44,6 +44,7 @@ import type {
   SubjectRow,
 } from './banner';
 import type { IcsCourse } from '../src/data/icsCourses';
+import { beginPart, finishPart, stageFile } from './staging';
 
 const TERM_CODE = process.argv[2] ?? '202730';
 const CAMPUS_CODE = 'MAN';
@@ -67,6 +68,9 @@ const GENED_CODES = new Set([
   'E', 'ETH', 'H', 'HAP', 'O', 'OC', 'W', 'WI',
   'HSL',
 ]);
+
+// Staged part of the published catalog — see courses/staging.ts.
+beginPart('gened');
 
 console.log(`Fetching subject list for ${CAMPUS_CODE}, term ${TERM_CODE}...`);
 const subjects = await apiGet<SubjectRow[]>('/subjects', scope(TERM_CODE, CAMPUS_CODE));
@@ -272,15 +276,7 @@ if (failedSubjects.length > 0 || tagged.length === 0) {
   process.exit(1);
 }
 
-// ---------- write generated module ----------
-
-/** Writes via a temp file + rename so a crash mid-write can't leave a
- *  truncated generated module behind. */
-function writeAtomic(path: string, content: string) {
-  const tmp = `${path}.tmp`;
-  writeFileSync(tmp, content);
-  renameSync(tmp, path);
-}
+// ---------- write generated module (staged) ----------
 
 const SYNCED_AT = new Date().toISOString();
 mkdirSync(join(process.cwd(), 'src/data'), { recursive: true });
@@ -295,8 +291,9 @@ export const catalogSyncedAt = '${SYNCED_AT}';
 
 export const genEdCourses: IcsCourse[] = ${JSON.stringify(tagged, null, 2)};
 `;
-writeAtomic(OUT_FILE, generated);
-console.log(`Wrote ${tagged.length} GenEd course entries -> ${OUT_FILE}`);
+stageFile(OUT_FILE, generated);
+finishPart({ part: 'gened', term: TERM_CODE, syncedAt: SYNCED_AT, rows: tagged.length, files: [OUT_FILE] });
+console.log(`Staged ${tagged.length} GenEd course entries -> ${OUT_FILE}.next`);
 
 // Quick GenEd coverage report: how many entries carry each attribute code.
 const attrCounts = new Map<string, number>();
