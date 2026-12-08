@@ -70,7 +70,7 @@ export const getPathwayCourses = async (codes: string[]) => { // async = this fu
 
   return prisma.course.findMany({
     where: { code: { in: codes } },                           // SQL: WHERE code IN ('ICS 111', 'ICS 141', ...)
-    select: { code: true, title: true, prereqText: true },    // select = ONLY these 3 columns (include would ADD relations; select picks fields)
+    select: { code: true, title: true, credits: true, prereqText: true, status: true }, // + credits/status: everything a course card shows, so cards need no extra query
     orderBy: { code: 'asc' },                                 // A-Z, so the prompt is the same every time for the same pathway
   });
 };

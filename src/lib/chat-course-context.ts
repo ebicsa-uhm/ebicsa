@@ -3,6 +3,9 @@
 import type { CourseMention, CourseWithSections, PathwayCourse } from '@/lib/db/courses'; // CourseMention = { code, guessed } from the new extractor
 import { DEGREE_PATHWAYS } from '@/data/icsCourses';          // Issue 37: the static list of degree pathways (same one the Profile dropdown uses)
 import type { DegreePathway } from '@/data/icsCourses';       // `import type` = only the TypeScript type, nothing is loaded when the code runs
+import type { Course } from '@/components/chat/types';         // the card shape the chat widget draws
+
+
 
 // the type of ONE meeting, which we can get w/ CourseWithSections: ['sections'] = the sections array, [number] = one section, etc.
 type MeetingRow = CourseWithSections['sections'][number]['meetings'][number];
@@ -160,3 +163,33 @@ export const buildPathwayContext = (
 
   return lines.join('\n');
 };
+
+const MAX_CARDS = 5; // same limit as courseCodes' maxItems in REPLY_SCHEMA; we re-check here because we never fully trust Gemini's output
+
+// the 5 card facts we copy from a DB row. Omit<Type, 'x'> = that type WITHOUT field x (taken is added below, from the student's rows)
+type CardSource = Omit<Course, 'taken'>;
+
+// Issue 37 review: builds the course cards for one reply. Gemini only picks WHICH codes; every fact on a card comes from our DB rows.
+// sources = the mentioned courses AND the pathway courses, so a pathway recommendation gets a card even when the student named no course
+export const buildCourseCards = (wantedCodes: string[], sources: CardSource[], completedCodes: string[]): Course[] => {
+  const byCode = new Map<string, CardSource>();                           // code -> DB row, for fast lookups
+  for (const course of sources) {
+    if (!byCode.has(course.code)) byCode.set(course.code, course);         // a code in both lists is the same course, so keep the first
+  }
+  const taken = new Set(completedCodes);                                   // fast "has the student completed this?" checks
+
+  const cleaned = wantedCodes.map((code) => code.trim().toUpperCase());   // ' ics 212' -> 'ICS 212'
+  return [...new Set(cleaned)]                                             // new Set drops duplicate codes; [...] turns it back into an array (Gemini's order is kept)
+    .map((code) => byCode.get(code))                                       // the DB row, or undefined if we don't have one
+    .filter((course): course is CardSource => course !== undefined)        // a "type guard": drop codes with no DB row, so Gemini can never invent a card
+    .slice(0, MAX_CARDS)
+    .map((course) => ({                                                    // copy ONLY the card fields, so sections/ids never reach the browser
+      code: course.code,
+      title: course.title,
+      credits: course.credits,
+      prereqText: course.prereqText,
+      status: course.status,
+      taken: taken.has(course.code),                                       // from the student's rows, never from Gemini
+    }));
+};
+

@@ -4,7 +4,7 @@ import { GoogleGenAI } from '@google/genai'
 import type { AssistantReply, Course, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes, getPathwayCourses } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB (+ Issue 37: the pathway's courses)
-import { buildCourseContext, buildCompletedContext, buildPathwayContext, findPathway } from '@/lib/chat-course-context'; // course data + completed courses + degree pathway → text for Gemini
+import { buildCourseContext, buildCompletedContext, buildPathwayContext, buildCourseCards, findPathway } from '@/lib/chat-course-context'; // course data + completed courses + degree pathway → text for Gemini
 import { getMyProfile } from '@/lib/db/profile';                                     // Issue 37: the signed-in student's saved major (a pathway key like 'ba-ics')
 import { getMyCompletedCourses } from '@/lib/db/completed-courses';                  // Issue 29: the signed-in student's completed courses
 import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
@@ -91,7 +91,7 @@ const REPLY_SCHEMA = {
     courseCodes: {
       type: 'array', items: { type: 'string' }, // a list of strings, e.g. ["ICS 314", "ICS 211"]
       maxItems: 5,                              // Gemini enforces maxItems (it ignores some other limits, so we re-check in code)
-      description: 'Codes like "ICS 314" of courses from COURSE DATA that the answer talks about. Empty list if none.',
+      description: 'Codes like "ICS 314" of courses from COURSE DATA or STUDENT\'S DEGREE PATHWAY that the answer talks about or recommends. Empty list if none.',
     },
     suggestions: {
       type: 'array', items: { type: 'string' },
@@ -226,19 +226,9 @@ export async function POST(request: Request) {
       return Response.json(fallback);
     }
 
-    // course cards: Gemini only picks WHICH codes; every fact on a card comes from our DB rows
-    const wantedCodes = new Set(parsed.courseCodes.map((code) => code.trim().toUpperCase())); // Set = fast "is it in here?" checks; trim/uppercase so ' ics 314' still matches 'ICS 314'
-    const takenCodes = new Set(completedCodes); // a Set, for fast "has the student taken this one?" checks
-    const cards: Course[] = courses                      // the DB rows we already loaded for this question, so no extra database query
-      .filter((course) => wantedCodes.has(course.code))  // keep only the courses this answer is actually about
-      .map((course) => ({                                // copy ONLY the 6 card fields, so sections, ids, etc. never get sent to the browser
-        code: course.code,
-        title: course.title,
-        credits: course.credits,
-        prereqText: course.prereqText,
-        status: course.status,
-        taken: takenCodes.has(course.code), // true/false from the DB, never from Gemini
-      }));
+    // course cards (Issue 37 review): look codes up in BOTH the mentioned courses and the pathway courses,
+    // so a pathway recommendation on a new msg of "what should I take next?" still gets a card
+    const cards = buildCourseCards(parsed.courseCodes, [...courses, ...pathwayCourses], completedCodes); // [...a, ...b] = one array with both lists
 
     // normal case: send the reply back to the widget as json
     const reply: AssistantReply = {
