@@ -50,6 +50,10 @@ jobs:
         run: npm run seed
       - name: Verify database connection
         run: npx prisma db execute --stdin <<< "SELECT COUNT(*) FROM \"User\";"
+      # Unit + seed tests. The seed tests migrate throwaway Postgres schemas
+      # and drop them, so the Playwright database above is left untouched.
+      - name: Run unit tests
+        run: npm run test:unit
       - name: Run ESLint
         run: npm run lint
       - name: Build Next.js application
