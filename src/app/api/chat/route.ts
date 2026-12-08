@@ -1,10 +1,11 @@
 // Server-side chat endpoint. The widget POSTs the conversation here; we ask Gemini and send back the reply
 // This file runs ONLY on the server, so GEMINI_API_KEY is never sent to the browser
 import { GoogleGenAI } from '@google/genai'
-import type { AssistantReply, Course, Message } from '@/components/chat/types'
+import type { AssistantReply, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
-import { extractCourseMentions, getCoursesByCodes } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB
-import { buildCourseContext, buildCompletedContext } from '@/lib/chat-course-context';           // course data + completed courses → text for Gemini
+import { extractCourseMentions, getCoursesByCodes, getPathwayCourses } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB (+ Issue 37: the pathway's courses)
+import { buildCourseContext, buildCompletedContext, buildPathwayContext, buildCourseCards, findPathway } from '@/lib/chat-course-context'; // course data + completed courses + degree pathway → text for Gemini
+import { getMyProfile } from '@/lib/db/profile';                                     // Issue 37: the signed-in student's saved major (a pathway key like 'ba-ics')
 import { getMyCompletedCourses } from '@/lib/db/completed-courses';                  // Issue 29: the signed-in student's completed courses
 import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
 import { recordChatMessage } from '@/lib/db/chat-usage'; // Issue 28: rate limit (10 messages/min)
@@ -49,22 +50,32 @@ const SYS_INSTRUCTIONS = [
   'Keep answers short and clear.',
     // the chat bubble shows plain text, so Markdown symbols like ** and * would show up literally
   'Reply in plain text only: no Markdown (no *, **, #, or backticks). For a list, put each item on its own line starting with "- ".',
-  // a strict rule: course facts may ONLY come from the COURSE DATA we attach below, preferably not from Gemini's training
-  'For facts about specific courses (titles, credits, prerequisites, sections, meeting times, instructors), use ONLY the COURSE DATA given below unless otherwise unavailable. You may use outside knowledge for these when it is necessary and strictly helpful.',
-  // the "not in database" rule from the acceptance criteria
-  'If a course is listed under NOT IN DATABASE, or is not in the COURSE DATA, say "I don\'t have that information" about that course, however. . .', // \' = an apostrophe inside a single-quoted string
+  // Issue 37 review: say exactly what each block is trusted for, so the rules don't contradict each other on pathway-only questions
+  'Course facts come only from two blocks below. COURSE DATA has full details (titles, credits, prerequisites, sections, meeting times, instructors) for courses the student named. STUDENT\'S DEGREE PATHWAY has titles and prerequisites, but no sections, for every course in their pathway. Treat both as correct for the facts they contain.',
+  'State sections, meeting times, locations, or instructors only from COURSE DATA. If a course is only in STUDENT\'S DEGREE PATHWAY, do not describe its sections; tell the student they can ask about that course to see this term\'s sections.',
+  // replaces "you may use outside knowledge": a missing fact is NAMED, never filled in from memory
+  'Never use outside knowledge for course facts. If a fact you need is missing (the course is under NOT IN DATABASE, its prerequisites say NOT IN OUR DATA, or it is in neither block), say exactly which fact you don\'t have, e.g. "I don\'t have the prerequisites for ICS 351", and suggest confirming it with the ICS department.',
   'If a course has no sections listed, say no sections are listed this term. Never invent meeting times.',
   'When listing sections, include the days, times, location, and instructor for each one.',
   // matches what extractCourseMentions does, so Gemini and our lookup agree on what "314" means
   'If the student gives only a course number like "314" and other such similar course numbers, treat it as an ICS course.',
   'If the student asks about a course without naming its code, ask which course code they mean and list out a few possible matches',
-  // Issue 28: lets Gemini answer "can I take X?" for THIS student instead of in general
-  'Use STUDENT\'S COMPLETED COURSES to answer whether the student can take a course: compare it with that course\'s prerequisites in COURSE DATA and name any prerequisite they are still missing.',
-  'Only name prerequisites that are written in that course\'s COURSE DATA, never ones you remember from elsewhere. If it says to see the department for additional prerequisites, tell the student to check with the ICS department.', // rocky's review: Gemini claimed ICS 241 for ICS 311, but our catalog doesn't list it
+  // Issue 37 review: three outcomes instead of yes/no, so "unknown" is never treated as "eligible"
+  'To decide whether the student can take a course, compare its prerequisites (from COURSE DATA or STUDENT\'S DEGREE PATHWAY) with STUDENT\'S COMPLETED COURSES and put it in exactly one group: eligible (every prerequisite is met, with a recorded grade that meets any minimum), missing a known prerequisite (name it), or needs confirmation (prerequisites are NOT IN OUR DATA, a needed grade is not recorded, or it requires consent, graduate standing, or seeing the department).',
+  '"A or B" in a prerequisite means either one is enough; "A and B" or "A & B" means both are needed; "or concurrent" means it may be taken in the same term. When naming a missing prerequisite, keep its alternatives (say "ICS 311 or ECE 367", not just "ICS 311").',
+  'A recorded grade below the minimum (for example a D when "C or better" is required) does not meet that prerequisite.',
+  'Only name prerequisites that are written for that course in COURSE DATA or STUDENT\'S DEGREE PATHWAY, never ones you remember from elsewhere. If it says to see the department for additional prerequisites, tell the student to check with the ICS department.', // rocky's review: Gemini claimed ICS 241 for ICS 311, but our catalog doesn't list it
   'If a prerequisite needs a minimum grade (like "C or better") and the student\'s grade for it is "not recorded", say they have taken it but the grade still needs to be confirmed.', // Rocky's review: a ticked box doesn't prove a C or better
   'Never say the student has completed a course that is not in STUDENT\'S COMPLETED COURSES.',
   'If STUDENT\'S COMPLETED COURSES says none are recorded and the student asks about their progress or whether they can take a course, tell them to add their completed courses on their Profile page (account menu at the top right, then Profile).', // the context already says this, but Gemini only passes it on when a rule tells it to
   'If you are not sure about a degree requirement, say so and suggest confirming with an ICS advisor through STAR.',
+  // Issue 37 review: statuses come from CODE (the [brackets]), and each kind of group is spelled out so "up to 2" never becomes "2 left"
+  'To answer what the student has left, use the [status] shown next to each course in STUDENT\'S DEGREE PATHWAY; never decide a status yourself. List what is not completed, grouped the same way.',
+  'Read each requirement group by its title and rule. No rule: every course in it is required. A rule like "X or Y": only those courses are alternatives; the rest of the group is still required. "One course in each pair": one per pair. "Pick N" or "(N)" in the title: at least N. "Up to N": an optional maximum, so never say the student still needs those; say they may take up to N. A group that is only text: repeat it and say you cannot track it from their profile.  When listing what is left, put "up to N" groups last, under the word "Optional", and say the student may take up to N of them.',
+  'When suggesting what to take next, only suggest pathway courses marked not completed. List eligible courses first. You may mention needs-confirmation courses separately, saying what must be confirmed. Never suggest a course that is missing a known prerequisite.',
+  'If STUDENT\'S DEGREE PATHWAY has a Scope line, call the result progress through the tracked pathway, not progress through the degree.',
+  'Never say the student is ready to graduate or has finished their degree, even if nothing is left on the pathway, because the pathway does not cover every requirement. Suggest confirming their degree progress with an ICS advisor through STAR.',
+  'If STUDENT\'S DEGREE PATHWAY says it is not set and the student asks about their degree, what they have left, or what to take next, tell them to choose their major on their Profile page (account menu at the top right, then Profile).',
 ].join('\n'); // join turns the array into one string with a newline between rules
 
 const MAX_SUGGESTIONS = 3; // at most 3 chips under a reply, so the chat doesn't get cluttered
@@ -80,7 +91,7 @@ const REPLY_SCHEMA = {
     courseCodes: {
       type: 'array', items: { type: 'string' }, // a list of strings, e.g. ["ICS 314", "ICS 211"]
       maxItems: 5,                              // Gemini enforces maxItems (it ignores some other limits, so we re-check in code)
-      description: 'Codes like "ICS 314" of courses from COURSE DATA that the answer talks about. Empty list if none.',
+      description: 'Codes like "ICS 314" of courses from COURSE DATA or STUDENT\'S DEGREE PATHWAY that the answer talks about or recommends. Empty list if none.',
     },
     suggestions: {
       type: 'array', items: { type: 'string' },
@@ -192,14 +203,18 @@ export async function POST(request: Request) {
     const completed = await getMyCompletedCourses();                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]
     const completedCodes = completed.map((row) => row.courseCode);         // keep only the codes: ['ICS 111', 'ICS 141']
     const completedContext = buildCompletedContext(completed);             // codes + grades → text for Gemini (completedCodes is still used for the cards below)
-
+    // Issue 37: read the major on EVERY message (no caching), so changing it on the Profile page changes the very next answer
+    const profile = await getMyProfile();                                  // { name, major, expectedGrad }; major is a key like 'ba-ics', or null
+    const pathway = findPathway(profile.major);                            // the matching DEGREE_PATHWAYS entry, or undefined
+    const pathwayCourses = await getPathwayCourses(pathway?.courses ?? []); // ?. + ?? = "no pathway -> empty list", which skips the DB query
+    const pathwayContext = buildPathwayContext(pathway, pathwayCourses, completed); // + completed: so each pathway course shows its status
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
       : { type: 'model_output' as const, content: [{ type: 'text' as const, text: m.text }] },
     );
     const interaction = await ai.interactions.create({ // the REAL API call
       model: MODEL,
-      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${courseContext}`, // rules + who this student is + this question's course data
+      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${pathwayContext}\n\n${courseContext}`, // rules + who this student is + their degree pathway + this question's course data
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
       response_format: { type: 'text', mime_type: 'application/json', schema: REPLY_SCHEMA }, // "answer as JSON matching REPLY_SCHEMA", not free text that gemini will generate
@@ -211,19 +226,9 @@ export async function POST(request: Request) {
       return Response.json(fallback);
     }
 
-    // course cards: Gemini only picks WHICH codes; every fact on a card comes from our DB rows
-    const wantedCodes = new Set(parsed.courseCodes.map((code) => code.trim().toUpperCase())); // Set = fast "is it in here?" checks; trim/uppercase so ' ics 314' still matches 'ICS 314'
-    const takenCodes = new Set(completedCodes); // a Set, for fast "has the student taken this one?" checks
-    const cards: Course[] = courses                      // the DB rows we already loaded for this question, so no extra database query
-      .filter((course) => wantedCodes.has(course.code))  // keep only the courses this answer is actually about
-      .map((course) => ({                                // copy ONLY the 6 card fields, so sections, ids, etc. never get sent to the browser
-        code: course.code,
-        title: course.title,
-        credits: course.credits,
-        prereqText: course.prereqText,
-        status: course.status,
-        taken: takenCodes.has(course.code), // true/false from the DB, never from Gemini
-      }));
+    // course cards (Issue 37 review): look codes up in BOTH the mentioned courses and the pathway courses,
+    // so a pathway recommendation on a new msg of "what should I take next?" still gets a card
+    const cards = buildCourseCards(parsed.courseCodes, [...courses, ...pathwayCourses], completedCodes); // [...a, ...b] = one array with both lists
 
     // normal case: send the reply back to the widget as json
     const reply: AssistantReply = {
@@ -238,3 +243,4 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Chat failed' }, { status: 500 }); // 500 makes response.ok false, so the widget shows its error bubble
   }
 }
+
