@@ -4,7 +4,8 @@
 import { prisma } from '@/lib/prisma';                       // the shared database client
 import { requireCurrentUserId } from '@/lib/db/current-user'; // Step 1: who's signed in (throws if nobody)
 import { normalizeCourseCode } from '@/lib/course-code';      // Issue 38: moved to its own file so the transcript import uses the SAME rule
-
+import { checkTranscriptRows } from '@/lib/transcript';        // Issue 38: re-checks preview rows before saving (never trust the browser)
+import type { TranscriptRow } from '@/lib/transcript';         // `import type` = only the type, nothing is loaded at runtime
 
 // every course the signed-in user has completed, A-Z by code.
 // the profile checklist uses this to pre-tick boxes; Issue 28's chat uses it for some question like "Am I ready for ICS 311?"
@@ -47,6 +48,26 @@ export async function removeMyCompletedCourse(courseCode: string): Promise<void>
   // deleteMany instead of delete: delete THROWS when no row matches; deleteMany just deletes 0 rows.
   // And because userId is in the where, it can only ever delete the signed-in user's own row
   await prisma.completedCourse.deleteMany({ where: { userId, courseCode: code } });
+}
+
+// Issue 38: saves the rows from the transcript preview after the student clicks Save.
+// the rows come back from the BROWSER, so we run the same checks again: anyone can call a server action with made-up data.
+// (that could only ever change their OWN rows, since userId always comes from the session.)
+export async function saveMyTranscriptCourses(rows: unknown): Promise<TranscriptRow[]> { // unknown: check it before trusting it
+  const userId = await requireCurrentUserId();
+  const { imported } = checkTranscriptRows(rows); // only valid, passing, de-duplicated rows survive; skipped ones are ignored
+
+  // $transaction([...]) runs every upsert together: either ALL rows save, or (if one fails) NONE do
+  await prisma.$transaction(
+    imported.map((row) =>
+      prisma.completedCourse.upsert({
+        where: { userId_courseCode: { userId, courseCode: row.courseCode } }, // the @@unique([userId, courseCode]) from Issue 25
+        create: { userId, courseCode: row.courseCode, grade: row.grade, term: row.term, source: 'transcript' },
+        update: { grade: row.grade, term: row.term, source: 'transcript' }, // a transcript row REPLACES a manual tick (adds the grade + term)
+      }),
+    ),
+  );
+  return imported; // what was actually saved, so the page can show grades without reloading
 }
 
 // the ICS courses for the profile checklist, A-Z. Course info is public (the course browser shows it too), so no sign-in check
