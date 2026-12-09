@@ -10,11 +10,7 @@ const NavBar: React.FC = () => {
   const pathName = usePathname();
   if (status === 'loading') return null;
   const currentUser = session?.user?.email;
-<<<<<<< Updated upstream
-  // const role = session?.user?.role;
-=======
 //  const role = session?.user?.role;
->>>>>>> Stashed changes
 
   const dropdownTitle = (label?: string | null) => (
     <>
