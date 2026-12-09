@@ -51,18 +51,26 @@ model Course {
 
 model Section {
   id            Int       @id @default(autoincrement())
-  crn           String    @unique // "54558"
+  crn           String    // Banner CRN — unique per term, NOT globally
+  term          String    @default("") // Banner term code, e.g. "202730"
+  active        Boolean   @default(true) // false = retired from current-term searches; row kept for saved schedules
   number        String    // "001"
-  participation String    @default("In-Person") // In-Person | Hybrid | Online
+  participation String    @default("In-Person") // In-Person | Hybrid | Online | Online Async | TBA
   instructor    String?   // faculty column
   closed        Boolean   @default(false)
-  notes         String?   // "Instructor approval required"
-  rating        String?   
+  notes         String?   // section-level notes, e.g. "Instructor approval required"
+  rating        String?
+  attributes    String?   // section-level Banner attributes, e.g. "WI, FQ" — may differ per CRN
+  attrCodes     String?   // JSON array of Banner attribute codes for this section
+  gradeMode     String?   // section-level grade modes (may differ per CRN)
+  seatsOpen     Int?      // Banner seats available; null = no seat-count data (status "Unknown")
+  waitlistOpen  Int?      // Banner waitlist space available; status rule lives in src/lib/seat-status.ts
   course        Course    @relation(fields: [courseId], references: [id])
   courseId      Int
   meetings      Meeting[]
   schedules     SavedSchedule[]
 
+  @@unique([crn, term])
   @@index([courseId])
 }
 
@@ -75,6 +83,7 @@ model Meeting {
   endMin    Int?
   location  String? // "UHM POST 318A"; null for online
   online    Boolean @default(false)
+  date      String? // ISO date for one-time meetings (exams, reviews); null = recurring weekly
 }
 
 model SavedSchedule {

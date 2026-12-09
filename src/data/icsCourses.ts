@@ -7,7 +7,12 @@
  * sections without seat data default to Open.
  */
 
-export type Participation = 'In-Person' | 'Hybrid' | 'Online';
+export type Participation =
+  | 'In-Person'
+  | 'Hybrid'
+  | 'Online'
+  | 'Online Async'
+  | 'TBA';
 
 export type IcsCourse = {
   code: string;
@@ -17,6 +22,9 @@ export type IcsCourse = {
   credits: string;
   gradeMode?: string;
   attributes?: string;
+  /** Banner attribute codes for this section (e.g. "FQ", "ETH", "HAP") —
+   *  populated by courses/sync.ts; used by the GenEd filter. */
+  attrCodes?: string[];
   participation?: Participation;
   prerequisites?: string;
   schedule?: string;
@@ -1689,15 +1697,16 @@ export const icsCourses: IcsCourse[] = [
 export const courseParticipation = (course: IcsCourse): Participation =>
   course.participation ?? 'In-Person';
 
-export type SectionStatus = 'Open' | 'Waitlist' | 'Closed' | 'Full';
+export type SectionStatus = 'Open' | 'Waitlist' | 'Closed' | 'Full' | 'Unknown';
 
-/** Section availability status. seatsOpen > 0 or unknown -> 'Open';
+/** Section availability status. Missing seat-count data -> 'Unknown' (the
+ *  sync had no count row for the CRN); seatsOpen > 0 -> 'Open';
  *  seatsOpen == 0 -> 'Waitlist' when the waitlist has space, else 'Full'.
- *  'Closed' is reserved for sections closed to enrollment (no seat data
- *  produces it yet). */
+ *  'Closed' is reserved for sections closed to enrollment. */
 export const sectionStatus = (course: IcsCourse): SectionStatus => {
   if (course.closed) return 'Closed';
-  if (course.seatsOpen === undefined || course.seatsOpen > 0) return 'Open';
+  if (course.seatsOpen === undefined) return 'Unknown';
+  if (course.seatsOpen > 0) return 'Open';
   return (course.waitlistOpen ?? 0) > 0 ? 'Waitlist' : 'Full';
 };
 
@@ -1715,6 +1724,20 @@ export const courseLevel = (code: string): string => {
 export const courseNumber = (code: string): number => {
   const n = parseInt(code.split(' ')[1] ?? '', 10);
   return Number.isNaN(n) ? -1 : n;
+};
+
+/** Pathway/requirement codes may be suffix-less ('ICS 691') while Banner
+ *  schedules suffixed variants ('ICS 691B', 'ICS 691E'). A suffix-less
+ *  requirement matches any same-subject variant; a requirement that DOES
+ *  carry a suffix ('ICS 691B') stays exact. */
+export const pathwayCodeMatches = (requirement: string, code: string): boolean => {
+  if (requirement === code) return true;
+  const [reqSubject, reqNumber] = requirement.split(' ');
+  const [subject] = code.split(' ');
+  if (reqSubject !== subject || !reqNumber || /[A-Za-z]$/.test(reqNumber)) {
+    return false;
+  }
+  return courseNumber(requirement) === courseNumber(code);
 };
 
 export type CourseStatus = 'Core' | 'Undergraduate' | 'Graduate' | 'Noncredit';
@@ -1758,6 +1781,23 @@ export interface PathwayRequirement {
   text?: string;
 }
 
+/** Titles for non-ICS courses required by degree pathways. Fallback for
+ *  pathwayCourseTitle when the course isn't offered in the current term and
+ *  therefore has no live catalog entry. */
+export const RELATED_COURSE_TITLES: Record<string, string> = {
+  'MATH 215': 'Applied Calculus I',
+  'MATH 216': 'Applied Calculus II',
+  'MATH 241': 'Calculus I',
+  'MATH 242': 'Calculus II',
+  'MATH 251A': 'Accelerated Calculus I',
+  'MATH 252A': 'Accelerated Calculus II',
+  'MATH 301': 'Introduction to Discrete Mathematics',
+  'MATH 307': 'Linear Alg & Diff Eq',
+  'MATH 311': 'Introduction to Linear Algebra',
+  'MATH 372': 'Elem Probability & Statistics',
+  'ECE 406': 'Introduction to Computer and Network Security',
+};
+
 export interface DegreePathway {
   key: string;
   label: string;
@@ -1781,6 +1821,14 @@ const SHARED_PATHWAY_COURSES = [
   'ICS 311',
   'ICS 314',
 ];
+
+/** Calculus I/II pick-one groups — non-ICS "related requirements" shared by
+ *  the BA tracks (ics.hawaii.edu BA ICS page). */
+const CALC_I_CODES = ['MATH 215', 'MATH 241', 'MATH 251A'];
+const CALC_II_CODES = ['MATH 216', 'MATH 242', 'MATH 252A'];
+const CALC_RELATED_CODES = [...CALC_I_CODES, ...CALC_II_CODES];
+const CALC_RELATED_HINT =
+  'Calc I: MATH 215, 241, or 251A — Calc II: MATH 216, 242, or 252A';
 
 const BA_CORE_COURSES = [
   'ICS 111',
@@ -1838,7 +1886,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
           'ICS 222',
           'ICS 355',
         ],
-        hint: 'One course in each pair: 312/331, 313/361, 351/451 — plus ICS 222 and ICS 355',
+        hint: 'Choose one course from two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451 — plus ICS 222 and ICS 355',
       },
       {
         title: 'Concentration',
@@ -1870,6 +1918,8 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 428',
       'ICS 455',
       'ICS 495',
+      'ECE 406',
+      ...CALC_RELATED_CODES,
     ],
     description:
       'The B.A. ICS Security Science track layers security and trust coursework on top of the ICS core, preparing students for security-focused careers or graduate study.',
@@ -1897,8 +1947,12 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       },
       {
         title: 'Electives (pick 4)',
-        courses: ['ICS 423', 'ICS 425', 'ICS 426', 'ICS 428', 'ICS 455', 'ICS 495'],
-        hint: 'ECE 406 also allowed',
+        courses: ['ICS 423', 'ICS 425', 'ICS 426', 'ICS 428', 'ICS 455', 'ICS 495', 'ECE 406'],
+      },
+      {
+        title: 'Related Courses',
+        courses: CALC_RELATED_CODES,
+        hint: CALC_RELATED_HINT,
       },
     ],
   },
@@ -1925,6 +1979,11 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 488',
       'ICS 489',
       'ICS 496',
+      ...CALC_RELATED_CODES,
+      'MATH 301',
+      'MATH 307',
+      'MATH 311',
+      'MATH 372',
     ],
     description:
       'The B.A. ICS Creative Computational Media track blends the ICS core with electives in computer graphics, games, and digital content creation.',
@@ -1961,7 +2020,14 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       },
       {
         title: 'Related Courses',
-        text: 'MATH 215/241/251A, MATH 216/242/252A, MATH 301, MATH 307 or 311, and MATH 372 are also required (outside the ICS catalog).',
+        courses: [
+          ...CALC_RELATED_CODES,
+          'MATH 301',
+          'MATH 307',
+          'MATH 311',
+          'MATH 372',
+        ],
+        hint: `${CALC_RELATED_HINT}; also MATH 301, MATH 307 or 311, and MATH 372`,
       },
     ],
   },
@@ -1979,6 +2045,8 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 632',
       'ICS 664',
       'ICS 691',
+      'MATH 307',
+      'MATH 372',
     ],
     description:
       'Double-count pathway: approved courses count toward both the B.S. and M.S. in Computer Science. Minimum grade of B (not B-) is required in all double-counted courses.',
@@ -1992,6 +2060,11 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
         title: 'Graduate Picks (up to 2)',
         courses: ['ICS 613', 'ICS 621', 'ICS 632', 'ICS 664', 'ICS 691'],
         hint: 'BAM students also take ICS 690 (1 cr)',
+      },
+      {
+        title: 'Related Courses',
+        courses: ['MATH 307', 'MATH 372'],
+        hint: 'Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)',
       },
     ],
   },
@@ -2009,6 +2082,10 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 622',
       'ICS 664',
       'ICS 691',
+      'MATH 301',
+      'MATH 307',
+      'MATH 311',
+      'MATH 372',
     ],
     description:
       'Double-count pathway for the CS/Data Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.',
@@ -2022,6 +2099,11 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
         title: 'Graduate Picks (up to 2)',
         courses: ['ICS 613', 'ICS 621', 'ICS 622', 'ICS 664', 'ICS 691'],
         hint: 'BAM students also take ICS 690 (1 cr)',
+      },
+      {
+        title: 'Related Courses',
+        courses: ['MATH 301', 'MATH 307', 'MATH 311', 'MATH 372'],
+        hint: 'MATH 301, MATH 372, and MATH 307 or 311',
       },
     ],
   },
@@ -2038,6 +2120,9 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 623',
       'ICS 655',
       'ICS 691',
+      'ECE 406',
+      'MATH 307',
+      'MATH 372',
     ],
     description:
       'Double-count pathway for the CS/Security Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.',
@@ -2046,11 +2131,17 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       {
         title: 'Undergraduate Pick (1)',
         courses: ['ICS 423', 'ICS 426', 'ICS 455', 'ICS 495'],
+        hint: 'BAM double-count choices per UH: ICS 423, 426, 455, or 495',
       },
       {
         title: 'Graduate Picks (up to 2)',
         courses: ['ICS 621', 'ICS 623', 'ICS 655', 'ICS 691'],
         hint: 'BAM students also take ICS 690 (1 cr)',
+      },
+      {
+        title: 'Related Courses',
+        courses: ['MATH 307', 'MATH 372'],
+        hint: 'Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)',
       },
     ],
   },
