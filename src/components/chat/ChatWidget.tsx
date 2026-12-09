@@ -36,6 +36,10 @@ const ChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>(sampleMessages); // the conversation which starts w/ current sample messsages
   const [draft, setDraft] = useState(''); // whatever is typed into our input box
   const [isTyping, setIsTyping] = useState(false); // true iff waiting for assistant to reply back (modify later when implementing real AI)
+  // Issue 39: true while the expanded panel is sliding closed BECAUSE the student clicked "Shrink".
+  // When the slide finishes (Offcanvas onExited below), we open the mini popup, so the two never overlap
+  const [miniAfterClose, setMiniAfterClose] = useState(false);
+
 
   // points at an invisible div at the very bottom of the conversation, so we can scroll to it
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -154,7 +158,7 @@ const ChatWidget = () => {
   // This MUST come after every useState/useEffect above: React needs the same hooks to run in the
   // same order on every render, so returning early ABOVE them would crash the widget once the student signs in
   if (status !== 'authenticated') return null;
-  
+
   // The <> </> (a Fragment) groups the popup, panel, and launcher together, because a component
   // can only return one thing. Unlike a <div>, it adds nothing extra to the page's HTML/CSS styles
   return (
@@ -195,14 +199,26 @@ const ChatWidget = () => {
       )}
 
       {/*--- Expanded Panel HERE ---*/}
-      <Offcanvas show={view === 'expanded'} onHide={() => setView('closed')} placement="end">
+      <Offcanvas
+        show={view === 'expanded'}
+        onHide={() => setView('closed')}
+        placement="end"
+        // Issue 39: runs once the slide-out animation has FINISHED. Only opens the mini popup if Shrink asked for it,
+        // so closing with Minimize, the X, or Esc still just closes
+        onExited={() => {
+          if (miniAfterClose) {
+            setMiniAfterClose(false);
+            setView('mini');
+          }
+        }}
+      >
         <Offcanvas.Header className="bg-success text-white d-flex justify-content-between align-items-center">
           <div>
             <Offcanvas.Title className="fw-bold">Ask EBICSA</Offcanvas.Title>
             <small>your ICS advising assistant</small>
           </div>
           <div className="d-flex gap-1">
-            <Button variant="outline-light" size="sm" aria-label="Shrink chat" onClick={() => setView('mini')}>
+            <Button variant="outline-light" size="sm" aria-label="Shrink chat" onClick={() => { setMiniAfterClose(true); setView('closed'); }}>
               <ArrowsAngleContract/>
             </Button>
             <Button variant="outline-light" size="sm" aria-label="Minimize chat" onClick={() => setView('closed')}>
