@@ -44,7 +44,9 @@ async function seedCourses() {
         courseId,
       };
       const { id: sectionId } = await prisma.section.upsert({
-        where: { crn: entry.crn },
+        // CRNs are unique per term now; this seed predates term scoping, so it
+        // keeps using the unscoped term ('') that the migration gives old rows.
+        where: { crn_term: { crn: entry.crn, term: '' } },
         update: sectionData,
         create: { crn: entry.crn, ...sectionData },
       });
