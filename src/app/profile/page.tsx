@@ -5,6 +5,7 @@ import styles from './profile.module.css';
 import { DEGREE_PATHWAYS } from '@/data/icsCourses'; // static pathway list (not a database call)
 import ProfileForm from './profileform';
 import CompletedCourses from './completedcourses';
+import TranscriptImport from './transcriptimport'; // Issue 38: upload a STAR transcript PDF (Rod OK'd adding it here)
 import { getMyProfile } from '@/lib/db/profile';
 import { getIcsCoursesForChecklist, getMyCompletedCourses } from '@/lib/db/completed-courses';
 
@@ -72,7 +73,9 @@ const ProfilePage = async () => {
         <Card className={styles.card}>
           <h2 className={styles.sectionTitle}>Completed Courses</h2>
           <p className="subText1">Check off completed ICS courses or add prerequisite courses by code.</p>
+          <TranscriptImport />
           <CompletedCourses
+            key={completedRows.map((row) => row.courseCode).join(',')} // Issue 38: when a transcript save adds courses, this changes, so the checklist rebuilds ticked
             icsCourses={icsCourses}
             initialCompleted={initialCompleted}
           />

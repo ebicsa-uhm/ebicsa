@@ -2,6 +2,7 @@
 
 // Issue 38: "Import transcript PDF" on the Profile page. Upload -> preview table (imported / skipped + reason) -> Save.
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';                         // lets us ask Next.js to reload this page's server data
 import { Button, Form, Table } from 'react-bootstrap';
 import { saveMyTranscriptCourses } from '@/lib/db/completed-courses'; // server action: re-checks the rows, then saves them
 import { formatTerm } from '@/lib/transcript';                         // "fall-2025" -> "Fall 2025"
@@ -11,10 +12,11 @@ import styles from './transcriptimport.module.css';
 const MAX_PDF_BYTES = 4 * 1024 * 1024; // same 4 MB limit as the route; checking here too gives instant feedback
 
 type Props = {
-  onSaved: (rows: TranscriptRow[]) => void; // tells the checklist which courses were saved, so it updates without a page reload
+  onSaved?: (rows: TranscriptRow[]) => void; // tells the checklist which courses were saved, so it updates without a page reload
 };
 
 const TranscriptImport = ({ onSaved }: Props) => {
+  const router = useRouter();                                           // used after Save to reload the page's data
   const [file, setFile] = useState<File | null>(null);                     // the PDF the student picked (stays in the browser until Read)
   const [preview, setPreview] = useState<TranscriptPreview | null>(null);  // the route's answer, shown as a table
   const [busy, setBusy] = useState<'reading' | 'saving' | null>(null);     // which button is working right now (null = neither)
@@ -62,7 +64,8 @@ const TranscriptImport = ({ onSaved }: Props) => {
     setBusy('saving');
     try {
       const saved = await saveMyTranscriptCourses(preview.imported);
-      onSaved(saved);
+      onSaved?.(saved);   // ?.( ) = call it only if a parent passed one
+      router.refresh();   // re-runs the Profile page on the server, so the checklist below loads the newly saved courses
       setMessage(`Saved ${saved.length} course${saved.length === 1 ? '' : 's'} from your transcript.`);
       reset();
     } catch {
