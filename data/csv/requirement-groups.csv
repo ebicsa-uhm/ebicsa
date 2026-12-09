@@ -1,6 +1,6 @@
 pathwayKey,order,title,hint,text
 ba-ics,0,Core Courses,,
-ba-ics,1,Required Options,"Choose one course from two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451 — plus ICS 222 and ICS 355",
+ba-ics,1,Required Options,"Choose two of the four options — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451, or both ICS 222 and 355",
 ba-ics,2,Concentration,,"At least one ICS 400-level+ course and four 300-level+ concentration courses, which may come from any department (min. 12 credits)."
 ba-ics-sec,0,Core Courses,ICS 212 or ICS 215,
 ba-ics-sec,1,Required,ICS 351 or ICS 451,

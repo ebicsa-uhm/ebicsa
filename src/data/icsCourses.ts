@@ -1880,7 +1880,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
           'ICS 222',
           'ICS 355',
         ],
-        hint: 'Choose one course from two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451 — plus ICS 222 and ICS 355',
+        hint: 'Choose two of the four options — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451, or both ICS 222 and 355',
       },
       {
         title: 'Concentration',
