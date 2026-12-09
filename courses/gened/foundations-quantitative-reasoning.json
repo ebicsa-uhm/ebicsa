@@ -1,0 +1,1004 @@
+{
+  "requirement": {
+    "key": "foundations-quantitative-reasoning",
+    "title": "Foundations: Quantitative Reasoning (FQ; FS replaced Fall 2018)",
+    "note": "3 credits"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-07T20:33:23.162Z",
+  "courses": [
+    {
+      "code": "ANTH 220",
+      "title": "Quantitative Anthropology",
+      "credits": "3",
+      "level": 220,
+      "description": "Achieve basic quantitative literacy and to familiarize them with statistical reasoning so that they are prepared to carry out anthropological (and other social science) research. A-F only. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66095",
+          "number": "001",
+          "instructor": "Elizabeth Agey",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BIOL 220",
+      "title": "Biostatistics",
+      "credits": "4",
+      "level": 220,
+      "description": "(3 Lec, 1 3-hr Lab) Introduction to statistical approaches in biology. Students will learn how to formulate hypotheses, test them quantitatively, and present results. Students will analyze biological datasets using the computer language R. A-F only. Pre: 171 or 172 or BOT 101; MATH 134 or higher, or MATH assessment exam. (Cross-listed as BOT 220) FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55416",
+          "number": "001",
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55417",
+          "number": "002",
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "56219",
+          "number": "004",
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "57616",
+          "number": "007",
+          "instructor": "Rina Carrillo",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BUS 250",
+      "title": "Applied Math in Business",
+      "credits": "3",
+      "level": 250,
+      "description": "Provides problem-solving and quantitative skills essential in business. Reviews algebra, mathematics of finance, calculus in business applications, probability, introductory statistics, and hypothesis testing. Pre: two years high school algebra. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55265",
+          "number": "003",
+          "instructor": "Mohsen Ejrami",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "55266",
+          "number": "004",
+          "instructor": "Wesley Lucas",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "55312",
+          "number": "005",
+          "instructor": "Wesley Lucas",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "55313",
+          "number": "006",
+          "instructor": "Shuning Zheng",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "68794",
+          "number": "007",
+          "instructor": "Aojin Shi",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "COMG 102",
+      "title": "Everyday Com with Numbers",
+      "credits": "3",
+      "level": 102,
+      "description": "Understanding, communicating, and evaluating quantitative information in everyday contexts. Topics include describing and interpreting data, basic statistics, and evaluating the validity of results. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54554",
+          "number": "001",
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "54555",
+          "number": "002",
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "54556",
+          "number": "003",
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "54557",
+          "number": "004",
+          "instructor": "Sanoe Burgess",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 141",
+      "title": "Discrete Math for CS I",
+      "credits": "3",
+      "level": 141,
+      "description": "Includes logic, sets, functions, matrices, algorithmic concepts, mathematical reasoning, recursion, counting techniques, and probability theory. Pre: MATH 215 or 241 or 251A. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53961",
+          "number": "001",
+          "instructor": "Kyle Berney",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 100",
+      "title": "Survey of Mathematics",
+      "credits": "3",
+      "level": 100,
+      "description": "Selected topics designed to acquaint nonspecialists with examples of mathematical reasoning. May not be taken for credit after 215 or higher. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51651",
+          "number": "001",
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "53663",
+          "number": "002",
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "55405",
+          "number": "003",
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "53664",
+          "number": "004",
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "55427",
+          "number": "005",
+          "instructor": "Max David Bacharach",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 112",
+      "title": "Math for Elem Teachers II",
+      "credits": "3",
+      "level": 112,
+      "description": "Understanding, communicating, and representing mathematical ideas; problem solving; reasoning and proof; and using symbolism. Patterns and algebraic thinking, place value and decimals, geometry, and mathematical modeling. Pre: 111. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51172",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "51993",
+          "number": "002",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 140X",
+      "title": "Precalculus",
+      "credits": "4",
+      "level": 140,
+      "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56186",
+          "number": "001",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56187",
+          "number": "002",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56188",
+          "number": "003",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56189",
+          "number": "004",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56190",
+          "number": "005",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56943",
+          "number": "006",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56191",
+          "number": "007",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56192",
+          "number": "008",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56193",
+          "number": "009",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56194",
+          "number": "010",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "56948",
+          "number": "012",
+          "instructor": "Dale Myers",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 215",
+      "title": "Applied Calculus I",
+      "credits": "4",
+      "level": 215,
+      "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52035",
+          "number": "001",
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52816",
+          "number": "002",
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "50741",
+          "number": "003",
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "69017",
+          "number": "004",
+          "instructor": "Julian Hachmeister",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MATH 241",
+      "title": "Calculus I",
+      "credits": "4",
+      "level": 241,
+      "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50743",
+          "number": "001",
+          "instructor": "Karl Dovermann",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "51534",
+          "number": "002",
+          "instructor": "Karl Dovermann",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "53208",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "53209",
+          "number": "004",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "50744",
+          "number": "005",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52032",
+          "number": "006",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52036",
+          "number": "007",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52714",
+          "number": "008",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "58087",
+          "number": "009",
+          "instructor": "John Robertson",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NREM 203",
+      "title": "NREM ApCalc: MgtLifeSciHumRes",
+      "credits": "3",
+      "level": 203,
+      "description": "(2 Lec, 1 1-hr Lab) Applications of calculus (limits, continuity, derivatives, exponential and logarithmic functions, partials, integrals) to problems in business management, social sciences, and life sciences. Applies symbolic techniques and quantitative methods in problem solving, utilizes concept of proof as a chain of inferences, and promotes development of reasoning skills and mathematical logic in bridging theory and practice. A-F only. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51147",
+          "number": "001",
+          "instructor": "Mahealani Toyama",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "51148",
+          "number": "002",
+          "instructor": "Mahealani Toyama",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PH 210",
+      "title": "Quantitative Reasoning for PH",
+      "credits": "3",
+      "level": 210,
+      "description": "Inductive and deductive reasoning; tabular, symbolic, verbal, and graphical forms of functions and relations; graphs and pictorial representations of data; interpretations of probabilistic data; surveys and statistical studies as related to public health. PH majors only. A-F only. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53906",
+          "number": "001",
+          "instructor": "Katherine Yang",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "54474",
+          "number": "002",
+          "instructor": "Katherine Yang",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 111",
+      "title": "Intro to Inductive Logic",
+      "credits": "3",
+      "level": 111,
+      "description": "Introduction to the theory of arguments based on probabilities and to the theory of decision-making in the context of uncertainty. A-F only. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68750",
+          "number": "001",
+          "instructor": "Andrew Sinnes",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "68751",
+          "number": "002",
+          "instructor": "Hyeon Baek",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        },
+        {
+          "crn": "68775",
+          "number": "003",
+          "instructor": "Yihan Hu",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SLS 170",
+      "title": "Language by the Numbers",
+      "credits": "3",
+      "level": 170,
+      "description": "Understanding quantitative information and analyses related to language and language learning/multilingualism. Topics include data description and visualization, basic statistics, and evaluating quantitative analyses. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56982",
+          "number": "001",
+          "instructor": "Hakyung Sung",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SOC 176",
+      "title": "Introduction to Data Analysis",
+      "credits": "3",
+      "level": 176,
+      "description": "Basic analytic skills widely used in quantitative analysis of social science data, including descriptive statistics, rates and probability, comparison of groups, introduction to causal relationships, and application of these techniques to real life examples. A-F only. FQ",
+      "matchedAttribute": {
+        "code": "FQ",
+        "desc": "Foundations: Quant Reasoning"
+      },
+      "attributes": [
+        {
+          "code": "FQ",
+          "desc": "Foundations: Quant Reasoning"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57020",
+          "number": "001",
+          "instructor": "Hannah Bacol",
+          "attributes": [
+            {
+              "code": "FQ",
+              "desc": "Foundations: Quant Reasoning"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

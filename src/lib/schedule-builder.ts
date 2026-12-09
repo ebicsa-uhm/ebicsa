@@ -1,9 +1,21 @@
-import { courseParticipation, courseStatus, icsCourses } from '../data/icsCourses';
+import { courseParticipation, courseStatus, icsCourses as legacyCourses } from '../data/icsCourses';
+import { catalogTerm, icsCourses } from '../data/generated-ics-courses';
 import type { CourseStatus, IcsCourse } from '../data/icsCourses';
+import { termLabel } from './catalog-term';
 
-const dayNames = { M: 'Mon', T: 'Tue', W: 'Wed', R: 'Thu', F: 'Fri' } as const;
+const dayNames = {
+  M: 'Mon',
+  T: 'Tue',
+  W: 'Wed',
+  R: 'Thu',
+  F: 'Fri',
+  S: 'Sat',
+  U: 'Sun',
+} as const;
 const resultLimit = 50;
-export const ICS_COURSE_TERM = 'Spring 2027';
+// Derived from the published catalog's Banner term so saved schedules'
+// plannedTerm always matches the data (e.g. 202730 -> "Spring 2027").
+export const ICS_COURSE_TERM = termLabel(catalogTerm);
 
 const termStarts = [
   { season: 'Spring', month: 0 },
@@ -55,7 +67,7 @@ type Meeting = { days: string[]; start: number; end: number };
 type Section = IcsCourse & { crn: string; meetings: Meeting[] };
 
 const courseOptions = Array.from(
-  new Map(icsCourses.map(({ code, title }) => [code, { code, title }])).values(),
+  new Map([...legacyCourses, ...icsCourses].map(({ code, title }) => [code, { code, title }])).values(),
 ).sort((a, b) => a.code.localeCompare(b.code, undefined, { numeric: true }));
 
 function normalizeSearch(value: string) {
@@ -90,9 +102,12 @@ export function parseSection(course: IcsCourse): Section | null {
   const meetings: Meeting[] = [];
 
   for (const part of course.schedule.split(' + ')) {
-    if (part === 'Online async') continue;
+    if (part === 'Online async' || part === 'TBA') continue;
+    // One-time dated meetings (exams, reviews) don't recur weekly, so they
+    // can't conflict with a weekly schedule — skip them.
+    if (/\d{4}-\d{2}-\d{2}/.test(part)) continue;
 
-    const match = /^([MTWRF]+) ((?:1[0-2]|[1-9]):[0-5]\d) (AM|PM) - ((?:1[0-2]|[1-9]):[0-5]\d) (AM|PM)(?:,|$)/.exec(part);
+    const match = /^([MTWRFSU]+) ((?:1[0-2]|[1-9]):[0-5]\d) (AM|PM) - ((?:1[0-2]|[1-9]):[0-5]\d) (AM|PM)(?:,|$)/.exec(part);
     if (!match) return null;
 
     const [, days, startTime, startPeriod, endTime, endPeriod] = match;

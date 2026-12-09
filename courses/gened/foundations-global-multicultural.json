@@ -1,0 +1,1588 @@
+{
+  "requirement": {
+    "key": "foundations-global-multicultural",
+    "title": "Foundations: Global & Multicultural Perspectives (FGA/FGB/FGC)",
+    "note": "6 credits from two different categories"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-07T20:33:23.163Z",
+  "courses": [
+    {
+      "code": "AMST 150",
+      "title": "America and the World",
+      "credits": "3",
+      "level": 150,
+      "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        },
+        {
+          "code": "IDAP",
+          "desc": "eBook Access"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52732",
+          "number": "001",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        },
+        {
+          "crn": "53438",
+          "number": "002",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        },
+        {
+          "crn": "52912",
+          "number": "003",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        },
+        {
+          "crn": "53439",
+          "number": "004",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        },
+        {
+          "crn": "54266",
+          "number": "005",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        },
+        {
+          "crn": "55267",
+          "number": "006",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        },
+        {
+          "crn": "55569",
+          "number": "007",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        },
+        {
+          "crn": "70145",
+          "number": "008",
+          "instructor": "Jeffrey Tripp",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            },
+            {
+              "code": "IDAP",
+              "desc": "eBook Access"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ANTH 151",
+      "title": "Emerging Humanity",
+      "credits": "3",
+      "level": 151,
+      "description": "Introduction to human biological evolution and the archaeology of culture in the world prior to AD 1500. Open to non-majors, recommended for majors. FGA",
+      "matchedAttribute": {
+        "code": "FGA",
+        "desc": "Foundations: GMP Group A"
+      },
+      "attributes": [
+        {
+          "code": "FGA",
+          "desc": "Foundations: GMP Group A"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51443",
+          "number": "001",
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "52407",
+          "number": "002",
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "52408",
+          "number": "003",
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "52409",
+          "number": "004",
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "52410",
+          "number": "005",
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "52411",
+          "number": "006",
+          "instructor": "Seth Quintus",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "58170",
+          "number": "007",
+          "instructor": "Daniel Cusimano",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ANTH 152",
+      "title": "Culture and Humanity",
+      "credits": "3",
+      "level": 152,
+      "description": "Introduction to cultural anthropology. How humans create, understand, order and modify their natural, social, supernatural and physical environments, and make meaning and order. Open to non-majors, required for ANTH majors. A-F only. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52412",
+          "number": "002",
+          "instructor": "Alex Golub",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "52413",
+          "number": "003",
+          "instructor": "Alex Golub",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "52416",
+          "number": "006",
+          "instructor": "Alex Golub",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54278",
+          "number": "007",
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "58182",
+          "number": "008",
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "58183",
+          "number": "009",
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "58186",
+          "number": "010",
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "68878",
+          "number": "011",
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "58184",
+          "number": "012",
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "58185",
+          "number": "013",
+          "instructor": "Guido Pigliasco",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "72815",
+          "number": "014",
+          "instructor": "Philip Broadhurst",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ANTH 152A",
+      "title": "Culture and Humanity",
+      "credits": "3",
+      "level": 152,
+      "description": "Introduction to cultural anthropology. How students create, understand, order and modify their natural, social, supernatural and physical enviroments, and make meaning and order. Restricted to students in the Honors Program. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66099",
+          "number": "001",
+          "instructor": "Jonathan Padwe",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ART 176",
+      "title": "Survey of Global Art II",
+      "credits": "3",
+      "level": 176,
+      "description": "Art produced in Asia, Africa, Native America, Europe, and the Pacific Islands, from the 15th century to the present. Religious and philosophical ideas expressed in architecture, painting, prints, sculpture, applied art, body art, and textiles. Spring only. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54565",
+          "number": "001",
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54566",
+          "number": "002",
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54567",
+          "number": "003",
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "56199",
+          "number": "004",
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54568",
+          "number": "005",
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "56171",
+          "number": "009",
+          "instructor": "John Szostak",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ERTH 135",
+      "title": "Nat Disasters & Human History",
+      "credits": "3",
+      "level": 135,
+      "description": "Examines how natural hazards have affected the course of human culture and societies from pre-history to the present in Hawai‘i/Oceania, Asia, Africa, Europe, and the Americas. A-F only. (Spring only) FGC",
+      "matchedAttribute": {
+        "code": "FGC",
+        "desc": "Foundations: GMP Group C"
+      },
+      "attributes": [
+        {
+          "code": "FGC",
+          "desc": "Foundations: GMP Group C"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54180",
+          "number": "001",
+          "instructor": "Deborah Eason",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEO 102",
+      "title": "World Regional Geography",
+      "credits": "3",
+      "level": 102,
+      "description": "World's major cultural regions; geographic aspects of contemporary economic, social, political conditions. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54992",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54542",
+          "number": "002",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEO 151",
+      "title": "Geog & Contemporary Society",
+      "credits": "3",
+      "level": 151,
+      "description": "Elements of economic geography and resource management, population and urban geography; application to current problems of developed and underdeveloped worlds. FGC",
+      "matchedAttribute": {
+        "code": "FGC",
+        "desc": "Foundations: GMP Group C"
+      },
+      "attributes": [
+        {
+          "code": "FGC",
+          "desc": "Foundations: GMP Group C"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54993",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        },
+        {
+          "crn": "56174",
+          "number": "002",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HAW 100",
+      "title": "Lang. in Hawai'i:Global Issues",
+      "credits": "3",
+      "level": 100,
+      "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51877",
+          "number": "001",
+          "instructor": "Lokalia Mayo",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "52013",
+          "number": "002",
+          "instructor": "Jonathan Honda",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "52190",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "52902",
+          "number": "004",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "55166",
+          "number": "005",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "57769",
+          "number": "006",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "55167",
+          "number": "007",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "56034",
+          "number": "008",
+          "instructor": "Tracie Lopes",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54433",
+          "number": "009",
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "55168",
+          "number": "010",
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54430",
+          "number": "011",
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54431",
+          "number": "012",
+          "instructor": "Jessica Lono",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "56878",
+          "number": "013",
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "56879",
+          "number": "014",
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54432",
+          "number": "015",
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "52725",
+          "number": "016",
+          "instructor": "Presley Ah Mook Sang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HIST 151",
+      "title": "World History to 1500",
+      "credits": "3",
+      "level": 151,
+      "description": "Historical narratives and global perspectives on human societies and cross-cultural interactions from prehistory to 1500; includes ways to think about the past and ways to use primary sources. FGA",
+      "matchedAttribute": {
+        "code": "FGA",
+        "desc": "Foundations: GMP Group A"
+      },
+      "attributes": [
+        {
+          "code": "FGA",
+          "desc": "Foundations: GMP Group A"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54588",
+          "number": "001",
+          "instructor": "Karen Jolly",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "54589",
+          "number": "002",
+          "instructor": "Karen Jolly",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "68943",
+          "number": "003",
+          "instructor": "Karen Jolly",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HIST 152",
+      "title": "World History since 1500",
+      "credits": "3",
+      "level": 152,
+      "description": "Continuation of 151. Historical narratives and global perspectives on human societies and cross-cultural interactions from 1500 to present; includes ways to think about the past and ways to use primary sources. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54552",
+          "number": "001",
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "54553",
+          "number": "002",
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "58026",
+          "number": "003",
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "58044",
+          "number": "004",
+          "instructor": "Wensheng Wang",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HIST 157",
+      "title": "Global Environmental History",
+      "credits": "3",
+      "level": 157,
+      "description": "Explores the influence of nature–climate, topography, plants, animals, and microorganisms–on human history and the way people, in turn, have influenced the natural world around them. (Cross-listed as SUST 157) FGC",
+      "matchedAttribute": {
+        "code": "FGC",
+        "desc": "Foundations: GMP Group C"
+      },
+      "attributes": [
+        {
+          "code": "FGC",
+          "desc": "Foundations: GMP Group C"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56227",
+          "number": "001",
+          "instructor": "Frank Zelko",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HIST 158",
+      "title": "Global History of Food",
+      "credits": "3",
+      "level": 158,
+      "description": "Exploration of food and eating from historical, cultural, economic, and geopolitical perspectives. Includes both historical and contemporary issues. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69009",
+          "number": "001",
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "69010",
+          "number": "002",
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "69020",
+          "number": "003",
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        },
+        {
+          "crn": "69021",
+          "number": "004",
+          "instructor": "Patrick Patterson",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LAIS 120",
+      "title": "Islands/Islas &Global Exchange",
+      "credits": "3",
+      "level": 120,
+      "description": "Cross-cultural study of global issues of navigation, commerce, and the environment, as expressed by the arts, traditions, and narratives from 1492 to the present. Connections with Europe, Africa, Americas, Asia, Oceania. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57816",
+          "number": "001",
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LING 105",
+      "title": "Language endangerment",
+      "credits": "3",
+      "level": 105,
+      "description": "Focus on language endangerment and globalization. Students are introduced to case studies on language endangerment from around the world and throughout history. Offered through the distance-learning Unit Mastery program. A-F only. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54959",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LLEA 147",
+      "title": "Death in Literature and Film",
+      "credits": "3",
+      "level": 147,
+      "description": "Exploration of death and dying in literature and film as manifested across time and cultures throughout the world. Analysis of narratives from ancient times to the modern era from multiple theoretical and cross-cultural perspectives. FGC",
+      "matchedAttribute": {
+        "code": "FGC",
+        "desc": "Foundations: GMP Group C"
+      },
+      "attributes": [
+        {
+          "code": "FGC",
+          "desc": "Foundations: GMP Group C"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68933",
+          "number": "001",
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        },
+        {
+          "crn": "72736",
+          "number": "002",
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "OCN 105",
+      "title": "Sustainability Changing World",
+      "credits": "3",
+      "level": 105,
+      "description": "Environmentally sustainable and non-sustainable practices, and the impacts of climate change, on the development and spread of human societies from pre-history to the 1500s in Asia, Africa, Europe, the Americas, and Hawai‘i/Oceania. Active learning environment. (Cross-listed as SUST 115) FGA",
+      "matchedAttribute": {
+        "code": "FGA",
+        "desc": "Foundations: GMP Group A"
+      },
+      "attributes": [
+        {
+          "code": "FGA",
+          "desc": "Foundations: GMP Group A"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53279",
+          "number": "001",
+          "instructor": "Andrea Kealoha",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 131",
+      "title": "Intro to World Phil II",
+      "credits": "3",
+      "level": 131,
+      "description": "Philosophy attempts to understand the human being and the societies they form. Introduces students to the notion of world philosophy, focusing upon thinkers who have helped to shape our present. A-F only. (Spring only) FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53959",
+          "number": "001",
+          "instructor": "Andrew Kelly",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "POLS 150",
+      "title": "Intro to Global Politics",
+      "credits": "3",
+      "level": 150,
+      "description": "Foundations in global politics from political, historical, and multicultural perspectives. A-F only. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56131",
+          "number": "001",
+          "instructor": "Kacie Manabe",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "POLS 160",
+      "title": "Intro to Int & Global Studies",
+      "credits": "3",
+      "level": 160,
+      "description": "Introduces undergraduate students to the major political, social, economic, cultural, technological, and historical dimensions of globalization. Special attention will be paid to globalization process that have impacted Hawai‘i and the Asia-Pacific region. A-F only. (Cross-listed as SOC 180) FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56268",
+          "number": "001",
+          "instructor": "Margaret Walkover",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "REL 149",
+      "title": "Intro to the World's Goddesses",
+      "credits": "3",
+      "level": 149,
+      "description": "Cross-cultural analysis of the religious narratives, beliefs, practices, iconography, and sacred sites related to female deities in the Americas, Polynesia, Asia, the Middle East, Africa, and Europe from prehistory to 1500 C.E. (Cross-listed as WGSS 149) FGA",
+      "matchedAttribute": {
+        "code": "FGA",
+        "desc": "Foundations: GMP Group A"
+      },
+      "attributes": [
+        {
+          "code": "FGA",
+          "desc": "Foundations: GMP Group A"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55337",
+          "number": "001",
+          "instructor": "Amanda Candens",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        },
+        {
+          "crn": "66275",
+          "number": "002",
+          "instructor": "Amanda Candens",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "REL 150",
+      "title": "Intro to the World's Major Rel",
+      "credits": "3",
+      "level": 150,
+      "description": "Buddhism, Christianity, Confucianism, Hinduism, Islam, Judaism, Shinto, Taoism and indigenous traditions of Hawai`i and/or Oceania. FGC",
+      "matchedAttribute": {
+        "code": "FGC",
+        "desc": "Foundations: GMP Group C"
+      },
+      "attributes": [
+        {
+          "code": "FGC",
+          "desc": "Foundations: GMP Group C"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51655",
+          "number": "001",
+          "instructor": "Sofie Smith",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        },
+        {
+          "crn": "57808",
+          "number": "002",
+          "instructor": "Corwynn Madrone",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "REL 170",
+      "title": "Religion and the Environment",
+      "credits": "3",
+      "level": 170,
+      "description": "Examines the roles contemporary religious groups play in ground movements for sustainability. Introduces students to key scholars, religious leaders, and activists who are implementing sustainable solutions to pressing environmental problems. A-F only. (cross-listed as SUST 170) FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57647",
+          "number": "001",
+          "instructor": "Jonathan Pettit",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SLS 150",
+      "title": "Learn Language & Communicate",
+      "credits": "3",
+      "level": 150,
+      "description": "Historical/global perspective on being/becoming multilingual/multicultural, encompassing cases of second language learning, teaching, use, growth, change, loss across the world, ancient times to present, supporting individuals’ motivations and abilities concerning second languages and cultures. FGC",
+      "matchedAttribute": {
+        "code": "FGC",
+        "desc": "Foundations: GMP Group C"
+      },
+      "attributes": [
+        {
+          "code": "FGC",
+          "desc": "Foundations: GMP Group C"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55092",
+          "number": "001",
+          "instructor": "Jia Kang",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        },
+        {
+          "crn": "55093",
+          "number": "002",
+          "instructor": "Baorui Xu",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        },
+        {
+          "crn": "72827",
+          "number": "003",
+          "instructor": "Graham Crookes",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SOC 180",
+      "title": "Intro to Int & Global Studies",
+      "credits": "3",
+      "level": 180,
+      "description": "Introduces undergraduate students to the major political, social, economic, cultural, technological, and historical dimensions of globalization. Special attention will be paid to globalization process that have impacted Hawai‘i and the Asia-Pacific region. A-F only. (Cross-listed as POLS 160) FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56269",
+          "number": "001",
+          "instructor": "Margaret Walkover",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 115",
+      "title": "Sustainability Changing World",
+      "credits": "3",
+      "level": 115,
+      "description": "Environmentally sustainable and non-sustainable practices, and the impacts of climate change, on the development and spread of human societies from pre-history to the 1500s in Asia, Africa, Europe, the Americas, and Hawai‘i/Oceania. Active learning environment. (Cross-listed as OCN 105) FGA",
+      "matchedAttribute": {
+        "code": "FGA",
+        "desc": "Foundations: GMP Group A"
+      },
+      "attributes": [
+        {
+          "code": "FGA",
+          "desc": "Foundations: GMP Group A"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53861",
+          "number": "001",
+          "instructor": "Andrea Kealoha",
+          "attributes": [
+            {
+              "code": "FGA",
+              "desc": "Foundations: GMP Group A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 157",
+      "title": "Global Environmental History",
+      "credits": "3",
+      "level": 157,
+      "description": "Explores the influence of nature–climate, topography, plants, animals, and microorganisms–on human history and the way people, in turn, have influenced the natural world around them. (Cross-listed as HIST 157) FGC",
+      "matchedAttribute": {
+        "code": "FGC",
+        "desc": "Foundations: GMP Group C"
+      },
+      "attributes": [
+        {
+          "code": "FGC",
+          "desc": "Foundations: GMP Group C"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56229",
+          "number": "001",
+          "instructor": "Frank Zelko",
+          "attributes": [
+            {
+              "code": "FGC",
+              "desc": "Foundations: GMP Group C"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 170",
+      "title": "Religion and the Environment",
+      "credits": "3",
+      "level": 170,
+      "description": "Examines the roles contemporary religious groups play in ground movements for sustainability. Introduces students to key scholars, religious leaders, and activists who are implementing sustainable solutions to pressing environmental problems. A-F only. (cross-listed as REL 170) FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58190",
+          "number": "001",
+          "instructor": "Jonathan Pettit",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TIM 102",
+      "title": "Food and World Cultures",
+      "credits": "3",
+      "level": 102,
+      "description": "An integrated cross-cultural approach to the study of foods and cultures. Examine history, concepts, principles of cultures and cuisines, the background of food tradition including habitat, social status, religious beliefs, gender, and other environmental  considerations. A-F only. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53276",
+          "number": "001",
+          "instructor": "Yang Xu",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WGSS 176",
+      "title": "Gend/Sex/Sexuality1500 to pres",
+      "credits": "3",
+      "level": 176,
+      "description": "Explores how gender, sex, and sexuality become key elements in human society from 1500 CE to present. Examines world cultures from multiple perspectives, stressing issues and forces of continuing influence. A-F only. FGB",
+      "matchedAttribute": {
+        "code": "FGB",
+        "desc": "Foundations: GMP Group B"
+      },
+      "attributes": [
+        {
+          "code": "FGB",
+          "desc": "Foundations: GMP Group B"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55738",
+          "number": "001",
+          "instructor": "So Yeon Kim",
+          "attributes": [
+            {
+              "code": "FGB",
+              "desc": "Foundations: GMP Group B"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

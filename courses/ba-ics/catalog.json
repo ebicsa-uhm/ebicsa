@@ -1,0 +1,886 @@
+{
+  "pathway": {
+    "key": "ba-ics",
+    "label": "B.A. ICS - General Track"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN",
+    "subject": "ICS"
+  },
+  "syncedAt": "2026-12-07T07:26:02.127Z",
+  "courses": [
+    {
+      "code": "ICS 111",
+      "title": "Intro to Computer Science I",
+      "credits": "4",
+      "description": "Overview of the fundamentals of computer science emphasizing problem solving, algorithm development, implementation, and debugging/testing using an object-oriented programming language. Pre: Recommended: computer experience.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "51174",
+          "number": "001",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 8,
+            "maxEnrollment": 40,
+            "seatsAvailable": 32,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 990,
+              "endMin": 1065,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52925",
+          "number": "002",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 23,
+            "maxEnrollment": 40,
+            "seatsAvailable": 17,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LAB"
+            },
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 900,
+              "endMin": 975,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LAB"
+            }
+          ]
+        },
+        {
+          "crn": "51908",
+          "number": "003",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 11,
+            "maxEnrollment": 40,
+            "seatsAvailable": 29,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 990,
+              "endMin": 1065,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52047",
+          "number": "004",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 11,
+            "maxEnrollment": 40,
+            "seatsAvailable": 29,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM SPAL 155",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "WF",
+              "date": null,
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 141",
+      "title": "Discrete Math for CS I",
+      "credits": "3",
+      "description": "Includes logic, sets, functions, matrices, algorithmic concepts, mathematical reasoning, recursion, counting techniques, and probability theory. Pre: MATH 215 or 241 or 251A. FQ",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "53961",
+          "number": "001",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 32,
+            "maxEnrollment": 40,
+            "seatsAvailable": 8,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Foundations: Quant Reasoning",
+          "meetings": [
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "date": null,
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 211",
+      "title": "Intro to Computer Science II",
+      "credits": "4",
+      "description": "(3 Lec, 1 3-hr. Lab) Reinforce and strengthen problem-solving skills using abstract data types and introduce software development practices. Emphasize the use of searching and sorting algorithms and their complexity, recursion, object-oriented programming, and data structures. Pre: 111 or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "51653",
+          "number": "001",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 2,
+            "maxEnrollment": 40,
+            "seatsAvailable": 38,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM KUY 101",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 990,
+              "endMin": 1065,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "52203",
+          "number": "002",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 24,
+            "maxEnrollment": 40,
+            "seatsAvailable": 16,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM KUY 101",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        },
+        {
+          "crn": "53785",
+          "number": "003",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 22,
+            "maxEnrollment": 40,
+            "seatsAvailable": 18,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM KUY 101",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 900,
+              "endMin": 975,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 212",
+      "title": "Program Structure",
+      "credits": "3",
+      "description": "Program organization paradigms, programming environments, implementation of a module from specifications, the C and C++ programming languages. Pre: 211 or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "51775",
+          "number": "001",
+          "instructor": "Katy Tarrit Mirakhorli",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 12,
+            "maxEnrollment": 40,
+            "seatsAvailable": 28,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM KUY 210",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "T",
+              "date": null,
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KUY 210",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52926",
+          "number": "002",
+          "instructor": "Ravi Narayan",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 14,
+            "maxEnrollment": 40,
+            "seatsAvailable": 26,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "M",
+              "date": null,
+              "startMin": 1080,
+              "endMin": 1230,
+              "location": "UHM KUY 210",
+              "online": false,
+              "scheduleCode": "LED"
+            },
+            {
+              "days": "W",
+              "date": null,
+              "startMin": 1170,
+              "endMin": 1245,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 241",
+      "title": "Discrete Mathematics II",
+      "credits": "3",
+      "description": "Includes program correctness, recurrence relations and their solutions, relations and their properties, divide and conquer relations, graph theory, trees and their applications, Boolean algebra, introduction to formal languages and automata theory. Pre: 141 or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "51175",
+          "number": "001",
+          "instructor": "Andrey Popov",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 30,
+            "maxEnrollment": 50,
+            "seatsAvailable": 20,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": "Non-introductory",
+          "meetings": [
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LEC"
+            },
+            {
+              "days": "F",
+              "date": null,
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM POST 126",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 311",
+      "title": "Algorithms",
+      "credits": "4",
+      "description": "(4 1-hr Lec) Design and correctness of algorithms, including divide-and-conquer, greedy and dynamic programming methods. Complexity analyses using recurrence relations, probabilistic methods, and NP-completeness. Applications to order statistics, disjoint sets, B-trees and balanced trees, graphs, network flows, and string matching. Pre: 211, and [(241 or ECE 362) and (MATH 216 or 242 or 252A)] or (MATH 301 and 372); or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "52928",
+          "number": "002",
+          "instructor": "Kyle Berney",
+          "participation": "In-Person",
+          "status": "Waitlist",
+          "closed": false,
+          "seats": {
+            "enrolled": 50,
+            "maxEnrollment": 50,
+            "seatsAvailable": 0,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 840,
+              "endMin": 940,
+              "location": "UHM POST 318A",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 312",
+      "title": "Machine-Lvl & Systems Programg",
+      "credits": "3",
+      "description": "Machine organization, machine instructions, addressing modes, assembler language, subroutine linkage, linking to higher-level languages, interface to operating systems, introduction to assemblers, loaders and compilers. Pre: (212 or ECE 205) (or concurrent), (311 or ECE 367), and 314; or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "57042",
+          "number": "001",
+          "instructor": "Peter-Michael Seidel",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 17,
+            "maxEnrollment": 75,
+            "seatsAvailable": 58,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM MSB 114",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 313",
+      "title": "Programming Language Theory",
+      "credits": "3",
+      "description": "Syntax, semantics, control structures, variable binding and scopes, data and control abstractions. Programming in functional (LISP) and logic (Prolog) programming styles. Pre: (212 or ECE 205), (311 or ECE 367), and 314; or consent.",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "70564",
+          "number": "001",
+          "instructor": "Kimberly Binsted",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 28,
+            "maxEnrollment": 50,
+            "seatsAvailable": 22,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM KUY 306",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 314",
+      "title": "Software Engineering I",
+      "credits": "3",
+      "description": "Problem analysis and design, team-oriented development, quality assurance, configuration management, project planning. These topics are covered in the sequence 314-414. Pre: (211 or ECE 205) and [241 or ECE 362 or (MATH 301 and 372)]; or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "52204",
+          "number": "001",
+          "instructor": "Anthony Peruma",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 28,
+            "maxEnrollment": 40,
+            "seatsAvailable": 12,
+            "waitlistAvailable": 25,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 720,
+              "endMin": 795,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "52436",
+          "number": "002",
+          "instructor": "David Conner",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 15,
+            "maxEnrollment": 40,
+            "seatsAvailable": 25,
+            "waitlistAvailable": 25,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 630,
+              "endMin": 705,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        },
+        {
+          "crn": "56046",
+          "number": "003",
+          "instructor": "David Conner",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 4,
+            "maxEnrollment": 40,
+            "seatsAvailable": 36,
+            "waitlistAvailable": 20,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "TR",
+              "date": null,
+              "startMin": 540,
+              "endMin": 615,
+              "location": "UHM POST 319",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 321",
+      "title": "Database Systems I",
+      "credits": "3",
+      "description": "Introduction to relational database systems, data modeling, query processing, transaction processing, storage, and indexing. Pre: (311 or ECE 367) and 314, or consent.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "52016",
+          "number": "001",
+          "instructor": "Depeng Li",
+          "participation": "Online Async",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 37,
+            "maxEnrollment": 80,
+            "seatsAvailable": 43,
+            "waitlistAvailable": 12,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "",
+              "date": null,
+              "startMin": null,
+              "endMin": null,
+              "location": "Online sync",
+              "online": true,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 332",
+      "title": "Operating Systems",
+      "credits": "3",
+      "description": "Operating system concepts and structure, processes and threads, CPU scheduling, memory management, scheduling, file systems, inter-process communication, virtualization, popular operating systems. A-F only. Pre: (311 or ECE 367) and 314.",
+      "status": "Core",
+      "sections": [
+        {
+          "crn": "53224",
+          "number": "001",
+          "instructor": "Ravi Narayan",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 41,
+            "maxEnrollment": 70,
+            "seatsAvailable": 29,
+            "waitlistAvailable": 17,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "R",
+              "date": null,
+              "startMin": 1080,
+              "endMin": 1230,
+              "location": "UHM POST 127",
+              "online": false,
+              "scheduleCode": "LEC"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 355",
+      "title": "Security and Trust I",
+      "credits": "3",
+      "description": "Security and trust in computers, networks, and society. Security models. Access and authorization. Availability and Denial-of-Service. Trust processes and network interactions. Pre: 241 or (MATH 301 and 372).",
+      "status": "Undergraduate",
+      "sections": [
+        {
+          "crn": "53530",
+          "number": "001",
+          "instructor": "Peter-Michael Seidel",
+          "participation": "In-Person",
+          "status": "Open",
+          "closed": false,
+          "seats": {
+            "enrolled": 40,
+            "maxEnrollment": 60,
+            "seatsAvailable": 20,
+            "waitlistAvailable": 10,
+            "waitlistCount": 0
+          },
+          "notes": null,
+          "gradeModes": [
+            "Audit",
+            "Credit/No Credit",
+            "Letter Plus + Minus"
+          ],
+          "attributes": null,
+          "meetings": [
+            {
+              "days": "MW",
+              "date": null,
+              "startMin": 810,
+              "endMin": 885,
+              "location": "UHM KUY 306",
+              "online": false,
+              "scheduleCode": "LED"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "missing": [
+    "ICS 331",
+    "ICS 351",
+    "ICS 361",
+    "ICS 222",
+    "ICS 451"
+  ]
+}

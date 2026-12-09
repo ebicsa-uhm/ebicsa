@@ -1,0 +1,3849 @@
+{
+  "requirement": {
+    "key": "hawaiian-second-language",
+    "title": "Hawaiian or Second Language",
+    "note": "competence at the 202 level"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-07T20:33:23.183Z",
+  "courses": [
+    {
+      "code": "ARAB 202",
+      "title": "Inter Modern Standard Arabic",
+      "credits": "4",
+      "level": 202,
+      "description": "Designed for students who have successfully completed three semesters of Arabic. Focus is on intensive practice of interactive functional skills such as listening comprehension and fundamental conversation strategies. Pre: 201 or exam or consent. Spring only. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68641",
+          "number": "001",
+          "instructor": "Adly Mirza",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ASL 102",
+      "title": "Elementary ASL II",
+      "credits": "3",
+      "level": 102,
+      "description": "Continued development of basic receptive and expressive conversational skills in American Sign Language; linguistic structure introduced inductively through mix of lectures and discussion; discussion of history and culture of Deaf community in the U.S.Pre: 101 (or equivalent). HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53992",
+          "number": "001",
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "54294",
+          "number": "002",
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "55789",
+          "number": "003",
+          "instructor": "Jonathan Reynolds",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "55307",
+          "number": "004",
+          "instructor": "Jonathan Reynolds",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57605",
+          "number": "005",
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57606",
+          "number": "006",
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57607",
+          "number": "007",
+          "instructor": "Jonathan Reynolds",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ASL 202",
+      "title": "Intermediate ASL II",
+      "credits": "3",
+      "level": 202,
+      "description": null,
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56903",
+          "number": "001",
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "56074",
+          "number": "002",
+          "instructor": "Zohaib Qureshi",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "56075",
+          "number": "003",
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "56904",
+          "number": "004",
+          "instructor": "Gisella Tomita",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CAM 102",
+      "title": "Introductory Khmer II",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Face to face course continues to develop students’ proficiency in speaking, listening, reading, and writing Khmer at the introductory level, with structural points introduced inductively. Meets five hours weekly. Pre: 101 or exam or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57735",
+          "number": "001",
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CAM 103",
+      "title": "Conversing in Khmer I",
+      "credits": "3",
+      "level": 103,
+      "description": "Online course aims to develop students’ proficiency in speaking and listening to Khmer at the introductory level for the purpose of communication, travel, and for enjoyment. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55576",
+          "number": "001",
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CAM 104",
+      "title": "Conversing in Khmer II",
+      "credits": "3",
+      "level": 104,
+      "description": "Continuation of 103. Online course continues to develop students’ proficiency in speaking and listening to Khmer at the introductory level for the purpose of communication, travel, and for enjoyment. Pre: 101 or 103, or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55514",
+          "number": "001",
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CAM 105",
+      "title": "Reading/Writing in Khmer I",
+      "credits": "3",
+      "level": 105,
+      "description": "Online course aims to develop proficiency in reading and writing Khmer at the introductory level. Uses interactive multimedia web-based content and textbook to complement online instruction. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55575",
+          "number": "001",
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CAM 106",
+      "title": "Reading/Writing in Khmer II",
+      "credits": "3",
+      "level": 106,
+      "description": "Continuation of 105. Online course continues to develop proficiency in reading and writing Khmer at the introductory level. Uses interactive multimedia web-based content and textbook to complement online instruction. Pre: 101 or 105, or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55276",
+          "number": "001",
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CAM 204",
+      "title": "Cambodian Folktales II",
+      "credits": "3",
+      "level": 204,
+      "description": "Continuation of 203. Intermediate level online course familiarizes students with basic language, cultures and customs through study of  classical Cambodian folktales of the Hare, “Judge Rabbit,” one of the most famous figures in oral folktale stories. Pre: 201 or 203, or consent. (Spring only) HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56226",
+          "number": "001",
+          "instructor": "Chhany Sak-Humphry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CHAM 202",
+      "title": "Intermediate Chamorro",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Emphasis on comprehension and language production. Pre: 201 (or equivalent), or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66104",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CHN 101",
+      "title": "Elementary Mandarin I",
+      "credits": "4",
+      "level": 101,
+      "description": "Listening, speaking, reading, writing, grammar. Meets one hour, four times a week. Pre: placement test. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56110",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CHN 102",
+      "title": "Elementary Mandarin II",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54969",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57223",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CHN 202",
+      "title": "Intermediate Mandarin II",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54970",
+          "number": "001",
+          "instructor": "Jing Wu",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "54971",
+          "number": "002",
+          "instructor": "Jing Wu",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIL 101",
+      "title": "Beginning Filipino",
+      "credits": "4",
+      "level": 101,
+      "description": "Listening, speaking, reading, writing skills. Structural points introduced inductively. Meets four hours weekly, includes one hour out-of-class field experience (Co-curricular cultural activities) weekly. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51298",
+          "number": "001",
+          "instructor": "Agaton Pasion",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52418",
+          "number": "002",
+          "instructor": "Agaton Pasion",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIL 102",
+      "title": "Beginning Filipino",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52419",
+          "number": "001",
+          "instructor": "Imelda Gasmen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52050",
+          "number": "002",
+          "instructor": "Precious Mae Arao",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57722",
+          "number": "003",
+          "instructor": "Angeli Callo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57723",
+          "number": "004",
+          "instructor": "Marvin Balagulan",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIL 201",
+      "title": "Intermediate Filipino",
+      "credits": "4",
+      "level": 201,
+      "description": "Continuation of 102. Meets four hours weekly, includes one hour out-of-class field experience (Co-curricular cultural activities) weekly. Pre: 102 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51299",
+          "number": "001",
+          "instructor": "Angeli Callo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FIL 202",
+      "title": "Intermediate Filipino",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51168",
+          "number": "001",
+          "instructor": "Precious Mae Arao",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FR 101",
+      "title": "Elementary French",
+      "credits": "3",
+      "level": 101,
+      "description": "Conversation, grammar, and reading. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53940",
+          "number": "001",
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51297",
+          "number": "002",
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53723",
+          "number": "003",
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "54305",
+          "number": "004",
+          "instructor": "Joan Debrah",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FR 102",
+      "title": "Elementary French II",
+      "credits": "3",
+      "level": 102,
+      "description": "Conversation, grammar, and reading. Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51774",
+          "number": "001",
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53484",
+          "number": "002",
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51899",
+          "number": "003",
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53941",
+          "number": "004",
+          "instructor": "Nathalie Segeral",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57024",
+          "number": "005",
+          "instructor": "Nathalie Segeral",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "50659",
+          "number": "006",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FR 201",
+      "title": "Intermediate French I",
+      "credits": "3",
+      "level": 201,
+      "description": "Reading, conversation, laboratory drill, composition. Pre: 102 or 110 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54987",
+          "number": "001",
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55326",
+          "number": "002",
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FR 202",
+      "title": "Intermediate French II",
+      "credits": "3",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54988",
+          "number": "001",
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "54989",
+          "number": "002",
+          "instructor": "Didier Lenglare",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "54990",
+          "number": "003",
+          "instructor": "Jacob Huss",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GER 101",
+      "title": "Elementary German",
+      "credits": "3",
+      "level": 101,
+      "description": "Conversation, grammar and reading. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51968",
+          "number": "001",
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GER 102",
+      "title": "Elementary German II",
+      "credits": "3",
+      "level": 102,
+      "description": "Conversation, grammar and reading. Pre: 101. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51901",
+          "number": "001",
+          "instructor": "Anna Hawajska-Waters",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52014",
+          "number": "002",
+          "instructor": "Anna Hawajska-Waters",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GER 201",
+      "title": "Intermediate German I",
+      "credits": "3",
+      "level": 201,
+      "description": "Conversation, grammar, reading and writing. Pre: 102 or 110. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51769",
+          "number": "001",
+          "instructor": "Anna Hawajska-Waters",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GER 202",
+      "title": "Intermediate German II",
+      "credits": "3",
+      "level": 202,
+      "description": "Conversation, grammar, reading and writing. Pre: 201. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52920",
+          "number": "001",
+          "instructor": "Maryann Overstreet",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GRK 202",
+      "title": "Intermediate Greek",
+      "credits": "3",
+      "level": 202,
+      "description": "Continuation of 201: emphasis on poetry. Pre: 201. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66273",
+          "number": "001",
+          "instructor": "Lloyd Hamasaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HAW 101",
+      "title": "Elementary Hawaiian I",
+      "credits": "4",
+      "level": 101,
+      "description": "Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52191",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51543",
+          "number": "002",
+          "instructor": "Piikea Lopes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "50670",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51672",
+          "number": "004",
+          "instructor": "Piikea Lopes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51673",
+          "number": "005",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52903",
+          "number": "006",
+          "instructor": "Johanna Stone",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "54255",
+          "number": "007",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HAW 102",
+      "title": "Elementary Hawaiian II",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 or exam or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50671",
+          "number": "001",
+          "instructor": "Johanna Stone",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52424",
+          "number": "002",
+          "instructor": "Kealohi Foster",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "55169",
+          "number": "003",
+          "instructor": "Jonathan Honda",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52192",
+          "number": "004",
+          "instructor": "Johanna Stone",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "56035",
+          "number": "005",
+          "instructor": "Kealohi Foster",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51544",
+          "number": "006",
+          "instructor": "Lokalia Mayo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52724",
+          "number": "007",
+          "instructor": "Piikea Lopes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "54443",
+          "number": "008",
+          "instructor": "Kealohi Foster",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57770",
+          "number": "009",
+          "instructor": "Lokalia Mayo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57779",
+          "number": "010",
+          "instructor": "Ron Solis",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "56881",
+          "number": "011",
+          "instructor": "Jonathan Honda",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53432",
+          "number": "012",
+          "instructor": "Jeffrey Chun-Lum",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HAW 201",
+      "title": "Intermediate Hawaiian I",
+      "credits": "4",
+      "level": 201,
+      "description": "Continuation of 102 with continued development in the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding. Increased emphasis on reading of traditional texts. Pre: 102 or 105 or exam or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51674",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "51675",
+          "number": "002",
+          "instructor": "Ralph Koga",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52193",
+          "number": "003",
+          "instructor": "Christian Tabor",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HAW 202",
+      "title": "Intermediate Hawaiian II",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or exam, or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51776",
+          "number": "001",
+          "instructor": "Matthew Wong",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52194",
+          "number": "002",
+          "instructor": "Christian Tabor",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52734",
+          "number": "003",
+          "instructor": "Matthew Wong",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "54444",
+          "number": "004",
+          "instructor": "Christian Tabor",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "57783",
+          "number": "005",
+          "instructor": "Alicia Miyagusuku",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "52728",
+          "number": "006",
+          "instructor": "Matthew Wong",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "51676",
+          "number": "007",
+          "instructor": "Alicia Miyagusuku",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HNDI 102",
+      "title": "Elementary Hindi II",
+      "credits": "3",
+      "level": 102,
+      "description": "Build on your 101 skills. Content includes Bollywood Film Festival at Honolulu Museum of Art. Create your own audio-visual projects–make movie trailers, write children’s books, or perform at South Asian events. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54406",
+          "number": "001",
+          "instructor": "Sai Bhatawadekar",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HNDI 202",
+      "title": "Intermediate Hindi II",
+      "credits": "3",
+      "level": 202,
+      "description": "Prepare your proficiency for traveling to India. Create audio-visual presentations, documentaries, movie parodies, poetry, plays, dance, or projects from your majors/minors. Develop critical, cross-cultural, and creative skills. Bollywood built into course content. Pre: 201. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55269",
+          "number": "001",
+          "instructor": "Sai Bhatawadekar",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ILO 101",
+      "title": "Beginning Ilokano I",
+      "credits": "4",
+      "level": 101,
+      "description": "Listening, speaking, reading, writing. Structural points introduced inductively. Course meets three hours weekly, with an additional sixteen course hours dedicated to out-of-class field experience (co-curricular cultural activities). HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55275",
+          "number": "001",
+          "instructor": "Clemen Montero",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "66148",
+          "number": "002",
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ILO 102",
+      "title": "Beginning Ilokano II",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Course meets three hours weekly, with an additional sixteen course hours dedicated to out-of-class field experience (co-curricular cultural activities). Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56800",
+          "number": "001",
+          "instructor": "Clemen Montero",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "66149",
+          "number": "002",
+          "instructor": "Dean Domingo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ILO 201",
+      "title": "Intermediate Ilokano I",
+      "credits": "4",
+      "level": 201,
+      "description": "Continuation of 102. Course meets three hours weekly, with an additional sixteen course hours dedicated to out-of-class field experience (co-curricular cultural activities). Pre: 102 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66167",
+          "number": "001",
+          "instructor": "Dean Domingo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ILO 202",
+      "title": "Intermediate Ilokano II",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Course meets three hours weekly, with an additional sixteen course hours dedicated to out-of-class field experience (co-curricular cultural activities). Pre: 201 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57724",
+          "number": "001",
+          "instructor": "Dean Domingo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IND 201",
+      "title": "Intermediate Indonesian I",
+      "credits": "3",
+      "level": 201,
+      "description": "The first semester of intermediate Indonesian. Emphasis on the continued development of competence in both oral and written language for more advanced communication and travel. Pre: 102 or equivalent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66105",
+          "number": "001",
+          "instructor": "Rachel Hughes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "66106",
+          "number": "002",
+          "instructor": "Rachel Hughes",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ITAL 102",
+      "title": "Elementary Italian II",
+      "credits": "3",
+      "level": 102,
+      "description": "Conversation, grammar, and reading. Pre: 101. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57680",
+          "number": "001",
+          "instructor": "Marie Christine Garneau",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "57682",
+          "number": "002",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JPN 101",
+      "title": "Elementary Japanese I",
+      "credits": "4",
+      "level": 101,
+      "description": "Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54994",
+          "number": "001",
+          "instructor": "Nami Ishikawa",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "54995",
+          "number": "002",
+          "instructor": "Tomoko Iwai",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "54996",
+          "number": "003",
+          "instructor": "Tomoko Iwai",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "54997",
+          "number": "004",
+          "instructor": "Shiro O",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "54998",
+          "number": "005",
+          "instructor": "Hiromi Uchida",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55306",
+          "number": "006",
+          "instructor": "Hiromi Uchida",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "54999",
+          "number": "007",
+          "instructor": "Marisa Guerrero",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55000",
+          "number": "008",
+          "instructor": "Asuka Miyamoto",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JPN 102",
+      "title": "Elementary Japanese II",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55001",
+          "number": "001",
+          "instructor": "Patrick Woo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55303",
+          "number": "002",
+          "instructor": "Patrick Woo",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55304",
+          "number": "003",
+          "instructor": "Luowei Liao",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55002",
+          "number": "004",
+          "instructor": "Yurie Moriwaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55003",
+          "number": "005",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55004",
+          "number": "006",
+          "instructor": "Brett Mohar",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "57749",
+          "number": "007",
+          "instructor": "Yuya Sano",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55005",
+          "number": "008",
+          "instructor": "Yumiko Tateyama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55006",
+          "number": "009",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55305",
+          "number": "010",
+          "instructor": "Yumiko Tateyama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JPN 201",
+      "title": "Intermediate Japanese I",
+      "credits": "4",
+      "level": 201,
+      "description": "Continuation of 101 and 102. Meets one hour, four times a week, plus lab work. Pre: 102, 105, or placement test; or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55007",
+          "number": "001",
+          "instructor": "Yumiko Tateyama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55008",
+          "number": "002",
+          "instructor": "Yu Murakami",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55009",
+          "number": "003",
+          "instructor": "Keisuke Harada",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55010",
+          "number": "004",
+          "instructor": "Yu Murakami",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55011",
+          "number": "005",
+          "instructor": "Emi Murayama",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JPN 202",
+      "title": "Intermediate Japanese II",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or placement test; or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55012",
+          "number": "001",
+          "instructor": "Stewart Curry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55013",
+          "number": "002",
+          "instructor": "Stewart Curry",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55014",
+          "number": "003",
+          "instructor": "Miki Ogasawara",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55015",
+          "number": "004",
+          "instructor": "Miki Ogasawara",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55016",
+          "number": "005",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        },
+        {
+          "crn": "55017",
+          "number": "006",
+          "instructor": "Yu Murakami",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KOR 101",
+      "title": "Elementary Korean I",
+      "credits": "4",
+      "level": 101,
+      "description": "Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work. Pre: consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54936",
+          "number": "001",
+          "instructor": "Hye Young Smith",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "54937",
+          "number": "002",
+          "instructor": "Hye Young Smith",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "68942",
+          "number": "003",
+          "instructor": "Soobin Kim",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KOR 102",
+      "title": "Elementary Korean II",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55029",
+          "number": "001",
+          "instructor": "Hyunsun Chung",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "55030",
+          "number": "002",
+          "instructor": "Hyunsun Chung",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "55032",
+          "number": "004",
+          "instructor": "Chanyoung Park",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KOR 201",
+      "title": "Intermediate Korean I",
+      "credits": "4",
+      "level": 201,
+      "description": "Continuation of 101 and 102. Meets one hour, four times a week, plus lab work. Pre: 102 or placement test; or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55033",
+          "number": "001",
+          "instructor": "Young Eun Lee",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KOR 202",
+      "title": "Intermediate Korean II",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or placement test; or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55034",
+          "number": "001",
+          "instructor": "Eunjin Gye",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55035",
+          "number": "002",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55036",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LATN 102",
+      "title": "Elementary Latin",
+      "credits": "3",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66274",
+          "number": "002",
+          "instructor": "Aaron Ortner",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "72780",
+          "number": "003",
+          "instructor": "Lloyd Hamasaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LATN 202",
+      "title": "Intermediate Latin",
+      "credits": "3",
+      "level": 202,
+      "description": "Continuation of 201: emphasis on poetry. Pre: 201. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56742",
+          "number": "001",
+          "instructor": "Lloyd Hamasaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PORT 102",
+      "title": "Elementary Portuguese",
+      "credits": "3",
+      "level": 102,
+      "description": "Conversation, grammar and reading. Continuation of 101. Pre: 101. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68833",
+          "number": "001",
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "RUS 102",
+      "title": "Elementary Russian II",
+      "credits": "3",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 (with a minimum grade of C) or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51169",
+          "number": "001",
+          "instructor": "Anastasia Kostetskaya",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "RUS 202",
+      "title": "Intermediate Russian II",
+      "credits": "3",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 (with a minimum grade of C) or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56082",
+          "number": "001",
+          "instructor": "Anastasia Kostetskaya",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SAM 101",
+      "title": "Elementary Samoan",
+      "credits": "4",
+      "level": 101,
+      "description": "Listening, speaking, reading, writing skills. Structural points introduced inductively. History and culture. Meets four hours weekly. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72399",
+          "number": "001",
+          "instructor": "John Mayer",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SAM 102",
+      "title": "Elementary Samoan",
+      "credits": "4",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57728",
+          "number": "001",
+          "instructor": "John Mayer",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "54598",
+          "number": "002",
+          "instructor": "Edward Danielson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52719",
+          "number": "003",
+          "instructor": "Salamasina Fuimaono",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SAM 202",
+      "title": "Intermediate Samoan",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54599",
+          "number": "001",
+          "instructor": "Edward Danielson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "54600",
+          "number": "002",
+          "instructor": "Edward Danielson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SNSK 102",
+      "title": "Introduction to Sanskrit II",
+      "credits": "3",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56319",
+          "number": "001",
+          "instructor": "Jesse Knutson",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SPAN 101",
+      "title": "Elementary Spanish",
+      "credits": "3",
+      "level": 101,
+      "description": "Conversation, grammar, reading. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50996",
+          "number": "001",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "50995",
+          "number": "002",
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51542",
+          "number": "003",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51442",
+          "number": "004",
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52015",
+          "number": "005",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52046",
+          "number": "006",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53245",
+          "number": "007",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53721",
+          "number": "008",
+          "instructor": "Laura O'Rourke",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "55711",
+          "number": "009",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SPAN 102",
+      "title": "Elementary Spanish",
+      "credits": "3",
+      "level": 102,
+      "description": "Conversation, grammar, reading. Pre: 101. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56804",
+          "number": "001",
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "50998",
+          "number": "002",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "50997",
+          "number": "003",
+          "instructor": "Rae Heather Nylen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "50999",
+          "number": "004",
+          "instructor": "Ivonne Fitzgerald",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51000",
+          "number": "005",
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51001",
+          "number": "006",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "51768",
+          "number": "007",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52205",
+          "number": "008",
+          "instructor": "Rae Heather Nylen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "52238",
+          "number": "009",
+          "instructor": "Ivonne Fitzgerald",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53569",
+          "number": "010",
+          "instructor": "Kimberly Galante",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "53722",
+          "number": "011",
+          "instructor": "Rae Heather Nylen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "55298",
+          "number": "012",
+          "instructor": "Ivonne Fitzgerald",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "56180",
+          "number": "013",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SPAN 201",
+      "title": "Intermediate Spanish I",
+      "credits": "3",
+      "level": 201,
+      "description": "Continuation of oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 201 and 258. Pre: 102 or 103. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55063",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "57698",
+          "number": "002",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "54948",
+          "number": "003",
+          "instructor": "Jose Tome",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "54949",
+          "number": "004",
+          "instructor": "Jose Tome",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55064",
+          "number": "005",
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "54950",
+          "number": "006",
+          "instructor": "Jose Tome",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "68860",
+          "number": "007",
+          "instructor": "Luisa Kou",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SPAN 202",
+      "title": "Intermediate Spanish II",
+      "credits": "3",
+      "level": 202,
+      "description": "Continuation of 201. Oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 202 and 259. Pre: 201 or 258. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56079",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55065",
+          "number": "002",
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55066",
+          "number": "003",
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55067",
+          "number": "004",
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55068",
+          "number": "005",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55069",
+          "number": "006",
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55070",
+          "number": "007",
+          "instructor": "Mario Cruz-Zayas",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "55322",
+          "number": "008",
+          "instructor": "Spencer Reemelin",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "56182",
+          "number": "010",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "THAI 201",
+      "title": "Intermediate Thai I",
+      "credits": "3",
+      "level": 201,
+      "description": "Continuation of 102. Integrated development of skills in listening, speaking, reading, and writing in Thai script. Pre: 102. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57729",
+          "number": "001",
+          "instructor": "Chinoko Shirakura",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        },
+        {
+          "crn": "58207",
+          "number": "002",
+          "instructor": "Chinoko Shirakura",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TONG 202",
+      "title": "Intermediate Tongan",
+      "credits": "4",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66152",
+          "number": "001",
+          "instructor": "Sione Manupuna Funaki",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VIET 102",
+      "title": "Elementary Vietnamese II",
+      "credits": "3",
+      "level": 102,
+      "description": "Continuation of 101. Pre: 101 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55089",
+          "number": "001",
+          "instructor": "Jennie Tran",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        },
+        {
+          "crn": "58034",
+          "number": "002",
+          "instructor": "Mai-Han Nguyen",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "VIET 202",
+      "title": "Intermediate Vietnamese II",
+      "credits": "3",
+      "level": 202,
+      "description": "Continuation of 201. Pre: 201 or consent. HSL",
+      "matchedAttribute": {
+        "code": "HSL",
+        "desc": "Hawaiian or Second Lang Req"
+      },
+      "attributes": [
+        {
+          "code": "HSL",
+          "desc": "Hawaiian or Second Lang Req"
+        },
+        {
+          "code": "NI",
+          "desc": "Non-introductory"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55091",
+          "number": "001",
+          "instructor": "Jennie Tran",
+          "attributes": [
+            {
+              "code": "HSL",
+              "desc": "Hawaiian or Second Lang Req"
+            },
+            {
+              "code": "NI",
+              "desc": "Non-introductory"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

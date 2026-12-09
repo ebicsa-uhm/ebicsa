@@ -1,8 +1,8 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import { currentScheduleMonth, ICS_COURSE_TERM, isPastScheduleTerm } from '@/lib/schedule-builder';
-
+import { CATALOG_TERM } from '@/data/courseCatalog';
 import { completionSource, linkCompletionSource } from '@/lib/schedule-completion';
+import { currentScheduleMonth, ICS_COURSE_TERM, isPastScheduleTerm } from '@/lib/schedule-builder';
 
 const scheduleDetails = {
   id: true,
@@ -24,6 +24,7 @@ const scheduleDetails = {
           endMin: true,
           location: true,
           online: true,
+          date: true,
         },
       },
     },
@@ -140,7 +141,7 @@ export function createSavedSchedule(
     }
 
     const sections = await tx.section.findMany({
-      where: { crn: { in: crns }, closed: false },
+      where: { crn: { in: crns }, term: CATALOG_TERM, active: true, closed: false },
       select: { id: true, courseId: true },
     });
     if (sections.length !== crns.length) {

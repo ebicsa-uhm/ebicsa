@@ -8,6 +8,7 @@
 // All database reads for courses will be here (team rule: DB code goes in src/lib/db/<feature>.ts).
 // Used by /api/chat now; other features (course browser, schedule builder) can reuse these functions later.
 import { prisma } from '@/lib/prisma'; // the one shared Prisma client; '@/' is a shortcut for 'src/' (set in tsconfig.json)
+import { CATALOG_TERM } from '@/data/courseCatalog';
 
 // most course codes we'll look up for one question, so a pasted list of 50 codes can't make a giant DB query / Gemini prompt
 const MAX_COURSES_PER_QUESTION = 5;
@@ -52,7 +53,15 @@ export const getCoursesByCodes = async (codes: string[]) => {
 
   return prisma.course.findMany({
     where: { code: { in: codes } },                     // SQL: WHERE code IN ('ICS 311', 'ICS 212')
-    include: { sections: { include: { meetings: true } } }, // also grab Section rows, and each section's Meeting rows (nested include)
+    // Only current-term, non-retired sections: reseeding retires sections
+    // Banner no longer lists instead of deleting them (saved schedules keep
+    // their references).
+    include: {
+      sections: {
+        where: { term: CATALOG_TERM, active: true },
+        include: { meetings: true },
+      },
+    },
     orderBy: { code: 'asc' },                           // a stable order, so replies don't shuffle the cards around
   });
 };
@@ -60,3 +69,21 @@ export const getCoursesByCodes = async (codes: string[]) => {
 // the TYPE of one course returned above (course + sections + meetings), so other files can use it without retyping it.
 // ReturnType<typeof fn> = what fn returns (a Promise of an array), Awaited<...> unwraps the Promise, [number] = "one item of that array"
 export type CourseWithSections = Awaited<ReturnType<typeof getCoursesByCodes>>[number];
+
+// loads the code, title and prerequisites of every course in a degree pathway (Issue 37), so the chat can answer
+// "what should I take next?" even when the student didn't type any course codes (COURSE DATA would be empty then)
+// lighter than getCoursesByCodes: no sections/meetings, since a pathway has ~15-20 courses and their sections would bloat the prompt
+// no MAX_COURSES_PER_QUESTION cap here: the codes come from our own DEGREE_PATHWAYS file, not from what the student typed
+export const getPathwayCourses = async (codes: string[]) => { // async = this function waits on the database, so it returns a Promise
+  if (codes.length === 0) return [];                          // nothing to look up, so skip the query (same guard as getCoursesByCodes)
+
+  return prisma.course.findMany({
+    where: { code: { in: codes } },                           // SQL: WHERE code IN ('ICS 111', 'ICS 141', ...)
+    select: { code: true, title: true, credits: true, prereqText: true, status: true }, // + credits/status: everything a course card shows, so cards need no extra query
+    orderBy: { code: 'asc' },                                 // A-Z, so the prompt is the same every time for the same pathway
+  });
+};
+
+// the TYPE of one row returned above: { code: string; title: string; prereqText: string | null }
+// same trick as CourseWithSections: Awaited unwraps the Promise, [number] = "one item of the array"
+export type PathwayCourse = Awaited<ReturnType<typeof getPathwayCourses>>[number];

@@ -47,4 +47,25 @@ For the user guide, full developer guide, and project history, please see https:
 
 The app will be available at [http://localhost:3000](http://localhost:3000). Sign in with `john@foo.com` / `changeme`.
 
+## Refreshing the course catalog
+
+Course data is generated offline from the public UH Banner "Class Availability" API and committed to the repo — the site itself never calls Banner. To refresh for a new term (or to pick up schedule/seat changes):
+
+```bash
+npx tsx courses/sync.ts <term> ICS       # 1. ICS courses + pathway related courses (MATH/ECE) -> staged
+npx tsx courses/sync-gened.ts <term>    # 2. all GenEd-tagged subjects (~5 min)              -> staged
+npx tsx courses/gened.ts <term>         # 3. GenEd requirement catalogs                       -> staged
+npx tsx courses/publish.ts              # 4. promote all three only if complete and same term
+npx tsx src/export-catalog.ts           # 5. data/*.json + data/csv/* exports
+npx prisma migrate dev                  # 6. apply any new migrations (before seeding)
+npx prisma generate                     # 7. regenerate the Prisma client (before seeding)
+npm run seed                            # 8. reload Postgres (term-scoped, retires stale CRNs)
+```
+
+Steps 1–3 write `*.next` files beside the live ones; nothing goes live until step 4. Publish refuses — and the previous complete snapshot stays live — if any sync failed, if ICS or GenEd came back empty, if the three parts are from different terms, or if the term isn't supported (`YYYY10` = Fall, `YYYY30` = Spring). The export, the seed, and the build also reject mixed terms. Re-run the failed step and publish again.
+
+The course browser header shows the term and the sync time of the complete snapshot (the older of the ICS and GenEd syncs).
+
+**Cadence (Issue 44):** refreshes are run **manually, once a week**, by a maintainer, plus once before each registration period and after any Banner schedule rebuild. Course schedules change when the university rebuilds the term (~monthly) and seat counts move during registration, so weekly is enough; daily would add ~1,400 requests to UH's API for little benefit. Automating this with a scheduled GitHub Action is tracked as a separate follow-up issue.
+
 See the [Developer Guide](https://ebicsa-uhm.github.io/#developer-guide) for the data model, testing, and continuous integration.
