@@ -5,10 +5,12 @@ import { Button, Card, Form, InputGroup, Offcanvas } from "react-bootstrap";
 import ChatMessage from "./ChatMessage";
 import type { Message } from "./types"; //import type means this is only used for type checking; not importing something like a component or function
 import { useEffect, useRef, useState } from "react"; // useRef = handle to a real page element, useEffect = run code after the page updates
-import { ArrowRight, ArrowsAngleContract, ArrowsAngleExpand, DashLg, XLg } from "react-bootstrap-icons";import { getAssistantReply } from "./placeholderReplies";
+import { ArrowRight, ArrowsAngleContract, ArrowsAngleExpand, DashLg, XLg } from "react-bootstrap-icons";
+import { getAssistantReply } from "./placeholderReplies";
 import { MAX_USER_CHARS } from "./limits";
 import { useSession } from "next-auth/react"; // Issue 39: tells the widget whether someone is signed in
 import ChatLogo from "./ChatLogo"; // Issue 39: the EBICSA logo (placeholder until the real one is ready)
+import styles from "./ChatWidget.module.css"; // Issue 39: panel width + resize handle styles
 
 
 type ChatView = 'closed' | 'mini' | 'expanded'; // the only 3 views the widget can be in
@@ -21,6 +23,25 @@ const sampleMessages: Message[] = [
 // makes a unique id for a new message (the current time in ms).
 // outside the component so that the impure error doesn't pop up
 const makeId = () => Date.now();
+
+// Issue 39: which edge of the screen the chat sits on. Step 5 lets the launcher choose; for now it's always 'right'
+type Side = 'left' | 'right';
+
+// Issue 39: expanded panel width limits, and where the chosen width is remembered between visits
+const DEFAULT_PANEL_WIDTH = 400;                  // px: Bootstrap's normal panel width, used until the student drags it
+const MIN_PANEL_WIDTH = 360;                      // px: narrower than this and the messages get cramped
+const PANEL_WIDTH_KEY = 'ebicsa.chat.panelWidth'; // localStorage key; "ebicsa." prefix so it can't clash with other saved data
+const RESIZE_STEP = 24;                           // px per arrow-key press on the resize handle
+
+// keeps a width between the minimum and the window's width (the max), rounded to whole pixels
+const clampWidth = (width: number) => Math.round(Math.min(Math.max(width, MIN_PANEL_WIDTH), window.innerWidth));
+
+// the saved width, or the default when nothing valid is saved
+const loadPanelWidth = (): number => {
+  if (typeof window === 'undefined') return DEFAULT_PANEL_WIDTH;    // on the server there is no window/localStorage
+  const saved = Number(window.localStorage.getItem(PANEL_WIDTH_KEY)); // getItem gives text or null; Number(null) is 0
+  return saved >= MIN_PANEL_WIDTH ? saved : DEFAULT_PANEL_WIDTH;     // 0, NaN or a too-small value -> default
+};
 
 
 
@@ -39,6 +60,12 @@ const ChatWidget = () => {
   // Issue 39: true while the expanded panel is sliding closed BECAUSE the student clicked "Shrink".
   // When the slide finishes (Offcanvas onExited below), we open the mini popup, so the two never overlap
   const [miniAfterClose, setMiniAfterClose] = useState(false);
+  // Issue 39: the side the chat is on. "as Side" keeps TypeScript from treating it as only ever 'right' (Step 5 makes it change)
+  const side = 'right' as Side;
+  // Issue 39: the expanded panel's width in px. Passing the FUNCTION loadPanelWidth (no ()) means React calls it once, on the first render
+  const [panelWidth, setPanelWidth] = useState(loadPanelWidth);
+  // Issue 39: where a resize drag started. A ref, not state: it changes on every drag but shouldn't redraw anything by itself
+  const dragStart = useRef<{ x: number; width: number } | null>(null);
 
 
   // points at an invisible div at the very bottom of the conversation, so we can scroll to it
@@ -157,6 +184,52 @@ const ChatWidget = () => {
   // Issue 39: signed-out visitors can't use the chat (/api/chat answers 401), so render nothing at all.
   // This MUST come after every useState/useEffect above: React needs the same hooks to run in the
   // same order on every render, so returning early ABOVE them would crash the widget once the student signs in
+  // ---------- Issue 39: resizing the expanded panel ----------
+
+  // sets the width AND remembers it for the next visit
+  const commitWidth = (width: number) => {
+    const clamped = clampWidth(width);
+    setPanelWidth(clamped);
+    window.localStorage.setItem(PANEL_WIDTH_KEY, String(clamped)); // localStorage only stores text
+  };
+
+  // double-click or Home key: back to the default width, and forget the saved one
+  const resetWidth = () => {
+    setPanelWidth(DEFAULT_PANEL_WIDTH);
+    window.localStorage.removeItem(PANEL_WIDTH_KEY);
+  };
+
+  // pointer = mouse, finger, or pen. setPointerCapture keeps sending moves to the handle even if the pointer slides off it
+  const handleResizeStart = (event: React.PointerEvent<HTMLDivElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragStart.current = { x: event.clientX, width: panelWidth }; // clientX = pointer's distance from the window's left edge
+  };
+
+  const handleResizeMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragStart.current) return;                            // not dragging, just hovering: ignore
+    const moved = event.clientX - dragStart.current.x;          // + = moved right, - = moved left
+    // panel on the right: dragging its edge LEFT (toward the page) makes it wider. Panel on the left: dragging RIGHT does
+    const width = side === 'right' ? dragStart.current.width - moved : dragStart.current.width + moved;
+    setPanelWidth(clampWidth(width));                           // update the screen while dragging; save once at the end
+  };
+
+  const handleResizeEnd = () => {
+    if (!dragStart.current) return;
+    dragStart.current = null;
+    commitWidth(panelWidth); // the drag is over: remember where it ended
+  };
+
+  // keyboard: the arrow pointing toward the page makes it wider, the other narrower, Home resets
+  const handleResizeKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const wider = side === 'right' ? 'ArrowLeft' : 'ArrowRight';
+    const narrower = side === 'right' ? 'ArrowRight' : 'ArrowLeft';
+    if (event.key === wider) commitWidth(panelWidth + RESIZE_STEP);
+    else if (event.key === narrower) commitWidth(panelWidth - RESIZE_STEP);
+    else if (event.key === 'Home') resetWidth();
+    else return;            // any other key (Tab, letters...): leave it alone
+    event.preventDefault(); // stop the arrow keys from also scrolling the page
+  };
+
   if (status !== 'authenticated') return null;
 
   // The <> </> (a Fragment) groups the popup, panel, and launcher together, because a component
@@ -206,7 +279,11 @@ const ChatWidget = () => {
       <Offcanvas
         show={view === 'expanded'}
         onHide={() => setView('closed')}
-        placement="end"
+        placement={side === 'right' ? 'end' : 'start'} // Issue 39: 'end' = slides in from the right, 'start' = from the left
+        className={styles.panel}
+        // Issue 39: Bootstrap reads the panel width from this CSS variable. "as React.CSSProperties" because
+        // TypeScript's style type doesn't list custom --variables
+        style={{ '--bs-offcanvas-width': `${panelWidth}px` } as React.CSSProperties}
         // Issue 39: runs once the slide-out animation has FINISHED. Only opens the mini popup if Shrink asked for it,
         // so closing with Minimize, the X, or Esc still just closes
         onExited={() => {
@@ -216,6 +293,22 @@ const ChatWidget = () => {
           }
         }}
       >
+        {/* Issue 39: drag handle on the panel's INNER edge (the side facing the page) */}
+        <div
+          role="separator"                // screen readers announce it as a divider
+          aria-orientation="vertical"
+          aria-label="Resize chat panel"
+          aria-valuenow={panelWidth}
+          aria-valuemin={MIN_PANEL_WIDTH}
+          tabIndex={0}                    // Tab can focus it, so arrow keys can resize without a mouse
+          className={`${styles.resizeHandle} ${side === 'right' ? styles.handleOnLeft : styles.handleOnRight}`}
+          onPointerDown={handleResizeStart}
+          onPointerMove={handleResizeMove}
+          onPointerUp={handleResizeEnd}
+          onPointerCancel={handleResizeEnd} // e.g. the phone takes over the touch: still end the drag cleanly
+          onDoubleClick={resetWidth}
+          onKeyDown={handleResizeKey}
+        />
         <Offcanvas.Header className="bg-success text-white d-flex justify-content-between align-items-center">
           <div className="d-flex align-items-center gap-2">
             <ChatLogo size={36}/>
