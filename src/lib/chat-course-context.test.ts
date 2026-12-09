@@ -28,7 +28,9 @@ test('BA ICS: each course shows its status from the completed rows', () => {
   assert.match(text, /STUDENT'S DEGREE PATHWAY: B\.A\. ICS - General Track/);
   assert.match(text, /ICS 111 \[completed, grade A\]/);
   assert.match(text, /ICS 212 \[not completed\]/);
-  assert.match(text, /rule: One course in each pair: 312\/331/);  // the choice rule reaches Gemini
+  // the choice rule reaches Gemini word for word, whatever the pathway data currently says
+  const hint = findPathway('ba-ics')?.requirements?.find((group) => group.title === 'Required Options')?.hint;
+  assert.ok(hint && text.includes(`(rule: ${hint})`));
   assert.doesNotMatch(text, /Scope:/);                           // only BAM pathways get this line
 });
 

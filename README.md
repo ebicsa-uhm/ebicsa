@@ -64,6 +64,8 @@ npm run seed                            # 8. reload Postgres (term-scoped, retir
 
 Steps 1–3 write `*.next` files beside the live ones; nothing goes live until step 4. Publish refuses — and the previous complete snapshot stays live — if any sync failed, if ICS or GenEd came back empty, if the three parts are from different terms, or if the term isn't supported (`YYYY10` = Fall, `YYYY30` = Spring). The export, the seed, and the build also reject mixed terms. Re-run the failed step and publish again.
 
+**For a new term,** also update `ICS_COURSE_TERM` in `src/lib/schedule-builder.ts` to the new term's label (e.g. `'Spring 2027'`) — saving schedules only accepts sections from that term, and `unit-tests/catalog.test.ts` fails CI if it disagrees with the catalog.
+
 The course browser header shows the term and the sync time of the complete snapshot (the older of the ICS and GenEd syncs).
 
 **Cadence (Issue 44):** refreshes are run **manually, once a week**, by a maintainer, plus once before each registration period and after any Banner schedule rebuild. Course schedules change when the university rebuilds the term (~monthly) and seat counts move during registration, so weekly is enough; daily would add ~1,400 requests to UH's API for little benefit. Automating this with a scheduled GitHub Action is tracked as a separate follow-up issue.

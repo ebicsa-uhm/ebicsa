@@ -2,10 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { buildCatalog } from '../src/lib/catalog';
 import { parseCsv, toCsv, type CsvRow } from '../src/lib/catalog-csv';
 import { seatStatus } from '../src/lib/seat-status';
-import { allCourses } from '../src/data/courseCatalog';
+import { allCourses, CATALOG_TERM } from '../src/data/courseCatalog';
 import { sectionStatus } from '../src/data/icsCourses';
+import { termLabel } from '../src/lib/catalog-term';
+import { ICS_COURSE_TERM } from '../src/lib/schedule-builder';
 
 const catalog = buildCatalog();
+
+describe('catalog term', () => {
+  // Saved schedules store plannedTerm from ICS_COURSE_TERM (schedule-builder.ts).
+  // Until that constant is derived from the catalog, fail CI on a mismatch.
+  it('matches the term label used when saving schedules', () => {
+    expect(ICS_COURSE_TERM).toBe(termLabel(CATALOG_TERM));
+  });
+});
 
 describe('seat status rule', () => {
   it('applies closed / unknown / open / waitlist / full in order', () => {

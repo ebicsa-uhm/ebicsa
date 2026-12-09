@@ -421,39 +421,42 @@ for (const pathway of DEGREE_PATHWAYS) {
         credits: String(first.creditHrLow ?? first.billHrLow ?? ''),
         description: descByCourseCode.get(code) ?? null,
         status: courseStatus(code),
-        sections: infos.map((s) => ({
-          crn: s.crn,
-          number: s.row.ssbsectSeqNumb1 ?? '',
-          instructor: s.instructor || null,
-          participation: deriveParticipation(s.sectionMeetings),
-          status: seatStatus({
-            closed: s.row.cstaCode === 'C' || s.row.sstsCode === 'C',
-            seatsOpen: s.count?.seatsAvail,
-            waitlistOpen: s.count?.waitAvail,
-          }),
-          closed: s.row.cstaCode === 'C' || s.row.sstsCode === 'C',
-          seats: s.count
-            ? {
-                enrolled: s.count.enrl ?? null,
-                maxEnrollment: s.count.maxEnrl ?? null,
-                seatsAvailable: s.count.seatsAvail ?? null,
-                waitlistAvailable: s.count.waitAvail ?? null,
-                waitlistCount: s.count.waitCount ?? null,
-              }
-            : null,
-          notes: s.sectionNotes || null,
-          gradeModes: s.gradeModes,
-          attributes: s.attributes || null,
-          meetings: s.sectionMeetings.map((m) => ({
-            days: meetingDays(m),
-            date: isDatedMeeting(m) ? (m.startDate ?? null) : null,
-            startMin: toMinutes(m.beginTime),
-            endMin: toMinutes(m.endTime),
-            location: meetingLocation(m),
-            online: isOnlineMeeting(m),
-            scheduleCode: m.schdCode ?? null,
-          })),
-        })),
+        sections: infos.map((s) => {
+          const closed = s.row.cstaCode === 'C' || s.row.sstsCode === 'C';
+          return {
+            crn: s.crn,
+            number: s.row.ssbsectSeqNumb1 ?? '',
+            instructor: s.instructor || null,
+            participation: deriveParticipation(s.sectionMeetings),
+            status: seatStatus({
+              closed,
+              seatsOpen: s.count?.seatsAvail,
+              waitlistOpen: s.count?.waitAvail,
+            }),
+            closed,
+            seats: s.count
+              ? {
+                  enrolled: s.count.enrl ?? null,
+                  maxEnrollment: s.count.maxEnrl ?? null,
+                  seatsAvailable: s.count.seatsAvail ?? null,
+                  waitlistAvailable: s.count.waitAvail ?? null,
+                  waitlistCount: s.count.waitCount ?? null,
+                }
+              : null,
+            notes: s.sectionNotes || null,
+            gradeModes: s.gradeModes,
+            attributes: s.attributes || null,
+            meetings: s.sectionMeetings.map((m) => ({
+              days: meetingDays(m),
+              date: isDatedMeeting(m) ? (m.startDate ?? null) : null,
+              startMin: toMinutes(m.beginTime),
+              endMin: toMinutes(m.endTime),
+              location: meetingLocation(m),
+              online: isOnlineMeeting(m),
+              scheduleCode: m.schdCode ?? null,
+            })),
+          };
+        }),
       };
     });
 

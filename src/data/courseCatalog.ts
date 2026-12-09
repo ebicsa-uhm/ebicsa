@@ -32,14 +32,33 @@ const generatedEntries: IcsCourse[] = [
   ...genEdCourses.filter((c) => !c.crn || !icsCrns.has(c.crn)),
 ];
 
-// Courses known to the catalog but not offered this term (the curated
-// catalog-only entries in icsCourses.ts — no CRN, closed: true). They must
-// stay in the catalog so checklists, lookup, and pathway references keep
-// working even when Banner schedules zero sections for them.
+// Courses known to the catalog but not offered this term. They must stay in
+// the catalog so checklists, lookup, and pathway references keep working
+// even when Banner schedules zero sections for them. That includes curated
+// catalog-only entries (no CRN) AND known courses whose last section
+// disappeared from Banner (e.g. ICS 499): those keep their course-level
+// fields only — the vanished CRN, schedule, instructor, and seats are dropped.
 const generatedCodes = new Set(generatedEntries.map((c) => c.code));
-const catalogOnly: IcsCourse[] = legacyIcsCourses.filter(
-  (c) => !c.crn && !generatedCodes.has(c.code),
-);
+const catalogOnlyByCode = new Map<string, IcsCourse>();
+for (const c of legacyIcsCourses) {
+  if (generatedCodes.has(c.code) || catalogOnlyByCode.has(c.code)) continue;
+  catalogOnlyByCode.set(
+    c.code,
+    c.crn
+      ? {
+          code: c.code,
+          title: c.title,
+          credits: c.credits,
+          gradeMode: c.gradeMode,
+          description: c.description,
+          prerequisites: c.prerequisites,
+          notes: `Not offered in ${termLabel(icsTerm)}`,
+          closed: true,
+        }
+      : c,
+  );
+}
+const catalogOnly: IcsCourse[] = [...catalogOnlyByCode.values()];
 
 export const allCourses: IcsCourse[] = [...generatedEntries, ...catalogOnly];
 

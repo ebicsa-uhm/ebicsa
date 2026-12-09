@@ -16268,6 +16268,20 @@
     "stub": false
   },
   {
+    "code": "ICS 499",
+    "subject": "ICS",
+    "number": "499",
+    "title": "Computer Project",
+    "credits": "1",
+    "description": "Individual or small-group projects in system design or application under faculty supervision.",
+    "gradeMode": "Letter Plus/Minus, Credit/No Credit",
+    "attributes": null,
+    "notes": "Not offered in Spring 2027",
+    "status": "Undergraduate",
+    "prereqText": "Consent",
+    "stub": false
+  },
+  {
     "code": "ICS 235",
     "subject": "ICS",
     "number": "235",
