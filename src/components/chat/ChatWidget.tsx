@@ -5,10 +5,10 @@ import { Button, Card, Form, InputGroup, Offcanvas } from "react-bootstrap";
 import ChatMessage from "./ChatMessage";
 import type { Message } from "./types"; //import type means this is only used for type checking; not importing something like a component or function
 import { useEffect, useRef, useState } from "react"; // useRef = handle to a real page element, useEffect = run code after the page updates
-import { ArrowRight, ArrowsAngleContract, ArrowsAngleExpand, ChatDotsFill, DashLg, XLg } from "react-bootstrap-icons"; 
-import { getAssistantReply } from "./placeholderReplies";
+import { ArrowRight, ArrowsAngleContract, ArrowsAngleExpand, DashLg, XLg } from "react-bootstrap-icons";import { getAssistantReply } from "./placeholderReplies";
 import { MAX_USER_CHARS } from "./limits";
 import { useSession } from "next-auth/react"; // Issue 39: tells the widget whether someone is signed in
+import ChatLogo from "./ChatLogo"; // Issue 39: the EBICSA logo (placeholder until the real one is ready)
 
 
 type ChatView = 'closed' | 'mini' | 'expanded'; // the only 3 views the widget can be in
@@ -173,9 +173,13 @@ const ChatWidget = () => {
               d-flex justify-content-between = title on the left, buttons pushed to the right
               align-items-center = vertically centers them */}
           <Card.Header className="bg-success text-white d-flex justify-content-between align-items-center">
-            <div>
-              <div className="fw-bold">Ask EBICSA</div>
-              <small>your ICS advising assistant</small>
+            {/* Issue 39: logo to the left of the title; d-flex + gap-2 puts them side by side with a small space */}
+            <div className="d-flex align-items-center gap-2">
+              <ChatLogo size={32}/>
+              <div>
+                <div className="fw-bold">Ask EBICSA</div>
+                <small>your ICS advising assistant</small>
+              </div>
             </div>
             {/* gap-1 = small space between the two header buttons */}
             <div className="d-flex gap-1">
@@ -213,9 +217,12 @@ const ChatWidget = () => {
         }}
       >
         <Offcanvas.Header className="bg-success text-white d-flex justify-content-between align-items-center">
-          <div>
-            <Offcanvas.Title className="fw-bold">Ask EBICSA</Offcanvas.Title>
-            <small>your ICS advising assistant</small>
+          <div className="d-flex align-items-center gap-2">
+            <ChatLogo size={36}/>
+            <div>
+              <Offcanvas.Title className="fw-bold">Ask EBICSA</Offcanvas.Title>
+              <small>your ICS advising assistant</small>
+            </div>
           </div>
           <div className="d-flex gap-1">
             <Button variant="outline-light" size="sm" aria-label="Shrink chat" onClick={() => { setMiniAfterClose(true); setView('closed'); }}>
@@ -243,7 +250,7 @@ const ChatWidget = () => {
           onClick={() => setView(view === 'closed' ? 'mini' : 'closed')} // ternary: if closed, open the mini popup; otherwise close it
         >
           {/* shows the chat icon when closed, and an X when the chat is open */}
-          {view === 'closed' ? <ChatDotsFill size={22}/> : <XLg size={20} />}
+          {view === 'closed' ? <ChatLogo size={30}/> : <XLg size={20} />}
         </Button>
       )}
     </>
