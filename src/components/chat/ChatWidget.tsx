@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react"; // useRef = handle to a rea
 import { ArrowRight, ArrowsAngleContract, ArrowsAngleExpand, ChatDotsFill, DashLg, XLg } from "react-bootstrap-icons"; 
 import { getAssistantReply } from "./placeholderReplies";
 import { MAX_USER_CHARS } from "./limits";
+import { useSession } from "next-auth/react"; // Issue 39: tells the widget whether someone is signed in
 
 
 type ChatView = 'closed' | 'mini' | 'expanded'; // the only 3 views the widget can be in
@@ -26,6 +27,8 @@ const makeId = () => Date.now();
 
 // block body => { } instead of => ( ) because we need to run code (useState, messageList) before returning
 const ChatWidget = () => {
+  // Issue 39: 'loading' while Auth.js checks the cookie, then 'authenticated' or 'unauthenticated'
+  const { status } = useSession();
   // view = the current value, setView = the function that changes it. starts as 'closed'
   // dont write view = 'mini' directly; React dont like that
   const [view, setView] = useState<ChatView>('closed');
@@ -147,6 +150,11 @@ const ChatWidget = () => {
     </Form>
   );
 
+  // Issue 39: signed-out visitors can't use the chat (/api/chat answers 401), so render nothing at all.
+  // This MUST come after every useState/useEffect above: React needs the same hooks to run in the
+  // same order on every render, so returning early ABOVE them would crash the widget once the student signs in
+  if (status !== 'authenticated') return null;
+  
   // The <> </> (a Fragment) groups the popup, panel, and launcher together, because a component
   // can only return one thing. Unlike a <div>, it adds nothing extra to the page's HTML/CSS styles
   return (
