@@ -8,7 +8,7 @@
     "campus": "MAN",
     "subject": "ICS"
   },
-  "syncedAt": "2026-12-07T07:26:02.127Z",
+  "syncedAt": "2026-12-08T21:23:38.035Z",
   "courses": [
     {
       "code": "ICS 111",
@@ -202,9 +202,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 32,
+            "enrolled": 31,
             "maxEnrollment": 40,
-            "seatsAvailable": 8,
+            "seatsAvailable": 9,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -295,9 +295,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 24,
+            "enrolled": 25,
             "maxEnrollment": 40,
-            "seatsAvailable": 16,
+            "seatsAvailable": 15,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -337,9 +337,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 22,
+            "enrolled": 21,
             "maxEnrollment": 40,
-            "seatsAvailable": 18,
+            "seatsAvailable": 19,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -388,9 +388,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 12,
+            "enrolled": 13,
             "maxEnrollment": 40,
-            "seatsAvailable": 28,
+            "seatsAvailable": 27,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -574,9 +574,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 17,
+            "enrolled": 18,
             "maxEnrollment": 75,
-            "seatsAvailable": 58,
+            "seatsAvailable": 57,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -616,9 +616,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 28,
+            "enrolled": 29,
             "maxEnrollment": 50,
-            "seatsAvailable": 22,
+            "seatsAvailable": 21,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -766,9 +766,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 37,
+            "enrolled": 38,
             "maxEnrollment": 80,
-            "seatsAvailable": 43,
+            "seatsAvailable": 42,
             "waitlistAvailable": 12,
             "waitlistCount": 0
           },
@@ -848,9 +848,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 40,
+            "enrolled": 41,
             "maxEnrollment": 60,
-            "seatsAvailable": 20,
+            "seatsAvailable": 19,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },

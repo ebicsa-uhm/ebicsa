@@ -61,6 +61,7 @@ import type {
   SubjectRow,
 } from './banner';
 import { beginPart, finishPart, stageFile } from './staging';
+import { seatStatus } from '../src/lib/seat-status';
 
 const TERM_CODE = process.argv[2] ?? '202730'; // Spring 2027
 const CAMPUS_CODE = 'MAN'; // University of Hawaiʻi at Mānoa
@@ -425,13 +426,11 @@ for (const pathway of DEGREE_PATHWAYS) {
           number: s.row.ssbsectSeqNumb1 ?? '',
           instructor: s.instructor || null,
           participation: deriveParticipation(s.sectionMeetings),
-          status: !s.count
-            ? 'Unknown'
-            : (s.count.seatsAvail ?? 0) > 0
-              ? 'Open'
-              : (s.count.waitAvail ?? 0) > 0
-                ? 'Waitlist'
-                : 'Full',
+          status: seatStatus({
+            closed: s.row.cstaCode === 'C' || s.row.sstsCode === 'C',
+            seatsOpen: s.count?.seatsAvail,
+            waitlistOpen: s.count?.waitAvail,
+          }),
           closed: s.row.cstaCode === 'C' || s.row.sstsCode === 'C',
           seats: s.count
             ? {

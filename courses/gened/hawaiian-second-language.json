@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.183Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "courses": [
     {
       "code": "ARAB 202",
@@ -2095,7 +2095,7 @@
         {
           "crn": "55000",
           "number": "008",
-          "instructor": "Asuka Miyamoto",
+          "instructor": "Hiromi Uchida",
           "attributes": [
             {
               "code": "HSL",
@@ -2133,7 +2133,7 @@
         {
           "crn": "55001",
           "number": "001",
-          "instructor": "Patrick Woo",
+          "instructor": "Yumiko Tateyama",
           "attributes": [
             {
               "code": "HSL",
@@ -2193,7 +2193,7 @@
         {
           "crn": "55003",
           "number": "005",
-          "instructor": null,
+          "instructor": "Patrick Woo",
           "attributes": [
             {
               "code": "HSL",
@@ -2208,7 +2208,7 @@
         {
           "crn": "55004",
           "number": "006",
-          "instructor": "Brett Mohar",
+          "instructor": "Yumiko Tateyama",
           "attributes": [
             {
               "code": "HSL",
@@ -2223,7 +2223,7 @@
         {
           "crn": "57749",
           "number": "007",
-          "instructor": "Yuya Sano",
+          "instructor": null,
           "attributes": [
             {
               "code": "HSL",
@@ -2238,7 +2238,7 @@
         {
           "crn": "55005",
           "number": "008",
-          "instructor": "Yumiko Tateyama",
+          "instructor": "Yuya Sano",
           "attributes": [
             {
               "code": "HSL",
@@ -2253,7 +2253,7 @@
         {
           "crn": "55006",
           "number": "009",
-          "instructor": null,
+          "instructor": "Brett Mohar",
           "attributes": [
             {
               "code": "HSL",
@@ -2268,7 +2268,7 @@
         {
           "crn": "55305",
           "number": "010",
-          "instructor": "Yumiko Tateyama",
+          "instructor": "Asuka Miyamoto",
           "attributes": [
             {
               "code": "HSL",
@@ -2508,7 +2508,7 @@
         {
           "crn": "55016",
           "number": "005",
-          "instructor": null,
+          "instructor": "Yumiko Tateyama",
           "attributes": [
             {
               "code": "HSL",

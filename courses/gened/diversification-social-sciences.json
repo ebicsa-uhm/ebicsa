@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.169Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "courses": [
     {
       "code": "AMST 211",
@@ -8502,7 +8502,7 @@
         {
           "crn": "66281",
           "number": "002",
-          "instructor": null,
+          "instructor": "Mari Oto",
           "attributes": [
             {
               "code": "DS",
@@ -9018,7 +9018,7 @@
         {
           "crn": "57005",
           "number": "002",
-          "instructor": null,
+          "instructor": "Kristin Kaniaupio",
           "attributes": [
             {
               "code": "DS",

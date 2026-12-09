@@ -5,7 +5,7 @@
 import type { IcsCourse } from './icsCourses';
 
 export const catalogTerm = '202730';
-export const catalogSyncedAt = '2026-12-07T20:31:07.329Z';
+export const catalogSyncedAt = '2026-12-08T21:29:13.049Z';
 
 export const genEdCourses: IcsCourse[] = [
   {
@@ -143,8 +143,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM WAT 113",
     "faculty": "Derek Rainey",
     "description": "Introduction to different types of college-level writing and information literacy with a focus on American culture and society. A-F only. FW",
-    "seatsOpen": 0,
-    "waitlistOpen": 15,
+    "seatsOpen": 1,
+    "waitlistOpen": 14,
     "closed": false
   },
   {
@@ -162,7 +162,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM WAT 113",
     "faculty": "Derek Rainey",
     "description": "Introduction to different types of college-level writing and information literacy with a focus on American culture and society. A-F only. FW",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 19,
     "closed": false
   },
@@ -181,7 +181,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 8:30 AM - 9:20 AM, UHM STJHN 13",
     "faculty": "Jiyeon Jung",
     "description": "Introduction to different types of college-level writing and information literacy with a focus on American culture and society. A-F only. FW",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -219,7 +219,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM STJHN 13",
     "faculty": "Cory Simon",
     "description": "Introduction to different types of college-level writing and information literacy with a focus on American culture and society. A-F only. FW",
-    "seatsOpen": 12,
+    "seatsOpen": 9,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -238,7 +238,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM STJHN 13",
     "faculty": "Cory Simon",
     "description": "Introduction to different types of college-level writing and information literacy with a focus on American culture and society. A-F only. FW",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -316,7 +316,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -336,7 +336,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
     "seatsOpen": 1,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -356,7 +356,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -375,7 +375,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM BIOMD B103 + F 11:30 AM - 12:20 PM, UHM BIOMD T211",
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -395,7 +395,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM BIOMD B103 + F 10:30 AM - 11:20 AM, UHM MOORE 117",
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -415,7 +415,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM BIOMD B103 + F 11:30 AM - 12:20 PM, UHM MOORE 117",
     "faculty": "Jeffrey Tripp",
     "description": "Examines America's role in world history and the influence of world affairs on U.S. culture and society. Focuses on U.S. interdependence with African, European, Native American, Asian, and Polynesian civilizations, from 1492 to present. FGB",
-    "seatsOpen": 11,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -476,7 +476,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Noelle Iati",
     "description": "Emergence and transformation of laws, ideologies, institutions, and social movements from the 17th-21st centuries. Emphasis on relationships among structures of power, representational practices, belief systems, and social action. Writing emphasis, interdisciplinary perspectives. DH",
     "seatsOpen": 1,
-    "waitlistOpen": 2,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -515,7 +515,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM MSB 307",
     "faculty": "Kelly Lu-Yanez",
     "description": "Literature and modern media; visual and performing arts; material culture and architecture; foodways and ritual as meaning-making processes that have shaped the diverse identities, spaces, and communities of the Americas. Writing emphasis, interdisciplinary perspectives. DH",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -536,7 +536,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kelly Lu-Yanez",
     "description": "Literature and modern media; visual and performing arts; material culture and architecture; foodways and ritual as meaning-making processes that have shaped the diverse identities, spaces, and communities of the Americas. Writing emphasis, interdisciplinary perspectives. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -555,7 +555,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 8:30 AM - 9:20 AM, UHM MOORE 328",
     "faculty": "Alexander Prosi",
     "description": "Current debates in the U.S. over individual rights and nationalism; civil rights, citizenship, and sovereignty; sexuality, law, and religion; economic, racial, and gender equality; public health and environmental justice. Writing emphasis, interdisciplinary perspectives. DS",
-    "seatsOpen": 2,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -596,7 +596,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Scott Muhlestein",
     "description": "Current debates in the U.S. over individual rights and nationalism; civil rights, citizenship, and sovereignty; sexuality, law, and religion; economic, racial, and gender equality; public health and environmental justice. Writing emphasis, interdisciplinary perspectives. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -615,7 +615,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAUND 242",
     "faculty": "Scott Muhlestein",
     "description": "Current debates in the U.S. over individual rights and nationalism; civil rights, citizenship, and sovereignty; sexuality, law, and religion; economic, racial, and gender equality; public health and environmental justice. Writing emphasis, interdisciplinary perspectives. DS",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -696,7 +696,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lilly Fisher",
     "description": "Emphasis on students' oral and written responses to literary, visual, and performing arts, including poetry, visual art, music, film, and dance, with particular attention to the influence of art upon social and political movements. A-F only. DH",
     "seatsOpen": 1,
-    "waitlistOpen": 6,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -715,7 +715,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 2:30 PM - 3:20 PM, UHM MOORE 224",
     "faculty": "Lilly Fisher",
     "description": "Emphasis on students' oral and written responses to literary, visual, and performing arts, including poetry, visual art, music, film, and dance, with particular attention to the influence of art upon social and political movements. A-F only. DH",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -737,7 +737,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Survey tracing hip-hop from its Afro-Carribean musical beginnings to contemporary adaptations and interpretations. Students will analyze various materials and will pay attention to the relationships between hip-hop and contemporary social forms. Pre: sophomore standing or consent. DH",
     "prerequisites": "sophomore standing or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 4,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -797,8 +797,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM KELL 413",
     "faculty": "Youngoh Jung",
     "description": "Examines WWII as a watershed in American and Hawai`i history and culture. Topics include: Pearl Harbor, Japanese American internment, sex and racial tensions, Anti-Semitism and the Holocaust, and the dawn of the Atomic Age. DH",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "seatsOpen": 1,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -858,7 +858,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "William Temple",
     "description": "Investigates design in contemporary American culture. Graphic, industrial, urban, and user-interface design practices are situated within broader social and economic forces. Modes of design practice, production, and consumption studied as reflection of American society today. Open to all class standings. A-F only. (Alt. years) DH",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -899,7 +899,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Elizabeth Colwill",
     "description": "Examines the history of slavery, race, and abolition in the Americas from a comparative, global perspective, and traces the legacy of slavery in the post-emancipation societies of the New World. (Cross-listed as HIST 473) DH",
     "seatsOpen": 3,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -1020,7 +1020,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jeffrey Tripp",
     "description": "Lectures and discussions on historic preservation issues in Hawai`i, Asia, and the Pacific. Emphasis on indigenous and national expressions. Pre: junior standing or consent. (Cross-listed as ARCH 474) DH",
     "prerequisites": "junior standing or consent",
-    "seatsOpen": 15,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1080,7 +1080,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(2 Lec, 1 3-hr Lab) Application of the principles of nutrition to feeding of farm animals; composition and nutritional value of feed stuffs; nutritional requirements of beef cattle, dairy cattle, horses, poultry, and swine. Pre: (201 (or concurrent), and 244 or FSHN 244) with a minimum grade of C. DB",
     "prerequisites": "(ANSC 201 (or concurrent), and ANSC 244 or FSHN 244) with a minimum grade of C",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -1120,7 +1120,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Review and application of genetic principles to livestock, poultry, companion, aquatic, and laboratory research animals. Current practices and future developments. Pre: (BIOL 171/171L or ZOOL 101/101L, and MATH 140X or higher) with a minimum grade of C. Recommended: biochemistry and genetics or equivalent. DB",
     "prerequisites": "(BIOL 171/171L or ZOOL 101/101L, and MATH 140X or higher) with a minimum grade of C",
     "seatsOpen": -4,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -1140,7 +1140,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Functions and relationships of organs and organ systems of domestic animals excluding reproduction and lactation. Problem-based learning and case studies are emphasized. Pre: 301 (with a minimum grade of C) or consent. DB",
     "prerequisites": "ANSC 301 (with a minimum grade of C) or consent",
     "seatsOpen": -1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -1256,7 +1256,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM HIG 110 + F 11:30 AM - 12:20 PM, UHM DEAN 202",
     "faculty": "Seth Quintus",
     "description": "Introduction to human biological evolution and the archaeology of culture in the world prior to AD 1500. Open to non-majors, recommended for majors. FGA",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1294,7 +1294,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:20 AM, UHM HIG 110 + F 1:30 PM - 2:20 PM, UHM DEAN 202",
     "faculty": "Seth Quintus",
     "description": "Introduction to human biological evolution and the archaeology of culture in the world prior to AD 1500. Open to non-majors, recommended for majors. FGA",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1314,7 +1314,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Daniel Cusimano",
     "description": "Introduction to human biological evolution and the archaeology of culture in the world prior to AD 1500. Open to non-majors, recommended for majors. FGA",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -1390,7 +1390,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Guido Pigliasco",
     "description": "Introduction to cultural anthropology. How humans create, understand, order and modify their natural, social, supernatural and physical environments, and make meaning and order. Open to non-majors, required for ANTH majors. A-F only. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 5,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -1465,7 +1465,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 8:30 AM - 9:20 AM, UHM HIG 110 + F 2:30 PM - 3:20 PM, UHM KUY 208",
     "faculty": "Guido Pigliasco",
     "description": "Introduction to cultural anthropology. How humans create, understand, order and modify their natural, social, supernatural and physical environments, and make meaning and order. Open to non-majors, required for ANTH majors. A-F only. FGB",
-    "seatsOpen": 17,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1522,7 +1522,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Philip Broadhurst",
     "description": "Introduction to cultural anthropology. How humans create, understand, order and modify their natural, social, supernatural and physical environments, and make meaning and order. Open to non-majors, required for ANTH majors. A-F only. FGB",
-    "seatsOpen": 16,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1579,7 +1579,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM WEB 103",
     "faculty": "Christopher Bae",
     "description": "Human evolution, primatology, human genetics, biological variation, human adaptability, growth and development. Co-requisite: 215L. DB",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1598,7 +1598,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 8:30 AM - 11:00 AM, UHM DEAN 210",
     "faculty": "Christopher Bae",
     "description": "Laboratory to accompany 215. Co-requisite: 215. DY",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -1675,7 +1675,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jan Brunson",
     "description": "Social and cultural aspects of medicine; the relationship of medicine to the beliefs, social systems, ecological adaptations, and cultural changes of human groups. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 12,
+    "waitlistOpen": 11,
     "closed": false
   },
   {
@@ -1713,7 +1713,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Guido Pigliasco",
     "description": "Anthropological perspectives on the subject of the global phenomenon of tourism. Includes issues of cultural performance, identity, and commoditization. Open to nonmajors. DS",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -1792,7 +1792,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Christian Peterson",
     "description": "Uses archaeological examples to illustrate social science research techniques. Students learn how to create, analyze, and evaluate data through lab-based exercises, and examine ethical issues inherent in anthropological practice. Repeatable one time. Sophomore standing or higher. Pre: 210 or instructor consent. DS",
     "prerequisites": "ANTH 210 or instructor consent",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -1811,8 +1811,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Leslie Sponsel",
     "description": "Seminar surveying ethical cases, problems, issues and questions from the inception of anthropology to the present. Junior standing or higher or consent.",
-    "seatsOpen": 1,
-    "waitlistOpen": 8,
+    "seatsOpen": 2,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -1831,7 +1831,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Rita Ryan",
     "description": "How human groups identify, collect, create, and transform foods; how they shape those into dietary behaviors, and the influence of those behaviors on health. Pre: junior standing or higher or consent. DS",
     "prerequisites": "junior standing or higher or consent",
-    "seatsOpen": 0,
+    "seatsOpen": -1,
     "waitlistOpen": 2,
     "closed": false
   },
@@ -1851,7 +1851,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Patrick Kirch",
     "description": "Analysis of Polynesian cultures from their origins to contemporary states. Pre: junior standing or consent. DS",
     "prerequisites": "junior standing or consent",
-    "seatsOpen": 17,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2215,7 +2215,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kelly Ciurej",
     "description": "Studio/lecture combining history, theory and practice of photography. (B) film and darkroom, students must have 35mm film-based camera with adjustable shutter speed, aperture, and light meter; (D) digital, students must have digital camera with manual control and image editing software. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -2233,8 +2233,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 2:45 PM, UHM ART 331",
     "faculty": "Yola Monakhov Stockton",
     "description": "Studio/lecture combining history, theory and practice of photography. (B) film and darkroom, students must have 35mm film-based camera with adjustable shutter speed, aperture, and light meter; (D) digital, students must have digital camera with manual control and image editing software. DA",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "seatsOpen": 1,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -2309,8 +2309,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 3:30 PM - 6:15 PM, UHM ART 366",
     "faculty": "Kaning Fong",
     "description": "Descriptive, expressive, and formal aspects of visual language through drawing practice. DA",
-    "seatsOpen": 1,
-    "waitlistOpen": 13,
+    "seatsOpen": 0,
+    "waitlistOpen": 15,
     "closed": false
   },
   {
@@ -2328,8 +2328,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 12:30 PM - 3:15 PM, UHM ART 366",
     "faculty": "Kaning Fong",
     "description": "Descriptive, expressive, and formal aspects of visual language through drawing practice. DA",
-    "seatsOpen": 2,
-    "waitlistOpen": 11,
+    "seatsOpen": 1,
+    "waitlistOpen": 13,
     "closed": false
   },
   {
@@ -2348,7 +2348,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Cody Anderson",
     "description": "Descriptive, expressive, and formal aspects of visual language through drawing practice. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 6,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -2386,7 +2386,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jose Pinto Ferreira",
     "description": "Basic design concepts, elements, and principles of art. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 20,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -2404,7 +2404,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 12:15 PM, UHM ART 121",
     "faculty": "Juvana Marie Soliven",
     "description": "Basic design concepts, elements, and principles of art. DA",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -2424,7 +2424,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jose Pinto Ferreira",
     "description": "Basic design concepts, elements, and principles of art. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -2461,7 +2461,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 2:45 PM, UHM ART 121",
     "faculty": "Jose Pinto Ferreira",
     "description": "Basic design concepts, elements, and principles of art. DA",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2481,7 +2481,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jacob Barter",
     "description": "Basic techniques of working with cold and molten glass. Theory of glass studio operation and introduction to glass theory. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -2501,7 +2501,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Art produced in Asia, Africa, Native America, Europe, and the Pacific Islands, from the 15th century to the present. Religious and philosophical ideas expressed in architecture, painting, prints, sculpture, applied art, body art, and textiles. Spring only. FGB",
     "notes": "All students registered for ART classes must attend the  first class meeting. Failure to do so without prior consent of the instructor may result in the assignment of your space to another student & require you to drop the class to avoid a grade of 'F.'",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -2538,7 +2538,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM ART 132 + F 11:30 AM - 12:20 PM, UHM ART 214",
     "faculty": "John Szostak",
     "description": "Art produced in Asia, Africa, Native America, Europe, and the Pacific Islands, from the 15th century to the present. Religious and philosophical ideas expressed in architecture, painting, prints, sculpture, applied art, body art, and textiles. Spring only. FGB",
-    "seatsOpen": 15,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2557,7 +2557,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM ART 132 + W 10:30 AM - 11:20 AM, UHM SAKAM A102",
     "faculty": "John Szostak",
     "description": "Art produced in Asia, Africa, Native America, Europe, and the Pacific Islands, from the 15th century to the present. Religious and philosophical ideas expressed in architecture, painting, prints, sculpture, applied art, body art, and textiles. Spring only. FGB",
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2595,7 +2595,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:30 AM - 10:20 AM, UHM ART 132 + F 9:30 AM - 10:20 AM, UHM ART 214",
     "faculty": "John Szostak",
     "description": "Art produced in Asia, Africa, Native America, Europe, and the Pacific Islands, from the 15th century to the present. Religious and philosophical ideas expressed in architecture, painting, prints, sculpture, applied art, body art, and textiles. Spring only. FGB",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2698,7 +2698,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Emily McIlroy",
     "description": "Investigations of the figure concerning anatomical construction, light, space, diagramatic analysis, and thematic content. Pre: 113 or consent. DA",
     "prerequisites": "ART 113 or consent",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -2819,7 +2819,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ashley Collins",
     "description": "Three-dimensional concepts in clay; hand-building and wheel-throwing techniques. Projects, lectures, and demonstrations. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -2837,8 +2837,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 12:30 PM - 3:15 PM, UHM ART 110",
     "faculty": "James O'Connor",
     "description": "Three-dimensional concepts in clay; hand-building and wheel-throwing techniques. Projects, lectures, and demonstrations. DA",
-    "seatsOpen": 1,
-    "waitlistOpen": 2,
+    "seatsOpen": 0,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -2858,7 +2858,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Juvana Marie Soliven",
     "description": "Metal casting and development of associated practices and concepts. Repeatable one time. Pre: 116 or consent. DA",
     "prerequisites": "ART 116 or consent",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -3022,7 +3022,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Theory and application of color as related to studio practice. Pre: 113. DA",
     "prerequisites": "ART 113",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -3123,7 +3123,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Form and surface problems related to earthenware clay bodies and low-temperature glazes; mold-making for ceramics. Repeatable one time. Pre: 242 or consent. DA",
     "prerequisites": "ART 242 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 12,
+    "waitlistOpen": 11,
     "closed": false
   },
   {
@@ -3142,8 +3142,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Juvana Marie Soliven",
     "description": "Fabrication and casting of forms on a small scale such as jewelry. The development of related practices, concepts, and historical references. Repeatable one time. Pre: 116 or consent. DA",
     "prerequisites": "ART 116 or consent",
-    "seatsOpen": 0,
-    "waitlistOpen": 7,
+    "seatsOpen": 1,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -3222,7 +3222,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Paul Lavy",
     "description": "Art and architecture of South Asia in historical and cultural context. Art of India and South Asia. Pre: 175 or consent. DH",
     "prerequisites": "ART 175 or consent",
-    "seatsOpen": 20,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -3306,27 +3306,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Painting, sculpture, and architecture: (B) early Renaissance in Italy; (C) northern Europe; (D) High Renaissance and mannerism in Italy. Repeatable one time in different alphas. Pre: 176 or consent. DH",
     "prerequisites": "ART 176 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 6,
-    "closed": false
-  },
-  {
-    "code": "ART 473",
-    "title": "Art of 1st Half 20th Century",
-    "crn": "69018",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Humanities",
-    "attrCodes": [
-      "DH"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 3:00 PM - 4:15 PM, UHM ART 101",
-    "faculty": "Henry McMahon",
-    "description": "Development of modern art in Europe 1900-1939. Pre: 176 or consent. DH",
-    "prerequisites": "ART 176 or consent",
-    "seatsOpen": 27,
-    "waitlistOpen": 10,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -3487,7 +3467,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Gillian Bogart",
     "description": "Examines the causes and impacts of, and responses to, climate change in Asia through interdisciplinary approaches: natural sciences, politics, economics, as well as legal, cultural, and creative/artistic dimensions. A-F only. (Cross-listed as SUST 121)",
     "seatsOpen": 4,
-    "waitlistOpen": 6,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -3524,7 +3504,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM KUY 210",
     "faculty": "Eric Harwit",
     "description": "Understanding East Asia through multidisciplinary approaches. Examines the interrelationship of policies, economy, literature, religion, the arts, and history as the basis for such an understanding. DH",
-    "seatsOpen": 23,
+    "seatsOpen": 22,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -3543,7 +3523,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "F 9:30 AM - 10:45 AM, UHM DB STUDIO + W 9:30 AM - 10:45 AM, UHM DB CLASS",
     "faculty": "Sai Bhatawadekar",
     "description": "Unique course combining mind and body, discussion and dancing. Learn and perform Bollywood dances and the richness of their Indian poetic, classical, and folk traditions. Understand “Bollywood” in the context of cross-cultural fusion and globalization. Repeatable one time. (Cross-listed as IP 303) DA",
-    "seatsOpen": 11,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -3584,7 +3564,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kate Zhou",
     "description": "Interdisciplinary analysis of the social and political issues in China, the interchange between state and society in national policies, relationships between cultural tradition and technological modernization in the social transformation process. Emphasis on writing instruction. A-F only. Sophomore standing or higher. Pre: consent. (Cross-listed as POLS 308) DS",
     "prerequisites": "consent",
-    "seatsOpen": 12,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -3910,7 +3890,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 4:00 PM, UHM SAKAM D103",
     "faculty": "Petrice Flowers",
     "description": "Examines the history and architecture of diplomacy and statecraft in East Asia. A-F only. Pre: 100- or 200-level DS course, or consent. (Cross-listed as PACE 443) DS",
-    "prerequisites": "ASAN 100- or ASAN 200-level DS course, or consent",
+    "prerequisites": "100- or 200-level DS course, or consent",
     "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
@@ -4148,7 +4128,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MW 10:30 AM - 11:45 AM, UHM SAKAM C103",
     "faculty": "Zohaib Qureshi",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 9,
     "closed": false
   },
@@ -4186,7 +4166,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Ruizhu Chen",
     "description": "Introduction to the astronomical universe: sky and celestial objects, planetary motion, planets and the Solar System, Sun and stars, the Milky Way and galaxies, cosmology and the universe. DP",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 14,
     "closed": false
   },
@@ -4205,7 +4185,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, Online sync",
     "faculty": "Xudong Sun",
     "description": "Introduction to the astronomical universe: sky and celestial objects, planetary motion, planets and the Solar System, Sun and stars, the Milky Way and galaxies, cosmology and the universe. DP",
-    "seatsOpen": 87,
+    "seatsOpen": 88,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -4283,7 +4263,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Richard Wainscoat",
     "description": "Observations of constellations and the night sky, the sun and moon, planets, stars, and deep-sky objects; laboratory and observational experiments illustrating basic concepts in astronomy. Offered in the evening. Pre: 110 (or concurrent), or consent. DY",
     "prerequisites": "ASTR 110 (or concurrent), or consent",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 18,
     "closed": false
   },
@@ -4303,7 +4283,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Peter Englert",
     "description": "An illustrated voyage through the Solar System based on recent scientific results. The class highlights the origin, evolution, and current knowledge of the eight planets, their moons, asteroids, comets, and one star, the Sun. Field trip. (Cross-listed as ERTH 150) DP",
     "seatsOpen": 32,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -4506,7 +4486,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, Online sync",
     "faculty": "Jennifer Griswold",
     "description": "Introductory physical science course for all undergraduates in any major. A non-mathematical introduction to basic atmospheric variables, Earth’s past climates, global warming, air pollution, El Nino, hurricanes, tornadoes, and forecasting weather in Hawai‘i. DP",
-    "seatsOpen": 62,
+    "seatsOpen": 59,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -4527,7 +4507,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Exercises with meteorological data and measurement systems. Characteristics of Hawaiian winds, temperatures, and rainfall. DY",
     "notes": "ATMO 101 concurrently is not required",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -4641,7 +4621,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Anna Kus",
     "description": "(1 3-hr Lab) Exercises with meteorological data and measurement systems. Characteristics of Hawaiian winds, temperatures, and rainfall. DY",
     "seatsOpen": 0,
-    "waitlistOpen": 5,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -4840,7 +4820,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM BIOMD B103",
     "faculty": "George Wong",
     "description": "Characteristics of science, historical development of scientific concepts, and interaction of society with science illustrated by topics from biological science. Not a BIOL major elective. DB",
-    "seatsOpen": 62,
+    "seatsOpen": 61,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -4860,7 +4840,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Justin Walguarnery",
     "description": "Introductory biology for all life science majors. Cell structure and chemistry; growth, reproduction, genetics, evolution, viruses, bacteria, and simple eukaryotes. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, or consent. DB",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, or consent",
-    "seatsOpen": 32,
+    "seatsOpen": 26,
     "waitlistOpen": 75,
     "closed": false
   },
@@ -4882,7 +4862,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -4924,7 +4904,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 6,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -5050,7 +5030,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -5070,7 +5050,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Justin Walguarnery",
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -5113,7 +5093,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -5133,7 +5113,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Justin Walguarnery",
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -5197,7 +5177,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -5239,7 +5219,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 171. A significant portion of class time is dedicated to writing instruction, and requires a minimum of 4,000 words of graded writing. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 171 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 171 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -5258,7 +5238,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark Burgman",
     "description": "Anatomy, physiology, and systematics of plants and animals; behavior; ecosystems, populations, and communities. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, or consent. DB",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, or consent",
-    "seatsOpen": 21,
+    "seatsOpen": 23,
     "waitlistOpen": 75,
     "closed": false
   },
@@ -5319,7 +5299,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 172 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 13,
+    "waitlistOpen": 12,
     "closed": false
   },
   {
@@ -5398,8 +5378,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark Burgman",
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 172 (or concurrent) or consent",
-    "seatsOpen": 0,
-    "waitlistOpen": 3,
+    "seatsOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -5439,7 +5419,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 172 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 7,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -5458,8 +5438,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark Burgman",
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 172 (or concurrent) or consent",
-    "seatsOpen": 1,
-    "waitlistOpen": 4,
+    "seatsOpen": 0,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -5499,7 +5479,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 172 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -5519,7 +5499,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 172 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 4,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -5618,7 +5598,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Megan Porter",
     "description": "(1 3-hr Lab) Laboratory to accompany 172. Pre: CHEM (131, 151, 161, 171, or 181A) or concurrent, and BIOL 172 (or concurrent) or consent. DY",
     "prerequisites": "CHEM (BIOL 131, BIOL 151, BIOL 161, BIOL 171, or BIOL 181A) or concurrent, and BIOL 172 (or concurrent) or consent",
-    "seatsOpen": 7,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -5724,7 +5704,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Rina Carrillo",
     "description": "(3 Lec, 1 3-hr Lab) Introduction to statistical approaches in biology. Students will learn how to formulate hypotheses, test them quantitatively, and present results. Students will analyze biological datasets using the computer language R. A-F only. Pre: 171 or 172 or BOT 101; MATH 134 or higher, or MATH assessment exam. (Cross-listed as BOT 220) FQ",
     "prerequisites": "BIOL 171 or BIOL 172 or BOT 101; MATH 134 or higher, or MATH assessment exam",
-    "seatsOpen": 6,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -5788,8 +5768,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Howard Shen",
     "description": "Integrated cell and molecular biology for life science majors. Modern advances in recombinant DNA technology. A-F only. Pre: C (not C-) or better in 171/171L and CHEM 272. (Cross-listed as MCB 275) DB",
     "prerequisites": "C (not C-) or better in BIOL 171/171L and CHEM 272",
-    "seatsOpen": 1,
-    "waitlistOpen": 7,
+    "seatsOpen": 0,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -5809,7 +5789,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Howard Shen",
     "description": "Integrated cell and molecular biology for life science majors. Modern advances in recombinant DNA technology. A-F only. Pre: C (not C-) or better in 171/171L and CHEM 272. (Cross-listed as MCB 275) DB",
     "prerequisites": "C (not C-) or better in BIOL 171/171L and CHEM 272",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 6,
     "closed": false
   },
@@ -5935,7 +5915,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Howard Shen",
     "description": "Integrated cell and molecular biology for life science majors. Modern advances in recombinant DNA technology. A-F only. Pre: C (not C-) or better in 171/171L and CHEM 272. (Cross-listed as MCB 275) DB",
     "prerequisites": "C (not C-) or better in BIOL 171/171L and CHEM 272",
-    "seatsOpen": 4,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -6061,7 +6041,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Masato Yoshizawa",
     "description": "(1 4-hr Lab) Laboratory for Cell and Molecular Biology. A-F only. Pre: C (not C-) or better in 275 (or concurrent) and CHEM 272. DY",
     "prerequisites": "C (not C-) or better in BIOL 275 (or concurrent) and CHEM 272",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 6,
     "closed": false
   },
@@ -6083,7 +6063,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Laboratory for Cell and Molecular Biology. A-F only. Pre: C (not C-) or better in 275 (or concurrent) and CHEM 272. DY",
     "prerequisites": "C (not C-) or better in BIOL 275 (or concurrent) and CHEM 272",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -6166,8 +6146,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Masato Yoshizawa",
     "description": "(1 4-hr Lab) Laboratory for Cell and Molecular Biology. A-F only. Pre: C (not C-) or better in 275 (or concurrent) and CHEM 272. DY",
     "prerequisites": "C (not C-) or better in BIOL 275 (or concurrent) and CHEM 272",
-    "seatsOpen": 0,
-    "waitlistOpen": 13,
+    "seatsOpen": 1,
+    "waitlistOpen": 16,
     "closed": false
   },
   {
@@ -6208,8 +6188,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Masato Yoshizawa",
     "description": "(1 4-hr Lab) Laboratory for Cell and Molecular Biology. A-F only. Pre: C (not C-) or better in 275 (or concurrent) and CHEM 272. DY",
     "prerequisites": "C (not C-) or better in BIOL 275 (or concurrent) and CHEM 272",
-    "seatsOpen": 1,
-    "waitlistOpen": 14,
+    "seatsOpen": 0,
+    "waitlistOpen": 15,
     "closed": false
   },
   {
@@ -6250,7 +6230,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Masato Yoshizawa",
     "description": "(1 4-hr Lab) Laboratory for Cell and Molecular Biology. A-F only. Pre: C (not C-) or better in 275 (or concurrent) and CHEM 272. DY",
     "prerequisites": "C (not C-) or better in BIOL 275 (or concurrent) and CHEM 272",
-    "seatsOpen": 4,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -6271,7 +6251,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Masato Yoshizawa",
     "description": "(1 4-hr Lab) Laboratory for Cell and Molecular Biology. A-F only. Pre: C (not C-) or better in 275 (or concurrent) and CHEM 272. DY",
     "prerequisites": "C (not C-) or better in BIOL 275 (or concurrent) and CHEM 272",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 16,
     "closed": false
   },
@@ -6421,7 +6401,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Amber Wright",
     "description": "General survey of the principles of ecology. Focus on processes influencing the distribution and abundance of organisms, interactions among organisms, and interactions between organisms and the environment. A-F only. Pre: BIOL 171; BIOL 172 or BOT 201. (Cross-listed as BOT 305) DB",
     "prerequisites": "BIOL 171; BIOL 172 or BOT 201",
-    "seatsOpen": 23,
+    "seatsOpen": 22,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -6462,7 +6442,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lisa Vallin",
     "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological science. (Cross-listed as WGSS 350) DB",
     "prerequisites": "one semester of biological science",
-    "seatsOpen": 128,
+    "seatsOpen": 123,
     "waitlistOpen": 30,
     "closed": false
   },
@@ -6484,7 +6464,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological science. (Cross-listed as WGSS 350) DB",
     "prerequisites": "one semester of biological science",
     "seatsOpen": 66,
-    "waitlistOpen": 66,
+    "waitlistOpen": 64,
     "closed": false
   },
   {
@@ -6505,7 +6485,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological science. (Cross-listed as WGSS 350) DB",
     "prerequisites": "one semester of biological science",
     "seatsOpen": 58,
-    "waitlistOpen": 73,
+    "waitlistOpen": 74,
     "closed": false
   },
   {
@@ -6525,7 +6505,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Genetic concepts at advanced undergraduate level; genetic transmission, recombination, gene action, mutation, population and evolutionary genetics. A-F only. Pre: 275 or consent. DB",
     "prerequisites": "BIOL 275 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -6604,7 +6584,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Floyd Reed",
     "description": "Genetic concepts at advanced undergraduate level; genetic transmission, recombination, gene action, mutation, population and evolutionary genetics. A-F only. Pre: 275 or consent. DB",
     "prerequisites": "BIOL 275 or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -6704,7 +6684,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Floyd Reed",
     "description": "(1 4-hr Lab) Experiments with a variety of organisms to illustrate principles discussed in BIOL 375. Pre: 275/275L, 375 (or concurrent) or consent. DY",
     "prerequisites": "BIOL 275/275L, BIOL 375 (or concurrent) or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 15,
     "closed": false
   },
@@ -6844,7 +6824,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Floyd Reed",
     "description": "(1 4-hr Lab) Experiments with a variety of organisms to illustrate principles discussed in BIOL 375. Pre: 275/275L, 375 (or concurrent) or consent. DY",
     "prerequisites": "BIOL 275/275L, BIOL 375 (or concurrent) or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -6866,7 +6846,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Undergraduate research preparation in the life sciences, including library research skills; scholarship of life sciences research; methodological and ethical issues; and development of an individual proposal for future directed research. School of Life Sciences majors only. Sophomore standing or higher. A-F only. Pre: 171 and 172. (Spring only)",
     "prerequisites": "BIOL 171 and BIOL 172",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -6885,7 +6865,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Masato Yoshizawa",
     "description": "Teaching internship in the Life Sciences that includes the preparation and demonstration of laboratory experiments or classroom activities. (B) general; (C) oral emphasis, includes emphasis on instruction in oral communication. Repeatable one time. Pre: consent.",
     "prerequisites": "consent",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -7114,7 +7094,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Hollie Putnam",
     "description": "Current themes in marine biology and experience in scientific assessment. Emphasis on teaching writing and oral communication. Repeatable two times. MBIO majors only. A-F only. Pre: C (not C-) or better in 301/301L or consent. DB",
     "prerequisites": "C (not C-) or better in BIOL 301/301L or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -7177,7 +7157,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(2 Lec, 1 1-hr Lab) Geography, geology, climatology, biotic environment of Pacific Basin and Hawaiian Islands; endemism and evolution in terrestrial and marine biota. Sophomore standing or higher. Pre: 171 and (172 or BOT 201). (Cross-listed as SUST 450) DB",
     "prerequisites": "BIOL 171 and (BIOL 172 or BOT 201)",
     "seatsOpen": 2,
-    "waitlistOpen": 9,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -7198,7 +7178,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(2 Lec, 1 1-hr Lab) Geography, geology, climatology, biotic environment of Pacific Basin and Hawaiian Islands; endemism and evolution in terrestrial and marine biota. Sophomore standing or higher. Pre: 171 and (172 or BOT 201). (Cross-listed as SUST 450) DB",
     "prerequisites": "BIOL 171 and (BIOL 172 or BOT 201)",
     "seatsOpen": 3,
-    "waitlistOpen": 12,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -7237,7 +7217,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mark Hixon",
     "description": "(1 3-hr Lab) Overview of the major orders and families of fishes of the world; introduction to local Hawaiian fishes; coverage of basic fish anatomy; introduction to field and laboratory techniques in fish research. Junior standing or higher. Pre: 171, 172, and 465 (or concurrent). DY",
     "prerequisites": "BIOL 171, BIOL 172, and BIOL 465 (or concurrent)",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -7563,7 +7543,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(3 Lec, 1 3-hr Lab) Principles of algal diversity, structure, and evolution. Identification of common Hawaiian algae. Develops written communication skills with significant attention paid to developing writing skills and emphasis on writing instruction. Pre: one of 101, BIOL 172, MICR 351, ZOOL 101; or consent. DB DY",
     "prerequisites": "one of BOT 101, BIOL 172, MICR 351, ZOOL 101; or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -7584,7 +7564,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Celia Smith",
     "description": "(3 Lec, 1 3-hr Lab) Principles of algal diversity, structure, and evolution. Identification of common Hawaiian algae. Develops written communication skills with significant attention paid to developing writing skills and emphasis on writing instruction. Pre: one of 101, BIOL 172, MICR 351, ZOOL 101; or consent. DB DY",
     "prerequisites": "one of BOT 101, BIOL 172, MICR 351, ZOOL 101; or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -7835,7 +7815,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Provides problem-solving and quantitative skills essential in business. Reviews algebra, mathematics of finance, calculus in business applications, probability, introductory statistics, and hypothesis testing. Pre: two years high school algebra. FQ",
     "prerequisites": "two years high school algebra",
     "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -7874,7 +7854,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Shuning Zheng",
     "description": "Provides problem-solving and quantitative skills essential in business. Reviews algebra, mathematics of finance, calculus in business applications, probability, introductory statistics, and hypothesis testing. Pre: two years high school algebra. FQ",
     "prerequisites": "two years high school algebra",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -7974,7 +7954,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Dickon Corrado",
     "description": "International trade, financial flows, and direct investment. Public and private institutions including government policies and capital markets. Emphasis on Asia Pacific issues, with attention to the cultural differences among countries. Pre: ECON 130 and ECON 131 or consent. DS",
     "prerequisites": "ECON 130 and ECON 131 or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -8056,7 +8036,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Applications of strategy to domestic and global business problems using an interdisciplinary approach. Emphasis on Asia-Pacific business, assessment of risk, integration of all business core disciplines. Extensive writing expected. Pre: all core courses and graduating senior standing.",
     "prerequisites": "all core courses and graduating senior standing",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -8157,8 +8137,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ronald Nicholas",
     "description": "Applications of strategy to domestic and global business problems using an interdisciplinary approach. Emphasis on Asia-Pacific business, assessment of risk, integration of all business core disciplines. Extensive writing expected. Pre: all core courses and graduating senior standing.",
     "prerequisites": "all core courses and graduating senior standing",
-    "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "seatsOpen": 0,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -8199,7 +8179,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Mikal White",
     "description": "Applications of strategy to domestic and global business problems using an interdisciplinary approach. Emphasis on Asia-Pacific business, assessment of risk, integration of all business core disciplines. Extensive writing expected. Pre: all core courses and graduating senior standing.",
     "prerequisites": "all core courses and graduating senior standing",
-    "seatsOpen": 14,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -8261,7 +8241,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, UHM BUSAD E204",
     "description": "Applications of strategy to domestic and global business problems using an interdisciplinary approach. Emphasis on Asia-Pacific business, assessment of risk, integration of all business core disciplines. Extensive writing expected. Pre: all core courses and graduating senior standing.",
     "prerequisites": "all core courses and graduating senior standing",
-    "seatsOpen": 4,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -8282,7 +8262,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Neil Lum",
     "description": "Applications of strategy to domestic and global business problems using an interdisciplinary approach. Emphasis on Asia-Pacific business, assessment of risk, integration of all business core disciplines. Extensive writing expected. Pre: all core courses and graduating senior standing.",
     "prerequisites": "all core courses and graduating senior standing",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -8442,7 +8422,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Guohui Zhang",
     "description": "Forces, resultants, and equilibrium; analysis of trusses, frames, and machines; centroids, moments of inertia; friction. A-F only. Pre: grade of C or better in all of the following: PHYS 170; MATH 242 or 252A; and either MATH 243 (or concurrent) or MATH 253A (or concurrent). DP",
     "prerequisites": "grade of C or better in all of the following: PHYS 170; MATH 242 or CEE 252A; and either MATH 243 (or concurrent) or MATH 253A (or concurrent)",
-    "seatsOpen": 35,
+    "seatsOpen": 34,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -8463,7 +8443,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Hyoungsu Park",
     "description": "Forces, resultants, and equilibrium; analysis of trusses, frames, and machines; centroids, moments of inertia; friction. A-F only. Pre: grade of C or better in all of the following: PHYS 170; MATH 242 or 252A; and either MATH 243 (or concurrent) or MATH 253A (or concurrent). DP",
     "prerequisites": "grade of C or better in all of the following: PHYS 170; MATH 242 or CEE 252A; and either MATH 243 (or concurrent) or MATH 253A (or concurrent)",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -8856,7 +8836,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(Lec/Lab) Design problem involving several areas of civil engineering and requiring a team approach for a solution. Oral communication skills will be assessed through multiple presentations to an industry panel. A-F only. Senior standing in CE, CEM, or CNST. Pre: 489. (Spring only)",
     "prerequisites": "CEE 489",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -8935,7 +8915,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jillian Denhardt",
     "description": "Introduction to chemistry for non-science majors. Discussion of basic chemistry concepts and their application to everyday life. No credit for science and engineering majors.  A-F only. Students who successfully completed 110/SUST 120 with a grade of C or better will not be allowed to enroll in 100 without instructor override. Students who successfully complete 100 with a grade of C or better will not be allowed to enroll in 110/SUST 120 without instructor override. DP",
     "notes": "Credit allowed for only one of CHEM 100, 131, 151, 161, 171, or 181A.",
-    "seatsOpen": 12,
+    "seatsOpen": 10,
     "waitlistOpen": 12,
     "closed": false
   },
@@ -8956,7 +8936,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Basic principles of chemistry, including stoichiometry. Introduction to solution phase chemistry. Gas phase chemistry. Thermodynamics, including enthalpies of formation and reaction. Atomic structure, periodic trends, chemical bonding, molecular structure. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A without instructor override. Pre: C (not C-) in 131 or C (not C-) in 151 or successful completion of placement exam, or consent. DP",
     "notes": "All students planning to take CHEM 161 must pass a Placement Exam or have a grade of \"C\" (not \"C-\") in CHEM 131. Check the Chemistry Department website at http://www.manoa.hawaii.edu/chem for \"Placement Exam\" instructions.",
     "prerequisites": "C (not C-) in CHEM 131 or C (not C-) in CHEM 151 or successful completion of placement exam, or consent",
-    "seatsOpen": 148,
+    "seatsOpen": 146,
     "waitlistOpen": 80,
     "closed": false
   },
@@ -8976,7 +8956,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Astrid Delorme",
     "description": "Basic principles of chemistry, including stoichiometry. Introduction to solution phase chemistry. Gas phase chemistry. Thermodynamics, including enthalpies of formation and reaction. Atomic structure, periodic trends, chemical bonding, molecular structure. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A without instructor override. Pre: C (not C-) in 131 or C (not C-) in 151 or successful completion of placement exam, or consent. DP",
     "prerequisites": "C (not C-) in CHEM 131 or C (not C-) in CHEM 151 or successful completion of placement exam, or consent",
-    "seatsOpen": 145,
+    "seatsOpen": 144,
     "waitlistOpen": 80,
     "closed": false
   },
@@ -9056,8 +9036,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Astrid Delorme",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
-    "seatsOpen": 1,
-    "waitlistOpen": 32,
+    "seatsOpen": 0,
+    "waitlistOpen": 33,
     "closed": false
   },
   {
@@ -9097,7 +9077,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 26,
+    "waitlistOpen": 25,
     "closed": false
   },
   {
@@ -9137,7 +9117,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 37,
+    "waitlistOpen": 38,
     "closed": false
   },
   {
@@ -9176,7 +9156,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Astrid Delorme",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -9238,7 +9218,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
     "seatsOpen": 1,
-    "waitlistOpen": 33,
+    "waitlistOpen": 34,
     "closed": false
   },
   {
@@ -9258,7 +9238,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 36,
+    "waitlistOpen": 34,
     "closed": false
   },
   {
@@ -9317,7 +9297,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Astrid Delorme",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
-    "seatsOpen": 8,
+    "seatsOpen": 6,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -9398,7 +9378,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
     "seatsOpen": 1,
-    "waitlistOpen": 32,
+    "waitlistOpen": 33,
     "closed": false
   },
   {
@@ -9418,7 +9398,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 37,
+    "waitlistOpen": 36,
     "closed": false
   },
   {
@@ -9437,8 +9417,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Niloufar Ataie",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Students who successfully completed 171 or 181A with a grade of C or better will not be allowed to enroll in 161 without instructor override. Students who successfully complete 161 with a grade of C or better will not be allowed to enroll in 171 or 181A  without instructor override.  Pre: 161 (or concurrent). DY",
     "prerequisites": "CHEM 161 (or concurrent)",
-    "seatsOpen": 0,
-    "waitlistOpen": 38,
+    "seatsOpen": 1,
+    "waitlistOpen": 36,
     "closed": false
   },
   {
@@ -9457,8 +9437,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jillian Denhardt",
     "description": "Continuation of 161. Liquids and solids. Solutions and colligative properties. Continuation of thermodynamics, including entropy and free energy. Principles and applications of chemical equilibrium, including acid-base chemistry (titrations, buffers). Kinetics. Redox reactions and electrochemistry. Pre: C (not C-) or better in 161. DP",
     "prerequisites": "C (not C-) or better in CHEM 161",
-    "seatsOpen": 1,
-    "waitlistOpen": 22,
+    "seatsOpen": 0,
+    "waitlistOpen": 21,
     "closed": false
   },
   {
@@ -9478,8 +9458,8 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 161. Liquids and solids. Solutions and colligative properties. Continuation of thermodynamics, including entropy and free energy. Principles and applications of chemical equilibrium, including acid-base chemistry (titrations, buffers). Kinetics. Redox reactions and electrochemistry. Pre: C (not C-) or better in 161. DP",
     "notes": "For CHEM 162, a grade of \"C\" (not \"C-\") or better in CHEM 161 is required.",
     "prerequisites": "C (not C-) or better in CHEM 161",
-    "seatsOpen": 2,
-    "waitlistOpen": 30,
+    "seatsOpen": 0,
+    "waitlistOpen": 34,
     "closed": false
   },
   {
@@ -9559,7 +9539,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 1,
-    "waitlistOpen": 30,
+    "waitlistOpen": 32,
     "closed": false
   },
   {
@@ -9579,7 +9559,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 1,
-    "waitlistOpen": 33,
+    "waitlistOpen": 35,
     "closed": false
   },
   {
@@ -9619,7 +9599,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 30,
+    "waitlistOpen": 29,
     "closed": false
   },
   {
@@ -9638,7 +9618,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kristin Kumashiro",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 35,
     "closed": false
   },
@@ -9699,7 +9679,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 1,
-    "waitlistOpen": 37,
+    "waitlistOpen": 38,
     "closed": false
   },
   {
@@ -9718,8 +9698,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kristin Kumashiro",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
-    "seatsOpen": 1,
-    "waitlistOpen": 36,
+    "seatsOpen": 0,
+    "waitlistOpen": 38,
     "closed": false
   },
   {
@@ -9738,8 +9718,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kristin Kumashiro",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
-    "seatsOpen": 0,
-    "waitlistOpen": 37,
+    "seatsOpen": 1,
+    "waitlistOpen": 38,
     "closed": false
   },
   {
@@ -9759,7 +9739,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 26,
+    "waitlistOpen": 25,
     "closed": false
   },
   {
@@ -9779,7 +9759,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 29,
+    "waitlistOpen": 28,
     "closed": false
   },
   {
@@ -9799,7 +9779,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 30,
+    "waitlistOpen": 29,
     "closed": false
   },
   {
@@ -9839,7 +9819,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 25,
+    "waitlistOpen": 24,
     "closed": false
   },
   {
@@ -9859,7 +9839,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 35,
+    "waitlistOpen": 33,
     "closed": false
   },
   {
@@ -9878,8 +9858,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jillian Denhardt",
     "description": "(1 3-hr Lab) Laboratory experiments introducing techniques and fundamental principles of chemistry. Pre: C (not C-) or better in 161L and 162 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 161L and CHEM 162 (or concurrent)",
-    "seatsOpen": 0,
-    "waitlistOpen": 35,
+    "seatsOpen": 1,
+    "waitlistOpen": 33,
     "closed": false
   },
   {
@@ -9900,7 +9880,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Molecular structure, stereochemistry, spectroscopy, mechanisms, reactions, and synthesis of organic compounds. Pre: C (not C-) or better in 162 or 171 or 181A. DP",
     "notes": "For CHEM 272, a grade of \"C\" (not \"C-\") or better in CHEM 162 is required.",
     "prerequisites": "C (not C-) or better in CHEM 162 or CHEM 171 or CHEM 181A",
-    "seatsOpen": 171,
+    "seatsOpen": 170,
     "waitlistOpen": 80,
     "closed": false
   },
@@ -9922,7 +9902,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 162L, CHEM 171L, or CHEM 181L; and C (not C-) or better in CHEM 272 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 35,
+    "waitlistOpen": 34,
     "closed": false
   },
   {
@@ -9942,7 +9922,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Marcus Tius",
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 162L, CHEM 171L, or CHEM 181L; and C (not C-) or better in CHEM 272 (or concurrent)",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -9964,7 +9944,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 162L, CHEM 171L, or CHEM 181L; and C (not C-) or better in CHEM 272 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 37,
+    "waitlistOpen": 36,
     "closed": false
   },
   {
@@ -9985,7 +9965,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 162L, CHEM 171L, or CHEM 181L; and C (not C-) or better in CHEM 272 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 39,
+    "waitlistOpen": 38,
     "closed": false
   },
   {
@@ -10026,7 +10006,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Marcus Tius",
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 162L, CHEM 171L, or CHEM 181L; and C (not C-) or better in CHEM 272 (or concurrent)",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -10069,7 +10049,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 162L, CHEM 171L, or CHEM 181L; and C (not C-) or better in CHEM 272 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 36,
+    "waitlistOpen": 35,
     "closed": false
   },
   {
@@ -10131,7 +10111,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Marcus Tius",
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 162L, 171L, or 181L; and C (not C-) or better in 272 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 162L, CHEM 171L, or CHEM 181L; and C (not C-) or better in CHEM 272 (or concurrent)",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -10153,8 +10133,8 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 272. Molecular structure, stereochemistry, spectroscopy, mechanisms, reactions, and synthesis of organic compounds. Pre: C (not C-) or better in 272. DP",
     "notes": "For CHEM 273, a grade of \"C\" (not \"C-\") or better in CHEM 272 is required.",
     "prerequisites": "C (not C-) or better in CHEM 272",
-    "seatsOpen": 1,
-    "waitlistOpen": 53,
+    "seatsOpen": 0,
+    "waitlistOpen": 51,
     "closed": false
   },
   {
@@ -10175,7 +10155,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 272L and CHEM 273 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 25,
+    "waitlistOpen": 24,
     "closed": false
   },
   {
@@ -10196,7 +10176,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 272L and CHEM 273 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 36,
+    "waitlistOpen": 35,
     "closed": false
   },
   {
@@ -10217,7 +10197,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 4-hr Lab) Techniques, synthesis and qualitative analysis, applications of spectroscopy. Pre: C (not C-) or better in 272L and 273 (or concurrent). DY",
     "prerequisites": "C (not C-) or better in CHEM 272L and CHEM 273 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 28,
+    "waitlistOpen": 27,
     "closed": false
   },
   {
@@ -10301,7 +10281,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Selected methods and principles, e.g., phase equilibria, ionic equilibria, electrode equilibria, separations, spectroscopy, automation, and process control. Pre: C (not C-) or better in 162 or 171 or 181A, MATH 215 or MATH 241 or MATH 251A. DP",
     "prerequisites": "C (not C-) or better in CHEM 162 or CHEM 171 or CHEM 181A, MATH 215 or MATH 241 or MATH 251A",
     "seatsOpen": 0,
-    "waitlistOpen": 18,
+    "waitlistOpen": 16,
     "closed": false
   },
   {
@@ -10443,7 +10423,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jakub Hyvl",
     "description": "Introduction to multi-step synthesis and instruments/analytical techniques used to characterize organic compounds. Retrosynthesis and diastereoselective reactions; spectroscopy (optical methods, NMR), mass spectrometry. Chromatography (GC, HPLC) and coupled techniques (GCMS, LCMS). CHEM or BIOC majors only. A-F only. Pre: 273 with a grade of C (not C-) or better, or departmental approval. (Spring only) DP",
     "prerequisites": "CHEM 273 with a grade of C (not C-) or better, or departmental approval",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10465,7 +10445,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Laboratory on the preparation of organic compounds and physical methods for their characterization. Includes optical methods (UV-vis, IR), chromatography (HPLC, GC), mass spectrometry (GCMS and LCMS) and NMR. A-F only. Pre: 273L with a grade of C (not C-) or better, or departmental approval. Co-requisite: 445. Spring only. DY",
     "prerequisites": "CHEM 273L with a grade of C (not C-) or better, or departmental approval",
     "seatsOpen": 0,
-    "waitlistOpen": 5,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -10626,7 +10606,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jing Wu",
     "description": "Continuation of 201. Pre: 201 or consent. HSL",
     "prerequisites": "CHN 201 or consent",
-    "seatsOpen": 4,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10689,7 +10669,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "A basic overview of the 3D animation production process, including modeling, texturing, rigging, animation, lighting, and rendering. SCA majors only. A-F only. Pre: 255. DA",
     "notes": "To Request Department Approval: go.hawaii.edu/yH7",
     "prerequisites": "CINE 255",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10712,7 +10692,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "To Request Department Approval: go.hawaii.edu/yH7",
     "prerequisites": "CINE 255 (or concurrent) and ART 113 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -10730,7 +10710,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "R 1:30 PM - 4:20 PM, UHM CR 105",
     "faculty": "Ava Ladner",
     "description": "Introduction to the study of cinema: history, aesthetics, and cultural impact. A-F only. DH",
-    "seatsOpen": 31,
+    "seatsOpen": 30,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10752,7 +10732,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "Required co-requisite: CINE 390 (Camera & Sound Workshop).  To Request Department Approval: go.hawaii.edu/yH7",
     "prerequisites": "CINE 255 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 19,
+    "waitlistOpen": 18,
     "closed": false
   },
   {
@@ -10772,7 +10752,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Production-intensive course with collaborative as well as individual projects. Theories and application of basic digital cinema productions, including camera, lighting, sound, and editing. SCA majors only. A-F only. Pre: 255 (or concurrent). DA",
     "notes": "Required co-requisite: CINE 390 (Camera & Sound Workshop). To Request Department Approval: go.hawaii.edu/yH7",
     "prerequisites": "CINE 255 (or concurrent)",
-    "seatsOpen": 10,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -10920,7 +10900,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Introduction to the basics of writing a short narrative screenplay for film or animation. Students learn the fundamentals and format of screenwriting as well as basic elements of storytelling and character development. SCA majors only. A-F only. Pre: 255 (or concurrent). DA",
     "prerequisites": "CINE 255 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 15,
+    "waitlistOpen": 14,
     "closed": false
   },
   {
@@ -11045,7 +11025,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "To Request Department Approval: go.hawaii.edu/yH7",
     "prerequisites": "CINE 372 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 17,
+    "waitlistOpen": 16,
     "closed": false
   },
   {
@@ -11066,7 +11046,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "To Request Department Approval: go.hawaii.edu/yH7",
     "prerequisites": "CINE 372 (or concurrent)",
     "seatsOpen": 1,
-    "waitlistOpen": 8,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -11314,7 +11294,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM HIG 110",
     "faculty": "Daniel Brooks",
     "description": "Combines readings and analyses of myths from the ancient world including Europe, Asia, Africa, and Hawai‘i, with an emphasis on comparative analysis of cultures and religions. DL",
-    "seatsOpen": 30,
+    "seatsOpen": 29,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -11412,9 +11392,9 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Alexandra Kisitu",
     "description": "Aging as a social phenomenon, including social impacts of growing elderly population and emerging social patterns among the elderly. Important theoretical perspectives and cross-national research. Pre: SOC 100 or a 200-level sociology course, or consent. (Cross-listed as SOC 353) DS",
-    "prerequisites": "SOC 100 or a COA 200-level sociology course, or consent",
+    "prerequisites": "SOC 100 or a 200-level sociology course, or consent",
     "seatsOpen": 27,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -11452,7 +11432,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jingyi Gu",
     "description": "An overview of communication emphasizing intercultural, organizational and international communication and media arts with introduction to multimedia, ICTs, and public relations perspectives. DS",
     "notes": "NOTE: All students registered for undergraduate Communication courses must attend the first class meetings. Failure to do so without prior consent of the instructor may require you to drop the class to avoid a grade of \"F.\"",
-    "seatsOpen": 5,
+    "seatsOpen": 2,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -11531,7 +11511,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Yao Lyu",
     "description": "Combined lecture-discussion on communication within organizational communities and between organizations and their communities with attention to intercultural issues in local, global, and online interactions. Pre: 201 (or concurrent) or consent. DS",
     "prerequisites": "COM 201 (or concurrent) or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -11689,7 +11669,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sanoe Burgess",
     "description": "Understanding, communicating, and evaluating quantitative information in everyday contexts. Topics include describing and interpreting data, basic statistics, and evaluating the validity of results. FQ",
     "seatsOpen": 1,
-    "waitlistOpen": 8,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -11726,7 +11706,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:20 PM, UHM CR 105 + F 10:30 AM - 11:20 AM, UHM SAKAM C103",
     "faculty": "Sanoe Burgess",
     "description": "Understanding, communicating, and evaluating quantitative information in everyday contexts. Topics include describing and interpreting data, basic statistics, and evaluating the validity of results. FQ",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -11745,7 +11725,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:20 PM, UHM CR 105 + F 11:30 AM - 12:20 PM, UHM SAKAM C103",
     "faculty": "Sanoe Burgess",
     "description": "Understanding, communicating, and evaluating quantitative information in everyday contexts. Topics include describing and interpreting data, basic statistics, and evaluating the validity of results. FQ",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -11898,7 +11878,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jay Stout",
     "description": "(1 Lec, 2 1-hr Lab) Develops communication skills necessary to function effectively in today's society. Students will enhance their communication skills in one-on-one situations, public speaking, and small group situations. Ideal for new majors and non-majors. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -11917,7 +11897,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jay Stout",
     "description": "(1 Lec, 2 1-hr Lab) Develops communication skills necessary to function effectively in today's society. Students will enhance their communication skills in one-on-one situations, public speaking, and small group situations. Ideal for new majors and non-majors. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -11954,7 +11934,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MF 12:30 PM - 1:20 PM, UHM SPAL 155 + W 10:30 AM - 11:20 AM, UHM SAUND 242",
     "faculty": "Jay Stout",
     "description": "(1 Lec, 2 1-hr Lab) Develops communication skills necessary to function effectively in today's society. Students will enhance their communication skills in one-on-one situations, public speaking, and small group situations. Ideal for new majors and non-majors. DA",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -11973,7 +11953,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MF 12:30 PM - 1:20 PM, UHM SPAL 155 + W 10:30 AM - 11:20 AM, UHM KELL 204",
     "faculty": "Jay Stout",
     "description": "(1 Lec, 2 1-hr Lab) Develops communication skills necessary to function effectively in today's society. Students will enhance their communication skills in one-on-one situations, public speaking, and small group situations. Ideal for new majors and non-majors. DA",
-    "seatsOpen": 0,
+    "seatsOpen": 2,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -12031,7 +12011,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jay Stout",
     "description": "(1 Lec, 2 1-hr Lab) Develops communication skills necessary to function effectively in today's society. Students will enhance their communication skills in one-on-one situations, public speaking, and small group situations. Ideal for new majors and non-majors. DA",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -12125,8 +12105,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 12:30 PM - 1:20 PM, UHM SPAL 155 + MF 9:30 AM - 10:20 AM, UHM KELL 204",
     "faculty": "Jay Stout",
     "description": "Combined lecture/laboratory providing extensive practice in preparing and presenting effective public speeches with special emphasis on organization, outlining, audience analysis, analytical reasoning, and delivery skills. DA",
-    "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "seatsOpen": 0,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -12297,7 +12277,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kayla Soma Tsutsuse",
     "description": "Introduction to the theoretical perspectives that are the foundations of the communication discipline. Pre: 30 or more credits. DS",
     "prerequisites": "30 or more credits",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -12460,7 +12440,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kari Nakasone",
     "description": "Basic dental hygiene theory and skills including competencies in health history taking, examination, patient care plan, oral prophylaxis, application of caries preventive agents, plaque control and support procedures. A-F only. Pre: 238 and 238L. Co-requisite: 240L. DB",
     "prerequisites": "DH 238 and DH 238L",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12481,7 +12461,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Patsy Fujimoto",
     "description": "Cells and tissues as they relate to the oral cavity and the embryological development of the head, neck, and related oral structures. Pre: 250. (Spring only) DB",
     "prerequisites": "DH 250",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12501,7 +12481,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Patsy Fujimoto",
     "description": "The study of the nature and causes of diseases, the progress and termination or associated alterations of tissue with emphasis on diseases and tissue alterations associated with the human body organ systems. Pre: 250 and 251 (or concurrent). (Spring only) DB",
     "prerequisites": "DH 250 and DH 251 (or concurrent)",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12521,7 +12501,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Gina Lau",
     "description": "Continued development of dental hygiene concepts, skills, emergency procedures, team approach to dentistry, planning, implementing and evaluating oral hygiene care of patients. Review and analyze dental periodicals and conduct a case study. Emphasis on writing. Pre: 375, 375L, and 389. Co-requisite: 380L. (Spring only)",
     "prerequisites": "DH 375, DH 375L, and DH 389",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12541,7 +12521,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Erin Cortez",
     "description": "Basic concepts of pain control and local anesthesia in dentistry with appropriate emphasis on psychological preparation, pharmacological preparation, and safe and effective administration of anesthesia in the practice of dental hygiene. Pre: 231, 250 and PHRM 203. Co-requisite: 240, 251, and 366. (Spring only) DB",
     "prerequisites": "DH 231, DH 250 and PHRM 203",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12696,7 +12676,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 7:45 AM - 8:55 AM, UHM DB STUDIO",
     "faculty": "Zhenhao Wen",
     "description": "Introduction to classical ballet technique. Repeatable three times. DA",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12715,7 +12695,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 7:45 AM - 8:55 AM, UHM DB STUDIO",
     "faculty": "Santiago Rivera Rodas",
     "description": "Introduction to classical ballet technique. Repeatable three times. DA",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -12814,7 +12794,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Robert Torigoe",
     "description": "Students view locally-produced theatre and dance productions and write performance reviews. Readings, writing, and class discussion will guide students to understand each performance. Performances include theatre, dance, musical theatre, opera, and performance art. Repeatable one time. (Spring only) (Cross-listed as THEA 152) DH",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -12952,7 +12932,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 12:00 PM - 1:15 PM, UHM MB 118",
     "faculty": "Holly Chung",
     "description": "Low intermediate modern dance technique. Repeatable three times. DA",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -13030,7 +13010,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Sam Akuna",
     "description": "Overview of global perspectives on dance, with emphasis on Asia and the Pacific, and related concepts. Includes practical dance performance workshop. Develops written communication skills. DA",
-    "seatsOpen": -4,
+    "seatsOpen": -5,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -13182,7 +13162,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 3:50 PM, UHM MB 118",
     "faculty": "Noenoelani Lewis",
     "description": "Ancient style. A-F only. (Cross-listed as MUS 312) DA",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -13522,7 +13502,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TBA",
     "faculty": "Sam Akuna",
     "description": "Performance in various dance styles and settings. Repeatable eight times. DA",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -13620,7 +13600,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Dasom Han",
     "description": "Survey of Korean literature from earliest times with emphasis on development and cultural context; all readings in English translation. Emphasis on writing instruction. DL",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -13640,8 +13620,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM PHYSCI 317",
     "faculty": "Emily Yoon",
     "description": "Survey of 20th-century Korean literature with emphasis on development and cultural context; all readings in English translation. Students write essays about the readings. DL",
-    "seatsOpen": 15,
-    "waitlistOpen": 7,
+    "seatsOpen": 14,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -13699,7 +13679,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM KUY 308",
     "description": "Survey of 20th-century Chinese literature in translation. Includes a variety of genres from China, Taiwan, and Hong Kong: (B) 1919–1949; (C) 1949–present; emphases on writing instruction. Pre: one DH or DL course, or consent. DL",
     "prerequisites": "one DH or DL course, or consent",
-    "seatsOpen": 12,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -13799,7 +13779,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Victor Lubecke",
     "description": "(3 Lec, 1 3-hr Lab) Linear passive circuits, time domain analysis, transient and steady-state responses, phasors, impedance and admittance; power and energy, frequency responses, resonance. BENG, CE, CENG, EE, ME, PREN, and ENGS majors only. A-F only. Pre: MATH 243 (or concurrent) or MATH 253 (or concurrent), and PHYS 272 (or concurrent); or consent. DP",
     "prerequisites": "MATH 243 (or concurrent) or MATH 253 (or concurrent), and PHYS 272 (or concurrent); or consent",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -13820,7 +13800,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Victor Lubecke",
     "description": "(3 Lec, 1 3-hr Lab) Linear passive circuits, time domain analysis, transient and steady-state responses, phasors, impedance and admittance; power and energy, frequency responses, resonance. BENG, CE, CENG, EE, ME, PREN, and ENGS majors only. A-F only. Pre: MATH 243 (or concurrent) or MATH 253 (or concurrent), and PHYS 272 (or concurrent); or consent. DP",
     "prerequisites": "MATH 243 (or concurrent) or MATH 253 (or concurrent), and PHYS 272 (or concurrent); or consent",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 4,
     "closed": false
   },
@@ -13862,7 +13842,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Victor Lubecke",
     "description": "(3 Lec, 1 3-hr Lab) Linear passive circuits, time domain analysis, transient and steady-state responses, phasors, impedance and admittance; power and energy, frequency responses, resonance. BENG, CE, CENG, EE, ME, PREN, and ENGS majors only. A-F only. Pre: MATH 243 (or concurrent) or MATH 253 (or concurrent), and PHYS 272 (or concurrent); or consent. DP",
     "prerequisites": "MATH 243 (or concurrent) or MATH 253 (or concurrent), and PHYS 272 (or concurrent); or consent",
-    "seatsOpen": 11,
+    "seatsOpen": 7,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -14104,7 +14084,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Aaron Ohta",
     "description": "Equip electrical engineers with the necessary background for ethical reasoning, as it pertains to technology, society, workplace issues, and the environment. CENG and EE majors only. A-F only. Pre: senior standing or consent. (Once a year)",
     "prerequisites": "senior standing or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -14124,7 +14104,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Wayne Shiroma",
     "description": "Equip electrical engineers with the necessary background for ethical reasoning, as it pertains to technology, society, workplace issues, and the environment. CENG and EE majors only. A-F only. Pre: senior standing or consent. (Once a year)",
     "prerequisites": "senior standing or consent",
-    "seatsOpen": 12,
+    "seatsOpen": 13,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -14143,7 +14123,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, UHM BUSAD A102",
     "faculty": "John Lynham",
     "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
-    "seatsOpen": 97,
+    "seatsOpen": 96,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14181,7 +14161,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SPAL 155",
     "faculty": "Ornella Darova",
     "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
-    "seatsOpen": 104,
+    "seatsOpen": 101,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14200,7 +14180,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "David Ching",
     "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
-    "seatsOpen": 9,
+    "seatsOpen": 1,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14219,7 +14199,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM BUSAD A102",
     "faculty": "John Lynham",
     "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
-    "seatsOpen": 93,
+    "seatsOpen": 92,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14238,7 +14218,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "David Ching",
     "description": "Examination of the decision-making process of both households and firms. Analysis of the functioning of a competitive market system, using supply and demand models and the role of government in cases where the market system fails. Additional topics include the effects of international rate on the welfare of a nation and the effects of different competitive market structures on society. DS",
-    "seatsOpen": 92,
+    "seatsOpen": 90,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14257,7 +14237,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM CR 105",
     "faculty": "Christopher Burkart",
     "description": "An introduction to macroeconomics-the study of the overall economy. Topics include the determination of national income, causes and effects of inflation, unemployment, and income inequality; causes and consequences of international differences in economic growth; sources of business cycle expansions and contractions; role of government policy in stabilizing the economy and promoting long-term growth; financial markets and monetary policy; taxes, spending, consequences of budget deficits, determination of trade imbalances, exchange rate fluctuations, and balance of payment crises. DS",
-    "seatsOpen": 46,
+    "seatsOpen": 45,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14295,7 +14275,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM BUSAD A101",
     "faculty": "Xiaojun Wang",
     "description": "An introduction to macroeconomics-the study of the overall economy. Topics include the determination of national income, causes and effects of inflation, unemployment, and income inequality; causes and consequences of international differences in economic growth; sources of business cycle expansions and contractions; role of government policy in stabilizing the economy and promoting long-term growth; financial markets and monetary policy; taxes, spending, consequences of budget deficits, determination of trade imbalances, exchange rate fluctuations, and balance of payment crises. DS",
-    "seatsOpen": 89,
+    "seatsOpen": 86,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -14394,7 +14374,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Christopher Burkart",
     "description": "Develops basic techniques and fundamental concepts of microeconomic theory. Learn to use economic reasoning to understand the social consequences of decisions made by individual consumers, producers, and governments. Analyze the nature of market outcomes under alternative market structures, and further discuss possible welfare-improving government policies when markets fail to be efficient. Special attention is paid to the analysis of strategic behavior and markets with public goods and externalities. Pre: 130 or consent. DS",
     "prerequisites": "ECON 130 or consent",
-    "seatsOpen": 31,
+    "seatsOpen": 32,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -14415,8 +14395,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Steven Bond-Smith",
     "description": "Descriptive understanding of the history of development of Hawai‘i’s economy; current economic problems; future prospects. Emphasizes the written communication of the intuition behind economic concepts in practice in Hawai‘i. Pre: 120, 130, or 131; or consent. DS",
     "prerequisites": "ECON 120, ECON 130, or ECON 131; or consent",
-    "seatsOpen": 1,
-    "waitlistOpen": 3,
+    "seatsOpen": 0,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -14453,7 +14433,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM WEB 203",
     "faculty": "Timothy Halliday",
     "description": "Basic elements; descriptive statistics, probability, inference, distributions, hypothesis testing, regression, and correlation analysis. DS",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -14711,7 +14691,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 5:00 PM - 6:30 PM, Online sync",
     "faculty": "Joanna Philippoff",
     "description": "Introduction to STEM education pedagogy with emphasis on ethical issues and effective oral communication. Designed to integrate educational theory, pedagogy, content, and practical concerns into teaching practices in the STEM fields. Repeatable three times, up to 12 credits.",
-    "seatsOpen": 20,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -14753,7 +14733,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Wendell Perry",
     "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -14878,8 +14858,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Dawn Furushima",
     "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
-    "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "seatsOpen": 0,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -14941,7 +14921,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 4:00 PM - 6:30 PM, Online sync",
     "faculty": "James Parker",
     "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -15086,7 +15066,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Aya Kouao",
     "description": "Concepts and methods to develop sensitivity and awareness of cultural influences on behavior as these relate to the schooling process. A-F only. DS",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -15443,26 +15423,6 @@ export const genEdCourses: IcsCourse[] = [
   {
     "code": "ENG 100",
     "title": "Composition I",
-    "crn": "50626",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 7:30 AM - 8:20 AM, UHM SAKAM C201",
-    "faculty": "Cornelius Rubsamen",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "notes": "Please see the English Department's web site (http://www.english.hawaii.edu/courses/) for detailed descriptions of most all of its courses.\nEnglish 100 satisfies the General Education Written Communication Foundation requirement (FW); it should be taken in one's first Fall, Spring, or Summer session. All students registered for ENG 100 or ENG 100A must attend the first class meeting. Failure to do so without prior consent of the instructor or the English Department may result in the loss of your space and may require you to drop the class to avoid a grade of \"F.\"",
-    "seatsOpen": 13,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
     "crn": "50627",
     "section": "002",
     "credits": "3",
@@ -15475,7 +15435,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 8:30 AM - 9:20 AM, UHM KUY 213",
     "faculty": "Scott Kaalele",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15494,7 +15454,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, UHM BUSAD D105",
     "faculty": "Scott Kaalele",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 6,
+    "seatsOpen": 4,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15513,7 +15473,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM HOLM 211",
     "faculty": "Scott Kaalele",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15532,7 +15492,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 1:30 PM - 2:20 PM, UHM KUY 415",
     "faculty": "Anna Kalabukhova",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 6,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15549,27 +15509,9 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM SAUND 541",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 13,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "51666",
-    "section": "009",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 11:30 AM - 12:20 PM, UHM KELL 403",
     "faculty": "Lauren Uchimura",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 17,
+    "seatsOpen": 13,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15588,45 +15530,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM WAT 113",
     "faculty": "Joshua Lazarus",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 2,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "52045",
-    "section": "015",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 12:30 PM - 1:20 PM, UHM HOLM 248",
-    "faculty": "Anna Kalabukhova",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 17,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "52367",
-    "section": "019",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 2:30 PM - 3:20 PM, UHM SAKAM A101",
-    "faculty": "Siobhan Kuong Hie Brimhall",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 15,
+    "seatsOpen": 1,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15646,25 +15550,6 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Brittany Winland",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 8,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "53294",
-    "section": "018",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 1:30 PM - 2:20 PM, UHM SAKAM B103",
-    "faculty": "Joshua Lazarus",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 12,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15702,7 +15587,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM GAR 112",
     "faculty": "Juyun Choi",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15721,26 +15606,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM KUY 303",
     "faculty": "Brittany Winland",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 7,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "54087",
-    "section": "003",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 9:30 AM - 10:20 AM, UHM SAKAM B102",
-    "faculty": "Cornelius Rubsamen",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 12,
+    "seatsOpen": 6,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15760,6 +15626,25 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Marie Richter",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
+    "waitlistOpen": 20,
+    "closed": false
+  },
+  {
+    "code": "ENG 100",
+    "title": "Composition I",
+    "crn": "55719",
+    "section": "036",
+    "credits": "3",
+    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
+    "attributes": "Foundations: Written Comm",
+    "attrCodes": [
+      "FW"
+    ],
+    "participation": "Online",
+    "schedule": "MWF 11:30 AM - 12:20 PM, Online sync",
+    "faculty": "Lexi Kinoshita",
+    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
+    "seatsOpen": 18,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15797,8 +15682,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM KUY 406",
     "faculty": "Cole McInerney",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 0,
-    "waitlistOpen": 20,
+    "seatsOpen": 1,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -15817,7 +15702,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lauren Johnson",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -15854,7 +15739,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM KUY 308",
     "faculty": "Tyler Ruzicka",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 6,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15874,7 +15759,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Joseph Manuel",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 20,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -15892,7 +15777,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM HOLM 242",
     "faculty": "Rachel Tanaka",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -15931,7 +15816,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Shreya Sharma",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 18,
+    "waitlistOpen": 16,
     "closed": false
   },
   {
@@ -15950,7 +15835,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Krysten Nakamura",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 18,
+    "waitlistOpen": 16,
     "closed": false
   },
   {
@@ -15969,7 +15854,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Tiffani Muramoto",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 12,
+    "waitlistOpen": 11,
     "closed": false
   },
   {
@@ -15987,7 +15872,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM KUY 313",
     "faculty": "Tiffani Muramoto",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 0,
+    "seatsOpen": 2,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16006,7 +15891,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM KUY 304",
     "faculty": "Shreya Sharma",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16044,26 +15929,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM KUY 313",
     "faculty": "Kandi Timothy",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 7,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "57367",
-    "section": "028",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "TR 12:00 PM - 1:15 PM, UHM KUY 303",
-    "faculty": "Katherinna Marhoefer",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 15,
+    "seatsOpen": 2,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16082,7 +15948,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM SAKAM C203",
     "faculty": "Raindrop Wright",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16101,7 +15967,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM BIL 341A",
     "faculty": "Juyun Choi",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16140,7 +16006,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Alexandra Lee",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -16159,7 +16025,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Alexandra Lee",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -16178,26 +16044,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Steven Holmes",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "68767",
-    "section": "041",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 8:30 AM - 9:20 AM, UHM SAKAM B102",
-    "faculty": "Cornelius Rubsamen",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 15,
-    "waitlistOpen": 20,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -16235,45 +16082,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Joseph Manuel",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 17,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "68826",
-    "section": "042",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 10:30 AM - 11:20 AM, UHM MSB 307",
-    "faculty": "David Terada",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 14,
-    "waitlistOpen": 20,
-    "closed": false
-  },
-  {
-    "code": "ENG 100",
-    "title": "Composition I",
-    "crn": "68827",
-    "section": "043",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus, Credit By Exam",
-    "attributes": "Foundations: Written Comm",
-    "attrCodes": [
-      "FW"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 10:30 AM - 11:20 AM, UHM KELL 414",
-    "faculty": "Kylee Thomas",
-    "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 19,
-    "waitlistOpen": 20,
+    "waitlistOpen": 15,
     "closed": false
   },
   {
@@ -16291,7 +16100,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM MSB 307",
     "faculty": "Leomanaolamaikalani Peleiholani-Blankenfeld",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16310,7 +16119,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM KUY 205",
     "faculty": "Eric Lauritzen",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -16330,7 +16139,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Coralyn Sunico",
     "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
     "seatsOpen": 0,
-    "waitlistOpen": 20,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -16413,7 +16222,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Further study of rhetorical, conceptual, and stylistic demands of writing; instruction develops the writing and research skills covered in Composition I. Pre: FW.",
     "prerequisites": "FW",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -16459,7 +16268,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "(The Dystopian Impulse in Novel and Film)",
     "prerequisites": "FW",
     "seatsOpen": 1,
-    "waitlistOpen": 8,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -16503,7 +16312,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Scott Kaalele",
     "description": "Study of significant works of selected genres. A significant portion of class time is dedicated to writing instruction. Repeatable one time. Requires a minimum of 4,000 words of graded writing. Pre: FW. DL",
     "prerequisites": "FW",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -16596,7 +16405,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "(Speculative Fiction (Fantasy, Horror, Sci-Fi))",
     "prerequisites": "FW",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -16895,26 +16704,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "ENG 335",
-    "title": "British Literature After 1900",
-    "crn": "68835",
-    "section": "001",
-    "credits": "3",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Literatures",
-    "attrCodes": [
-      "DL"
-    ],
-    "participation": "In-Person",
-    "schedule": "MW 1:30 PM - 2:45 PM, UHM SAKAM C103",
-    "faculty": "Nandini Chandra",
-    "description": "Basic concepts and representative texts for the study of prose, poetry, and drama in English from 1900 to the present. Pre: one ENG DL course or consent. DL",
-    "prerequisites": "one ENG DL course or consent",
-    "seatsOpen": 19,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "ENG 336",
     "title": "American Lit to Mid-19th C",
     "crn": "54300",
@@ -16990,7 +16779,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Danielle Seid",
     "description": "Basic concepts and representative texts for the study of race and ethnicity as the basis for literary inquiry. Pre: one ENG DL course or consent. DL",
     "prerequisites": "one ENG DL course or consent",
-    "seatsOpen": 17,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17138,7 +16927,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "(Humor and Satire in Contemporary Fiction)",
     "prerequisites": "ENG 313 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 7,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -17158,7 +16947,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Emily West",
     "description": "Intensive study of selected questions, issues, writers, traditions, or movements in regard to cultural studies and the reading and interpretation of cultural texts. Repeatable one time. Pre: 320 and one other 300-level ENG course; or consent. DL",
     "notes": "(Theories and Fictions of Childhood)",
-    "prerequisites": "ENG 320 and one other ENG 300-level ENG course; or consent",
+    "prerequisites": "ENG 320 and one other 300-level ENG course; or consent",
     "seatsOpen": 0,
     "waitlistOpen": 9,
     "closed": false
@@ -17240,7 +17029,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Candace Fujikane",
     "description": "Intensive study of selected questions, issues, traditions, genres, or writers relating to Asia. Repeatable one time. Pre: 320 and one other 300-level ENG course; or consent. DL",
     "notes": "(Everything Everywhere All At Once: Asian American Worldbuilding)",
-    "prerequisites": "ENG 320 and one other ENG 300-level ENG course; or consent",
+    "prerequisites": "ENG 320 and one other 300-level ENG course; or consent",
     "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
@@ -17340,7 +17129,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Deborah Eason",
     "description": "The natural physical environment; the landscape; rocks and minerals, rivers and oceans; volcanism, earthquakes, and other processes inside the Earth; effects of human use of the Earth and its resources. Field trip. (Cross-listed as SUST 101) DP",
-    "seatsOpen": 49,
+    "seatsOpen": 47,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -17378,8 +17167,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 1:30 PM - 4:20 PM, UHM POST 706",
     "faculty": "Scott Rowland",
     "description": "(1 3-hr Lab) Hands-on study of minerals, rocks, and topographic maps. Examine volcanism, hydrology, coastal processes and hazards, geologic time and earthquakes. Field trips to investigate landslides, beaches and O`ahu geology. A-F only. DY",
-    "seatsOpen": 1,
-    "waitlistOpen": 9,
+    "seatsOpen": 0,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -17398,7 +17187,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Scott Rowland",
     "description": "(1 3-hr Lab) Hands-on study of minerals, rocks, and topographic maps. Examine volcanism, hydrology, coastal processes and hazards, geologic time and earthquakes. Field trips to investigate landslides, beaches and O`ahu geology. A-F only. DY",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -17435,7 +17224,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "R 1:30 PM - 4:20 PM, UHM POST 706",
     "faculty": "Scott Rowland",
     "description": "(1 3-hr Lab) Hands-on study of minerals, rocks, and topographic maps. Examine volcanism, hydrology, coastal processes and hazards, geologic time and earthquakes. Field trips to investigate landslides, beaches and O`ahu geology. A-F only. DY",
-    "seatsOpen": 7,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17454,7 +17243,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "F 1:30 PM - 4:20 PM, UHM POST 706",
     "faculty": "Scott Rowland",
     "description": "(1 3-hr Lab) Hands-on study of minerals, rocks, and topographic maps. Examine volcanism, hydrology, coastal processes and hazards, geologic time and earthquakes. Field trips to investigate landslides, beaches and O`ahu geology. A-F only. DY",
-    "seatsOpen": 4,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17511,7 +17300,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "F 8:30 AM - 11:20 AM, UHM POST 706",
     "faculty": "Scott Rowland",
     "description": "(1 3-hr Lab) Hands-on study of minerals, rocks, and topographic maps. Examine volcanism, hydrology, coastal processes and hazards, geologic time and earthquakes. Field trips to investigate landslides, beaches and O`ahu geology. A-F only. DY",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17530,8 +17319,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Alyssa Kamanu",
     "description": "Lecture with field trips covering the manner in which geological conditions, resources, and events have affected past and present circum-Pacific societies.",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "seatsOpen": 1,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -17550,7 +17339,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Peter Englert",
     "description": "An illustrated voyage through the Solar System based on recent scientific results. The class highlights the origin, evolution, and current knowledge of the eight planets, their moons, asteroids, comets, and one star, the Sun. Field trip. (Cross-listed as ASTR 150) DP",
     "seatsOpen": 88,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -17606,7 +17395,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM POST 723",
     "faculty": "Deborah Eason",
     "description": "Examines how natural hazards have affected the course of human culture and societies from pre-history to the present in Hawai‘i/Oceania, Asia, Africa, Europe, and the Americas. A-F only. (Spring only) FGC",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17650,7 +17439,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Thomas Shea",
     "description": "(2 Lec, 1 3-hr Lab) Survey of composition, classification, and occurrence of igneous rocks. Hand-specimen identification and optical petrography of igneous rocks. Development of critical thinking and writing skills. Pre: 301 or consent. DP",
     "prerequisites": "ERTH 301 or consent",
-    "seatsOpen": 16,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17671,7 +17460,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Scott Rowland",
     "description": "Methods used in geological investigations in the field. Eight hours on Saturday in the field. Pre: 333; or consent. (Spring only) DP",
     "prerequisites": "ERTH 333; or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17692,7 +17481,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Scott Rowland",
     "description": "Physical properties of water, geological aspects of surface water and ground water occurrence, surface water and groundwater resources, use, and problems. Pre: 200 or 201, or consent. (Spring only) DP DY",
     "prerequisites": "ERTH 200 or ERTH 201, or consent",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17714,7 +17503,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Francyne Bochi do Amarante",
     "description": "(3 Lec, 1 3-hr Lab) Modern and past terrestrial and oceanic processes and environments that form sediments and sedimentary rocks, and their interpretation in Earth history. Incorporates properties, principles and applications of sedimentology, sedimentary petrology, geochemistry and stratigraphy.  Repeatable one time. Pre: 200 or 201 or consent, and 333 or consent. (Spring only) DP DY",
     "prerequisites": "ERTH 200 or ERTH 201 or consent, and ERTH 333 or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17756,7 +17545,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Julia Hammer",
     "description": "Consists of lectures, discussions, and field trips on the geologic processes and geologic history of the Hawaiian islands, with emphasis on writing communication. Pre: 200 and 201; or consent. DP",
     "prerequisites": "ERTH 200 and ERTH 201; or consent",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17875,7 +17664,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kaeokulani Vasconcellos",
     "description": "Race and ethnic relations in world perspective; social, economic, and political problems associated with perception, existence, and accommodation of these groups within the wider society. (Cross-listed as SOC 214) DS",
     "seatsOpen": 13,
-    "waitlistOpen": 2,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -17894,8 +17683,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM STJHN 11",
     "faculty": "Tatiana Young",
     "description": "The social system, land stewardship, and governance of Native Hawaiians in a Pacific context. Transformation of the Hawaiian system by a capitalist economy. Native Hawaiian regeneration and quest for sovereign governance as an Oceanic society. (Cross-listed as SUST 222) DS",
-    "seatsOpen": 7,
-    "waitlistOpen": 10,
+    "seatsOpen": 6,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -17914,7 +17703,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ethan Caldwell",
     "description": "Afrocentric perspective. Analysis of the black political/cultural diaspora, including ancient African kingdoms, the slavery experience, organized resistance, emancipation struggles, the Civil War and Reconstruction. Pre: one DS or DH course. DS",
     "prerequisites": "one DS or DH course",
-    "seatsOpen": 10,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -17956,7 +17745,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lorena Joyce Mariano",
     "description": "History of selected Asian immigrant groups from the 19th century to the present. Topics include: immigration and labor history, Asian American movements, literature and cultural productions, community adaptations and identity formation. Emphasis on ethics. Pre: junior standing or higher. (Cross-listed as AMST 318) DH",
     "prerequisites": "junior standing or higher",
-    "seatsOpen": 19,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -18086,7 +17875,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Dynamics of change: indigenous Hawaiian land tenure; Great Mahele and Kuleana Act; ethnic succession of land ownership; concentration of ownership today; effects of land development on ethnic communities. Pre: one DS or DH course. (Cross-listed as SUST 341) DH",
     "prerequisites": "one DS or DH course",
     "seatsOpen": 5,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -18105,7 +17894,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "Hybrid",
     "schedule": "T 12:00 PM - 1:15 PM, UHM BIL 341A + R 12:00 PM - 1:15 PM, Online sync",
     "description": "Explore inequality as manifested and contested in silence, music, dialect, nature, voice, and acoustic space by listening through a matrix of race, ethnicity, gender, class, and sexualities. Combination of hands-on work and current scholarship. DH",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -18126,7 +17915,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ryan Roden",
     "description": "Historical and current immigration discourses and policies in Hawai‘i and the US; oceanic concepts of migration; experiences of various ethnic groups; immigrant-led movements for justice. Course develops written communication ranging from storytelling to research papers. Pre: one DS course. DH",
     "prerequisites": "one DS course",
-    "seatsOpen": 5,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -18276,7 +18065,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Examines historical, socio-cultural, and contemporary Latinx presence; relations among Latinx, other immigrant, and Indigenous communities; causes and patterns of immigration; racism and discrimination; ethnicity and identity issues; struggles for justice. Pre: one DH or DS course, or consent. DS",
     "prerequisites": "one DH or DS course, or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -18491,7 +18280,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Agaton Pasion",
     "description": "Listening, speaking, reading, writing skills. Structural points introduced inductively. Meets four hours weekly, includes one hour out-of-class field experience (Co-curricular cultural activities) weekly. HSL",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -18529,7 +18318,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Precious Mae Arao",
     "description": "Continuation of FIL 101. Listening, speaking, reading, writing skills. Structural points introduced inductively. Meets four hours weekly, includes one hour out-of-class field experience (Co-curricular cultural activities) weekly.",
     "prerequisites": "FIL 101 or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -18550,7 +18339,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of FIL 101. Listening, speaking, reading, writing skills. Structural points introduced inductively. Meets four hours weekly, includes one hour out-of-class field experience (Co-curricular cultural activities) weekly.",
     "prerequisites": "FIL 101 or consent",
     "seatsOpen": 1,
-    "waitlistOpen": 5,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -18570,7 +18359,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of FIL 101. Listening, speaking, reading, writing skills. Structural points introduced inductively. Meets four hours weekly, includes one hour out-of-class field experience (Co-curricular cultural activities) weekly.",
     "prerequisites": "FIL 101 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -18632,7 +18421,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of FIL 201. Meets four hours weekly, includes one hour out-of-class field experience (Co-curricular cultural activities) weekly.",
     "prerequisites": "FIL 201 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 15,
     "closed": false
   },
   {
@@ -18693,8 +18482,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Connie Lu",
     "description": "Application of financial principles to cases involving important financial decisions; emphasis on writing. Pre: BUS 314.",
     "prerequisites": "BUS 314",
-    "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "seatsOpen": 0,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -18713,7 +18502,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Connie Lu",
     "description": "Application of financial principles to cases involving important financial decisions; emphasis on writing. Pre: BUS 314.",
     "prerequisites": "BUS 314",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 3,
     "closed": false
   },
@@ -18734,7 +18523,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Application of financial principles to cases involving important financial decisions; emphasis on writing. Pre: BUS 314.",
     "prerequisites": "BUS 314",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -18771,7 +18560,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM MOORE 120",
     "faculty": "Joan Debrah",
     "description": "Conversation, grammar, and reading. HSL",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -18809,7 +18598,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM MOORE 120",
     "faculty": "Joan Debrah",
     "description": "Conversation, grammar, and reading. HSL",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -18848,8 +18637,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Didier Lenglare",
     "description": "Conversation, grammar, and reading. Pre: 101 or consent. HSL",
     "prerequisites": "FR 101 or consent",
-    "seatsOpen": 0,
-    "waitlistOpen": 3,
+    "seatsOpen": 1,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -18888,7 +18677,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Didier Lenglare",
     "description": "Conversation, grammar, and reading. Pre: 101 or consent. HSL",
     "prerequisites": "FR 101 or consent",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19171,8 +18960,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 1:30 PM - 2:45 PM, Online sync + Online async",
     "faculty": "Cherese Kwan",
     "description": "Integration of natural science concepts basic to the study of human nutrition. Emphasis on nutrient requirements of healthy individuals, food sources, functions of nutrients through a Pacific context. DB",
-    "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "seatsOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -19191,7 +18980,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "F 9:00 AM - 10:15 AM, Online sync",
     "faculty": "Cheryl Gibby",
     "description": "Integration of natural science concepts basic to the study of human nutrition. Emphasis on nutrient requirements of healthy individuals, food sources, functions of nutrients through a Pacific context. DB",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -19472,7 +19261,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Introduction to physical geography including weather, climate, vegetation, soils, geology, and landforms. Environmental issues and natural hazards. (Cross-listed as SUST 102) DP",
     "seatsOpen": 4,
-    "waitlistOpen": 6,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -19509,7 +19298,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "A survey of field and laboratory methods commonly used by physical geographers. Pre: 101 (or concurrent). (Cross-listed as SUST 102L) DY",
     "prerequisites": "GEO 101 (or concurrent)",
     "seatsOpen": 20,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -19527,7 +19316,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "World's major cultural regions; geographic aspects of contemporary economic, social, political conditions. FGB",
     "seatsOpen": 1,
-    "waitlistOpen": 20,
+    "waitlistOpen": 23,
     "closed": false
   },
   {
@@ -19544,7 +19333,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "TR 1:30 PM - 2:45 PM, UHM BUSAD A101",
     "description": "World's major cultural regions; geographic aspects of contemporary economic, social, political conditions. FGB",
-    "seatsOpen": 148,
+    "seatsOpen": 149,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19580,7 +19369,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "Online Async",
     "schedule": "Online async",
     "description": "Elements of economic geography and resource management, population and urban geography; application to current problems of developed and underdeveloped worlds. FGC",
-    "seatsOpen": 16,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19600,7 +19389,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Camilo Mora",
     "description": "Introduction to ecosystem concept; environmental adaptations for energy and nutrient transfer; characteristics, dynamics, productivity, and distribution of principal vegetation communities. Human dominance. Pre: sophomore standing or higher, or consent. DB",
     "prerequisites": "sophomore standing or higher, or consent",
-    "seatsOpen": 40,
+    "seatsOpen": 39,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19622,7 +19411,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Tourist landscape in relation to resources, spatial patterns of supply and demand, impacts of tourism development, and models of tourist space. Flows between major world regions. Emphasis on Writing. Sophomore standing or higher. Pre: consent. (Cross-listed as TIM 324) DS",
     "prerequisites": "consent",
     "seatsOpen": 10,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -19639,7 +19428,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "Online Async",
     "schedule": "Online async",
     "description": "Regional synthesis of physical and cultural features; economic, social, political geography; origins and development of cities. DS",
-    "seatsOpen": 0,
+    "seatsOpen": 2,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -19658,7 +19447,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MW 9:00 AM - 10:15 AM, UHM BUSAD A101",
     "description": "Regional, physical, cultural geography. Detailed study of people and resources. DS",
-    "seatsOpen": 130,
+    "seatsOpen": 127,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19677,8 +19466,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Qi Chen",
     "description": "(2 Lec, 1 3-hr Lab) Introduction to UAV (unmanned aerial vehicle systems) and the measurement, interpretation, analysis, and use of photography acquired by UAV and other aerial systems. DY",
-    "seatsOpen": 0,
-    "waitlistOpen": 5,
+    "seatsOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -19796,8 +19585,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Katinka Hammerich",
     "description": "Conversation, grammar and reading. HSL",
     "notes": "Assigned faculty and classrooms may change frequently; check your schedule and posted signs carefully.",
-    "seatsOpen": 2,
-    "waitlistOpen": 10,
+    "seatsOpen": 0,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -19900,7 +19689,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Maryann Overstreet",
     "description": "Analysis of the German phonological system and practice in pronunciation. Pre: 202 (or concurrent with consent) or 260.",
     "prerequisites": "GER 202 (or concurrent with consent) or GER 260",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -19940,7 +19729,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Michael Cooney",
     "description": "Introduction to the environment, climate change, and sustainability as they apply to ecosystems. Sustainability will be introduced through active learning exercises that address sustainable development and the three pillars of sustainability. A-F only. (Cross-listed as OCN 102 and SUST 112) DB",
-    "seatsOpen": 144,
+    "seatsOpen": 141,
     "waitlistOpen": 55,
     "closed": false
   },
@@ -19960,7 +19749,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Michael Cooney",
     "description": "Introduction to the environment, climate change, and sustainability as they apply to ecosystems. Sustainability will be introduced through active learning exercises that address sustainable development and the three pillars of sustainability. A-F only. (Cross-listed as OCN 102 and SUST 112) DB",
     "notes": "GES 102 lectures will be live streamed and recorded. Students who wish to participate fully online should enroll in section 004. +Section 005 is offered MWF. in person or online SYNC",
-    "seatsOpen": 27,
+    "seatsOpen": 28,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -20139,7 +19928,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MW 12:00 PM - 1:15 PM, UHM GAR 101",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
-    "seatsOpen": 15,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20196,7 +19985,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jessica Lono",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -20234,7 +20023,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Presley Ah Mook Sang",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -20253,7 +20042,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jessica Lono",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -20365,7 +20154,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Presley Ah Mook Sang",
     "description": "Survival kit for life in Hawai'i: Introduction to Hawaiian and language related issues enhancing communicative experience in Hawai'i. Examination of social, cultural, political, and linguistic cross-cultural interaction locally and globally. Taught in English/Hawai'i Creole English. FGB",
     "seatsOpen": 1,
-    "waitlistOpen": 5,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -20439,7 +20228,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:00 AM - 11:20 AM, UHM WEB 102",
     "faculty": "Piikea Lopes",
     "description": "Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding. HSL",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20457,7 +20246,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MWF 10:30 AM - 11:50 AM, UHM KUY 407",
     "description": "Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding. HSL",
-    "seatsOpen": 6,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20476,7 +20265,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 7:30 AM - 8:50 AM, Online sync",
     "description": "Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding. HSL",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -20532,7 +20321,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Johanna Stone",
     "description": "Continuation of HAW 101. Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding.",
     "prerequisites": "HAW 101 or exam or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20613,7 +20402,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of HAW 101. Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding.",
     "prerequisites": "HAW 101 or exam or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -20632,7 +20421,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jeffrey Chun-Lum",
     "description": "Continuation of HAW 101. Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding.",
     "prerequisites": "HAW 101 or exam or consent",
-    "seatsOpen": 9,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20712,7 +20501,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jonathan Honda",
     "description": "Continuation of HAW 101. Introductory course in Hawaiian language focused on the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding.",
     "prerequisites": "HAW 101 or exam or consent",
-    "seatsOpen": 3,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20772,7 +20561,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:00 AM - 10:20 AM, UHM KUY 313",
     "description": "Continuation of 102 with continued development in the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding. Increased emphasis on reading of traditional texts. Pre: 102 or 105 or exam or consent. HSL",
     "prerequisites": "HAW 102 or HAW 105 or exam or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20815,7 +20604,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 102 with continued development in the foundational skills of language acquisition: speaking, listening, comprehension, reading, writing, and cultural understanding. Increased emphasis on reading of traditional texts. Pre: 102 or 105 or exam or consent. HSL",
     "prerequisites": "HAW 102 or HAW 105 or exam or consent",
     "seatsOpen": -1,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -20835,7 +20624,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Alicia Miyagusuku",
     "description": "Continuation of HAW 201. Increased emphasis on reading of traditional texts.",
     "prerequisites": "HAW 201 or exam, or consent",
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -20856,7 +20645,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Matthew Wong",
     "description": "Continuation of HAW 201. Increased emphasis on reading of traditional texts.",
     "prerequisites": "HAW 201 or exam, or consent",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21001,7 +20790,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Noah Solomon",
     "description": "Systematic practice on various topics for control of spoken Hawaiian. Repeatable up to six credit hours. Pre: 202 or consent.",
     "prerequisites": "HAW 202 or consent",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21080,7 +20869,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM KUY 101",
     "faculty": "Kathleen O'Dell",
     "description": "Concepts, issues, theories of human growth and development from conception to death; systems approaches to inquiry into factors affecting growth and development. DS",
-    "seatsOpen": -3,
+    "seatsOpen": -4,
     "waitlistOpen": 34,
     "closed": false
   },
@@ -21099,7 +20888,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM KUY 101",
     "faculty": "Kathleen O'Dell",
     "description": "Concepts, issues, theories of human growth and development from conception to death; systems approaches to inquiry into factors affecting growth and development. DS",
-    "seatsOpen": 82,
+    "seatsOpen": 80,
     "waitlistOpen": 37,
     "closed": false
   },
@@ -21159,7 +20948,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Souza",
     "description": "Problems, concepts, and research related to development from puberty through early adulthood. Examination of biological, cognitive, social, and cultural factors affecting the individual. Pre: 230 or consent. DS",
     "prerequisites": "HDFS 230 or consent",
-    "seatsOpen": 28,
+    "seatsOpen": 27,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21220,7 +21009,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Vishwani Ram-Souza",
     "description": "Study of intimate relationships, marriages and families, their dynamics, strengths, growth and development, challenges, choices and opportunities, in the context of social change and cultural diversity. Pre: 230 or PSY 100 or SOC 100; or consent. DS",
     "prerequisites": "HDFS 230 or PSY 100 or SOC 100; or consent",
-    "seatsOpen": 11,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21261,7 +21050,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nathan Hardy",
     "description": "Employers regard soft skills as a key criteria when hiring and retaining employees. Students learn critical skills essential to work place success. This class prepares students to be work ready.",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -21400,7 +21189,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Souza",
     "description": "Integration and application of academic knowledge and critical skills in supervised work at an approved internship site and through analytical writing assignments and class discussions. Repeatable one time. HDFS majors only. A-F only. Pre: (230, 340, 360, 380, and 380L) with a minimum grade of C.",
     "prerequisites": "(HDFS 230, HDFS 340, HDFS 360, HDFS 380, and HDFS 380L) with a minimum grade of C",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21421,7 +21210,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Integration and application of academic knowledge and critical skills in supervised work at an approved internship site and through analytical writing assignments and class discussions. Repeatable one time. HDFS majors only. A-F only. Pre: (230, 340, 360, 380, and 380L) with a minimum grade of C.",
     "prerequisites": "(HDFS 230, HDFS 340, HDFS 360, HDFS 380, and HDFS 380L) with a minimum grade of C",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -21440,7 +21229,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sothy Eng",
     "description": "Preparation of a senior portfolio to be used as assessment of competence relative to national FCS standards. Includes extensive instruction on writing. HDFS majors only. Pre: (230, 340, 360, 380, 380L, and 492 (or concurrent)) with a minimum grade of C.",
     "prerequisites": "(HDFS 230, HDFS 340, HDFS 360, HDFS 380, HDFS 380L, and HDFS 492 (or concurrent)) with a minimum grade of C",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21480,7 +21269,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Karen Jolly",
     "description": "Historical narratives and global perspectives on human societies and cross-cultural interactions from prehistory to 1500; includes ways to think about the past and ways to use primary sources. FGA",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -21518,7 +21307,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Karen Jolly",
     "description": "Historical narratives and global perspectives on human societies and cross-cultural interactions from prehistory to 1500; includes ways to think about the past and ways to use primary sources. FGA",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -21612,7 +21401,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Frank Zelko",
     "description": "Explores the influence of nature–climate, topography, plants, animals, and microorganisms–on human history and the way people, in turn, have influenced the natural world around them. (Cross-listed as SUST 157) FGC",
-    "seatsOpen": 60,
+    "seatsOpen": 53,
     "waitlistOpen": 50,
     "closed": false
   },
@@ -21806,7 +21595,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAKAM A102",
     "faculty": "Nancy Stalker",
     "description": "History and culture of Japan as revealed in study and practice of the tea ceremony: Zen, aesthetics, calligraphy, architecture, ceramics, gardens, politics. Includes an emphasis on Oral Communication skills. (Cross-listed as ASAN 323) DH",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21846,7 +21635,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Survey of Korea's political, economic, social, and cultural developments from earliest times to 1800s. Ethical issues in nationhood, central hegemony, myth-making, warfare, and memory politics are discussed. DH",
     "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -21886,7 +21675,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, UHM SAKAM D102",
     "faculty": "Kimberly Serratos",
     "description": "Political, social, and cultural history of the Classical and Hellenistic periods. Emphasis on teaching writing/oral communication. DH",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -21963,7 +21752,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 10:30 AM - 1:00 PM, UHM SAKAM A201",
     "faculty": "Matthew Lauzon",
     "description": "Examination of the nature of historical understanding, research, and writing, and of recent trends in historical scholarship; preparation for senior thesis, including significant discipline-specific writing instruction and a minimum of 4,000 words of graded writing. (B) historiography; (C) education. Pre: any 300- or 400-level HIST course.",
-    "prerequisites": "any HIST 300- or HIST 400-level HIST course",
+    "prerequisites": "any 300- or 400-level HIST course",
     "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
@@ -22044,7 +21833,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM HOLM 211",
     "faculty": "Ned Bertz",
     "description": "Selected themes important in African history, including, for example, the politics, economics, societies, and cultures of pre-colonial, colonial, or modern Africa. Topics to be pre-announced. Repeatable one time. (Once a year) DH",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22121,7 +21910,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM SAUND 244",
     "faculty": "John Rosa",
     "description": "The atomic age and the Cold War, the age of anxiety, the 1960s, the Vietnam War, the Reagan-Bush era, and beyond. DH",
-    "seatsOpen": 11,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22181,7 +21970,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "R 9:00 AM - 10:15 AM, UHM KELL 403 + Online async",
     "faculty": "Joseph Foukona",
     "description": "Examines Oceania’s histories of protest during the colonial and post-colonial eras as responses to empire expansion. Explores ethical issues concerning these movements, emphasizing Hawai‘i experiences and their intersection with those across Oceania. DH",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22201,7 +21990,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, UHM KELL 401",
     "faculty": "Noah Dolim",
     "description": "Growth of economic and political interests and policies. DH",
-    "seatsOpen": 21,
+    "seatsOpen": 20,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22279,7 +22068,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 3:30 PM - 4:45 PM, UHM WEB 116",
     "faculty": "Sai Bhatawadekar",
     "description": "Build on your 101 skills. Content includes Bollywood Film Festival at Honolulu Museum of Art. Create your own audio-visual projects–make movie trailers, write children’s books, or perform at South Asian events. HSL",
-    "seatsOpen": 15,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22339,7 +22128,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ross Peterman",
     "description": "Combines lectures by instructors and faculty guests with workshops and hands-on experience in small group projects, including bibliographic searches, laboratory science, social surveys and interviews. A significant portion is dedicated to writing instruction. Honors Program students only. A-F only.",
     "seatsOpen": 0,
-    "waitlistOpen": 4,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -22658,7 +22447,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Noah Ryan",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -22797,7 +22586,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 10:30 AM - 11:45 AM, UHM KAMA 101",
     "faculty": "Beau Shishido",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -22818,7 +22607,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Wyatt Souza",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -22857,7 +22646,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, UHM KAMA 201",
     "faculty": "Elisabeth Kaiama",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -22898,7 +22687,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Natasha Lopes",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -22918,7 +22707,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Natasha Lopes",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -22938,7 +22727,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Natasha Lopes",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -22957,7 +22746,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Beau Shishido",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -22997,7 +22786,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Anne Au",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 3,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23017,7 +22806,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Brooke Hutchins",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 33,
+    "seatsOpen": 30,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23037,7 +22826,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Tiele-Lauren Doudt",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 26,
+    "seatsOpen": 24,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23057,7 +22846,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Anne Au",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 35,
+    "seatsOpen": 32,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23078,7 +22867,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Elisabeth Kaiama",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 7,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -23097,7 +22886,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Kamahuialani Barbett",
     "description": "An introduction to the unique aspects of the native point of view in Hawai`i and in the larger Pacific with regards to origins, language, religion, land, art, history, and modern issues. DH",
-    "seatsOpen": 18,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23181,7 +22970,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lilikala Kame'eleihiwa",
     "description": "Survey of gods, ‘aumâkua, kupua, mythical heroes, heroines, and their kinolau as the basis of traditional Hawaiian metaphor. Pre: 107 and HAW 102. DL",
     "prerequisites": "HWST 107 and HAW 102",
-    "seatsOpen": 17,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23203,7 +22992,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lilikala Kame'eleihiwa",
     "description": "Survey of gods, ‘aumâkua, kupua, mythical heroes, heroines, and their kinolau as the basis of traditional Hawaiian metaphor. Pre: 107 and HAW 102. DL",
     "prerequisites": "HWST 107 and HAW 102",
-    "seatsOpen": 20,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23245,7 +23034,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Interdisciplinary lectures and discussions examining traditional and contemporary experiences in Hawaiian society and setting; resources, methods, and techniques. Repeatable one time. Pre: HAW 202 or consent. DH",
     "notes": "(Aina Hoi: Indigenous Land Back Across Oceania)",
     "prerequisites": "HAW 202 or consent",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23349,7 +23138,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Malia Akutagawa",
     "description": "Students will strengthen their cultural, political, and legal foundations by: (1) reviewing Hawai`i's historical traditions and customs, (2) learning legal analysis techniques, and (3) applying those techniques to issues that govern native Hawaiian \"rights\" today. Sophomore or higher standing. Pre: 107, 270, and 341 (or concurrent) and HAW 102. (Fall only) DH",
     "prerequisites": "HWST 107, HWST 270, and HWST 341 (or concurrent) and HAW 102",
-    "seatsOpen": 17,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23549,7 +23338,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Dean Domingo",
     "description": "To further acquire and develop Ilokano language skills in listening, speaking, reading, and writing, utilizes ethnographic and sociolinguistic approaches in order to further examine and interrogate the relationship of language and culture. Pre: 202 or exam, or consent.",
     "prerequisites": "ILO 202 or exam, or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23736,7 +23525,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, UHM WEB 114",
     "faculty": "Amy Peria",
     "description": "Study and analysis of the art and culture of Southeast Asian food, music, and rituals—history, forms, social development, influences, and impact, with an emphasis on oral and written communication. (I) Indonesia & Malaysia; (P) Philippine; (V) Vietnamese. Sophomore standing or consent for (P). A-F only. DH",
-    "seatsOpen": 12,
+    "seatsOpen": -9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -23757,7 +23546,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 5:00 PM - 6:15 PM, Online sync + Online async",
     "faculty": "Darren Ray Sana",
     "description": "Study and analysis of the art and culture of Southeast Asian food, music, and rituals—history, forms, social development, influences, and impact, with an emphasis on oral and written communication. (I) Indonesia & Malaysia; (P) Philippine; (V) Vietnamese. Sophomore standing or consent for (P). A-F only. DH",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 2,
     "closed": false
   },
@@ -23799,7 +23588,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 3:00 PM - 5:30 PM, UHM SAKAM C101",
     "faculty": "Mai-Han Nguyen",
     "description": "Study and analysis of the art and culture of Southeast Asian food, music, and rituals—history, forms, social development, influences, and impact, with an emphasis on oral and written communication. (I) Indonesia & Malaysia; (P) Philippine; (V) Vietnamese. Sophomore standing or consent for (P). A-F only. DH",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24173,7 +23962,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM MOORE 253",
     "description": "Conversation, grammar, and reading. Pre: 101. HSL",
     "prerequisites": "ITAL 101",
-    "seatsOpen": 18,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24232,7 +24021,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM HOLM 247",
     "faculty": "Youjeong Kim",
     "description": "News literacy, and the role of journalism in society–its influence, rights and responsibilities; issues and trends. DS",
-    "seatsOpen": 15,
+    "seatsOpen": 14,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -24251,7 +24040,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM KUY 408",
     "faculty": "Janice Gin",
     "description": "Fundamentals of writing for various news media and public relations; ethics. A-F only.",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -24492,7 +24281,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MTWF 12:30 PM - 1:20 PM, UHM KUY 208",
     "faculty": "Marisa Guerrero",
     "description": "Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work. HSL",
-    "seatsOpen": 18,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24510,9 +24299,9 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MWF 1:30 PM - 2:20 PM, UHM SAKAM A101 + T 1:30 PM - 2:20 PM, UHM KUY 213",
-    "faculty": "Asuka Miyamoto",
+    "faculty": "Hiromi Uchida",
     "description": "Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work. HSL",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24532,7 +24321,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MTWF 12:30 PM - 1:20 PM, UHM SAKAM A103",
     "faculty": "Hiromi Uchida",
     "description": "Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work. HSL",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24550,7 +24339,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MTWF 8:30 AM - 9:20 AM, UHM SAKAM B101",
-    "faculty": "Patrick Woo",
+    "faculty": "Yumiko Tateyama",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
     "seatsOpen": 11,
@@ -24575,7 +24364,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
     "seatsOpen": 1,
-    "waitlistOpen": 4,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -24592,6 +24381,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MTWF 10:30 AM - 11:20 AM, UHM KUY 408",
+    "faculty": "Patrick Woo",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
     "seatsOpen": 0,
@@ -24612,7 +24402,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MTWF 11:30 AM - 12:20 PM, UHM KUY 408",
-    "faculty": "Brett Mohar",
+    "faculty": "Yumiko Tateyama",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
     "seatsOpen": 2,
@@ -24633,10 +24423,10 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MTWF 12:30 PM - 1:20 PM, UHM SAKAM B101",
-    "faculty": "Yumiko Tateyama",
+    "faculty": "Yuya Sano",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24654,9 +24444,10 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MTWF 12:30 PM - 1:20 PM, UHM WAT 420",
+    "faculty": "Brett Mohar",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24698,7 +24489,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Luowei Liao",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24716,7 +24507,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MTWF 1:30 PM - 2:20 PM, UHM SAKAM B101",
-    "faculty": "Yumiko Tateyama",
+    "faculty": "Asuka Miyamoto",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
     "seatsOpen": 8,
@@ -24737,10 +24528,9 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MTWF 11:30 AM - 12:20 PM, UHM SAKAM B101",
-    "faculty": "Yuya Sano",
     "description": "Continuation of JPN 101. Listening, speaking, reading, writing, grammar. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 101 or consent",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -24916,8 +24706,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Miki Ogasawara",
     "description": "Continuation of JPN 201. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 201 or placement test; or consent",
-    "seatsOpen": 1,
-    "waitlistOpen": 5,
+    "seatsOpen": 0,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -24957,6 +24747,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM SAKAM C203 + T 12:30 PM - 1:20 PM, UHM SAUND 244",
+    "faculty": "Yumiko Tateyama",
     "description": "Continuation of JPN 201. Meets one hour, four times a week, plus lab work.",
     "prerequisites": "JPN 201 or placement test; or consent",
     "seatsOpen": 0,
@@ -25041,7 +24832,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM KELL 313",
     "description": "Introduction to major areas of linguistic description as applied to Japanese language. Pre: 301, 305, or consent. DH",
     "prerequisites": "JPN 301, JPN 305, or consent",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -25081,7 +24872,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Miki Ogasawara",
     "description": "4th-year Japanese language course that provide bilingual and other advanced speakers with language training in formal Japanese with a focus on reading and writing skills. Pre: placement or consent.",
     "prerequisites": "placement or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -25430,8 +25221,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Rachel Lindsey",
     "description": "Introduction to human physiology and anatomy designed to serve the needs of those interested in pursuing health-related careers. Structure and function of major systems examined (gross anatomy, micro-anatomy, physiology, and pathology). (Spring only) DB",
-    "seatsOpen": 1,
-    "waitlistOpen": 2,
+    "seatsOpen": 0,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -25683,7 +25474,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ivet Lloansi Rodriguez",
     "description": "Laboratory section to accompany KRS 354. Emphasis will be hands-on data collection and analysis of the physiological responses to exercise and physical training. Lab report development and scientific writing will also be emphasized. Kinesiology and Rehabilitation Science, Health/Exercise Science and Lifestyle Management, and Physical Education majors only. A-F only. Pre: 113 or PHYL 103 or PHYL 142/142L. Co-requisite: 354.",
     "prerequisites": "KRS 113 or PHYL 103 or PHYL 142/142L",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 2,
     "closed": false
   },
@@ -25723,7 +25514,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Grace Melver",
     "description": "Laboratory section to accompany KRS 354. Emphasis will be hands-on data collection and analysis of the physiological responses to exercise and physical training. Lab report development and scientific writing will also be emphasized. Kinesiology and Rehabilitation Science, Health/Exercise Science and Lifestyle Management, and Physical Education majors only. A-F only. Pre: 113 or PHYL 103 or PHYL 142/142L. Co-requisite: 354.",
     "prerequisites": "KRS 113 or PHYL 103 or PHYL 142/142L",
-    "seatsOpen": 9,
+    "seatsOpen": 10,
     "waitlistOpen": 2,
     "closed": false
   },
@@ -25800,7 +25591,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Katherine Kim",
     "description": "Core concepts in health allow students to take responsibility for their own health-related behaviors by developing basic competencies in identifying, analyzing, and responsibly deliberating contemporary ethical issues related to health and wellness.",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -25840,7 +25631,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "An examination of the most recent practices and procedures in the prevention and care of athletic and sports injuries. Observational field experiences in athletic training will be required. KRS majors only. A-F only. Pre: 353. DB",
     "notes": "Requires 40 hours of work or volunteer HES related epxerience during class.",
     "prerequisites": "KRS 353",
-    "seatsOpen": 22,
+    "seatsOpen": 23,
     "waitlistOpen": 12,
     "closed": false
   },
@@ -26126,7 +25917,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Bret Freemyer",
     "description": "Effects of physiologic demands of exercise on nutrition. Emphasis on physiologic and biochemical basis for nutrition recommendations to enhance exercise participation and optimize athletic performance. Pre: (FSHN 185, and KRS 113 or PHYL 103 or (PHYL 141/141L and 142/142L) or PHYL 301) with a minimum grade of C-. (Cross-listed as FSHN 480) DB",
     "prerequisites": "(FSHN 185, and KRS 113 or PHYL 103 or (PHYL 141/141L and KRS 142/142L) or PHYL 301) with a minimum grade of C-",
-    "seatsOpen": 85,
+    "seatsOpen": 87,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26253,7 +26044,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM MOORE 120",
     "faculty": "Joy Logan",
     "description": "Traces evolution of uses, meanings, and cultural representations of chocolate and other food native to Latin America. Emphasis on how narratives of food and food practices engage with national, ethnic, social, and gender identity constructions. Sophomore standing or higher, or consent. DH",
-    "seatsOpen": 3,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26354,7 +26145,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -26373,7 +26164,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -26392,7 +26183,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -26411,7 +26202,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -26449,7 +26240,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -26468,7 +26259,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -26486,8 +26277,8 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "Online Async",
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
-    "seatsOpen": 20,
-    "waitlistOpen": 0,
+    "seatsOpen": 3,
+    "waitlistOpen": 26,
     "closed": false
   },
   {
@@ -26505,8 +26296,8 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "Online Async",
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
-    "seatsOpen": 20,
-    "waitlistOpen": 0,
+    "seatsOpen": 7,
+    "waitlistOpen": 23,
     "closed": false
   },
   {
@@ -26525,7 +26316,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -26544,7 +26335,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -26562,8 +26353,8 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM KELL 413",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
-    "seatsOpen": 0,
-    "waitlistOpen": 28,
+    "seatsOpen": 1,
+    "waitlistOpen": 29,
     "closed": false
   },
   {
@@ -26581,7 +26372,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM PHYSCI 317",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
-    "seatsOpen": 1,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26638,7 +26429,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "TR 3:00 PM - 4:15 PM, UHM MOORE 228",
     "description": "Non-formal introduction to language, emphasizing the everyday use of language, its relevance to contemporary issues in society, and local language issues. Content studied through lecture, readings, and writing; emphasis on writing as a grading criterion. DS",
-    "seatsOpen": 8,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26656,7 +26447,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "Online Async",
     "schedule": "Online async",
     "description": "Focus on language endangerment and globalization. Students are introduced to case studies on language endangerment from around the world and throughout history. Offered through the distance-learning Unit Mastery program. A-F only. FGB",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -26676,7 +26467,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Introduction to the study of language and language-related issues, with a focus on Hawai‘i and the Pacific; (B) unit mastery; (C) lecture discussion with focus on writing as a grading criterion. A-F only. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 16,
+    "waitlistOpen": 17,
     "closed": false
   },
   {
@@ -26754,7 +26545,7 @@ export const genEdCourses: IcsCourse[] = [
     "participation": "In-Person",
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM MOORE 103",
     "description": "Introduction to the formal analysis of language, focusing on phonetics, phonology, morphology, syntax, semantics, historical linguistics, language acquisition, and related topics. DS",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26793,7 +26584,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Gary Holton",
     "description": "Theory of word structure; analysis of a variety of morphological types. Pre: 320 (or concurrent) or consent. DH",
     "prerequisites": "LING 320 (or concurrent) or consent",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26892,7 +26683,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ludovic Bousquet",
     "description": "French literature and cinema from the Middle Ages through the 21st century, exploring how stories of passion, betrayal, and ambition reshape the boundaries between classical texts and films. Pre: sophomore standing. DL",
     "prerequisites": "sophomore standing",
-    "seatsOpen": 3,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -26913,7 +26704,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Katinka Hammerich",
     "description": "Study of German Fascism and propaganda in German literature, art, film, and associated ethical issues. Sophomore standing or higher. A-F only. DH",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -26975,7 +26766,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Niklaus Schweizer",
     "description": "European presence in the Pacific, in relation to literature, art, culture, civilization. Not applicable to language requirement. DL",
     "seatsOpen": 0,
-    "waitlistOpen": 7,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -26995,7 +26786,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Seungoh Paek",
     "description": "Planning and implementation of computer systems and applications for effective integration into classroom settings. Emphasis is on methods and strategies for using digital technologies to enhance standards-based learning by K-12 students. Pre: upper division standing.",
     "prerequisites": "upper division standing",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -27037,7 +26828,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Natalie Perez",
     "description": "Exploration of social media and effects on individuals, communities, and world. Analysis and evaluation of impacts and ethical implications of social media, with emphasis on writing. Includes service learning and research project. Pre: upper division standing (junior or higher).",
     "prerequisites": "upper division standing (junior or higher)",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -27094,7 +26885,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 2:20 PM, UHM ART 132 + WF 12:30 PM - 1:20 PM, UHM KUY 305",
     "faculty": "Max David Bacharach",
     "description": "Selected topics designed to acquaint nonspecialists with examples of mathematical reasoning. May not be taken for credit after 215 or higher. FQ",
-    "seatsOpen": 15,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -27172,8 +26963,8 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Understanding, communicating, and representing mathematical ideas; problem solving; reasoning and proof; and using symbolism. Patterns and algebraic thinking, place value and decimals, geometry, and mathematical modeling. Pre: 111. FQ",
     "notes": "MATH 112 is intended for prospective Elementary Education majors, only.",
     "prerequisites": "MATH 111",
-    "seatsOpen": 1,
-    "waitlistOpen": 6,
+    "seatsOpen": 0,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -27193,7 +26984,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
     "seatsOpen": 2,
-    "waitlistOpen": 11,
+    "waitlistOpen": 15,
     "closed": false
   },
   {
@@ -27213,7 +27004,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
     "seatsOpen": 0,
-    "waitlistOpen": 29,
+    "waitlistOpen": 27,
     "closed": false
   },
   {
@@ -27233,7 +27024,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
     "seatsOpen": 4,
-    "waitlistOpen": 23,
+    "waitlistOpen": 30,
     "closed": false
   },
   {
@@ -27252,8 +27043,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
-    "seatsOpen": 3,
-    "waitlistOpen": 25,
+    "seatsOpen": 1,
+    "waitlistOpen": 30,
     "closed": false
   },
   {
@@ -27272,8 +27063,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
-    "seatsOpen": 5,
-    "waitlistOpen": 26,
+    "seatsOpen": 2,
+    "waitlistOpen": 30,
     "closed": false
   },
   {
@@ -27312,7 +27103,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
-    "seatsOpen": 2,
+    "seatsOpen": 0,
     "waitlistOpen": 30,
     "closed": false
   },
@@ -27352,7 +27143,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
-    "seatsOpen": 2,
+    "seatsOpen": 0,
     "waitlistOpen": 30,
     "closed": false
   },
@@ -27372,8 +27163,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Robertson",
     "description": "Algebra review. Polynomial, rational, exponential, and logarithmic  functions, composed and inverse functions, techniques of graphing. Trigonometric functions, analytic geometry, polar coordinates, vectors, and related topics. Pre: 134 or 161 or placement exam. FQ",
     "prerequisites": "MATH 134 or MATH 161 or placement exam",
-    "seatsOpen": 5,
-    "waitlistOpen": 26,
+    "seatsOpen": 3,
+    "waitlistOpen": 30,
     "closed": false
   },
   {
@@ -27435,7 +27226,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
     "prerequisites": "MATH 140X or placement exam",
     "seatsOpen": -4,
-    "waitlistOpen": 5,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -27456,7 +27247,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
     "prerequisites": "MATH 140X or placement exam",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -27476,7 +27267,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Julian Hachmeister",
     "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
     "prerequisites": "MATH 140X or placement exam",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -27562,8 +27353,8 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
-    "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "seatsOpen": 1,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -27583,7 +27374,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -27647,7 +27438,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -27670,7 +27461,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
     "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -27729,7 +27520,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Pavel Guerzhoy",
     "description": "Congruences, quadratic residues, arithmetic functions, distribution of primes. Emphasis is on teaching theory and writing, not on computation. Pre: 321 or consent.",
     "prerequisites": "MATH 321 or consent",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -27748,7 +27539,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 3:00 PM - 5:00 PM, UHM KELL 302",
     "faculty": "Monique Chyba",
     "description": "Seminar for senior mathematics majors, including an introduction to methods of research. Significant portion of class time is dedicated to the instruction and critique of oral presentations. All students must give the equivalent of three presentations. CR/NC only. Pre: one 400-level mathematics course or consent.",
-    "prerequisites": "one MATH 400-level mathematics course or consent",
+    "prerequisites": "one 400-level mathematics course or consent",
     "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
@@ -27769,7 +27560,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Zhiyan Du",
     "description": "General principles, applications, and recent advances of the rapidly growing science of biotechnology. Topics include impact of biotechnology on medicine, animal sciences, environment, agriculture, forensics, and economic and socio-ethical issues. Pre: C (not C-) or better in BIOL 275 or consent. (Cross-listed as BIOL 401) DB",
     "prerequisites": "C (not C-) or better in BIOL 275 or consent",
-    "seatsOpen": 35,
+    "seatsOpen": 34,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -27910,7 +27701,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nicolas Antin",
     "description": "Dynamics of particles and rigid bodies; force, acceleration, impulse-momentum, work-energy. CE, CNST, ENGS, ME majors only. A-F only. Pre: C or better in CEE 270; MATH 244 (or concurrent) or MATH 253A (or concurrent). (Cross-listed as CEE 271) DP",
     "prerequisites": "C or better in CEE 270; MATH 244 (or concurrent) or MATH 253A (or concurrent)",
-    "seatsOpen": 39,
+    "seatsOpen": 38,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -27927,7 +27718,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM KUY 301 + M 3:30 PM - 4:20 PM, UHM MSB 114",
-    "faculty": "Viviana Mancuso",
+    "faculty": "Yiwen Song",
     "description": "(3 Lec, 1 Discussion) Basic laws, closed and open systems. Work, heat, concept of entropy. Properties of pure simple substances. Ideal gases. Introduction to power and refrigeration cycles. Pre: grade of C or better in all of CHEM 162 (or CHEM 171 or CHEM 181A), PHYS 170 and MATH 244 (or MATH 253A). DP",
     "prerequisites": "grade of C or better in all of CHEM 162 (or CHEM 171 or CHEM 181A), PHYS 170 and MATH 244 (or MATH 253A)",
     "seatsOpen": 27,
@@ -27951,8 +27742,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Hiroshi Ozawa",
     "description": "(3 Lec, 1 2-hr Lab) Incompressible and compressible ideal fluids, effects of viscosity. Similitude, boundary layer flow. Measurement techniques in thermodynamics and fluid mechanics. Hands-on experience with instrumentation. Open-ended design of thermofluid systems. Emphasis on writing instruction. Pre: grade of C or better in all of 311 and CEE 271 (or ME 271). DP",
     "prerequisites": "grade of C or better in all of ME 311 and CEE 271 (or ME 271)",
-    "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "seatsOpen": 1,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -28014,7 +27805,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Hiroshi Ozawa",
     "description": "(3 Lec, 1 2-hr Lab) Incompressible and compressible ideal fluids, effects of viscosity. Similitude, boundary layer flow. Measurement techniques in thermodynamics and fluid mechanics. Hands-on experience with instrumentation. Open-ended design of thermofluid systems. Emphasis on writing instruction. Pre: grade of C or better in all of 311 and CEE 271 (or ME 271). DP",
     "prerequisites": "grade of C or better in all of ME 311 and CEE 271 (or ME 271)",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -28055,7 +27846,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Trevor Shimokusu",
     "description": "Electronic, atomic, and crystalline structure of materials and their effect on the mechanical, electrical, optical, and magnetic properties of engineering metals, ceramics, polymers, and composites. Pre: grade of C or better in all of CHEM 162 (or CHEM 171 or CHEM 181A), MATH 242 (or MATH 252A), and PHYS 170. DP",
     "prerequisites": "grade of C or better in all of CHEM 162 (or CHEM 171 or CHEM 181A), MATH 242 (or MATH 252A), and PHYS 170",
-    "seatsOpen": 25,
+    "seatsOpen": 24,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -28095,8 +27886,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Te Faye Yap",
     "description": "(3 Lec, 1 2-hr Lab) Energy requirements for manufacturing methods. Manufacturing methods to obtain components with desired size/shape/properties. Conduct manufacturing experiments. Emphasis on writing instruction. A-F only. Pre: 331 or consent.",
     "prerequisites": "ME 331 or consent",
-    "seatsOpen": 2,
-    "waitlistOpen": 6,
+    "seatsOpen": 1,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -28115,7 +27906,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Te Faye Yap",
     "description": "(3 Lec, 1 2-hr Lab) Energy requirements for manufacturing methods. Manufacturing methods to obtain components with desired size/shape/properties. Conduct manufacturing experiments. Emphasis on writing instruction. A-F only. Pre: 331 or consent.",
     "prerequisites": "ME 331 or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -28135,8 +27926,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Te Faye Yap",
     "description": "(3 Lec, 1 2-hr Lab) Energy requirements for manufacturing methods. Manufacturing methods to obtain components with desired size/shape/properties. Conduct manufacturing experiments. Emphasis on writing instruction. A-F only. Pre: 331 or consent.",
     "prerequisites": "ME 331 or consent",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "seatsOpen": 1,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -28196,8 +27987,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Tianlu Wang",
     "description": "(3 Lec, 1 2-hr. Lab) Lumped-parameter modeling of dynamic systems. Methods of analysis, including transform techniques. Time and frequency response. Feedback control. Engineering instrumentation. Data acquisition. Dynamic measurements. Design and testing. Lab report writing. Pre: grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307). DP",
     "prerequisites": "grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307)",
-    "seatsOpen": 0,
-    "waitlistOpen": 3,
+    "seatsOpen": 1,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -28280,7 +28071,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Tianlu Wang",
     "description": "(3 Lec, 1 2-hr. Lab) Lumped-parameter modeling of dynamic systems. Methods of analysis, including transform techniques. Time and frequency response. Feedback control. Engineering instrumentation. Data acquisition. Dynamic measurements. Design and testing. Lab report writing. Pre: grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307). DP",
     "prerequisites": "grade of C or better in all of CEE 271 (or ME 271) and MATH 302 (or MATH 307)",
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -28521,6 +28312,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "M 1:00 PM - 3:20 PM, UHM BIOMD C208",
+    "faculty": "Rhena Singh",
     "description": "Students will become familiar with fundamental administration of a clinical laboratory to include technical, personnel, and financial management areas. Ethical issues in clinical laboratory management will be discussed, with an emphasis on writing instruction. Repeatable one time. MEDT majors only. CR/NC only. Pre: consent.",
     "prerequisites": "consent",
     "seatsOpen": 11,
@@ -28540,7 +28332,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "W 8:30 AM - 10:50 AM, UHM BIOMD C205",
-    "faculty": "Yoko Zak",
+    "faculty": "Rhena Singh",
     "description": "Laboratory to accompany MEDT 451. Emphasis on writing to study content. MEDT majors only. Pre: consent. Co-requisite: 451.",
     "prerequisites": "consent",
     "seatsOpen": 9,
@@ -28622,7 +28414,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM BUSAD A102",
     "faculty": "Danielle Clements Jansen",
     "description": "Role of microorganisms; how they affect people, property, and the environment. A basic survey course covering broad aspects of biochemistry, genetics, molecular biology, and physiology; host-parasite relationships, public health, bacterial, mycotic and viral diseases; epidemiology; ecology of soils and water; environmental pollution; food microbiology; industrial applications at an introductory level. Discussion groups optional. Not open to those with credit in 351 or equivalent. DB",
-    "seatsOpen": 56,
+    "seatsOpen": 55,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -28971,7 +28763,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Alexander Culley",
     "description": "Basic principles of virus biology. Topics include methods for virus study, virus structure, replication, gene expression, pathogenesis and host response. Pre: 351 or BIOL 275, or consent. DB",
     "prerequisites": "MICR 351 or BIOL 275, or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -28992,7 +28784,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Analysis of consumer behavior and motivation; principles of learning, personality, perception, and group influence, with emphasis upon mass communication effects. Pre: BUS 312 or consent. (Cross-listed as PSY 385) DS",
     "prerequisites": "BUS 312 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -29329,7 +29121,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM MB 36",
     "faculty": "Mieke Doezema",
     "description": "Basic organizational concepts in music and introduction to music theory. Learning through hands-on experience with creative activities in various media. Focused listening, composing original melodies, utilizing technology to explore how music is created, basic notation. DA",
-    "seatsOpen": 23,
+    "seatsOpen": 20,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -29349,7 +29141,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Maya Sypert",
     "description": "Basic principles of performance; relevant problems in literature. (B) voice; (C) piano; (D) guitar. A-F only. Cannot be audited. DA",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -29666,7 +29458,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nancy Kerns",
     "description": "Traces the history of the Broadway musical in a survey of works from the mid-1800s through the “Hamilton” phenomenon, exploring their developmental process, structure, and sociocultural, religious, and political contexts. Course develops written communication skills. Pre: 106 or consent. (Cross-listed as THEA 362) DH",
     "prerequisites": "MUS 106 or consent",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -29747,7 +29539,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "I-Bei Lin",
     "description": "Performance of literature for ensembles and performing groups of various sizes and kinds; (B) Hawaiian chorus; (C) University Chamber Singers; (D) piano-vocal collaboration; (E) composer-performer collaboration; (F) chamber music; (G) guitar; (K) jazz; (M) contemporary music; (N) theater music; (O) percussion; (P) digital and electronic musical arts; (Q) piano-instrumental collaboration; (R) saxophone choir. Repeatable unlimited times, repeatable five times for (R). A-F only for (E), (Q), and (R). MUS majors only for (E). Pre: 2 credits of 289, or 4 credits of 232, or consent for (E); audition or consent for all other alphas. (Spring only for (R)) DA",
     "prerequisites": "2 credits of MUS 289, or 4 credits of MUS 232, or consent for (E); audition or consent for all other alphas",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -29772,26 +29564,6 @@ export const genEdCourses: IcsCourse[] = [
     "closed": false
   },
   {
-    "code": "MUS 410M",
-    "title": "Ens: Contemporary Music",
-    "crn": "54645",
-    "section": "001",
-    "credits": "1",
-    "gradeMode": "Credit/No Credit, Letter Plus + Minus",
-    "attributes": "Diversification: Arts",
-    "attrCodes": [
-      "DA"
-    ],
-    "participation": "In-Person",
-    "schedule": "MWF 1:30 PM - 2:20 PM, UHM MB 108",
-    "faculty": "Thomas Osborne",
-    "description": "Performance of literature for ensembles and performing groups of various sizes and kinds; (B) Hawaiian chorus; (C) University Chamber Singers; (D) piano-vocal collaboration; (E) composer-performer collaboration; (F) chamber music; (G) guitar; (K) jazz; (M) contemporary music; (N) theater music; (O) percussion; (P) digital and electronic musical arts; (Q) piano-instrumental collaboration; (R) saxophone choir. Repeatable unlimited times, repeatable five times for (R). A-F only for (E), (Q), and (R). MUS majors only for (E). Pre: 2 credits of 289, or 4 credits of 232, or consent for (E); audition or consent for all other alphas. (Spring only for (R)) DA",
-    "prerequisites": "2 credits of MUS 289, or 4 credits of MUS 232, or consent for (E); audition or consent for all other alphas",
-    "seatsOpen": 18,
-    "waitlistOpen": 10,
-    "closed": false
-  },
-  {
     "code": "MUS 410Q",
     "title": "Ens: Piano/Inst Collaboration",
     "crn": "66220",
@@ -29807,7 +29579,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jonathan Korth",
     "description": "Performance of literature for ensembles and performing groups of various sizes and kinds; (B) Hawaiian chorus; (C) University Chamber Singers; (D) piano-vocal collaboration; (E) composer-performer collaboration; (F) chamber music; (G) guitar; (K) jazz; (M) contemporary music; (N) theater music; (O) percussion; (P) digital and electronic musical arts; (Q) piano-instrumental collaboration; (R) saxophone choir. Repeatable unlimited times, repeatable five times for (R). A-F only for (E), (Q), and (R). MUS majors only for (E). Pre: 2 credits of 289, or 4 credits of 232, or consent for (E); audition or consent for all other alphas. (Spring only for (R)) DA",
     "prerequisites": "2 credits of MUS 289, or 4 credits of MUS 232, or consent for (E); audition or consent for all other alphas",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -29867,7 +29639,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Alexander Schumacker",
     "description": "Performance of choral literature from all style periods throughout the world. Repeatable unlimited times. Pre: choral experience or consent. DA",
     "prerequisites": "choral experience or consent",
-    "seatsOpen": 15,
+    "seatsOpen": 16,
     "waitlistOpen": 15,
     "closed": false
   },
@@ -29927,7 +29699,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jeffrey Boeckman",
     "description": "Performance of literature, including works by contemporary composers. (B) wind ensemble; (C) symphonic band; (D) concert band; (E) marching band; (F) drumline, color guard, leadership. Repeatable unlimited times. Pre: audition or consent. DA",
     "prerequisites": "audition or consent",
-    "seatsOpen": 59,
+    "seatsOpen": 58,
     "waitlistOpen": 22,
     "closed": false
   },
@@ -30046,7 +29818,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM BIL 341A",
     "faculty": "Todd Duez",
     "description": "Introduces ethical theories in discussion-based formats, fostering understanding of diverse moral, ethical, and leadership philosophies. Enhances moral character, awareness of ethical decision-making tools, and addresses contemporary dilemmas through discussion, written journaling, and a research paper. A-F only. (Spring only)",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30065,8 +29837,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 3:00 PM - 4:15 PM, Online sync + F 9:30 AM - 10:20 AM, Online sync",
     "faculty": "Mahealani Toyama",
     "description": "(2 Lec, 1 1-hr Lab) Applications of calculus (limits, continuity, derivatives, exponential and logarithmic functions, partials, integrals) to problems in business management, social sciences, and life sciences. Applies symbolic techniques and quantitative methods in problem solving, utilizes concept of proof as a chain of inferences, and promotes development of reasoning skills and mathematical logic in bridging theory and practice. A-F only. FQ",
-    "seatsOpen": 0,
-    "waitlistOpen": 4,
+    "seatsOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -30489,7 +30261,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "W 9:00 AM - 12:00 PM, TBA",
     "faculty": "Kamomilani Wong",
     "description": "Focuses on cultural aspects that influence health management in indigenous populations of Hawai‘i, the Pacific, and Asia, with an emphasis on development of culturally sensitive strategies to promote and improve health management. NURS majors only. Undergraduate majors only. A-F only.",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -30628,7 +30400,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Michael Cooney",
     "description": "Introduction to the environment, climate change, and sustainability as they apply to ecosystems. Sustainability will be introduced through active learning exercises that address sustainable development and the three pillars of sustainability. A-F only. (Cross-listed as GES 102 and SUST 112) DB",
-    "seatsOpen": 153,
+    "seatsOpen": 152,
     "waitlistOpen": 55,
     "closed": false
   },
@@ -30668,7 +30440,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Michael Cooney",
     "description": "Introduction to a variety of quantitative and qualitative approaches and methodologies to describe and assess key components to the environment. A-F only. Pre: 102  (or concurrent) or GES 102  (or concurrent) or SUST 112 (or concurrent). (Cross-listed as GES 102L and SUST 112L) DY",
     "prerequisites": "OCN 102 (or concurrent) or GES 102 (or concurrent) or SUST 112 (or concurrent)",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30687,7 +30459,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Andrea Kealoha",
     "description": "Environmentally sustainable and non-sustainable practices, and the impacts of climate change, on the development and spread of human societies from pre-history to the 1500s in Asia, Africa, Europe, the Americas, and Hawai‘i/Oceania. Active learning environment. (Cross-listed as SUST 115) FGA",
-    "seatsOpen": 46,
+    "seatsOpen": 43,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -30725,7 +30497,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM STJHN 11",
     "faculty": "Erica Goetze",
     "description": "Origin and features of ocean basins and seawater; global cycles of carbon and nutrients; currents; waves; tides; characteristics of marine organisms; marine ecological principles; marine pollution; climate change causes and consequences. Online asynchronous; synchronous format. DP",
-    "seatsOpen": 24,
+    "seatsOpen": 22,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30785,7 +30557,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Erica Goetze",
     "description": "Experiments, computer exercises, and field trips demonstrating the geological, physical, chemica,l and biological principles of earth and ocean sciences. A-F only. Pre: 201 (or concurrent). DY",
     "prerequisites": "OCN 201 (or concurrent)",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30805,7 +30577,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jeffrey Drazen",
     "description": "Marine fisheries, aquaculture, and law of the sea. Principles of management of renewable resources. Political and scientific constraints and limitations. Sophomore standing or higher. DB",
     "seatsOpen": 0,
-    "waitlistOpen": 4,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -30824,7 +30596,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Michael Cooney",
     "description": "Introduction to the process of developing Environmental Management Systems that address the principles outlined in ISO14001:2015. Repeatable one time. Junior standing or higher. A-F only. (Spring only) (Cross-listed as SUST 442 and TIM 462)",
     "seatsOpen": 17,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -30863,7 +30635,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM POST 126",
     "faculty": "Justin Stopa",
     "description": "Introduction to wave science covering generation, propagation, transformation, and coastal processes related to surfing and the human interaction with the ocean using multiple perspectives. Sophomore standing or higher. A-F only. DP",
-    "seatsOpen": 39,
+    "seatsOpen": 38,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -30884,7 +30656,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAUND 244",
     "faculty": "Micah Fisher",
     "description": "Survey of basic concepts, ethical relationships, methods, and debates in modern peace research and the oral skills needed for conflict resolution studies. Pre: any social science 100- or 200-level course or consent. DS",
-    "prerequisites": "any social science PACE 100- or PACE 200-level course or consent",
+    "prerequisites": "any social science 100- or 200-level course or consent",
     "seatsOpen": 19,
     "waitlistOpen": 10,
     "closed": false
@@ -30928,7 +30700,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 12:00 PM - 1:15 PM, UHM KUY 213",
     "faculty": "Micah Fisher",
     "description": "Centers around the ethical dilemmas of environmental and climate challenges and examines available mechanisms for solving them. Develops written communication skills through a critical lens from a political ecology and environmental justice perspective. Pre: any social science 100- or 200-level course or consent. (Cross-listed as SUST 319) DS",
-    "prerequisites": "any social science PACE 100- or PACE 200-level course or consent",
+    "prerequisites": "any social science 100- or 200-level course or consent",
     "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
@@ -30950,7 +30722,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM SAUND 637",
     "faculty": "Carolyn Stephenson",
     "description": "Exploration of scientific and cultural resources for nonviolent alternatives in politics. Pre: Any 100- or 200-level POLS course; or consent. (Cross-listed as POLS 396) DS",
-    "prerequisites": "Any PACE 100- or PACE 200-level POLS course; or consent",
+    "prerequisites": "Any 100- or 200-level POLS course; or consent",
     "seatsOpen": 20,
     "waitlistOpen": 10,
     "closed": false
@@ -30973,7 +30745,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Neil Sims",
     "description": "Exploration of ethical questions related to the many facets of war–e.g., patriotism, tribalism, holy war, self-sacrifice, cowardice, media coverage, propaganda, torture, genocide, pillage, suicide tactics, battlefield immunity. (Cross-listed as PHIL 387) DH",
     "seatsOpen": 3,
-    "waitlistOpen": 8,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -31035,9 +30807,9 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, Online sync",
     "faculty": "Maya Soetoro",
     "description": "In-depth study of current models and emerging theories of ethical leadership in community service; development of tangible leadership skills, including communication, conflict resolution, team-building, and management skills. Sophomore standing or higher. A-F only. Pre: any 200-level DS course. DS",
-    "prerequisites": "any PACE 200-level DS course",
+    "prerequisites": "any 200-level DS course",
     "seatsOpen": 1,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -31056,7 +30828,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 4:00 PM, UHM SAKAM D103",
     "faculty": "Petrice Flowers",
     "description": "Examines the history and architecture of diplomacy and statecraft in East Asia. A-F only. Pre: 100- or 200-level DS course, or consent. (Cross-listed as ASAN 443) DS",
-    "prerequisites": "PACE 100- or PACE 200-level DS course, or consent",
+    "prerequisites": "100- or 200-level DS course, or consent",
     "seatsOpen": 20,
     "waitlistOpen": 10,
     "closed": false
@@ -31079,7 +30851,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Learn the core components of the mediation process and the tools for empowering mediation participants to reach customized resolutions. Emphasis on learning and applying the skills through exercises and mock mediation sessions.",
     "notes": "This class will be asynchronous, plus four synchronous Zoom sessions at a time/day to be arranged with the instructor.",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -31101,7 +30873,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Conflict resolution techniques for major world culture. Emphasis on cultures of the Pacific Basin, Pacific Islands, and Asia. Pre: any DS course, or consent. DS",
     "prerequisites": "any DS course, or consent",
     "seatsOpen": 1,
-    "waitlistOpen": 0,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -31123,9 +30895,9 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Vicky Enos",
     "description": "Survey of the concepts and major theories of indigenous epistemology that can create social change. Pre: any 100- or 200-level DS course.",
     "notes": "This class will be asynchronous, plus four synchronous Zoom sessions at a time/date to be arranged with the instructor.",
-    "prerequisites": "any PACE 100- or PACE 200-level DS course",
+    "prerequisites": "any 100- or 200-level DS course",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -31164,7 +30936,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM MOORE 253",
     "faculty": "Ron Vave",
     "description": "Introduces students to the geography, societies, histories, cultures, contemporary issues, and arts of Oceania, including Hawai`i. Combines lectures and discussion that emphasize Pacific Islander perspectives and experiences. A-F only. DS",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31185,7 +30957,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Tammy Tabe",
     "description": "Uses interdisciplinary approaches to examine the causes, impacts, and responses to climate change in Oceania, while drawing on examples and lessons from the broader Asia-Pacific with an emphasis on a writing intensive assessment. A-F only. (Cross-listed as SUST 122)",
     "seatsOpen": 1,
-    "waitlistOpen": 7,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -31283,7 +31055,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ikkei Shikano",
     "description": "Biology, diversity, and ecology of insects with emphasis on Hawaiian fauna. Classification to order level. A-F only. Pre: (BOT 101 or ZOOL 101 or BIOL 171) with a minimum grade of C; or consent. DB",
     "prerequisites": "(BOT 101 or ZOOL 101 or BIOL 171) with a minimum grade of C; or consent",
-    "seatsOpen": 21,
+    "seatsOpen": 20,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31303,7 +31075,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ikkei Shikano",
     "description": "Laboratory in the biology and classification to family level of Hawai`i's insects and arthropods. A-F only. Pre: (363 (or concurrent)) with a minimum grade of C, or consent. DY",
     "prerequisites": "(PEPS 363 (or concurrent)) with a minimum grade of C, or consent",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31362,7 +31134,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ikkei Shikano",
     "description": "(3 Lec, 1 3-hr Lab) Principles and concepts of insect pest management; biological, cultural, physical, and chemical control; sampling protocol; pests of fruit and vegetable crops, turf and urban landscape plants, urban structures, and environments including medically important insects. A-F only. Pre: one of the following: 250 or 363, BIOL 171, BIOL 172, or BOT 101; or consent. (Spring only) DB",
     "prerequisites": "one of the following: PEPS 250 or PEPS 363, BIOL 171, BIOL 172, or BOT 101; or consent",
-    "seatsOpen": 14,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31422,7 +31194,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM BIOMD B103",
     "faculty": "Denise Nelson",
     "description": "Introduces public health concepts with an emphasis on principles and tools for population health, disease prevention, health professions and healthcare systems, and public health professions and systems. A-F only. DS",
-    "seatsOpen": 21,
+    "seatsOpen": 20,
     "waitlistOpen": 24,
     "closed": false
   },
@@ -31463,7 +31235,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Introduction to the basic principles of global PH. Topics include the application of these principles to global PH issues, exploration of links between health, economic, and social status, health disparities and global interventions. A-F only. Pre: 201 and a FW course.",
     "prerequisites": "PH 201 and a FW course",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": -1,
     "closed": false
   },
   {
@@ -31478,11 +31250,11 @@ export const genEdCourses: IcsCourse[] = [
       "WI"
     ],
     "participation": "In-Person",
-    "schedule": "WF 10:30 AM - 11:45 AM, TBA",
+    "schedule": "WF 10:30 AM - 11:45 AM, UHM BUSAD D105",
     "faculty": "Phoebe Hwang",
     "description": "Introduction to the basic principles of global PH. Topics include the application of these principles to global PH issues, exploration of links between health, economic, and social status, health disparities and global interventions. A-F only. Pre: 201 and a FW course.",
     "prerequisites": "PH 201 and a FW course",
-    "seatsOpen": 20,
+    "seatsOpen": 19,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31540,7 +31312,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Derek Johnson",
     "description": "Familiarizes students with the fundamentals of One Health–an interdisciplinary field of study linking ecosystems to human and animal health. It uses contemporary examples and emphasizes oceans and human health connections. Junior standing or higher. A-F only. Pre: (201, or ANSC 200, or BIOC 141, or BIOL 101, or BIOL 171, or BOT 101, or ERTH 101, or GES 102, or OEST 101, or OCN 102, or SOC 180) with a minimum grade of C or better; or consent.",
     "prerequisites": "(PH 201, or ANSC 200, or BIOC 141, or BIOL 101, or BIOL 171, or BOT 101, or ERTH 101, or GES 102, or OEST 101, or OCN 102, or SOC 180) with a minimum grade of C or better; or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31576,7 +31348,7 @@ export const genEdCourses: IcsCourse[] = [
       "WI"
     ],
     "participation": "In-Person",
-    "schedule": "TR 10:30 AM - 11:45 AM, UHM WEB 101 + W 12:00 PM - 1:00 PM, UHM BIOMD C104",
+    "schedule": "TR 10:30 AM - 11:45 AM, UHM WEB 101 + W 12:00 PM - 1:00 PM, UHM BIOMD D205",
     "faculty": "Denise Nelson",
     "description": "Introduction to a diverse range of public health projects and associated methods while working to develop a written applied learning project literature review. Students will present their findings at a public forum. PH majors only. Junior standing or higher. A-F only. Pre: 203 and 310.",
     "prerequisites": "PH 203 and PH 310",
@@ -31596,7 +31368,7 @@ export const genEdCourses: IcsCourse[] = [
       "WI"
     ],
     "participation": "In-Person",
-    "schedule": "MW 9:00 AM - 10:15 AM, UHM BIOMD D205",
+    "schedule": "MW 9:00 AM - 10:15 AM, UHM BIOMD D207",
     "faculty": "Uday Patil",
     "description": "Synthesis of public health knowledge, skills, and practice acquired during the public health undergraduate degree. Students also reflect on, finalize, and present written applied learning experience projects at a public form. Senior standing and higher. A-F only. Pre: completed public health applied learning experience and consent.",
     "prerequisites": "completed public health applied learning experience and consent",
@@ -31639,7 +31411,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Halie White",
     "description": "Philosophical attempts to evaluate conduct, character, and social practices. DH",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31659,7 +31431,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Keya Maitra",
     "description": "Philosophical attempts to evaluate conduct, character, and social practices. DH",
-    "seatsOpen": 33,
+    "seatsOpen": 32,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31697,7 +31469,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM BUSAD E204",
     "faculty": "Hyeon Baek",
     "description": "Introduction to the theory of arguments based on probabilities and to the theory of decision-making in the context of uncertainty. A-F only. FQ",
-    "seatsOpen": 19,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31716,7 +31488,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 1:30 PM - 2:20 PM, UHM KELL 404",
     "faculty": "Yihan Hu",
     "description": "Introduction to the theory of arguments based on probabilities and to the theory of decision-making in the context of uncertainty. A-F only. FQ",
-    "seatsOpen": 21,
+    "seatsOpen": 19,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31775,7 +31547,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Andrew Kelly",
     "description": "Philosophy attempts to understand the human being and the societies they form. Introduces students to the notion of world philosophy, focusing upon thinkers who have helped to shape our present. A-F only. (Spring only) FGB",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31815,7 +31587,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAKAM A101",
     "faculty": "Hurr Jaffry",
     "description": "Introduction to the history of philosophy based on texts or translations of \"modern\" works, that is works originally written in a modern European language. DH",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -31943,8 +31715,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Taylor Hunter",
     "description": "Ethical issues in application and organization of biomedical resources; professional responsibility, confidentiality, euthanasia, experimentation on human subjects, etc. Pre: any course 100 or above in PHIL or MED or NURS or with a DB designation; or consent. DH",
     "prerequisites": "any course PHIL 100 or above in PHIL or MED or NURS or with a DB designation; or consent",
-    "seatsOpen": 1,
-    "waitlistOpen": 2,
+    "seatsOpen": 0,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -32030,7 +31802,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Bruce Watson",
     "description": "Introduction to Indigenous Hawaiian philosophy and how to engage with Aloha ‘Âina relying upon a methodology and pedagogy consistent with the philosophy being discussed. Pre: 100 or above, HAW 100, HWST 107, or consent. DH",
     "prerequisites": "PHIL 100 or above, HAW 100, HWST 107, or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 9,
     "closed": false
   },
@@ -32114,7 +31886,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Steve Odin",
     "description": "Survey of central thinkers and schools from ancient to modern. Pre: 21 credits. DH",
     "prerequisites": "21 credits",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -32159,7 +31931,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Neil Sims",
     "description": "Exploration of ethical questions related to the many facets of war–e.g., patriotism, tribalism, holy war, self-sacrifice, cowardice, media coverage, propaganda, torture, genocide, pillage, suicide tactics, battlefield immunity.(Cross-listed as PACE 387) DH",
     "seatsOpen": 7,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -32262,7 +32034,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of a two-semester human anatomy & physiology series. Topics include endocrine, cardiovascular, lymphatic, immune, respiratory, digestive, urinary, and reproductive systems. Designed to fulfill prerequisites for nursing, PA, PT, dentistry, pharmacology, or allied healthcare careers. Pre: should have an understanding of basic physiology concepts as presented in 141 or equivalent. DB",
     "notes": "For PHYL 142, students must attend the first day of class for information on course overrides.",
     "prerequisites": "should have an understanding of basic physiology concepts as presented in PHYL 141 or equivalent",
-    "seatsOpen": 107,
+    "seatsOpen": 100,
     "waitlistOpen": 50,
     "closed": false
   },
@@ -32284,7 +32056,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of a two-semester human anatomy & physiology series. Topics include endocrine, cardiovascular, lymphatic, immune, respiratory, digestive, urinary, and reproductive systems. Designed to fulfill prerequisites for nursing, PA, PT, dentistry, pharmacology, or allied healthcare careers. Pre: should have an understanding of basic physiology concepts as presented in 141 or equivalent. DB",
     "prerequisites": "should have an understanding of basic physiology concepts as presented in PHYL 141 or equivalent",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -32305,7 +32077,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of a two-semester human anatomy & physiology series. Topics include endocrine, cardiovascular, lymphatic, immune, respiratory, digestive, urinary, and reproductive systems. Designed to fulfill prerequisites for nursing, PA, PT, dentistry, pharmacology, or allied healthcare careers. Pre: should have an understanding of basic physiology concepts as presented in 141 or equivalent. DB",
     "prerequisites": "should have an understanding of basic physiology concepts as presented in PHYL 141 or equivalent",
     "seatsOpen": 0,
-    "waitlistOpen": 12,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -32325,8 +32097,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nicholas Kawasaki",
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
-    "seatsOpen": 1,
-    "waitlistOpen": 3,
+    "seatsOpen": 0,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -32347,7 +32119,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -32367,7 +32139,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nicholas Kawasaki",
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -32453,7 +32225,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 7,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -32494,7 +32266,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nicholas Kawasaki",
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -32536,7 +32308,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nicholas Kawasaki",
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -32578,7 +32350,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ryuei Sato",
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -32599,7 +32371,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nicholas Kawasaki",
     "description": "Anatomy & physiology lab using microscopy, anatomical models, and dissection to complement lecture material and develop practical skills. Topics include endocrine, cardiovascular, respiratory, digestive, urinary, and reproductive systems. Pre: 142 (or concurrent) or consent. DY",
     "prerequisites": "PHYL 142 (or concurrent) or consent",
-    "seatsOpen": 19,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -32679,7 +32451,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Chad Junkermeier",
     "description": "Mechanics, electricity and magnetism, waves, optics, atomic and nuclear physics. Only algebra and geometry used. For non-science majors. DP",
     "notes": "Registration Assistance for all Error Messages (i.e., prereq, duplicate repeat/retake, mutual exclusion, transfer credits, etc), requests must be made by email to physics@hawaii.edu",
-    "seatsOpen": 29,
+    "seatsOpen": 25,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -32700,7 +32472,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Hooke's law, falling bodies, collisions, Boyle's law, electric and magnetic fields, induction, waves, optics. Pre: 100 (or concurrent). DY",
     "prerequisites": "PHYS 100 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 19,
+    "waitlistOpen": 18,
     "closed": false
   },
   {
@@ -32719,7 +32491,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ammar Bayyari",
     "description": "(1 3-hr Lab) Hooke's law, falling bodies, collisions, Boyle's law, electric and magnetic fields, induction, waves, optics. Pre: 100 (or concurrent). DY",
     "prerequisites": "PHYS 100 (or concurrent)",
-    "seatsOpen": 2,
+    "seatsOpen": 0,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -32740,7 +32512,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Non-calculus physics. Mechanics, wave motion, heat. Pre: MATH 140X, or 215 or higher; or qualifying score on math placement exam. DP",
     "notes": "All students wishing to enroll in PHYS 151 who have not earned a grade of \"C\" or better in MATH 140 or 140X (precalculus with trigonometry), or MATH 215 or higher, may instead use a qualifying score on the UH Manoa Mathematics Department's Placement Exam. For more information, please see:  https://math.hawaii.edu/placement/",
     "prerequisites": "MATH 140X, or PHYS 215 or higher; or qualifying score on math placement exam",
-    "seatsOpen": 39,
+    "seatsOpen": 38,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -32800,7 +32572,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Introduction to experimental analysis, physical observation and measurement, experiments on conservation laws, fluid friction, oscillations. Pre: 151 (or concurrent). DY",
     "prerequisites": "PHYS 151 (or concurrent)",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -32840,7 +32612,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Introduction to experimental analysis, physical observation and measurement, experiments on conservation laws, fluid friction, oscillations. Pre: 151 (or concurrent). DY",
     "prerequisites": "PHYS 151 (or concurrent)",
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -32860,8 +32632,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Introduction to experimental analysis, physical observation and measurement, experiments on conservation laws, fluid friction, oscillations. Pre: 151 (or concurrent). DY",
     "prerequisites": "PHYS 151 (or concurrent)",
-    "seatsOpen": 1,
-    "waitlistOpen": 16,
+    "seatsOpen": 0,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -32960,7 +32732,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Introduction to experimental analysis, physical observation and measurement, experiments on conservation laws, fluid friction, oscillations. Pre: 151 (or concurrent). DY",
     "prerequisites": "PHYS 151 (or concurrent)",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -32980,7 +32752,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Introduction to experimental analysis, physical observation and measurement, experiments on conservation laws, fluid friction, oscillations. Pre: 151 (or concurrent). DY",
     "prerequisites": "PHYS 151 (or concurrent)",
-    "seatsOpen": -2,
+    "seatsOpen": -1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -33081,7 +32853,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Optics, electric and magnetic fields, DC and AC circuitry. Pre: 151L or 170L, and 152 (or concurrent). DY",
     "prerequisites": "PHYS 151L or PHYS 170L, and PHYS 152 (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 12,
+    "waitlistOpen": 13,
     "closed": false
   },
   {
@@ -33201,7 +32973,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Optics, electric and magnetic fields, DC and AC circuitry. Pre: 151L or 170L, and 152 (or concurrent). DY",
     "prerequisites": "PHYS 151L or PHYS 170L, and PHYS 152 (or concurrent)",
     "seatsOpen": 1,
-    "waitlistOpen": 19,
+    "waitlistOpen": 20,
     "closed": false
   },
   {
@@ -33260,7 +33032,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Chad Junkermeier",
     "description": "Calculus-based mechanics of particles and rigid bodies: kinematics, force, energy, momentum, rotation, gravitation, fluids, oscillations and waves. Intended for physical science and engineering majors. Pre: MATH 242 (or concurrent) or MATH 252A (or concurrent). MATH 216 may be substituted with consent. DP",
     "prerequisites": "MATH 242 (or concurrent) or MATH 252A (or concurrent)",
-    "seatsOpen": 23,
+    "seatsOpen": 22,
     "waitlistOpen": 40,
     "closed": false
   },
@@ -33281,7 +33053,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Calculus-based mechanics of particles and rigid bodies: kinematics, force, energy, momentum, rotation, gravitation, fluids, oscillations and waves. Intended for physical science and engineering majors. Pre: MATH 242 (or concurrent) or MATH 252A (or concurrent). MATH 216 may be substituted with consent. DP",
     "prerequisites": "MATH 242 (or concurrent) or MATH 252A (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 0,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -33300,7 +33072,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Peter Lewis",
     "description": "Special format for topics: mechanics of particles and rigid bodies, wave motion, thermodynamics and kinetic theory. Pre: MATH 242 (or concurrent) or MATH 252A (or concurrent). MATH 216 may be substituted with consent. Co-requisite: 170L. DP",
     "prerequisites": "MATH 242 (or concurrent) or MATH 252A (or concurrent)",
-    "seatsOpen": 10,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33380,8 +33152,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 151L but at 170 level. Pre: 170 (or concurrent) or 170A (or concurrent). DY",
     "prerequisites": "PHYS 170 (or concurrent) or PHYS 170A (or concurrent)",
-    "seatsOpen": 2,
-    "waitlistOpen": 3,
+    "seatsOpen": 0,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -33400,7 +33172,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 151L but at 170 level. Pre: 170 (or concurrent) or 170A (or concurrent). DY",
     "prerequisites": "PHYS 170 (or concurrent) or PHYS 170A (or concurrent)",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 8,
     "closed": false
   },
@@ -33480,7 +33252,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 151L but at 170 level. Pre: 170 (or concurrent) or 170A (or concurrent). DY",
     "prerequisites": "PHYS 170 (or concurrent) or PHYS 170A (or concurrent)",
-    "seatsOpen": 5,
+    "seatsOpen": 3,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -33500,8 +33272,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 151L but at 170 level. Pre: 170 (or concurrent) or 170A (or concurrent). DY",
     "prerequisites": "PHYS 170 (or concurrent) or PHYS 170A (or concurrent)",
-    "seatsOpen": 0,
-    "waitlistOpen": 19,
+    "seatsOpen": 1,
+    "waitlistOpen": 18,
     "closed": false
   },
   {
@@ -33520,7 +33292,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 151L but at 170 level. Pre: 170 (or concurrent) or 170A (or concurrent). DY",
     "prerequisites": "PHYS 170 (or concurrent) or PHYS 170A (or concurrent)",
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -33541,7 +33313,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Zepeng Li",
     "description": "Electricity and magnetism and geometric optics. Pre: 151 or 170 and MATH 242 or MATH 252A, MATH 216 may be substituted with consent. DP",
     "prerequisites": "PHYS 151 or PHYS 170 and MATH 242 or MATH 252A, MATH 216 may be substituted with consent",
-    "seatsOpen": 40,
+    "seatsOpen": 39,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -33562,7 +33334,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Olexiy Dvornikov",
     "description": "Electricity and magnetism and geometric optics. Pre: 151 or 170 and MATH 242 or MATH 252A, MATH 216 may be substituted with consent. DP",
     "prerequisites": "PHYS 151 or PHYS 170 and MATH 242 or MATH 252A, MATH 216 may be substituted with consent",
-    "seatsOpen": 18,
+    "seatsOpen": 17,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -33584,7 +33356,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Electricity and magnetism and geometric optics. Pre: 151 or 170 and MATH 242 or MATH 252A, MATH 216 may be substituted with consent. DP",
     "prerequisites": "PHYS 151 or PHYS 170 and MATH 242 or MATH 252A, MATH 216 may be substituted with consent",
     "seatsOpen": 0,
-    "waitlistOpen": 14,
+    "waitlistOpen": 13,
     "closed": false
   },
   {
@@ -33626,7 +33398,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Similar to 152L but at 272 level. Pre: 151L or 170L, and 272 (or concurrent) or 272A (or concurrent). DY",
     "prerequisites": "PHYS 151L or PHYS 170L, and PHYS 272 (or concurrent) or PHYS 272A (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 11,
     "closed": false
   },
   {
@@ -33667,7 +33439,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 152L but at 272 level. Pre: 151L or 170L, and 272 (or concurrent) or 272A (or concurrent). DY",
     "prerequisites": "PHYS 151L or PHYS 170L, and PHYS 272 (or concurrent) or PHYS 272A (or concurrent)",
-    "seatsOpen": 2,
+    "seatsOpen": 0,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -33731,7 +33503,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Similar to 152L but at 272 level. Pre: 151L or 170L, and 272 (or concurrent) or 272A (or concurrent). DY",
     "prerequisites": "PHYS 151L or PHYS 170L, and PHYS 272 (or concurrent) or PHYS 272A (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 20,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -33772,7 +33544,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Philip Von Doetinchem",
     "description": "(1 3-hr Lab) Similar to 152L but at 272 level. Pre: 151L or 170L, and 272 (or concurrent) or 272A (or concurrent). DY",
     "prerequisites": "PHYS 151L or PHYS 170L, and PHYS 272 (or concurrent) or PHYS 272A (or concurrent)",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 19,
     "closed": false
   },
@@ -33794,7 +33566,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(1 3-hr Lab) Similar to 152L but at 272 level. Pre: 151L or 170L, and 272 (or concurrent) or 272A (or concurrent). DY",
     "prerequisites": "PHYS 151L or PHYS 170L, and PHYS 272 (or concurrent) or PHYS 272A (or concurrent)",
     "seatsOpen": 0,
-    "waitlistOpen": 20,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -33856,8 +33628,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Keisuke Yoshihara",
     "description": "Relativity, introduction to quantum mechanics, atomic and nuclear physics, and physical optics. Pre: 152 or 272 and MATH 243 (or concurrent) or MATH 253A (or concurrent); or consent. DP",
     "prerequisites": "PHYS 152 or PHYS 272 and MATH 243 (or concurrent) or MATH 253A (or concurrent); or consent",
-    "seatsOpen": 0,
-    "waitlistOpen": 30,
+    "seatsOpen": 1,
+    "waitlistOpen": 29,
     "closed": false
   },
   {
@@ -33939,7 +33711,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Chester Vause",
     "description": "Laws of thermodynamics, heat transfer, kinetic theory, statistical mechanics. Pre: 274 and MATH 244 or MATH 253A. DP",
     "prerequisites": "PHYS 274 and MATH 244 or MATH 253A",
-    "seatsOpen": 13,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -33999,7 +33771,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Thomas Browder",
     "description": "Continuation of 480; atomic physics, scattering, perturbation theory. Pre: 480. DP",
     "prerequisites": "PHYS 480",
-    "seatsOpen": 15,
+    "seatsOpen": 14,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34061,7 +33833,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sven Vahsen",
     "description": "Introduction to nuclear and elementary-particle physics. Pre: 480 (or concurrent). DP",
     "prerequisites": "PHYS 480 (or concurrent)",
-    "seatsOpen": 17,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34100,7 +33872,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM SAUND 116",
     "faculty": "Emma French",
     "description": "Perspectives on planning; planning tools and methods; specific Hawai‘i planning–research problems from a multidisciplinary approach. Emphasis on writing instruction. Junior standing or higher or consent. (Cross-listed as SUST 308) DS",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34233,7 +34005,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM KELL 403",
     "faculty": "Margaret Walkover",
     "description": "Introduces undergraduate students to the major political, social, economic, cultural, technological, and historical dimensions of globalization. Special attention will be paid to globalization process that have impacted Hawai‘i and the Asia-Pacific region. A-F only. (Cross-listed as SOC 180) FGB",
-    "seatsOpen": 14,
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34253,9 +34025,9 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM WEB 102",
     "faculty": "Ulamila Cagivanua",
     "description": "Introduction to and critical study of institutions, governments, and political processes in Hawai`i. Attends to race, class, gender, sexuality, indigeneity and nationality. Grounded in Native Hawaiian perspectives, with an emphasis on comparative study and dialogue. Pre: any 100- or 200-level POLS course, or consent. DS",
-    "prerequisites": "any POLS 100- or POLS 200-level POLS course, or consent",
-    "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "prerequisites": "any 100- or 200-level POLS course, or consent",
+    "seatsOpen": 1,
+    "waitlistOpen": 1,
     "closed": false
   },
   {
@@ -34274,9 +34046,9 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, UHM GAR 101",
     "faculty": "Aaron Donaldson",
     "description": "Critical study of issues in contemporary Native Hawaiian politics, with an emphasis on application and active engagement. Pre: any 100- or 200-level POLS course or consent. DS",
-    "prerequisites": "any POLS 100- or POLS 200-level POLS course or consent",
+    "prerequisites": "any 100- or 200-level POLS course or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 5,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -34295,9 +34067,9 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM WEB 114",
     "faculty": "Ciera Lasconia",
     "description": "Critical study of issues in contemporary Native Hawaiian politics, with an emphasis on application and active engagement. Pre: any 100- or 200-level POLS course or consent. DS",
-    "prerequisites": "any POLS 100- or POLS 200-level POLS course or consent",
+    "prerequisites": "any 100- or 200-level POLS course or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -34316,7 +34088,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sankaran Krishna",
     "description": "Introduction to global politics with emphasis on concepts and theories developed from a comparative politics perspective. Sophomore standing or higher. Pre: consent. DS",
     "prerequisites": "consent",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34336,7 +34108,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Nevzat Soguk",
     "description": "Introduction to global politics with emphasis on concepts and theories developed from a comparative politics perspective. Sophomore standing or higher. Pre: consent. DS",
     "prerequisites": "consent",
-    "seatsOpen": 5,
+    "seatsOpen": 6,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34378,7 +34150,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Introduction to global politics with emphasis on concepts and theories developed from an international relations perspective. Sophomore standing or higher. Pre: consent. DS",
     "prerequisites": "consent",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -34437,7 +34209,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, UHM SAUND 244",
     "faculty": "Hannah Hyman",
     "description": "Theories, approaches, concepts, and issues developed or raised in history of political philosophy and thought. Pre: any 100- or 200-level POLS course, or consent. DS",
-    "prerequisites": "any POLS 100- or POLS 200-level POLS course, or consent",
+    "prerequisites": "any 100- or 200-level POLS course, or consent",
     "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
@@ -34457,9 +34229,9 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM SAUND 637",
     "faculty": "Richard Murphy",
     "description": "Theories, approaches, concepts, and issues developed or raised in history of political philosophy and thought. Pre: any 100- or 200-level POLS course, or consent. DS",
-    "prerequisites": "any POLS 100- or POLS 200-level POLS course, or consent",
+    "prerequisites": "any 100- or 200-level POLS course, or consent",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -34499,7 +34271,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Study of the political manipulation of aural and verbal images. Exercises to increase media literacy. Pre: any 100 level POLS course, or consent. DS",
     "prerequisites": "any POLS 100 level POLS course, or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 2,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -34600,7 +34372,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Kaiqing Su",
     "description": "Specific institutions and processes of the American governmental system. Sophomore standing or higher. Pre: consent. DS",
     "prerequisites": "consent",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34737,7 +34509,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM SAUND 637",
     "faculty": "Carolyn Stephenson",
     "description": "Exploration of scientific and cultural resources for nonviolent alternatives in politics. Pre: any 100- or 200-level POLS course, or consent. (Cross-listed as PACE 373) DS",
-    "prerequisites": "any POLS 100- or POLS 200-level POLS course, or consent",
+    "prerequisites": "any 100- or 200-level POLS course, or consent",
     "seatsOpen": 13,
     "waitlistOpen": 10,
     "closed": false
@@ -34758,7 +34530,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lawrence Nitz",
     "description": "Field placement at the Hawai`i Legislature integrated with academic study of political institutions and practices. A-F only. Pre: consent. Recommended: 390. Spring only. DS",
     "prerequisites": "consent",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34857,7 +34629,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM ART 132",
     "faculty": "Akihiko Masuda",
     "description": "An overview of the field: psychophysiology, perception, learning, cognition, stress, personality, social psychology. DS",
-    "seatsOpen": 147,
+    "seatsOpen": 144,
     "waitlistOpen": 50,
     "closed": false
   },
@@ -34876,8 +34648,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Christina Moyer",
     "description": "An overview of the field: psychophysiology, perception, learning, cognition, stress, personality, social psychology. DS",
-    "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "seatsOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -34918,7 +34690,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sakaria Auelua-Toomey",
     "description": "(3 Lec, 1 2-hr Lab) Survey of standard methods and related conceptual issues employed in psychological research. Both experimental and non-experimental methods will be reviewed. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34960,7 +34732,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sakaria Auelua-Toomey",
     "description": "(3 Lec, 1 2-hr Lab) Survey of standard methods and related conceptual issues employed in psychological research. Both experimental and non-experimental methods will be reviewed. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -34981,7 +34753,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Sakaria Auelua-Toomey",
     "description": "(3 Lec, 1 2-hr Lab) Survey of standard methods and related conceptual issues employed in psychological research. Both experimental and non-experimental methods will be reviewed. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35065,7 +34837,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Frequency distributions; graphic methods; central tendency; variability; correlation; reliability; tests of significance. Pre: 100. DS",
     "prerequisites": "PSY 100",
     "seatsOpen": 0,
-    "waitlistOpen": 20,
+    "waitlistOpen": 17,
     "closed": false
   },
   {
@@ -35086,7 +34858,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Emotional, mental, physical, social development from infancy to adulthood; interests and abilities at different age levels. Pre: 100. DS",
     "prerequisites": "PSY 100",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -35106,7 +34878,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Joni Sasaki",
     "description": "Cognitive, behavioral, and emotional effects of people: interpersonal relations, attribution, attitudes, group behavior, stereotypes, social roles, aggression, helping, self-concept; applications. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 47,
+    "seatsOpen": 45,
     "waitlistOpen": 30,
     "closed": false
   },
@@ -35128,7 +34900,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "History, theories, nature of psychological problems, methods of assessment, forms of intervention, current developments. Pre: 100. DS",
     "prerequisites": "PSY 100",
     "seatsOpen": 1,
-    "waitlistOpen": 1,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -35148,7 +34920,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Krista Haapanen",
     "description": "Examination of human functioning in social and ecological context. Topics include stress, health, intergroup relations, culture, ethnicity, social competence, and community empowerment. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 34,
+    "seatsOpen": 33,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35308,7 +35080,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lea Ann Lucas",
     "description": "Theoretical interpretations; survey of major theorists and contemporary controversial issues; major influences in classical and instrumental conditioning. Pre: 100. Recommended: 220. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 0,
+    "seatsOpen": -1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -35327,7 +35099,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Survey of traditional views and leading theories, and research in related topics. Pre: 100. Recommended: 220 or 322. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 36,
+    "seatsOpen": 31,
     "waitlistOpen": 37,
     "closed": false
   },
@@ -35427,7 +35199,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Stephen Fox",
     "description": "Psychological theories and cultural systems; understanding of own and other cultures; psychological and cultural perception of social motivation; cultural similarities and differences in interpersonal relations. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistOpen": 7,
     "closed": false
   },
@@ -35447,7 +35219,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Christina Moyer",
     "description": "Psychosocial aspects of human sexual relationships. Social psychology of emotional and physiological arousal, interpersonal attraction, and societal regulation of intimate relationships. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 31,
+    "seatsOpen": 32,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35466,8 +35238,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "description": "Nature and causes of psychological disorders. Pre: 100. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 1,
-    "waitlistOpen": 53,
+    "seatsOpen": 0,
+    "waitlistOpen": 51,
     "closed": false
   },
   {
@@ -35545,8 +35317,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "I sak Kim",
     "description": "Origin and development of contemporary points of view. Pre: 100. Recommended: 9 credit hours in psychology. DS",
     "prerequisites": "PSY 100",
-    "seatsOpen": 2,
-    "waitlistOpen": 10,
+    "seatsOpen": 0,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -35681,7 +35453,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "In-depth coverage of some area of theory and research in psychobiology, physiological psychology, or sensory processes. Repeatable to six credit hours. Pre: 100. DB",
     "notes": "(Brainmapping: Tools and Technologies)",
     "prerequisites": "PSY 100",
-    "seatsOpen": 10,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35766,7 +35538,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Charlene Baker",
     "description": "In-depth coverage of some area of theory and research in social psychology. Repeatable to six credit hours. DS",
     "notes": "(Cross-Cultural Psychology)",
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35787,7 +35559,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Christina Moyer",
     "description": "In-depth coverage of some area of theory and research in social psychology. Repeatable to six credit hours. DS",
     "notes": "(Contemporary Issues in Human Sexuality)",
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -35807,7 +35579,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Janet Latner",
     "description": "Psychological principles for understanding and dealing with wellness and illness. Theories and research on stress-related disorders; prevention of stress through lifestyle and healthy behaviors. Pre: 100 or consent. Recommended: 220 or 322. DS",
     "prerequisites": "PSY 100 or consent",
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistOpen": 9,
     "closed": false
   },
@@ -35830,7 +35602,7 @@ export const genEdCourses: IcsCourse[] = [
     "notes": "(Child and Adolescent Psychopathology)",
     "prerequisites": "PSY 270, PSY 371 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -35959,7 +35731,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Amanda Candens",
     "description": "Cross-cultural analysis of the religious narratives, beliefs, practices, iconography, and sacred sites related to female deities in the Americas, Polynesia, Asia, the Middle East, Africa, and Europe from prehistory to 1500 C.E. (Cross-listed as WGSS 149) FGA",
     "seatsOpen": 0,
-    "waitlistOpen": 3,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -35978,7 +35750,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Amanda Candens",
     "description": "Cross-cultural analysis of the religious narratives, beliefs, practices, iconography, and sacred sites related to female deities in the Americas, Polynesia, Asia, the Middle East, Africa, and Europe from prehistory to 1500 C.E. (Cross-listed as WGSS 149) FGA",
     "seatsOpen": 0,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -36034,7 +35806,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM HIG 110",
     "faculty": "Jonathan Pettit",
     "description": "Examines the roles contemporary religious groups play in ground movements for sustainability. Introduces students to key scholars, religious leaders, and activists who are implementing sustainable solutions to pressing environmental problems. A-F only. (cross-listed as SUST 170) FGB",
-    "seatsOpen": 54,
+    "seatsOpen": 53,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36093,7 +35865,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 1:30 PM - 4:00 PM, UHM SAKAM C103",
     "faculty": "Gregg Kinkley",
     "description": "Exploration of the diverse approaches and perspectives that American religious groups embrace in addressing controversial and diverse issues of contemporary American life. Emphasis on considering and discussing ethical approaches and practicing oral communication. DH",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36194,7 +35966,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Anastasia Kostetskaya",
     "description": "Continuation of 201. Pre: 201 (with a minimum grade of C) or consent. HSL",
     "prerequisites": "RUS 201 (with a minimum grade of C) or consent",
-    "seatsOpen": 17,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36214,7 +35986,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Mayer",
     "description": "Listening, speaking, reading, writing skills. Structural points introduced inductively. History and culture. Meets four hours weekly. HSL",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -36253,7 +36025,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Edward Danielson",
     "description": "Continuation of SAM 101. Listening, speaking, reading, writing skills. Structural points introduced inductively. History and culture. Meets four hours weekly.",
     "prerequisites": "SAM 101 or consent",
-    "seatsOpen": 8,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36334,7 +36106,7 @@ export const genEdCourses: IcsCourse[] = [
       "HAP"
     ],
     "participation": "In-Person",
-    "schedule": "TR 1:30 PM - 2:45 PM, UHM MOORE 204",
+    "schedule": "TR 1:30 PM - 2:45 PM, UHM STJHN 15",
     "faculty": "Anne McCarrey",
     "description": "Introduction to contemporary Pidgin in Hawai‘i; sociolinguistics of Pidgin; language attitudes; language discrimination; the role of Pidgin in contemporary Hawai‘i, including in media, educational, and interpersonal contexts. DS",
     "seatsOpen": 1,
@@ -36452,7 +36224,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "T 3:00 PM - 5:50 PM, UHM MOORE 102",
     "faculty": "Ayano Kawasaki",
     "description": "Theoretical foundations for the learning and teaching of second/foreign languages. Includes an emphasis on instruction in writing. Sophomore standing or higher.",
-    "seatsOpen": 9,
+    "seatsOpen": 2,
     "waitlistOpen": 20,
     "closed": false
   },
@@ -36472,7 +36244,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Seungeun Lee",
     "description": "Theoretical foundations for the learning and teaching of second/foreign languages. Includes an emphasis on instruction in writing. Sophomore standing or higher.",
     "seatsOpen": 0,
-    "waitlistOpen": 4,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -36531,7 +36303,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM MOORE 103",
     "faculty": "Kent Sakoda",
     "description": "Major historical descriptive, pedagogical aspects; pidgin and creole languages, linguistic change, language variation with an emphasis on Hawaiian, Asian, and Pacific issues. Work with actual language data. DS",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36570,7 +36342,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM BIOMD B103",
     "faculty": "Le Lin",
     "description": "Basic social relationships, social structures, and processes. DS",
-    "seatsOpen": 47,
+    "seatsOpen": 43,
     "waitlistOpen": 25,
     "closed": false
   },
@@ -36627,8 +36399,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Sachi Edwards",
     "description": "Basic social relationships, social structures, and processes. DS",
-    "seatsOpen": 15,
-    "waitlistOpen": 8,
+    "seatsOpen": 10,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -36647,7 +36419,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Hannah Bacol",
     "description": "Basic analytic skills widely used in quantitative analysis of social science data, including descriptive statistics, rates and probability, comparison of groups, introduction to causal relationships, and application of these techniques to real life examples. A-F only. FQ",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -36665,7 +36437,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM KELL 403",
     "faculty": "Margaret Walkover",
     "description": "Introduces undergraduate students to the major political, social, economic, cultural, technological, and historical dimensions of globalization. Special attention will be paid to globalization process that have impacted Hawai‘i and the Asia-Pacific region. A-F only. (Cross-listed as POLS 160) FGB",
-    "seatsOpen": 24,
+    "seatsOpen": 25,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36684,8 +36456,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Kaeokulani Vasconcellos",
     "description": "Race and ethnic relations in world perspective; social, economic, and political problems associated with perception, existence, and accommodation of these groups within the wider society. (Cross-listed as ES 214) DS",
-    "seatsOpen": 28,
-    "waitlistOpen": 3,
+    "seatsOpen": 27,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -36823,7 +36595,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Alexandra Kisitu",
     "description": "Explores current issues in the conceptualization and delivery of health care for women. Pre: 100 or any 200-level SOC course, or WS 151 or WS 202, or POLS 110; or consent. (Cross-listed as WGSS 305) DS",
-    "prerequisites": "SOC 100 or any SOC 200-level SOC course, or WS 151 or WS 202, or POLS 110; or consent",
+    "prerequisites": "SOC 100 or any 200-level SOC course, or WS 151 or WS 202, or POLS 110; or consent",
     "seatsOpen": 11,
     "waitlistOpen": 0,
     "closed": false
@@ -36864,7 +36636,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM WEB 113",
     "faculty": "Hannah Bacol",
     "description": "Causes, processes, and effects of social change and movements, using a variety of cases in and outside the US. Develops written communication skills. DS",
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36883,7 +36655,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM WEB 203",
     "faculty": "Keith Scott",
     "description": "Major theorists and their influences, from Comte to today. DS",
-    "seatsOpen": 30,
+    "seatsOpen": 29,
     "waitlistOpen": 15,
     "closed": false
   },
@@ -36902,7 +36674,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 9:00 AM - 10:15 AM, UHM GRG 227",
     "faculty": "David Johnson",
     "description": "Concepts used in crime, law enforcement, criminal justice, and corrections. Types of criminal behavior; costs and effects of control. DS",
-    "seatsOpen": 26,
+    "seatsOpen": 25,
     "waitlistOpen": 15,
     "closed": false
   },
@@ -36940,8 +36712,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Ashley Rubin",
     "description": "Examines major criminal justice organizations–police, courts, and prisons. Using organizational theory, identifies the role of organizational goals, structure, resources, legitimacy, culture, and front-line workers in shaping criminal justice policy and practice. Pre: 100 or a 200-level SOC course, or consent. DS",
-    "prerequisites": "SOC 100 or a SOC 200-level SOC course, or consent",
-    "seatsOpen": 98,
+    "prerequisites": "SOC 100 or a 200-level SOC course, or consent",
+    "seatsOpen": 99,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -36961,7 +36733,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Alexandra Kisitu",
     "description": "Major principles; social attitudes, theories of conformity and change, person perception and attribution theory, social role, role conflict and role behavior, group structure, and behavior. DS",
     "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -36979,7 +36751,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM ART 101",
     "faculty": "Margaret Walkover",
     "description": "Combines theoretical, scientific and ‘hands-on’ learning to explore how happiness and well-being can be cultivated, even in this challenging era of extreme global climate events. Pre: 100 or a 200-level SOC course. DS",
-    "prerequisites": "SOC 100 or a SOC 200-level SOC course",
+    "prerequisites": "SOC 100 or a 200-level SOC course",
     "seatsOpen": 39,
     "waitlistOpen": 10,
     "closed": false
@@ -37019,7 +36791,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Noreen Kohl",
     "description": "Social factors in disease and treatment; illness behavior, roles of patients and healers; nature of healing professions; use of medical services; alternative systems of medical organization. DS",
-    "seatsOpen": 13,
+    "seatsOpen": 10,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37039,8 +36811,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 1:30 PM - 2:45 PM, UHM WEB 104",
     "faculty": "Keith Scott",
     "description": "Social institutions, family, education, religion, cultural values, social classes, economic development, social movements, gender relations, North-South relations, and unification issues. A-F only. Pre: 100 or any 200-level SOC course, or consent. DS",
-    "prerequisites": "SOC 100 or any SOC 200-level SOC course, or consent",
-    "seatsOpen": 16,
+    "prerequisites": "SOC 100 or any 200-level SOC course, or consent",
+    "seatsOpen": 15,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37060,9 +36832,9 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Noreen Kohl",
     "description": "Effect of sex and gender roles (both traditional and nontraditional) on attitudes and behavior within the family and educational, economic, and governmental systems. Recommended: at least one WS course. Pre: 100 or any 200-level SOC course, or WGSS 151 or any 200- or 300-level WGSS course; or consent. (Cross-listed as WGSS 362) DS",
-    "prerequisites": "SOC 100 or any SOC 200-level SOC course, or WGSS 151 or any SOC 200- or SOC 300-level WGSS course; or consent",
+    "prerequisites": "SOC 100 or any 200-level SOC course, or WGSS 151 or any 200- or 300-level WGSS course; or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 6,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -37080,7 +36852,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Hannah Bacol",
     "description": "Nature of technology, social forces that affect its adoption; impact on society; innovation. DS",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 8,
     "closed": false
   },
@@ -37159,7 +36931,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 3:00 PM - 4:15 PM, UHM BUSAD E204",
     "faculty": "Yan Luo",
     "description": "Survey research design and analysis, including theory selection instrument construction, sampling techniques, data collection, computerized data analysis, and writing up research reports of the findings. DS",
-    "seatsOpen": 10,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37256,7 +37028,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Laura O'Rourke",
     "description": "Conversation, grammar, reading. HSL",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -37293,8 +37065,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 10:30 AM - 11:20 AM, UHM KUY 207",
     "faculty": "Kimberly Galante",
     "description": "Conversation, grammar, reading. HSL",
-    "seatsOpen": 0,
-    "waitlistOpen": 9,
+    "seatsOpen": 1,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -37331,7 +37103,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 11:30 AM - 12:20 PM, UHM KUY 302",
     "faculty": "Kimberly Galante",
     "description": "Conversation, grammar, reading. HSL",
-    "seatsOpen": 9,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37350,7 +37122,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 12:30 PM - 1:20 PM, UHM MOORE 253",
     "faculty": "Laura O'Rourke",
     "description": "Conversation, grammar, reading. HSL",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37589,7 +37361,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ivonne Fitzgerald",
     "description": "Conversation, grammar, reading. Pre: 101. HSL",
     "prerequisites": "SPAN 101",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37649,8 +37421,8 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jose Tome",
     "description": "Continuation of oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 201 and 258. Pre: 102 or 103. HSL",
     "prerequisites": "SPAN 102 or SPAN 103",
-    "seatsOpen": 1,
-    "waitlistOpen": 10,
+    "seatsOpen": 0,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -37711,7 +37483,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 8:30 AM - 9:20 AM, UHM KUY 207",
     "description": "Continuation of oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 201 and 258. Pre: 102 or 103. HSL",
     "prerequisites": "SPAN 102 or SPAN 103",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37752,7 +37524,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 9:30 AM - 10:20 AM, UHM KUY 207",
     "description": "Continuation of oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 201 and 258. Pre: 102 or 103. HSL",
     "prerequisites": "SPAN 102 or SPAN 103",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37773,7 +37545,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Luisa Kou",
     "description": "Continuation of oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 201 and 258. Pre: 102 or 103. HSL",
     "prerequisites": "SPAN 102 or SPAN 103",
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37816,7 +37588,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 201. Oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 202 and 259. Pre: 201 or 258. HSL",
     "prerequisites": "SPAN 201 or SPAN 258",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -37837,7 +37609,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 201. Oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 202 and 259. Pre: 201 or 258. HSL",
     "prerequisites": "SPAN 201 or SPAN 258",
     "seatsOpen": 0,
-    "waitlistOpen": 7,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -37899,7 +37671,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 201. Oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 202 and 259. Pre: 201 or 258. HSL",
     "prerequisites": "SPAN 201 or SPAN 258",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -37920,7 +37692,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Continuation of 201. Oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 202 and 259. Pre: 201 or 258. HSL",
     "prerequisites": "SPAN 201 or SPAN 258",
     "seatsOpen": 0,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -37939,7 +37711,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MWF 8:30 AM - 9:20 AM, UHM MOORE 224",
     "description": "Continuation of 201. Oral practice and grammar study; increasing emphasis on reading and written composition. Students cannot receive credit for both 202 and 259. Pre: 201 or 258. HSL",
     "prerequisites": "SPAN 201 or SPAN 258",
-    "seatsOpen": 8,
+    "seatsOpen": 7,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -37979,7 +37751,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Rae Heather Nylen",
     "description": "Improvement of Spanish vocabulary, language accuracy, and expression of ideas in Spanish through writing. Pre: 202 or 203 or 259, or consent.",
     "prerequisites": "SPAN 202 or SPAN 203 or SPAN 259, or consent",
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38019,7 +37791,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lucia Palacios Corcuera",
     "description": "Intensive practice in spoken Spanish, focusing on the preparation and completion of oral tasks and presentations. Not open to (near)-native speakers. Pre: 202 or 259, or consent.",
     "prerequisites": "SPAN 202 or SPAN 259, or consent",
-    "seatsOpen": 5,
+    "seatsOpen": 4,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38040,7 +37812,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Students will begin to develop the listening and memory skills for direct and inverse interpretation. Sophomore standing or higher. Pre: 301 or consent.",
     "prerequisites": "SPAN 301 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -38061,7 +37833,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Survey of the history and cultures of Spain. Pre: 301 or consent. DH",
     "prerequisites": "SPAN 301 or consent",
     "seatsOpen": 0,
-    "waitlistOpen": 8,
+    "waitlistOpen": 7,
     "closed": false
   },
   {
@@ -38175,9 +37947,10 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "M 10:50 AM - 1:20 PM, UHM ONO A",
+    "faculty": "Mari Oto",
     "description": "Concepts and methods to develop sensitivity and awareness of cultural influences on behaviors related to schooling. Examines intersections of Native Hawaiian culture with Asian and/or Pacific Islanders fostering multicultural respect and understanding through cross-cultural analysis. A-F only. DS",
     "seatsOpen": 5,
-    "waitlistOpen": 1,
+    "waitlistOpen": 5,
     "closed": false
   },
   {
@@ -38329,7 +38102,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Michael Cooney",
     "description": "Introduction to the environment, climate change, and sustainability as they apply to ecosystems. Sustainability will be introduced through active learning exercises that address sustainable development and the three pillars of sustainability. A-F only. (Cross-listed as GES 102 and OCN 102) DB",
-    "seatsOpen": 220,
+    "seatsOpen": 217,
     "waitlistOpen": 55,
     "closed": false
   },
@@ -38388,7 +38161,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Andrea Kealoha",
     "description": "Environmentally sustainable and non-sustainable practices, and the impacts of climate change, on the development and spread of human societies from pre-history to the 1500s in Asia, Africa, Europe, the Americas, and Hawai‘i/Oceania. Active learning environment. (Cross-listed as OCN 105) FGA",
-    "seatsOpen": 7,
+    "seatsOpen": 9,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38446,7 +38219,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Frank Zelko",
     "description": "Explores the influence of nature–climate, topography, plants, animals, and microorganisms–on human history and the way people, in turn, have influenced the natural world around them. (Cross-listed as HIST 157) FGC",
-    "seatsOpen": 114,
+    "seatsOpen": 111,
     "waitlistOpen": 50,
     "closed": false
   },
@@ -38465,7 +38238,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM HIG 110",
     "faculty": "Jonathan Pettit",
     "description": "Examines the roles contemporary religious groups play in ground movements for sustainability. Introduces students to key scholars, religious leaders, and activists who are implementing sustainable solutions to pressing environmental problems. A-F only. (cross-listed as REL 170) FGB",
-    "seatsOpen": 59,
+    "seatsOpen": 60,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38626,7 +38399,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 12:00 PM - 1:15 PM, UHM KUY 213",
     "faculty": "Micah Fisher",
     "description": "Centers around the ethical dilemmas of environmental and climate challenges and examines available mechanisms for solving them. Develops written communication skills through a critical lens from a political ecology and environmental justice perspective. Pre: any social science 100- or 200-level course or consent. (Cross-listed as PACE 316) DS",
-    "prerequisites": "any social science SUST 100- or SUST 200-level course or consent",
+    "prerequisites": "any social science 100- or 200-level course or consent",
     "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
@@ -38646,7 +38419,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM GIL 306",
     "faculty": "Hector Valenzuela",
     "description": "Overview of environmental issues related to agriculture, specifically pest management issues, and options for environmentally responsible management and amelioration of these impacts. Ethical issues on impact of agriculture on the environment will be discussed. (Cross-listed as PEPS 310)",
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38690,7 +38463,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Carolyn Stephenson",
     "description": "Evolution of international politics, law and decision-making on a variety of environmental concerns; from endangered species to pollution to climate change. Interaction of population, development, and environment in global governance. (Cross-listed as POLS 324) DS",
     "seatsOpen": 17,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -38791,7 +38564,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 12:30 PM - 4:20 PM, UHM MAGOON 101B",
     "faculty": "Koon-Hui Wang",
     "description": "Provides knowledge and understanding of soils, agroecology, and sustainable approaches for plant health management, and prepares students for applied research in various tropical cropping systems. A-F only. (Alt. years: spring) (Cross-listed as PEPS 410 and TPSS 410)",
-    "seatsOpen": 19,
+    "seatsOpen": 18,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -38953,7 +38726,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(2 Lec, 1 1-hr Lab) Geography, geology, climatology, biotic environment of Pacific Basin and Hawaiian Islands; endemism and evolution in terrestrial and marine biota. Sophomore standing or higher. Pre: BIOL 171 and (BIOL 172 or BOT 201). (Cross-listed as BIOL 454) DB",
     "prerequisites": "BIOL 171 and (BIOL 172 or BOT 201)",
     "seatsOpen": 18,
-    "waitlistOpen": 18,
+    "waitlistOpen": 17,
     "closed": false
   },
   {
@@ -38974,7 +38747,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "(2 Lec, 1 1-hr Lab) Geography, geology, climatology, biotic environment of Pacific Basin and Hawaiian Islands; endemism and evolution in terrestrial and marine biota. Sophomore standing or higher. Pre: BIOL 171 and (BIOL 172 or BOT 201). (Cross-listed as BIOL 454) DB",
     "prerequisites": "BIOL 171 and (BIOL 172 or BOT 201)",
     "seatsOpen": 17,
-    "waitlistOpen": 7,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -39055,7 +38828,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:15 PM, UHM GRG 214",
     "faculty": "Natalia Tuipulotu",
     "description": "Orientation to the profession of social work; historical development, values and philosophy, scope and aims. DS",
-    "seatsOpen": 7,
+    "seatsOpen": 8,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -39132,6 +38905,7 @@ export const genEdCourses: IcsCourse[] = [
     ],
     "participation": "In-Person",
     "schedule": "T 5:30 PM - 8:00 PM, UHM WEB 114",
+    "faculty": "Kristin Kaniaupio",
     "description": "Study of U.S. social welfare institutional structures, programs, and policies addressing human need; focus on Hawai‘i’s legislative processes and social service programs; emphasis on oral communication inherent to advocacy, legislative, and policymaking processes. SW majors only. Pre: 325. DS",
     "prerequisites": "SW 325",
     "seatsOpen": 3,
@@ -39293,7 +39067,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "F 1:30 PM - 2:20 PM, UHM SAKAM D102 + Online async",
     "faculty": "Cameryn Richardson",
     "description": "(2 Lec, 1 1-hr Lab) Performance traditions of Africa, Asia, Australia, Europe, North America, and the Pacific from the 5th century B.C. to the present. Analysis of political, religious, and technological conditions of theatre. Includes practical theatre workshop. Emphasis on writing instruction. A-F only. DA",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 7,
     "closed": false
   },
@@ -39334,7 +39108,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "John Branner",
     "description": "Students view locally-produced theatre and dance productions and write performance reviews. Readings, writing, and class discussion will guide students to understand each performance. Performances include theatre, dance, musical theatre, opera, and performance art. Repeatable one time. (Spring only) (Cross-listed as DNCE 152) DH",
     "seatsOpen": 1,
-    "waitlistOpen": 2,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -39393,7 +39167,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Tracie Lopes",
     "description": "Designed for students with no hula experience. Introduces students to the basic foundational skills of hula and emphasizes the importance of language, basic body movements and vocal techniques. Repeatable one time. (Cross-listed as DNCE 188) DA",
     "seatsOpen": 14,
-    "waitlistOpen": 5,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -39492,7 +39266,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 11:30 AM - 12:45 PM, UHM KT MD",
     "faculty": "Ella Ziel",
     "description": "Beginning acting techniques for theatre and screen media including exercises, improvisations, monologues, and scenes. Focus on voice, relaxation, body awareness, and freedom from self-consciousness. Emphasis on writing instruction as appropriate to discipline. Repeatable one time with consent. DA",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -39512,7 +39286,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM KT MD",
     "faculty": "Robert Torigoe",
     "description": "Beginning acting techniques for theatre and screen media including exercises, improvisations, monologues, and scenes. Focus on voice, relaxation, body awareness, and freedom from self-consciousness. Emphasis on writing instruction as appropriate to discipline. Repeatable one time with consent. DA",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -39552,7 +39326,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 10:30 AM - 11:45 AM, UHM KT MS",
     "faculty": "Edmund Refuerzo",
     "description": "Beginning acting techniques for theatre and screen media including exercises, improvisations, monologues, and scenes. Focus on voice, relaxation, body awareness, and freedom from self-consciousness. Emphasis on writing instruction as appropriate to discipline. Repeatable one time with consent. DA",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -39571,8 +39345,8 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 12:00 PM - 1:20 PM, UHM KT MS",
     "faculty": "Justin Fragiao",
     "description": "Survey class introducing theater management, lighting, costuming, scenery, and other aspects of theatre that relate to producing stage performances. (Cross-listed as DNCE 240) DA",
-    "seatsOpen": 1,
-    "waitlistOpen": 8,
+    "seatsOpen": 0,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -39612,7 +39386,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Further exploration of character development and dramatic action through textual analysis. Repeatable one time with consent. Pre: 221 or 222 or consent. DA",
     "prerequisites": "THEA 221 or THEA 222 or consent",
     "seatsOpen": -3,
-    "waitlistOpen": 10,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -39631,7 +39405,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Joshua Tavares",
     "description": "Advanced acting techniques for film and TV production. Taping/filming of scenes and full-length scripts. Repeatable one time. Pre: 323 and consent. DA",
     "prerequisites": "THEA 323 and consent",
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -40035,7 +39809,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "TR 9:00 AM - 10:15 AM, UHM CR 115",
     "faculty": "Yang Xu",
     "description": "An integrated cross-cultural approach to the study of foods and cultures. Examine history, concepts, principles of cultures and cuisines, the background of food tradition including habitat, social status, religious beliefs, gender, and other environmental  considerations. A-F only. FGB",
-    "seatsOpen": 12,
+    "seatsOpen": 13,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -40178,7 +39952,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Ingrid Lin",
     "description": "Principles of resort and spa development. Essential aspects of understanding the leadership and interrelationships of managing/operating and marketing resorts, spas, and wellness. A-F only. Pre: 314. Recommended: 305.",
     "prerequisites": "TIM 314",
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -40218,7 +39992,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Joseph Patoskie",
     "description": "Seminar examining the social, environmental, economic factors of sustainable tourism development. Emphasis on methods and processes and the role of stakeholders (government, industry, host community, tourists). Group projects. A-F only. Pre: 101 and departmental approval. (Cross-listed as SUST 421)",
     "prerequisites": "TIM 101 and departmental approval",
-    "seatsOpen": 22,
+    "seatsOpen": 21,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -40258,7 +40032,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Xiaodan Mao-Clark",
     "description": "Strategic management in the travel/hospitality industry. Case study analysis, discussion and written reports, covering strategies, management problems and industry issues. Emphasis on writing instruction. A-F only. Pre: 303, 304, 305 and graduating senior.",
     "prerequisites": "TIM 303, TIM 304, TIM 305 and graduating senior",
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistOpen": 5,
     "closed": false
   },
@@ -40436,7 +40210,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "M 12:30 PM - 4:20 PM, UHM MAGOON 101B",
     "faculty": "Koon-Hui Wang",
     "description": "Provides knowledge and understanding of soils, agroecology, and sustainable approaches for plant health management, and prepares students for applied research in various tropical cropping systems. A-F only. (Alt. years: spring) (Cross-listed as PEPS 410 and SUST 410)",
-    "seatsOpen": 18,
+    "seatsOpen": 17,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -40476,7 +40250,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Tai Maaz",
     "description": "(3 Lec, 1 3-hr Lab) Biological, chemical, and physical processes governing the cycling of nutrients in agroecosystems, crop and livestock production, and the effects on surrounding unmanaged ecosystems. Pre: (304 and CHEM 161) with a minimum grade of C-, or consent. (Cross-listed as NREM 460)DB",
     "prerequisites": "(TPSS 304 and CHEM 161) with a minimum grade of C-, or consent",
-    "seatsOpen": 15,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -40634,7 +40408,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Jennie Tran",
     "description": "Continuation of 101. Pre: 101 or consent. HSL",
     "prerequisites": "VIET 101 or consent",
-    "seatsOpen": 3,
+    "seatsOpen": 2,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -40715,7 +40489,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM MIL 101",
     "faculty": "Jiyoung Lee",
     "description": "Introduction to feminist interdisciplinary analysis from global and critical perspectives; relationships between women and men from Asia-Pacific, Hawaiian, and other cultures, with a focus on gender, race, class, and sexual dynamics; exploration of women?s negotiations with institutional dynamics. DS",
-    "seatsOpen": 17,
+    "seatsOpen": 16,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -40734,7 +40508,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "So Yeon Kim",
     "description": "Explores how gender, sex, and sexuality become key elements in human society from 1500 CE to present. Examines world cultures from multiple perspectives, stressing issues and forces of continuing influence. A-F only. FGB",
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistOpen": 0,
     "closed": false
   },
@@ -40753,7 +40527,7 @@ export const genEdCourses: IcsCourse[] = [
     "schedule": "Online async",
     "faculty": "Alexandra Kisitu",
     "description": "Explores current issues in the conceptualization and delivery of health care for women. Pre: 151 or 202, or SOC 100 or any 200-level SOC course, or POLS 110; or consent. (Cross-listed as WS 305) DS",
-    "prerequisites": "WGSS 151 or WGSS 202, or SOC 100 or any WGSS 200-level SOC course, or POLS 110; or consent",
+    "prerequisites": "WGSS 151 or WGSS 202, or SOC 100 or any 200-level SOC course, or POLS 110; or consent",
     "seatsOpen": 29,
     "waitlistOpen": 0,
     "closed": false
@@ -40817,7 +40591,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological sciences. (Cross-listed as BIOL 350) DB",
     "prerequisites": "one semester of biological sciences",
     "seatsOpen": 181,
-    "waitlistOpen": 68,
+    "waitlistOpen": 67,
     "closed": false
   },
   {
@@ -40838,7 +40612,7 @@ export const genEdCourses: IcsCourse[] = [
     "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological sciences. (Cross-listed as BIOL 350) DB",
     "prerequisites": "one semester of biological sciences",
     "seatsOpen": 193,
-    "waitlistOpen": 9,
+    "waitlistOpen": 10,
     "closed": false
   },
   {
@@ -40940,7 +40714,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Lisa Vallin",
     "description": "Multi-disciplinary course that draws from various disciplines in Social Science to explore human sexualities. Significant focus on ethical dilemmas and the utilization of ethical frameworks anchored in utilitarianism, rights, justice, virtue, and the common good. A-F only. Pre: one of 151, 202, 315 or 350; or consent. DS",
     "prerequisites": "one of WGSS 151, WGSS 202, WGSS 315 or WGSS 350; or consent",
-    "seatsOpen": 73,
+    "seatsOpen": 72,
     "waitlistOpen": 10,
     "closed": false
   },
@@ -41023,7 +40797,7 @@ export const genEdCourses: IcsCourse[] = [
     "faculty": "Marina Karides",
     "description": "Explores ethics of the present and historic expansions of the fashion industry and its environmental impact globally. Examines how gender/race/class shape garment production and consumption and fashion activism in world regions. Emphasis on oral/written communication. A-F only. Junior standing or higher. (Cross-listed as GEO 433) DS",
     "seatsOpen": 20,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {

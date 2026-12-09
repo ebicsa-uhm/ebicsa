@@ -120,6 +120,18 @@ describe('extractPrereqs', () => {
     );
   });
 
+  it('preserves level-range wording instead of inventing course codes', () => {
+    expect(extractPrereqs('Pre: any 100- or 200-level POLS course; or consent.', 'PACE')).toBe(
+      'any 100- or 200-level POLS course; or consent',
+    );
+    expect(
+      extractPrereqs('Pre: any social science 100- or 200-level course or consent. DS', 'PACE'),
+    ).toBe('any social science 100- or 200-level course or consent');
+    expect(extractPrereqs('Pre: one course (108, 121-126) or consent.', 'MUS')).toBe(
+      'one course (MUS 108, MUS 121-126) or consent',
+    );
+  });
+
   it('does not double-prefix explicit alpha codes', () => {
     expect(extractPrereqs('Pre: ICS 311 (C) and ICS 314 (C)', 'ICS')).toBe(
       'ICS 311 (C) and ICS 314 (C)',

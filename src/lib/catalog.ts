@@ -9,6 +9,7 @@ import { allCourses, CATALOG_TERM, CATALOG_SYNCED_AT } from '../data/courseCatal
 import type { IcsCourse } from '../data/icsCourses';
 import { parseMeetings } from './parse-meetings';
 import type { MeetingData } from './parse-meetings';
+import { seatStatus, type SeatStatus } from './seat-status';
 
 /**
  * Normalized catalog derived from src/data/courseCatalog.ts. This is the single
@@ -55,6 +56,11 @@ export type CatalogSection = {
   attributes: string | null;
   attrCodes: string[];
   gradeMode: string | null;
+  /** Banner seat counts; null when the sync had no count row for the CRN. */
+  seatsOpen: number | null;
+  waitlistOpen: number | null;
+  /** Derived with the shared rule in src/lib/seat-status.ts. */
+  status: SeatStatus;
   courseCode: string;
 };
 
@@ -99,11 +105,12 @@ export type Catalog = {
   requirementCourses: CatalogRequirementCourse[];
 };
 
-/** A course-level field only survives when every entry agrees — otherwise it
- *  belongs to the sections, not the course (e.g. attributes, grade modes). */
+/** A course-level field only survives when EVERY entry has the same value —
+ *  if siblings differ or any sibling lacks a value, it stays section-specific
+ *  (e.g. attributes, grade modes) instead of leaking onto the course. */
 function commonValue(entries: IcsCourse[], pick: (e: IcsCourse) => string | undefined) {
-  const values = new Set(entries.map(pick).filter((v): v is string => !!v));
-  return values.size === 1 ? [...values][0] : null;
+  const values = entries.map(pick);
+  return values.every((value) => value && value === values[0]) ? values[0]! : null;
 }
 
 function buildOfferings() {
@@ -150,6 +157,9 @@ function buildOfferings() {
         attributes: entry.attributes ?? null,
         attrCodes: entry.attrCodes ?? [],
         gradeMode: entry.gradeMode ?? null,
+        seatsOpen: entry.seatsOpen ?? null,
+        waitlistOpen: entry.waitlistOpen ?? null,
+        status: seatStatus(entry),
         courseCode: code,
       });
       meetings.push(

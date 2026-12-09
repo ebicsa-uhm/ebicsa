@@ -8,7 +8,7 @@
     "code": "202730",
     "campus": "MAN"
   },
-  "syncedAt": "2026-12-07T20:33:23.172Z",
+  "syncedAt": "2026-12-08T21:30:16.652Z",
   "courses": [
     {
       "code": "ANSC 201",
@@ -7564,7 +7564,7 @@
         {
           "crn": "54594",
           "number": "001",
-          "instructor": "Viviana Mancuso",
+          "instructor": "Yiwen Song",
           "attributes": [
             {
               "code": "DP",

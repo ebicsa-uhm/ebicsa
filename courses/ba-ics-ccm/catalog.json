@@ -8,7 +8,7 @@
     "campus": "MAN",
     "subject": "ICS"
   },
-  "syncedAt": "2026-12-07T07:26:02.133Z",
+  "syncedAt": "2026-12-08T21:23:38.038Z",
   "courses": [
     {
       "code": "ICS 111",
@@ -244,9 +244,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 24,
+            "enrolled": 25,
             "maxEnrollment": 40,
-            "seatsAvailable": 16,
+            "seatsAvailable": 15,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -286,9 +286,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 22,
+            "enrolled": 21,
             "maxEnrollment": 40,
-            "seatsAvailable": 18,
+            "seatsAvailable": 19,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -337,9 +337,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 12,
+            "enrolled": 13,
             "maxEnrollment": 40,
-            "seatsAvailable": 28,
+            "seatsAvailable": 27,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -580,9 +580,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 37,
+            "enrolled": 38,
             "maxEnrollment": 80,
-            "seatsAvailable": 43,
+            "seatsAvailable": 42,
             "waitlistAvailable": 12,
             "waitlistCount": 0
           },
@@ -622,9 +622,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 40,
+            "enrolled": 41,
             "maxEnrollment": 60,
-            "seatsAvailable": 20,
+            "seatsAvailable": 19,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -828,9 +828,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 40,
+            "enrolled": 41,
             "maxEnrollment": 50,
-            "seatsAvailable": 10,
+            "seatsAvailable": 9,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -913,8 +913,8 @@
             "enrolled": 25,
             "maxEnrollment": 25,
             "seatsAvailable": 0,
-            "waitlistAvailable": 9,
-            "waitlistCount": 1
+            "waitlistAvailable": 8,
+            "waitlistCount": 2
           },
           "notes": null,
           "gradeModes": [
@@ -994,9 +994,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 14,
+            "enrolled": 15,
             "maxEnrollment": 25,
-            "seatsAvailable": 11,
+            "seatsAvailable": 10,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -1045,9 +1045,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 53,
+            "enrolled": 54,
             "maxEnrollment": 60,
-            "seatsAvailable": 7,
+            "seatsAvailable": 6,
             "waitlistAvailable": 10,
             "waitlistCount": 0
           },
@@ -1267,12 +1267,12 @@
           "number": "004",
           "instructor": null,
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 29,
+            "enrolled": 30,
             "maxEnrollment": 30,
-            "seatsAvailable": 1,
+            "seatsAvailable": 0,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1389,14 +1389,14 @@
           "number": "006",
           "instructor": null,
           "participation": "In-Person",
-          "status": "Waitlist",
+          "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 30,
+            "enrolled": 29,
             "maxEnrollment": 30,
-            "seatsAvailable": 0,
-            "waitlistAvailable": 10,
-            "waitlistCount": 0
+            "seatsAvailable": 1,
+            "waitlistAvailable": 9,
+            "waitlistCount": 1
           },
           "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
           "gradeModes": [
@@ -1453,9 +1453,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 20,
+            "enrolled": 21,
             "maxEnrollment": 30,
-            "seatsAvailable": 10,
+            "seatsAvailable": 9,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1578,8 +1578,8 @@
             "enrolled": 29,
             "maxEnrollment": 30,
             "seatsAvailable": 1,
-            "waitlistAvailable": 0,
-            "waitlistCount": 10
+            "waitlistAvailable": 1,
+            "waitlistCount": 9
           },
           "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
           "gradeModes": [
@@ -1767,9 +1767,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 29,
+            "enrolled": 28,
             "maxEnrollment": 30,
-            "seatsAvailable": 1,
+            "seatsAvailable": 2,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1828,9 +1828,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 29,
+            "enrolled": 28,
             "maxEnrollment": 30,
-            "seatsAvailable": 1,
+            "seatsAvailable": 2,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -1950,9 +1950,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 28,
+            "enrolled": 29,
             "maxEnrollment": 30,
-            "seatsAvailable": 2,
+            "seatsAvailable": 1,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -2069,12 +2069,12 @@
           "number": "008",
           "instructor": "Daniel Erman",
           "participation": "In-Person",
-          "status": "Waitlist",
+          "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 30,
+            "enrolled": 29,
             "maxEnrollment": 30,
-            "seatsAvailable": 0,
+            "seatsAvailable": 1,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },
@@ -2130,14 +2130,14 @@
           "number": "009",
           "instructor": "Daniel Erman",
           "participation": "In-Person",
-          "status": "Open",
+          "status": "Waitlist",
           "closed": false,
           "seats": {
-            "enrolled": 29,
+            "enrolled": 30,
             "maxEnrollment": 30,
-            "seatsAvailable": 1,
-            "waitlistAvailable": 0,
-            "waitlistCount": 20
+            "seatsAvailable": 0,
+            "waitlistAvailable": 1,
+            "waitlistCount": 19
           },
           "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
           "gradeModes": [
@@ -2197,8 +2197,8 @@
             "enrolled": 30,
             "maxEnrollment": 30,
             "seatsAvailable": 0,
-            "waitlistAvailable": 5,
-            "waitlistCount": 15
+            "waitlistAvailable": 6,
+            "waitlistCount": 14
           },
           "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
           "gradeModes": [
@@ -2467,12 +2467,12 @@
           "number": "002",
           "instructor": null,
           "participation": "In-Person",
-          "status": "Waitlist",
+          "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 35,
+            "enrolled": 34,
             "maxEnrollment": 35,
-            "seatsAvailable": 0,
+            "seatsAvailable": 1,
             "waitlistAvailable": 16,
             "waitlistCount": 4
           },
@@ -2533,14 +2533,14 @@
           "number": "004",
           "instructor": null,
           "participation": "In-Person",
-          "status": "Waitlist",
+          "status": "Full",
           "closed": false,
           "seats": {
             "enrolled": 35,
             "maxEnrollment": 35,
             "seatsAvailable": 0,
-            "waitlistAvailable": 1,
-            "waitlistCount": 19
+            "waitlistAvailable": 0,
+            "waitlistCount": 20
           },
           "notes": null,
           "gradeModes": [
@@ -2569,9 +2569,9 @@
           "status": "Open",
           "closed": false,
           "seats": {
-            "enrolled": 1,
+            "enrolled": 4,
             "maxEnrollment": 30,
-            "seatsAvailable": 29,
+            "seatsAvailable": 26,
             "waitlistAvailable": 20,
             "waitlistCount": 0
           },

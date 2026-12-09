@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildCatalog } from './lib/catalog';
+import { toCsv, type CsvRow } from './lib/catalog-csv';
 
 /**
  * Exports the normalized catalog to data/*.json and data/csv/*.csv.
@@ -15,22 +16,6 @@ import { buildCatalog } from './lib/catalog';
 
 const outDir = join(process.cwd(), 'data');
 const csvDir = join(outDir, 'csv');
-
-type Row = Record<string, string | number | boolean | null>;
-
-function toCsv(rows: Row[]): string {
-  if (rows.length === 0) return '';
-  const columns = Object.keys(rows[0]);
-  const escape = (value: Row[string]) => {
-    const text = value === null ? '' : String(value);
-    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
-  };
-  const lines = [
-    columns.join(','),
-    ...rows.map((row) => columns.map((column) => escape(row[column])).join(',')),
-  ];
-  return `${lines.join('\n')}\n`;
-}
 
 function main() {
   const catalog = buildCatalog();
@@ -49,7 +34,7 @@ function main() {
 
   for (const [name, rows] of Object.entries(entities)) {
     writeFileSync(join(outDir, `${name}.json`), `${JSON.stringify(rows, null, 2)}\n`);
-    writeFileSync(join(csvDir, `${name}.csv`), toCsv(rows as Row[]));
+    writeFileSync(join(csvDir, `${name}.csv`), toCsv(rows as CsvRow[]));
     console.log(`  ${name}: ${rows.length} rows`);
   }
 
