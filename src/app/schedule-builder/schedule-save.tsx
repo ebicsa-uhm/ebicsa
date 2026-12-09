@@ -2,16 +2,17 @@
 
 import Link from 'next/link';
 import { Spinner } from 'react-bootstrap';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
 import { getSuggestedScheduleName, saveSchedule } from '../my-schedules/actions';
 
-export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved }: {
+export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved, reveal = 'below' }: {
   term: string;
   crns: string[];
   disabled: boolean;
   buttonRef: RefObject<HTMLButtonElement | null>;
   onSaved: () => void;
+  reveal?: 'below' | 'beside';
 }) {
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState('');
@@ -20,14 +21,17 @@ export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved 
   const [error, setError] = useState('');
   const [outcome, setOutcome] = useState<Awaited<ReturnType<typeof saveSchedule>> | null>(null);
   const field = useRef<HTMLInputElement>(null);
+  const doneButton = useRef<HTMLButtonElement>(null);
+  const showPanel = editing || outcome !== null;
 
-  function focusName() {
+  const focusName = useCallback(() => {
     field.current?.focus({ preventScroll: true });
+    if (reveal === 'beside') return;
     field.current?.scrollIntoView({
       block: 'center',
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     });
-  }
+  }, [reveal]);
 
   useEffect(() => {
     if (!editing) return;
@@ -39,7 +43,11 @@ export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved 
       if (active) setError('Could not load the suggested name. Leave it blank for automatic numbering.');
     });
     return () => { active = false; };
-  }, [editing]);
+  }, [editing, focusName]);
+
+  useEffect(() => {
+    if (reveal === 'beside' && outcome) doneButton.current?.focus({ preventScroll: true });
+  }, [outcome, reveal]);
 
   async function confirm(event: FormEvent) {
     event.preventDefault();
@@ -66,9 +74,9 @@ export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved 
   }
 
   return (
-    <section aria-label="Save schedule">
+    <section aria-label="Save schedule" data-save-layout={reveal}>
       <div className="text-end">
-        <button type="button" ref={buttonRef} disabled={disabled || pending} className="btn btn-success rounded-pill px-4"
+        <button type="button" ref={buttonRef} aria-expanded={reveal === 'beside' ? showPanel : editing} disabled={disabled || pending} className="btn btn-success rounded-pill px-4"
           onClick={() => {
             if (editing) { focusName(); return; }
             setName('');
@@ -80,32 +88,40 @@ export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved 
           Save Schedule
         </button>
       </div>
-      {editing && (
-        <form onSubmit={confirm} className="mt-2">
-          <label htmlFor="schedule-name" className="form-label">Schedule name (optional)</label>
-          <div className="d-flex flex-wrap gap-2">
-            <input ref={field} id="schedule-name" className="form-control" maxLength={80} value={name}
-              placeholder={suggestion} disabled={pending} onChange={(event) => setName(event.target.value)} />
-            <button className="btn btn-success" type="submit" disabled={pending}>
-              {pending ? (
-                <span role="status" className="d-inline-flex align-items-center gap-2">
-                  <Spinner animation="border" size="sm" aria-hidden="true" />
-                  Saving…
-                </span>
-              ) : 'Confirm Save'}
-            </button>
-            <button className="btn btn-outline-secondary" type="button" disabled={pending}
-              onClick={() => { setEditing(false); buttonRef.current?.focus(); }}>Cancel</button>
-          </div>
-          {error && <p className="text-danger mt-2" role="alert">{error}</p>}
-        </form>
-      )}
-      {outcome && !('error' in outcome) && (
-        <div className="mt-2">
-          {'duplicateId' in outcome ? (
-            <p role="alert" className="text-danger">{outcome.message}. Saved as “<strong><Link className="link-danger" href={`/my-schedules?schedule=${outcome.duplicateId}`}>{outcome.name}</Link></strong>” in {outcome.inHistory ? 'Past schedules' : 'My Schedules'}.</p>
-          ) : (
-            <p role="status"><strong>Saved successfully!</strong> “<strong><Link href={`/my-schedules?schedule=${outcome.id}`}>{outcome.name}</Link></strong>” was added to My Schedules.</p>
+      {showPanel && (
+        <div data-save-panel>
+          {editing && (
+            <form onSubmit={confirm} className={reveal === 'below' ? 'mt-2' : undefined}>
+              <label htmlFor="schedule-name" className="form-label">Schedule name (optional)</label>
+              <div className="d-flex flex-wrap gap-2">
+                <input ref={field} id="schedule-name" className="form-control" maxLength={80} value={name}
+                  placeholder={suggestion} disabled={pending} onChange={(event) => setName(event.target.value)} />
+                <button className="btn btn-success" type="submit" disabled={pending}>
+                  {pending ? (
+                    <span role="status" className="d-inline-flex align-items-center gap-2">
+                      <Spinner animation="border" size="sm" aria-hidden="true" />
+                      Saving…
+                    </span>
+                  ) : 'Confirm Save'}
+                </button>
+                <button className="btn btn-outline-secondary" type="button" disabled={pending}
+                  onClick={() => { setEditing(false); buttonRef.current?.focus(); }}>Cancel</button>
+              </div>
+              {error && <p className="text-danger mt-2" role="alert">{error}</p>}
+            </form>
+          )}
+          {outcome && !('error' in outcome) && (
+            <div className={reveal === 'below' ? 'mt-2' : undefined}>
+              {'duplicateId' in outcome ? (
+                <p role="alert" className="text-danger">{outcome.message}. Saved as “<strong><Link className="link-danger" href={`/my-schedules?schedule=${outcome.duplicateId}`}>{outcome.name}</Link></strong>” in {outcome.inHistory ? 'Past schedules' : 'My Schedules'}.</p>
+              ) : (
+                <p role="status"><strong>Saved successfully!</strong> “<strong><Link href={`/my-schedules?schedule=${outcome.id}`}>{outcome.name}</Link></strong>” was added to My Schedules.</p>
+              )}
+              {reveal === 'beside' && (
+                <button type="button" ref={doneButton} className="btn btn-outline-secondary btn-sm mt-2"
+                  onClick={() => { setOutcome(null); buttonRef.current?.focus(); }}>Done</button>
+              )}
+            </div>
           )}
         </div>
       )}

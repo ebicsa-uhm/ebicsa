@@ -7,17 +7,16 @@ import { test, expect } from './auth-utils';
 class ScheduleBuilder {
   constructor(readonly page: Page) {}
 
-  async generate(codes: string[]) {
+  async generate(code: string, credits: number) {
     await this.page.goto('http://localhost:3000/schedule-builder');
-    // Wait for the Builder to hydrate before interacting with its search form.
     await this.page.waitForLoadState('networkidle');
-    for (const code of codes) {
-      await this.page.getByLabel('Find a course').fill(code);
-      await this.page.getByLabel('Course suggestions').getByRole('button', { name: new RegExp(code) }).click();
-      await this.page.getByRole('button', { name: 'No, keep default' }).click();
-    }
+    await this.page.getByRole('button', { name: `Prefer ${code}`, exact: true }).click();
+    await this.page.getByLabel('Target credits').fill(String(credits));
     await this.page.getByRole('button', { name: 'Generate Schedule' }).click();
-    await this.page.getByRole('button', { name: 'View schedules' }).click();
+    const generation = this.page.getByRole('dialog', { name: 'Generating schedule' });
+    await expect(generation).toBeVisible();
+    await expect(generation).toHaveCount(0);
+    await expect(this.page.getByText(`${credits} of ${credits} target credits`)).toBeVisible();
   }
 
   async openSave(number: number) {
@@ -39,9 +38,10 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
   const password = randomUUID();
   const user = await prisma.user.create({ data: { email, password: await hash(password, 10) } });
   try {
+    await prisma.completedCourse.create({ data: { userId: user.id, courseCode: 'MATH 241', grade: 'A', source: 'manual' } });
     const page = await getUserPage(email, password);
     const builder = new ScheduleBuilder(page);
-    await builder.generate(['ICS 311']);
+    await builder.generate('ICS 111', 4);
     // Staying on the page after a navigation warning opens the inline name field.
     await page.getByRole('main').getByRole('link', { name: 'Home', exact: true }).click();
     await page.getByRole('dialog', { name: 'Leave without saving?' }).getByRole('button', { name: 'Stay and save' }).click();
@@ -59,7 +59,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(page.getByRole('heading', { level: 2, name: 'Spring 2027 Schedule 1' })).toBeVisible();
     await expect(prisma.savedSchedule.count({ where: { userId: user.id } })).resolves.toBe(1);
 
-    await builder.generate(['ICS 314']);
+    await builder.generate('ICS 141', 3);
     await builder.openSave(2);
     await page.getByLabel('Schedule name (optional)').fill('MWF classes');
     await builder.confirm();
@@ -69,21 +69,21 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(page.getByRole('heading', { name: 'MWF classes', level: 2 })).toBeVisible();
 
     // A blank retry suggests number 2, but the duplicate message must use the stored custom name.
-    await builder.generate(['ICS 314']);
+    await builder.generate('ICS 141', 3);
     await builder.openSave(2);
     await builder.confirm();
     await expect(duplicate.getByRole('alert')).toContainText('Saved as “MWF classes” in My Schedules.');
 
     // Seed a prior-term schedule for this account. Its existing graded course must survive completion.
     const sections = await prisma.section.findMany({
-      where: { course: { code: { in: ['ICS 311', 'ICS 314'] } } },
+      where: { course: { code: { in: ['ICS 111', 'ICS 141'] } } },
       distinct: ['courseId'], select: { id: true },
     });
     expect(sections).toHaveLength(2);
     const past = await prisma.savedSchedule.create({
       data: { name: 'Past semester', plannedTerm: 'fall-2020', userId: user.id, pos: 2, sections: { connect: sections } },
     });
-    await prisma.completedCourse.create({ data: { userId: user.id, courseCode: 'ICS 311', grade: 'A', source: 'manual' } });
+    await prisma.completedCourse.create({ data: { userId: user.id, courseCode: 'ICS 111', grade: 'A', source: 'manual' } });
     await duplicate.getByRole('link', { name: 'MWF classes' }).click();
     await page.getByLabel('Past schedules only').check();
     await page.getByRole('button', { name: /Past semester/ }).click();
@@ -104,36 +104,35 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await page.getByLabel('Past schedules only').uncheck();
     await expect(page.getByRole('button', { name: /MWF classes/ })).toBeVisible();
     await page.goto('http://localhost:3000/profile');
-    await expect(page.getByRole('checkbox', { name: /ICS 311/ })).toBeChecked();
-    await expect(page.getByRole('checkbox', { name: /ICS 314/ })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /ICS 111/ })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /ICS 141/ })).toBeChecked();
 
     expect(await prisma.completedCourse.findMany({
       where: { userId: user.id }, orderBy: { courseCode: 'asc' },
       select: { courseCode: true, grade: true, term: true, source: true },
     })).toEqual([
-      { courseCode: 'ICS 311', grade: 'A', term: null, source: `manual|schedules=${past.id}` },
-      { courseCode: 'ICS 314', grade: null, term: 'fall-2020', source: `schedule:${past.id}` },
+      { courseCode: 'ICS 111', grade: 'A', term: null, source: `manual|schedules=${past.id}` },
+      { courseCode: 'ICS 141', grade: null, term: 'fall-2020', source: `schedule:${past.id}` },
+      { courseCode: 'MATH 241', grade: 'A', term: null, source: 'manual' },
     ]);
 
-    await builder.generate(['ICS 314']);
-    await builder.openSave(2);
-    await builder.confirm();
-    await expect(duplicate.getByRole('alert')).toContainText('Saved as “MWF classes” in My Schedules.');
-    await duplicate.getByRole('link', { name: 'MWF classes' }).click();
+    await page.goto('http://localhost:3000/schedule-builder');
+    await expect(page.getByRole('button', { name: 'Prefer ICS 141', exact: true })).toHaveCount(0);
+    await page.goto('http://localhost:3000/my-schedules');
     await expect(page.getByRole('heading', { name: 'Saved schedules' })).toBeVisible();
     await page.getByLabel('Past schedules only').check();
 
     await page.getByLabel('Actions for Past semester').click();
     await page.getByRole('button', { name: 'Delete schedule' }).click();
     const deletion = page.getByRole('dialog', { name: 'Delete this schedule?' });
-    await expect(deletion.getByText('ICS 314', { exact: true })).toBeVisible();
-    await expect(deletion.getByText('ICS 311', { exact: true })).toHaveCount(0);
+    await expect(deletion.getByText('ICS 141', { exact: true })).toBeVisible();
+    await expect(deletion.getByText('ICS 111', { exact: true })).toHaveCount(0);
     await deletion.getByRole('button', { name: 'Delete schedule' }).click();
     await expect(page.getByText('was removed from My Schedules.')).toBeVisible();
 
     await page.goto('http://localhost:3000/profile');
-    await expect(page.getByRole('checkbox', { name: /ICS 314/ })).not.toBeChecked();
-    await expect(page.getByRole('checkbox', { name: /ICS 311/ })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /ICS 141/ })).not.toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /ICS 111/ })).toBeChecked();
 
     await page.goto('http://localhost:3000/my-schedules');
     await page.getByRole('button', { name: /MWF classes/ }).click();

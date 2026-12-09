@@ -1,6 +1,7 @@
 import { courseParticipation, courseStatus, icsCourses as legacyCourses } from '../data/icsCourses';
 import { catalogTerm, icsCourses } from '../data/generated-ics-courses';
 import type { CourseStatus, IcsCourse } from '../data/icsCourses';
+import type { Recommendation } from './schedule-recommendations';
 import { termLabel } from './catalog-term';
 
 const dayNames = {
@@ -13,6 +14,8 @@ const dayNames = {
   U: 'Sun',
 } as const;
 const resultLimit = 50;
+export const planYears = [1, 2, 3, 4] as const;
+export type PlanYear = (typeof planYears)[number];
 // Derived from the published catalog's Banner term so saved schedules'
 // plannedTerm always matches the data (e.g. 202730 -> "Spring 2027").
 export const ICS_COURSE_TERM = termLabel(catalogTerm);
@@ -133,8 +136,8 @@ function openSections(sections: IcsCourse[]) {
   return sections.filter((section) => !section.closed && section.crn);
 }
 
-export function coursePreferenceOptions(code: string, term: string) {
-  const listed = (sectionsByTerm.get(term) ?? []).filter((section) => section.code === code);
+export function coursePreferenceOptions(code: string, term: string, recommended?: IcsCourse[]) {
+  const listed = recommended ?? (sectionsByTerm.get(term) ?? []).filter((section) => section.code === code);
   const daysByFormat = new Map<string, Set<string>>();
   for (const course of openSections(listed)) {
     const section = parseSection(course);
@@ -275,4 +278,76 @@ const choices = courses.map((code) => {
     hasMore: schedules.length > resultLimit,
     unavailableCourses,
   };
+}
+
+export function generateRecommendedSchedules(
+  recommendations: Recommendation[],
+  required: string[],
+  target: number,
+  limits: Record<string, number>,
+  preferences: Omit<Parameters<typeof generateSchedules>[1], 'term'>,
+) {
+  const choices = recommendations.map(({ code, sections, limits: groups }, priority) => {
+    const override = preferences.byCourse?.[code];
+    const days = override?.days ?? preferences.days;
+    const start = override?.start ?? preferences.start;
+    const end = override?.end ?? preferences.end;
+    const format = override?.format ?? preferences.format;
+    const matches = sections.map(parseSection).filter((section): section is Section => (
+      section !== null && Number(section.credits) > 0 && (!format || courseParticipation(section) === format)
+      && section.meetings.every((meeting) => meeting.start >= start && meeting.end <= end
+        && meeting.days.every((day) => days.includes(day)))
+    ));
+    return { code, groups, matches, priority, required: required.includes(code) };
+  });
+  const unavailable = required.filter((code) => !choices.some((choice) => choice.code === code && choice.matches.length));
+  const requiredMinimum = choices.filter((choice) => choice.required && choice.matches.length)
+    .reduce((sum, choice) => sum + Math.min(...choice.matches.map((section) => Number(section.credits))), 0);
+  const candidates = choices.filter((choice) => choice.matches.length)
+    .sort((a, b) => Number(b.required) - Number(a.required) || a.priority - b.priority);
+  const requiredCount = required.length;
+  const counts: Record<string, number> = {};
+  const picked: Section[] = [];
+  const meetings: Meeting[] = [];
+  const result: Section[][] = [];
+  let best = 0;
+  let checked = 0;
+  const limit = 30000;
+  const maximumRemaining = new Array<number>(candidates.length + 1).fill(0);
+  for (let index = candidates.length - 1; index >= 0; index -= 1) {
+    maximumRemaining[index] = maximumRemaining[index + 1]
+      + Math.max(...candidates[index].matches.map((section) => Number(section.credits)));
+  }
+
+  function visit(index: number, credits: number, changed: boolean) {
+    if (checked >= limit || (best === target && result.length >= 8)) return;
+    checked += 1;
+    if (credits > target || credits + maximumRemaining[index] < best) return;
+    if (changed && index >= requiredCount && credits > 0 && credits >= best) {
+      if (credits > best) {
+        best = credits;
+        result.length = 0;
+      }
+      if (result.length < 8) result.push([...picked]);
+    }
+    if (index === candidates.length || credits === target) return;
+
+    const choice = candidates[index];
+    if (choice.groups.every((group) => (counts[group] ?? 0) < limits[group])) {
+      for (const group of choice.groups) counts[group] = (counts[group] ?? 0) + 1;
+      for (const section of choice.matches) {
+        if (section.meetings.some((meeting) => meetings.some((other) => overlaps(meeting, other)))) continue;
+        picked.push(section);
+        meetings.push(...section.meetings);
+        visit(index + 1, credits + Number(section.credits), true);
+        picked.pop();
+        meetings.length -= section.meetings.length;
+      }
+      for (const group of choice.groups) counts[group] -= 1;
+    }
+    if (!choice.required) visit(index + 1, credits, false);
+  }
+
+  if (unavailable.length === 0 && requiredMinimum <= target) visit(0, 0, false);
+  return { schedules: result, target, unavailable, requiredMinimum, searchLimited: checked >= limit };
 }

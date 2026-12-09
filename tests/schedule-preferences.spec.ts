@@ -1,128 +1,104 @@
-import type { Page } from '@playwright/test';
+import { randomUUID } from 'node:crypto';
+import { hash } from 'bcrypt';
+import { prisma } from '../src/lib/prisma';
 import { expect, test } from './auth-utils';
 
-class CoursePreferences {
-  constructor(readonly page: Page) {}
-
-  async add(code: string) {
-    await this.page.getByLabel('Find a course').fill(code);
-    await this.page.getByLabel('Course suggestions').getByRole('button', { name: new RegExp(code) }).click();
-    await this.page.getByRole('button', { name: 'Edit preferences', exact: true }).click();
-    return this.page.getByRole('dialog', { name: `Edit ${code} preferences` });
-  }
-
-  apply() {
-    return this.page.getByRole('button', { name: 'Apply preferences' }).click();
-  }
-}
-
-test('course preferences use open sections and allow asynchronous courses without weekdays', async ({ getUserPage }) => {
+test('the Generator uses Profile progress, target credits, and a preferred course time window', async ({ getUserPage }) => {
   test.slow();
-  const page = await getUserPage('john@foo.com', 'changeme');
-  await page.goto('http://localhost:3000/schedule-builder');
-  await page.waitForLoadState('networkidle');
-  const preferences = new CoursePreferences(page);
+  const email = `generator-${randomUUID()}@example.test`;
+  const password = randomUUID();
+  const user = await prisma.user.create({ data: { email, password: await hash(password, 10) } });
+  try {
+    const page = await getUserPage(email, password);
+    await page.goto('http://localhost:3000/schedule-builder');
+    await page.waitForLoadState('networkidle');
+    const year = page.getByLabel('Plan year');
+    await expect(year).toHaveValue('1');
+    const firstYear = page.getByRole('region', { name: 'Year 1 sample plan' });
+    await expect(firstYear).toHaveCount(0);
+    const planInfo = page.getByRole('button', { name: 'View year plan' });
+    await expect(planInfo).toHaveAttribute('aria-expanded', 'false');
+    await planInfo.click();
+    await expect(firstYear.getByRole('heading', { name: 'Fall' })).toBeVisible();
+    await expect(firstYear.getByRole('heading', { name: 'Spring' })).toBeVisible();
+    await expect(firstYear.getByText('ICS 111', { exact: true })).toBeVisible();
+    await expect(firstYear.getByText('ICS 211', { exact: true })).toBeVisible();
+    const suggestions = page.getByRole('list', { name: 'Suggested courses' });
+    await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
+    await expect(suggestions.getByText('ICS 211', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('checkbox', { name: /^(Sat|Sun)$/ })).toHaveCount(0);
+    await year.selectOption('2');
+    const secondYear = page.getByRole('region', { name: 'Year 2 sample plan' });
+    await expect(secondYear.getByText('ICS 241', { exact: true })).toBeVisible();
+    await secondYear.getByRole('button', { name: 'Close year plan' }).click();
+    await expect(secondYear).toHaveCount(0);
+    await expect(suggestions).toHaveCount(0);
+    await expect(page.getByText('No eligible courses for this year.')).toBeVisible();
+    await year.selectOption('1');
+    await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
 
-  await expect(page.getByLabel('Mon', { exact: true })).toHaveCSS('accent-color', 'rgb(6, 75, 56)');
+    await page.getByRole('button', { name: 'Gen Eds', exact: true }).click();
+    const preferred = page.getByRole('list', { name: 'Preferred courses' });
+    await expect(preferred.getByRole('listitem').filter({ hasText: 'ICS 111' })).toHaveCSS('background-color', 'rgb(231, 244, 235)');
+    await page.getByLabel('Designation').selectOption('FGB');
+    await page.getByRole('button', { name: 'Prefer ANTH 152', exact: true }).click();
+    const anthropology = preferred.getByRole('listitem').filter({ hasText: 'ANTH 152' });
+    await expect(anthropology.getByText('FGB', { exact: true })).toBeVisible();
+    await expect(anthropology).toHaveCSS('background-color', 'rgb(249, 239, 252)');
+    await anthropology.getByRole('button', { name: 'Remove preference for ANTH 152' }).click();
+    await page.getByLabel('Designation').selectOption('HSL');
+    await page.getByLabel('Find a suggested course').fill('FIL');
+    await expect(suggestions.getByText('FIL 101', { exact: true })).toBeVisible();
+    await expect(suggestions.getByText('FIL 302', { exact: true })).toHaveCount(0);
+    await page.getByLabel('Designation').selectOption('WI');
+    await expect(suggestions.getByText('FIL 302', { exact: true })).toBeVisible();
+    await expect(suggestions.getByText('FIL 101', { exact: true })).toHaveCount(0);
+    await page.getByLabel('Find a suggested course').clear();
 
-  const algorithms = await preferences.add('ICS 311');
-  await expect(algorithms.getByLabel('Mon', { exact: true })).toHaveCSS('accent-color', 'rgb(6, 75, 56)');
-  await expect(algorithms.getByRole('option')).toHaveText(['In-Person']);
-  await expect(algorithms.getByRole('checkbox')).toHaveCount(2);
-  await expect(algorithms.getByLabel('Mon', { exact: true })).toBeChecked();
-  await expect(algorithms.getByLabel('Wed', { exact: true })).toBeChecked();
-  await algorithms.getByLabel('Start time').fill('13:00');
-  await preferences.apply();
+    await page.getByRole('button', { name: 'Requirements', exact: true }).click();
+    await expect(suggestions.getByText('MATH 140X', { exact: true })).toBeVisible();
+    await year.selectOption('4');
+    await expect(page.getByRole('button', { name: 'Requirements', pressed: true })).toBeVisible();
+    const chemistry = suggestions.locator('details').filter({ hasText: 'CHEM 161 ·' });
+    await expect(chemistry.getByText('Check prerequisites', { exact: true })).toBeVisible();
+    await chemistry.locator('summary').click();
+    await expect(chemistry.getByText(/successful completion of placement exam/)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Prefer CHEM 161', exact: true })).toHaveCount(0);
 
-  const database = await preferences.add('ICS 321');
-  await expect(database.getByRole('option')).toHaveText(['Online']);
-  await expect(database.getByRole('checkbox')).toHaveCount(0);
-  await preferences.apply();
+    await prisma.completedCourse.create({ data: { userId: user.id, courseCode: 'ICS 111', grade: 'B', source: 'manual' } });
+    await page.reload();
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByRole('button', { name: 'Prefer ICS 111', exact: true })).toHaveCount(0);
+    await page.getByLabel('Find a suggested course').fill('ICS211');
+    await page.getByRole('button', { name: 'Prefer ICS 211', exact: true }).click();
+    await page.getByRole('button', { name: 'Edit ICS 211 preferences' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Edit ICS 211 preferences' });
+    await dialog.getByLabel('Start time').fill('14:00');
+    await dialog.getByRole('button', { name: 'Apply preferences' }).click();
+    await page.getByLabel('Target credits').fill('4');
+    await page.getByRole('button', { name: 'Generate Schedule' }).click();
+    const generation = page.getByRole('dialog', { name: 'Generating schedule' });
+    await expect(generation.getByRole('progressbar', { name: 'Schedule generation progress' })).toBeVisible();
+    await expect(generation.getByText('Generating schedule…', { exact: true })).toBeVisible();
+    await expect(generation.getByRole('status')).toHaveCount(0);
+    await expect(generation.getByRole('status')).toContainText('0 classes generated');
+    await expect(generation.getByText('Success!', { exact: true })).toHaveCount(0);
+    await expect(generation.getByRole('progressbar')).toHaveCount(0);
+    await expect(generation).toHaveCount(0);
+    await expect(page.getByRole('alert')).toContainText('ICS 211 has no section that matches your preferences');
 
-  const seminar = await preferences.add('ICS 692');
-  await expect(seminar.getByRole('option')).toHaveCount(3);
-  for (const format of ['Online', 'In-Person']) {
-    await seminar.getByLabel('Class format').selectOption(format);
-    await expect(seminar.getByRole('checkbox')).toHaveCount(1);
-    await expect(seminar.getByLabel('Fri', { exact: true })).toBeChecked();
+    await page.getByRole('button', { name: 'Edit ICS 211 preferences' }).click();
+    await dialog.getByRole('button', { name: 'Use default' }).click();
+    await page.getByRole('button', { name: 'Generate Schedule' }).click();
+    await expect(generation.getByRole('status')).toContainText('Success!');
+    await expect(generation.getByRole('status')).toContainText('1 class in the first schedule');
+    await expect(generation.getByText('Generating schedule…', { exact: true })).toHaveCount(0);
+    await expect(generation.getByRole('status')).toContainText(/schedule options? generated/);
+    await expect(generation.getByRole('progressbar')).toHaveCount(0);
+    await expect(generation).toHaveCount(0);
+    await expect(page.getByText('4 of 4 target credits')).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Schedule preview' }).getByText(/ICS 211 · Section/)).toBeVisible();
+  } finally {
+    await prisma.user.delete({ where: { id: user.id } });
   }
-  await preferences.apply();
-
-  await page.getByRole('button', { name: /Edit ICS 311 preferences/ }).click();
-  await expect(page.getByLabel('Start time', { exact: true }).last()).toHaveValue('13:00');
-  await preferences.apply();
-  await page.getByRole('button', { name: 'Generate Schedule' }).click();
-  await expect(page.getByText('Schedules loaded')).toBeVisible();
-});
-test('course search combines semester availability, category, and text filters', async ({ getUserPage }) => {
-  test.slow();
-  const page = await getUserPage('john@foo.com', 'changeme');
-  await page.goto('http://localhost:3000/schedule-builder');
-  await page.waitForLoadState('networkidle');
-  const term = page.getByLabel('Term', { exact: true });
-  await term.selectOption('Spring 2027');
-  const search = page.getByLabel('Find a course');
-  const category = page.getByRole('group', { name: 'Course category' });
-  await expect(category).toBeHidden();
-  const list = page.getByLabel('Course suggestions');
-  await search.fill('ICS311');
-  await expect(category.getByRole('button')).toHaveText(['Core', 'Undergraduate', 'Graduate']);
-  const algorithms = list.getByRole('button', { name: /ICS 311/ });
-  for (const filter of ['Core', 'Undergraduate']) {
-    await category.getByText(filter, { exact: true }).click();
-    await expect(category.getByRole('button', { pressed: true })).toHaveCount(1);
-    await expect(algorithms).toBeEnabled();
-    const badge = algorithms.getByText(filter, { exact: true });
-    const toggle = category.getByRole('button', { name: filter, exact: true });
-    for (const property of ['background-color', 'border-radius', 'font-size']) {
-      const expected = await badge.evaluate((el, key) => getComputedStyle(el).getPropertyValue(key), property);
-      await expect(toggle).toHaveCSS(property, expected);
-    }
-  }
-  await category.getByRole('button', { name: 'Graduate', exact: true }).click();
-  await expect(algorithms).toHaveCount(0);
-  await search.fill('692');
-  await expect(list.getByRole('button', { name: /ICS 692/ })).toBeEnabled();
-  await category.getByRole('button', { name: 'Graduate', exact: true }).click();
-  await expect(category.getByRole('button', { pressed: true })).toHaveCount(0);
-  await search.fill('Machine Learning Methods');
-  const unavailable = list.getByRole('button', { name: /ICS 235/ });
-  await expect(unavailable).toHaveCount(0);
-  const termOnly = page.getByLabel('Show classes only in Spring 2027');
-  await expect(termOnly).toBeChecked();
-  await expect(termOnly).toHaveCSS('accent-color', 'rgb(6, 75, 56)');
-  await page.getByText('Show classes only in Spring 2027', { exact: true }).click();
-  await expect(termOnly).not.toBeChecked();
-  await expect(unavailable).toBeDisabled();
-  await search.press('Enter');
-  await expect(page.getByRole('button', { name: 'Remove ICS 235' })).toHaveCount(0);
-
-  await termOnly.check();
-  await expect(unavailable).toHaveCount(0);
-  await search.press('Escape');
-  await expect(category).toBeHidden();
-  await page.getByRole('button', { name: 'View courses unavailable in Spring 2027' }).click();
-  const modal = page.getByRole('dialog', { name: 'Courses unavailable in Spring 2027' });
-  await expect(modal.getByText('ICS 235', { exact: true })).toBeVisible();
-  await expect(modal.getByText('ICS 369', { exact: true })).toBeAttached();
-  await expect(modal.getByText('ICS 311', { exact: true })).toHaveCount(0);
-  const modalSearch = modal.getByLabel('Search by course code or title');
-  await modalSearch.fill('ics235');
-  const rows = modal.getByRole('listitem');
-  await expect(rows).toHaveCount(1);
-  await expect(rows.first()).toContainText('Undergraduate');
-  await modal.getByRole('button', { name: 'Graduate', exact: true }).click();
-  await expect(modal.getByRole('status')).toContainText('No unavailable courses');
-  await modal.getByRole('button', { name: 'Undergraduate', exact: true }).click();
-  await modalSearch.fill('Machine Learning Methods');
-  await expect(rows).toHaveCount(1);
-  await expect(rows.first()).toContainText('ICS 235');
-  await modal.getByRole('button', { name: 'Close', exact: true }).last().click();
-
-  const previewTerm = await term.getByRole('option').filter({ hasText: 'reference only' }).first().getAttribute('value');
-  await term.selectOption(previewTerm!);
-  await page.getByRole('button', { name: 'Got it' }).click();
-  await search.click();
-  await expect(unavailable).toBeEnabled();
-  await expect(page.getByRole('button', { name: /View courses unavailable/ })).toHaveCount(0);
 });

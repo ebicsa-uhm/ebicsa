@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button, Modal } from 'react-bootstrap';
+import type { IcsCourse } from '@/data/icsCourses';
 import { coursePreferenceOptions, type CoursePreferences } from '@/lib/schedule-builder';
 
 import styles from './schedule-builder.module.css';
@@ -22,18 +23,19 @@ function readTime(value: FormDataEntryValue | null) {
 }
 
 export default function CoursePreferencesModal({
-  code, dataTerm, weekdays, preferences, onClose, onApply,
+  code, dataTerm, weekdays, preferences, sections, onClose, onApply,
 }: {
   code: string;
   dataTerm: string;
   weekdays: string[];
+  sections?: IcsCourse[];
   preferences?: CoursePreferences;
   onClose: () => void;
   onApply: (preferences?: CoursePreferences) => void;
 }) {
   const [error, setError] = useState('');
 
-  const options = coursePreferenceOptions(code, dataTerm);
+  const options = coursePreferenceOptions(code, dataTerm, sections);
   const formats = [...options.keys()];
   const initialFormat = preferences?.format && options.has(preferences.format)
     ? preferences.format : formats.length === 1 ? formats[0] : '';

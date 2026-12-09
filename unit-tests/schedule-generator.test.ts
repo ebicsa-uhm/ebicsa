@@ -1,0 +1,167 @@
+import { describe, expect, it } from 'vitest';
+import type { IcsCourse } from '../src/data/icsCourses';
+import { generateRecommendedSchedules } from '../src/lib/schedule-builder';
+import { getScheduleRecommendations, type Recommendation } from '../src/lib/schedule-recommendations';
+
+function section(code: string, schedule = 'M 9:00 AM - 10:00 AM', prerequisites?: string): IcsCourse {
+  return { code, title: code, crn: code, credits: '3', seatsOpen: 1, schedule, prerequisites };
+}
+
+const eligible = (plan: ReturnType<typeof getScheduleRecommendations>) => plan.recommendations.filter(({ sections }) => sections.length);
+const grades = (...codes: string[]) => codes.map((courseCode) => ({ courseCode, grade: 'B' }));
+const preferences = { days: ['Mon', 'Tue'], start: 8 * 60, end: 12 * 60, format: '' };
+
+describe('Generator course eligibility', () => {
+  it('requires a recorded minimum grade and omits completed, full, and unverified courses', () => {
+    const catalog = [
+      section('ICS 111', undefined, 'Recommended: computer experience'),
+      section('ICS 211', undefined, 'ICS 111 (C or better)'),
+      { ...section('ICS 141', undefined, 'MATH 241'), seatsOpen: 0 },
+      section('ICS 314', undefined, 'See department'),
+    ];
+    expect(eligible(getScheduleRecommendations(null, [{ courseCode: 'ICS111', grade: null }], catalog))).toEqual([]);
+    expect(eligible(getScheduleRecommendations(null, [...grades('ICS 111', 'MATH 241')], catalog)).map(({ code }) => code)).toEqual(['ICS 211']);
+  });
+
+  it('requires one of the published math paths for ICS 311', () => {
+    const catalog = [section('ICS 311', undefined, 'ICS 211 (C or better); see department for additional prerequisites')];
+    expect(eligible(getScheduleRecommendations(null, grades('ICS 211'), catalog))).toEqual([]);
+    expect(eligible(getScheduleRecommendations(null, grades('ICS 211', 'ICS 241', 'MATH 242'), catalog))).toHaveLength(1);
+    expect(eligible(getScheduleRecommendations(null, grades('ICS 211', 'MATH 301', 'MATH 372'), catalog))).toHaveLength(1);
+  });
+
+  it('shows first-year Foundations without placement-only courses or weekend sections', () => {
+    const catalog = [
+      section('ICS 111', undefined, 'Recommended: computer experience'),
+      section('ICS 211', undefined, 'ICS 111 (C or better)'),
+      { ...section('ENG 100'), attrCodes: ['FW'] },
+      { ...section('ANTH 151'), attrCodes: ['FGA'] },
+      { ...section('OCN 105', 'S 9:00 AM - 10:00 AM'), attrCodes: ['FGA'] },
+      { ...section('ANTH 152'), attrCodes: ['FGB'] },
+      section('MATH 241', undefined, 'MATH 140X or MATH 215 or placement exam'),
+    ];
+    const freshman = getScheduleRecommendations(null, [], catalog);
+    expect(freshman.initialYear).toBe(1);
+    expect(eligible(freshman).map(({ code, years }) => [code, years])).toEqual([
+      ['ICS 111', [1]], ['ANTH 151', [1, 2, 3, 4]], ['ANTH 152', [1, 2, 3, 4]],
+    ]);
+    expect(freshman.limits).toMatchObject({ FGA: 1, FGB: 1, 'global-foundations': 2 });
+    const progressing = getScheduleRecommendations(null, grades('ICS 111', 'OCN 105', 'MATH 140X'), catalog);
+    expect(eligible(progressing).map(({ code }) => code)).toEqual(['ICS 211', 'MATH 241', 'ANTH 152']);
+  });
+
+  it('copies only published Gen Ed designations and keeps Focus tags attached to their CRNs', () => {
+    const tagSection = (code: string, attrCodes: string[], crn = code): IcsCourse => ({
+      ...section(code), crn, attrCodes, description: 'Introduction to the subject.',
+    });
+    const catalog = [
+      tagSection('GEN 101', ['TXT0']),
+      tagSection('PHIL 131', ['FGB']),
+      tagSection('ASAN 301', ['H', 'HAP'], '10002'),
+      tagSection('ASAN 301', ['W', 'WI'], '10003'),
+      tagSection('ASAN 301', [], '10004'),
+      { ...tagSection('FIL 102', ['HSL']), prerequisites: 'FIL 101 or consent' },
+      tagSection('ENG 100', ['FW']),
+    ];
+    const courses = getScheduleRecommendations(null, grades('FIL 101'), catalog).recommendations;
+    expect(courses.find(({ code }) => code === 'GEN 101')).toBeUndefined();
+    expect(courses.find(({ code }) => code === 'ENG 100')).toBeUndefined();
+    expect(courses.find(({ code }) => code === 'PHIL 131')).toMatchObject({ genEdTags: ['FGB'] });
+    expect(courses.find(({ code }) => code === 'FIL 102')).toMatchObject({ genEdTags: ['HSL'], sections: [{ crn: 'FIL 102' }] });
+    const focus = courses.find(({ code }) => code === 'ASAN 301');
+    expect(focus?.genEdTags).toEqual(['HAP', 'WI']);
+    expect(focus?.sections.map(({ crn, attrCodes }) => [crn, attrCodes])).toEqual([
+      ['10002', ['HAP']], ['10003', ['WI']],
+    ]);
+  });
+
+  it('lists unmet BS requirements and prep courses while keeping unverified sections out of generation', () => {
+    const chemistry = 'C (not C-) in CHEM 131 or C (not C-) in CHEM 151 or successful completion of placement exam, or consent';
+    const catalog = [
+      section('CHEM 161', undefined, chemistry),
+      section('CHEM 162', undefined, 'C (not C-) or better in CHEM 161'),
+      section('MATH 140X', undefined, 'MATH 134 or MATH 161 or placement exam'),
+      section('MATH 241', undefined, 'MATH 140X or MATH 215 or placement exam'),
+    ];
+    const bs = getScheduleRecommendations(null, [], catalog);
+    expect(bs.recommendations).toEqual(expect.arrayContaining([
+      expect.objectContaining({ code: 'CHEM 161', years: [4], category: 'Requirements', available: true, sections: [], prerequisites: [chemistry] }),
+      expect.objectContaining({ code: 'CHEM 162', years: [4], available: true, sections: [] }),
+      expect.objectContaining({ code: 'CHEM 131', reason: 'Prep for CHEM 161', available: false }),
+      expect.objectContaining({ code: 'MATH 241', years: [1], available: true, sections: [] }),
+      expect.objectContaining({ code: 'MATH 140X', reason: 'Prep for MATH 241 or MATH 215' }),
+    ]));
+    expect(generateRecommendedSchedules(bs.recommendations, [], 6, bs.limits, preferences).schedules).toEqual([]);
+    expect(getScheduleRecommendations('ba-ics', [], catalog).recommendations.some(({ code }) => code.startsWith('CHEM '))).toBe(false);
+
+    const passing = getScheduleRecommendations(null, grades('CHEM 161', 'MATH 140X'), catalog);
+    expect(eligible(passing).map(({ code }) => code)).toEqual(['MATH 241', 'CHEM 162']);
+    expect(passing.recommendations.some(({ code }) => code === 'CHEM 131' || code === 'MATH 140X')).toBe(false);
+  });
+
+  it('keeps tagged ICS courses and requirements from any year out of the Gen Ed pool', () => {
+    const tagged = (code: string, attrCodes: string[]) => ({
+      ...section(code), attrCodes, description: 'Introduction to the subject.',
+    });
+    const catalog = [tagged('ICS 101', ['WI']), tagged('MATH 215', ['FQ']), tagged('PHYS 170L', ['DY']),
+      tagged('CHEM 162', ['DP']), tagged('FIL 302', ['WI']), tagged('ANTH 152', ['FGB'])];
+    const plan = getScheduleRecommendations(null, grades('MATH 241', 'PHYS 151L'), catalog);
+    const genEds = plan.recommendations.filter(({ category }) => category === 'Gen Eds');
+    expect(genEds.map(({ code }) => code)).toEqual(['FIL 302', 'ANTH 152']);
+    expect(plan.recommendations.find(({ code }) => code === 'CHEM 162')).toMatchObject({ category: 'Requirements', years: [4] });
+    expect(plan.samplePlan[1].fall).toContain('ICS 111');
+    expect(plan.samplePlan[1].spring).toContain('ICS 211');
+    expect(plan.samplePlan[4].spring).toContain('CHEM 162 with CHEM 162L');
+    const ba = getScheduleRecommendations('ba-ics', [], catalog);
+    expect(ba.samplePlan[4].spring.join(' ')).not.toContain('CHEM');
+  });
+
+  it('assigns courses to their pathway year without waiving prerequisites', () => {
+    const catalog = [
+      section('ICS 212', undefined, 'ICS 211 (C or better)'),
+      section('ICS 321', undefined, 'ICS 311 or ECE 367 (C) and ICS 314 (C)'),
+      section('ICS 332', undefined, 'ICS 311 or ECE 367 (C) and ICS 314 (C)'),
+      section('ICS 435', undefined, 'ICS 235 (C or better)'),
+    ];
+    const completed = grades('ICS 211', 'ICS 311', 'ICS 314', 'ICS 235');
+    const plan = getScheduleRecommendations(null, completed, catalog);
+    const result = plan.recommendations.map(({ code, years }) => [code, years]);
+    expect(plan.initialYear).toBe(2);
+    expect(result).toContainEqual(['ICS 212', [2]]);
+    expect(result).toContainEqual(['ICS 321', [3]]);
+    expect(result).toContainEqual(['ICS 332', [4]]);
+    expect(getScheduleRecommendations('bs-ms-cs-sec', completed, catalog).recommendations)
+      .toContainEqual(expect.objectContaining({ code: 'ICS 332', years: [3] }));
+    expect(getScheduleRecommendations('bs-ms-cs-ds', completed, catalog).recommendations)
+      .toContainEqual(expect.objectContaining({ code: 'ICS 435', years: [4] }));
+    expect(getScheduleRecommendations(null, grades('ICS 211', 'ICS 311'), catalog).recommendations)
+      .not.toContainEqual(expect.objectContaining({ code: 'ICS 332' }));
+  });
+});
+
+describe('Generator schedule options', () => {
+  const courses = [
+    { code: 'A', title: 'A', reason: '', category: 'ICS', years: [1], sections: [section('A')], limits: ['choice'] },
+    { code: 'B', title: 'B', reason: '', category: 'ICS', years: [1], sections: [section('B', 'T 9:00 AM - 10:00 AM')], limits: [] },
+    { code: 'C', title: 'C', reason: '', category: 'ICS', years: [1], sections: [section('C', 'M 11:00 AM - 12:00 PM')], limits: ['choice'] },
+    { code: 'D', title: 'D', reason: '', category: 'ICS', years: [1], sections: [section('D', 'T 9:30 AM - 10:30 AM')], limits: [] },
+  ] satisfies Recommendation[];
+
+  it('matches the credit target without time conflicts and deduplicates options', () => {
+    const { schedules } = generateRecommendedSchedules(courses, ['B'], 6, { choice: 1 }, preferences);
+    expect(schedules.map((option) => option.map(({ code }) => code))).toEqual([['B', 'A'], ['B', 'C']]);
+  });
+
+  it('falls below the target when requirements share a slot or a section is outside availability', () => {
+    const { schedules } = generateRecommendedSchedules(courses, [], 9, { choice: 1 }, { ...preferences, days: ['Mon'] });
+    expect(schedules.map((option) => option.map(({ code }) => code))).toEqual([['A'], ['C']]);
+  });
+
+  it('requires the preferred course after applying its custom time window', () => {
+    const result = generateRecommendedSchedules(courses, ['B'], 6, { choice: 1 }, {
+      ...preferences, byCourse: { B: { start: 10 * 60 } },
+    });
+    expect(result.unavailable).toEqual(['B']);
+    expect(result.schedules).toEqual([]);
+  });
+});
