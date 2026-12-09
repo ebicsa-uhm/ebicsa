@@ -10,6 +10,7 @@ const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY }); // same key 
 // the full flash model, not -lite: STAR PDFs have no text layer, so Gemini reads them as images, and small marks
 // like "B-" vs "B" or "161L" are easier for the bigger model. It's one call per import, so the extra cost is small
 const MODEL = 'gemini-3.5-flash';
+const FALLBACK_MODEL = 'gemini-3.5-flash-lite'; // used once if MODEL answers 503 "high demand" (busy Google servers, usually temporary)
 
 // 4 MB: Vercel rejects request bodies over 4.5 MB before this code even runs, and the upload form adds a little on top of
 // the file. A real STAR transcript is under 1 MB. The page checks the same limit before uploading
@@ -94,9 +95,9 @@ export async function POST(request: Request) {
     lastImportAt.set(userId, now);
     reservedUserId = userId;
 
-    // 6. ask Gemini to read the PDF. It goes INLINE (base64 text inside the request), so it's never uploaded or stored as a file
-    const interaction = await ai.interactions.create({
-      model: MODEL,
+    // reads the PDF with the given model. Wrapped in a function so we can call it a second time with the backup model
+    const readTranscript = (model: string) => ai.interactions.create({
+      model,
       system_instruction: INSTRUCTIONS,
       input: [{
         type: 'user_input' as const,                                     // as const = the exact word, not just "some string" (the SDK type wants it)
@@ -108,6 +109,15 @@ export async function POST(request: Request) {
       store: false,                                                      // Google doesn't keep this conversation
       response_format: { type: 'text', mime_type: 'application/json', schema: TRANSCRIPT_SCHEMA },
     });
+
+    // the full model first; if Google says it's overloaded (503), try ONCE with -lite instead of failing the student
+    let interaction: Awaited<ReturnType<typeof readTranscript>>;        // "whatever readTranscript gives back, once it finishes"
+    try {
+      interaction = await readTranscript(MODEL);
+    } catch (error) {
+      if ((error as { status?: number }).status !== 503) throw error;   // any other error: let the outer catch handle it as before
+      interaction = await readTranscript(FALLBACK_MODEL);
+    }
     // Gemini has now read the PDF (and been paid for), so from here on the slot stays used, even for a "no courses found"
     // answer. Otherwise someone could upload non-transcript PDFs over and over, each one a paid Gemini call
     reservedUserId = null;
