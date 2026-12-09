@@ -36,6 +36,13 @@ ba-ics-sec,2,ICS 426
 ba-ics-sec,2,ICS 428
 ba-ics-sec,2,ICS 455
 ba-ics-sec,2,ICS 495
+ba-ics-sec,2,ECE 406
+ba-ics-sec,3,MATH 215
+ba-ics-sec,3,MATH 241
+ba-ics-sec,3,MATH 251A
+ba-ics-sec,3,MATH 216
+ba-ics-sec,3,MATH 242
+ba-ics-sec,3,MATH 252A
 ba-ics-ccm,0,ICS 111
 ba-ics-ccm,0,ICS 211
 ba-ics-ccm,0,ICS 212
@@ -55,6 +62,16 @@ ba-ics-ccm,1,ICS 486
 ba-ics-ccm,1,ICS 488
 ba-ics-ccm,1,ICS 489
 ba-ics-ccm,1,ICS 496
+ba-ics-ccm,2,MATH 215
+ba-ics-ccm,2,MATH 241
+ba-ics-ccm,2,MATH 251A
+ba-ics-ccm,2,MATH 216
+ba-ics-ccm,2,MATH 242
+ba-ics-ccm,2,MATH 252A
+ba-ics-ccm,2,MATH 301
+ba-ics-ccm,2,MATH 307
+ba-ics-ccm,2,MATH 311
+ba-ics-ccm,2,MATH 372
 bs-ms-cs,0,ICS 111
 bs-ms-cs,0,ICS 141
 bs-ms-cs,0,ICS 211
@@ -71,6 +88,8 @@ bs-ms-cs,2,ICS 621
 bs-ms-cs,2,ICS 632
 bs-ms-cs,2,ICS 664
 bs-ms-cs,2,ICS 691
+bs-ms-cs,3,MATH 307
+bs-ms-cs,3,MATH 372
 bs-ms-cs-ds,0,ICS 111
 bs-ms-cs-ds,0,ICS 141
 bs-ms-cs-ds,0,ICS 211
@@ -87,6 +106,10 @@ bs-ms-cs-ds,2,ICS 621
 bs-ms-cs-ds,2,ICS 622
 bs-ms-cs-ds,2,ICS 664
 bs-ms-cs-ds,2,ICS 691
+bs-ms-cs-ds,3,MATH 301
+bs-ms-cs-ds,3,MATH 307
+bs-ms-cs-ds,3,MATH 311
+bs-ms-cs-ds,3,MATH 372
 bs-ms-cs-sec,0,ICS 111
 bs-ms-cs-sec,0,ICS 141
 bs-ms-cs-sec,0,ICS 211
@@ -102,3 +125,5 @@ bs-ms-cs-sec,2,ICS 621
 bs-ms-cs-sec,2,ICS 623
 bs-ms-cs-sec,2,ICS 655
 bs-ms-cs-sec,2,ICS 691
+bs-ms-cs-sec,3,MATH 307
+bs-ms-cs-sec,3,MATH 372

@@ -10,7 +10,7 @@
     "pathwayKey": "ba-ics",
     "order": 1,
     "title": "Required Options",
-    "hint": "One course in each pair: 312/331, 313/361, 351/451 — plus ICS 222 and ICS 355",
+    "hint": "Choose one course from two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451 — plus ICS 222 and ICS 355",
     "text": null
   },
   {
@@ -38,7 +38,14 @@
     "pathwayKey": "ba-ics-sec",
     "order": 2,
     "title": "Electives (pick 4)",
-    "hint": "ECE 406 also allowed",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "order": 3,
+    "title": "Related Courses",
+    "hint": "Calc I: MATH 215, 241, or 251A — Calc II: MATH 216, 242, or 252A",
     "text": null
   },
   {
@@ -59,8 +66,8 @@
     "pathwayKey": "ba-ics-ccm",
     "order": 2,
     "title": "Related Courses",
-    "hint": null,
-    "text": "MATH 215/241/251A, MATH 216/242/252A, MATH 301, MATH 307 or 311, and MATH 372 are also required (outside the ICS catalog)."
+    "hint": "Calc I: MATH 215, 241, or 251A — Calc II: MATH 216, 242, or 252A; also MATH 301, MATH 307 or 311, and MATH 372",
+    "text": null
   },
   {
     "pathwayKey": "bs-ms-cs",
@@ -81,6 +88,13 @@
     "order": 2,
     "title": "Graduate Picks (up to 2)",
     "hint": "BAM students also take ICS 690 (1 cr)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "order": 3,
+    "title": "Related Courses",
+    "hint": "Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)",
     "text": null
   },
   {
@@ -105,6 +119,13 @@
     "text": null
   },
   {
+    "pathwayKey": "bs-ms-cs-ds",
+    "order": 3,
+    "title": "Related Courses",
+    "hint": "MATH 301, MATH 372, and MATH 307 or 311",
+    "text": null
+  },
+  {
     "pathwayKey": "bs-ms-cs-sec",
     "order": 0,
     "title": "Shared Core",
@@ -115,7 +136,7 @@
     "pathwayKey": "bs-ms-cs-sec",
     "order": 1,
     "title": "Undergraduate Pick (1)",
-    "hint": null,
+    "hint": "BAM double-count choices per UH: ICS 423, 426, 455, or 495",
     "text": null
   },
   {
@@ -123,6 +144,13 @@
     "order": 2,
     "title": "Graduate Picks (up to 2)",
     "hint": "BAM students also take ICS 690 (1 cr)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "order": 3,
+    "title": "Related Courses",
+    "hint": "Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)",
     "text": null
   }
 ]

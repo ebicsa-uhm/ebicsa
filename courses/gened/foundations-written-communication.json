@@ -1,0 +1,892 @@
+{
+  "requirement": {
+    "key": "foundations-written-communication",
+    "title": "Foundations: Written Communication (FW)",
+    "note": "3 credits"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-07T20:33:23.160Z",
+  "courses": [
+    {
+      "code": "AMST 111",
+      "title": "Intro American Studies Writing",
+      "credits": "3",
+      "level": 111,
+      "description": "Introduction to different types of college-level writing and information literacy with a focus on American culture and society. A-F only. FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56104",
+          "number": "001",
+          "instructor": "Derek Rainey",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56105",
+          "number": "002",
+          "instructor": "Derek Rainey",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56905",
+          "number": "003",
+          "instructor": "Jiyeon Jung",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56906",
+          "number": "004",
+          "instructor": "Jiyeon Jung",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57800",
+          "number": "005",
+          "instructor": "Cory Simon",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57801",
+          "number": "006",
+          "instructor": "Cory Simon",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57895",
+          "number": "007",
+          "instructor": "Sydney Moss",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "66087",
+          "number": "008",
+          "instructor": "Sydney Moss",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "69228",
+          "number": "009",
+          "instructor": "Robert Perkinson",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ASAN 150",
+      "title": "Intro Asia Research & Writing",
+      "credits": "3",
+      "level": 150,
+      "description": "Introduction to research and writing in Asian Studies provides a structured overview of the research and writing process from an interdisciplinary perspective, focused on Asia. A-F only. (Fall only) FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57065",
+          "number": "001",
+          "instructor": "Emma Hsu",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "DNCE 100",
+      "title": "Intr Stg Scr New Media Writing",
+      "credits": "3",
+      "level": 100,
+      "description": "Introduction to college level writing and information literacy for and about the stage (theatre, dance, performance), the screen (film, television), and new media (digital platforms, social media). A-F only. (Cross-listed as THEA 100) FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56999",
+          "number": "001",
+          "instructor": "Eleanor Svaton",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57000",
+          "number": "002",
+          "instructor": "Eleanor Svaton",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EALL 100",
+      "title": "Writing East Asia",
+      "credits": "3",
+      "level": 100,
+      "description": "An introduction to writing analytically and cross-culturally about East Asia (China, Japan, Korea) and various aspects of East Asian culture. (Fall only) FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57095",
+          "number": "001",
+          "instructor": "Noah Lee",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENG 100",
+      "title": "Composition I",
+      "credits": "3",
+      "level": 100,
+      "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50626",
+          "number": "001",
+          "instructor": "Cornelius Rubsamen",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "50627",
+          "number": "002",
+          "instructor": "Scott Kaalele",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "54087",
+          "number": "003",
+          "instructor": "Cornelius Rubsamen",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "52620",
+          "number": "004",
+          "instructor": "Brittany Winland",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "50628",
+          "number": "005",
+          "instructor": "Scott Kaalele",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56952",
+          "number": "006",
+          "instructor": "Brittany Winland",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "52044",
+          "number": "007",
+          "instructor": "Joshua Lazarus",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57899",
+          "number": "008",
+          "instructor": "Raindrop Wright",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "51666",
+          "number": "009",
+          "instructor": "Lauren Uchimura",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57900",
+          "number": "010",
+          "instructor": "Juyun Choi",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "51178",
+          "number": "011",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "53381",
+          "number": "012",
+          "instructor": "Maiya Mendonca",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "54067",
+          "number": "013",
+          "instructor": "Brittany Winland",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "50629",
+          "number": "014",
+          "instructor": "Scott Kaalele",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "52045",
+          "number": "015",
+          "instructor": "Anna Kalabukhova",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "53793",
+          "number": "016",
+          "instructor": "Juyun Choi",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "50630",
+          "number": "017",
+          "instructor": "Anna Kalabukhova",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "53294",
+          "number": "018",
+          "instructor": "Joshua Lazarus",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "52367",
+          "number": "019",
+          "instructor": "Siobhan Kuong Hie Brimhall",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57171",
+          "number": "020",
+          "instructor": "Ata Zargarpour",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57170",
+          "number": "021",
+          "instructor": "Shreya Sharma",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57169",
+          "number": "022",
+          "instructor": "Tiffani Muramoto",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57168",
+          "number": "023",
+          "instructor": "Tiffani Muramoto",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57167",
+          "number": "024",
+          "instructor": "Krysten Nakamura",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57904",
+          "number": "025",
+          "instructor": "Ebtisam Ashour",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57166",
+          "number": "026",
+          "instructor": "Shreya Sharma",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57366",
+          "number": "027",
+          "instructor": "Kandi Timothy",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57367",
+          "number": "028",
+          "instructor": "Katherinna Marhoefer",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56956",
+          "number": "029",
+          "instructor": "Rachel Tanaka",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56954",
+          "number": "030",
+          "instructor": "Joseph Manuel",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56953",
+          "number": "031",
+          "instructor": "Tyler Ruzicka",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56949",
+          "number": "032",
+          "instructor": "Cole McInerney",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "57165",
+          "number": "033",
+          "instructor": "Tehya Taylor",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "55707",
+          "number": "034",
+          "instructor": "Marie Richter",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56950",
+          "number": "035",
+          "instructor": "Lauren Johnson",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "55720",
+          "number": "037",
+          "instructor": "Jade Lum",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "58499",
+          "number": "038",
+          "instructor": "Alexandra Lee",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "58500",
+          "number": "039",
+          "instructor": "Alexandra Lee",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "58501",
+          "number": "040",
+          "instructor": "Steven Holmes",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68767",
+          "number": "041",
+          "instructor": "Cornelius Rubsamen",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68826",
+          "number": "042",
+          "instructor": "David Terada",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68827",
+          "number": "043",
+          "instructor": "Kylee Thomas",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68769",
+          "number": "044",
+          "instructor": "Steven Holmes",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68828",
+          "number": "045",
+          "instructor": "Leomanaolamaikalani Peleiholani-Blankenfeld",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68830",
+          "number": "047",
+          "instructor": "Eric Lauritzen",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68771",
+          "number": "048",
+          "instructor": "Joseph Manuel",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "68831",
+          "number": "049",
+          "instructor": "Coralyn Sunico",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENG 100A",
+      "title": "Composition I",
+      "credits": "3",
+      "level": 100,
+      "description": "Introduction to the rhetorical, conceptual and stylistic demands of writing at the university level; instruction in composing processes, search strategies, and writing from sources. Registration restricted to undergraduates. FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53299",
+          "number": "001",
+          "instructor": "Christina Lee",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ESL 100",
+      "title": "Composition I 2nd Lang Writers",
+      "credits": "3",
+      "level": 100,
+      "description": "Extensive practice in writing expository essays; linguistic devices that make an essay effective. (Fulfills composition requirement for nonnative speakers of English only.) FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54986",
+          "number": "001",
+          "instructor": "Yeseul Lee",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "66306",
+          "number": "002",
+          "instructor": "Shannon Pederson",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "69063",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "THEA 100",
+      "title": "Intr Stg Scr New Media Writing",
+      "credits": "3",
+      "level": 100,
+      "description": "Introduction to college level writing and information literacy for and about the stage (theatre, dance, performance), the screen (film, television), and new media (digital platforms, social media). A-F only. (Cross-listed as DNCE 100) FW",
+      "matchedAttribute": {
+        "code": "FW",
+        "desc": "Foundations: Written Comm"
+      },
+      "attributes": [
+        {
+          "code": "FW",
+          "desc": "Foundations: Written Comm"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56781",
+          "number": "001",
+          "instructor": "Eleanor Svaton",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        },
+        {
+          "crn": "56782",
+          "number": "002",
+          "instructor": "Eleanor Svaton",
+          "attributes": [
+            {
+              "code": "FW",
+              "desc": "Foundations: Written Comm"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

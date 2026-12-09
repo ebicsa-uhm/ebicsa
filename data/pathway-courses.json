@@ -148,6 +148,34 @@
     "courseCode": "ICS 495"
   },
   {
+    "pathwayKey": "ba-ics-sec",
+    "courseCode": "ECE 406"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "courseCode": "MATH 215"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "courseCode": "MATH 241"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "courseCode": "MATH 251A"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "courseCode": "MATH 216"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "courseCode": "MATH 242"
+  },
+  {
+    "pathwayKey": "ba-ics-sec",
+    "courseCode": "MATH 252A"
+  },
+  {
     "pathwayKey": "ba-ics-ccm",
     "courseCode": "ICS 111"
   },
@@ -224,6 +252,46 @@
     "courseCode": "ICS 496"
   },
   {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 215"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 241"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 251A"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 216"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 242"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 252A"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 301"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 311"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "courseCode": "MATH 372"
+  },
+  {
     "pathwayKey": "bs-ms-cs",
     "courseCode": "ICS 111"
   },
@@ -286,6 +354,14 @@
   {
     "pathwayKey": "bs-ms-cs",
     "courseCode": "ICS 691"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-ms-cs",
+    "courseCode": "MATH 372"
   },
   {
     "pathwayKey": "bs-ms-cs-ds",
@@ -352,6 +428,22 @@
     "courseCode": "ICS 691"
   },
   {
+    "pathwayKey": "bs-ms-cs-ds",
+    "courseCode": "MATH 301"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "courseCode": "MATH 311"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ds",
+    "courseCode": "MATH 372"
+  },
+  {
     "pathwayKey": "bs-ms-cs-sec",
     "courseCode": "ICS 111"
   },
@@ -410,5 +502,17 @@
   {
     "pathwayKey": "bs-ms-cs-sec",
     "courseCode": "ICS 691"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "courseCode": "ECE 406"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-sec",
+    "courseCode": "MATH 372"
   }
 ]
