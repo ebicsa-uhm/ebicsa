@@ -1,0 +1,5524 @@
+{
+  "requirement": {
+    "key": "focus-ethical-issues",
+    "title": "Focus: Contemporary Ethical Issues (E/ETH)",
+    "note": "1 course, 300- or 400-level"
+  },
+  "term": {
+    "code": "202730",
+    "campus": "MAN"
+  },
+  "syncedAt": "2026-12-07T20:33:23.175Z",
+  "courses": [
+    {
+      "code": "AMST 318",
+      "title": "Asian America",
+      "credits": "3",
+      "level": 318,
+      "description": "History of selected Asian immigrant groups from the 19th century to the present. Topics include: immigration and labor history, Asian American movements, literature and cultural productions, community adaptations and identity formation. Emphasis on ethics. Pre: junior standing or higher. (Cross-listed as ES 318) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68073",
+          "number": "001",
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "68074",
+          "number": "002",
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AMST 340",
+      "title": "War and Media",
+      "credits": "3",
+      "level": 340,
+      "description": "Examination of a range of media, including photography, film, print journalism, television, videogames, and the internet, as they have shaped popular representations and experiences of war in America from the Civil War through the present. A-F only. (Alt. years) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68817",
+          "number": "001",
+          "instructor": "Jonna Eagle",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AMST 348",
+      "title": "American Design",
+      "credits": "3",
+      "level": 348,
+      "description": "Examination of design in American culture over the last century. Readings in industrial, graphic, interior, architectural, landscape, and user interface design used to study issues of gender, race, and class in the U.S. Open to all class standings. A-F only. (Alt. years) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55570",
+          "number": "001",
+          "instructor": "William Temple",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AMST 437",
+      "title": "Trans* Studies",
+      "credits": "3",
+      "level": 437,
+      "description": "Focus on various aspects of Trans* identities, biographies, cultural productions, and communities. It also addresses issues on racism, medical intervention, dating, societal condemnation, mental health, and incarceration. Junior standing or higher. (Cross-listed as WGSS 493) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56259",
+          "number": "001",
+          "instructor": "Ava Ladner",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AMST 457",
+      "title": "Museum Interpretations",
+      "credits": "3",
+      "level": 457,
+      "description": "Studies the interpretive strategies and methods used to communicate with visitors in museums, art galleries, historic sites, parks, and related places. Emphasizes written communication and strategies of interpretive engagement with ethical and social justice issues. Repeatable one time. Pre: consent. (Cross-listed as ART 481) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57176",
+          "number": "001",
+          "instructor": "Jennifer Burris",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AMST 458",
+      "title": "Film in American Culture",
+      "credits": "3",
+      "level": 458,
+      "description": "Comprehensive survey of varieties of film experience from historical and contemporary points of view. Significant attention paid to the development of writing skills and to ethical issues. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70978",
+          "number": "001",
+          "instructor": "Ava Ladner",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ANTH 410",
+      "title": "Ethics in Anthropology",
+      "credits": "3",
+      "level": 410,
+      "description": "Seminar surveying ethical cases, problems, issues and questions from the inception of anthropology to the present. Junior standing or higher or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58211",
+          "number": "001",
+          "instructor": "Leslie Sponsel",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ANTH 493",
+      "title": "Oral History:Theory & Practice",
+      "credits": "3",
+      "level": 493,
+      "description": "Literature, methodology, ethics and project design of oral history research. Students develop and execute an oral history project. Junior standing or consent. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66103",
+          "number": "001",
+          "instructor": "Ty Tengan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ARCH 433",
+      "title": "Profssnl Practice Law & Ethics",
+      "credits": "3",
+      "level": 433,
+      "description": "Knowledge of professional standards and a broad understanding of the practice of architecture, including professionalism; ethical conduct; public, client, consultant, contractor, and government relations; project administration, contracts, procedures, and compensation; land use and construction law. ENVD majors only. A-F only. Pre: 341.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52396",
+          "number": "001",
+          "instructor": "Todd Hassler",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ART 400C",
+      "title": "Special Topics: Art History",
+      "credits": "1",
+      "level": 400,
+      "description": "Intensive and specialized work at advanced level in fields of special interest of visiting or resident faculty; (B) studio art; (C) art history. Repeatable three times per alpha, repeatable up to 12 credits. Junior standing or higher and instructor consent only.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66197",
+          "number": "001",
+          "instructor": "Jaimey Hamilton Faris",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ART 481",
+      "title": "Museum Interpretations",
+      "credits": "3",
+      "level": 481,
+      "description": "Studies the interpretive strategies and methods used to communicate with visitors in museums, art galleries, historic sites, parks, and related places. Emphasizes written communication and strategies of interpretive engagement with ethical and social justice issues. Repeatable one time. Pre: consent. (Cross-listed as AMST 457) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70146",
+          "number": "001",
+          "instructor": "Jennifer Burris",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BIOL 350",
+      "title": "Sex Diffs in the Life Cycle",
+      "credits": "3",
+      "level": 350,
+      "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological science. (Cross-listed as WGSS 350) DB",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DB",
+          "desc": "Diversification: Biological Sc"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51916",
+          "number": "001",
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "53727",
+          "number": "002",
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "56261",
+          "number": "003",
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "BUS 345",
+      "title": "Strategic Management",
+      "credits": "3",
+      "level": 345,
+      "description": "Applications of strategy to domestic and global business problems using an interdisciplinary approach. Emphasis on Asia-Pacific business, assessment of risk, integration of all business core disciplines. Extensive writing expected. Pre: all core courses and graduating senior standing.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52223",
+          "number": "001",
+          "instructor": "Ronald Nicholas",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "50452",
+          "number": "002",
+          "instructor": "Ronald Nicholas",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "50454",
+          "number": "003",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "50453",
+          "number": "004",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "51692",
+          "number": "005",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "51693",
+          "number": "006",
+          "instructor": "Charles Lopez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "53306",
+          "number": "007",
+          "instructor": "Mikal White",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "52655",
+          "number": "008",
+          "instructor": "Robert Moore",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "55693",
+          "number": "009",
+          "instructor": "Mikal White",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "57273",
+          "number": "010",
+          "instructor": "Dalee Yoon",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "69235",
+          "number": "011",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "70137",
+          "number": "012",
+          "instructor": "Neil Lum",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "71997",
+          "number": "013",
+          "instructor": "Charles Lopez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CHEM 380",
+      "title": "Prof Ethics for Chemists",
+      "credits": "1",
+      "level": 380,
+      "description": "Student team-led discussions of contemporary ethical issues and ethical decision making in chemistry using case studies and additional examples from the media. CHEM or BIOC majors only. CR/NC only. Pre: 274 (or concurrent). (Spring only)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52211",
+          "number": "001",
+          "instructor": "Kristin Kumashiro",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "CINE 460",
+      "title": "Ethics and Film",
+      "credits": "3",
+      "level": 460,
+      "description": "Ethical theory and dilemmas as reflected in film and filmmaking. Social responsibility for filmmakers. SCA majors only. A-F only. Pre: junior standing and 255.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55944",
+          "number": "001",
+          "instructor": "Scott Schimmel",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "COMG 302",
+      "title": "Research Methods",
+      "credits": "3",
+      "level": 302,
+      "description": "Introduction to methods of inquiry in the field of communication. Topics include research design and problem formulation, sampling, analytic and observational techniques, and data interpretation. Ethical issues in communication research will be discussed. Pre: 30 or more credits. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55594",
+          "number": "001",
+          "instructor": "Jay Stout",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EALL 473",
+      "title": "Topics in CHN Cultural Studies",
+      "credits": "3",
+      "level": 473,
+      "description": "Multi-disciplinary and historically located study of Chinese culture through the examination of literary/visual texts and critical essays from cultural studies. Specific topics will depend upon term. Repeatable one time with consent. Pre: one DH or DL course or consent. (Cross-listed as ASAN 473) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57789",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ECE 495",
+      "title": "Ethics in Elect Engr",
+      "credits": "1",
+      "level": 495,
+      "description": "Equip electrical engineers with the necessary background for ethical reasoning, as it pertains to technology, society, workplace issues, and the environment. CENG and EE majors only. A-F only. Pre: senior standing or consent. (Once a year)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56557",
+          "number": "001",
+          "instructor": "Aaron Ohta",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "58438",
+          "number": "002",
+          "instructor": "Wayne Shiroma",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EDEF 310",
+      "title": "Education in American Society",
+      "credits": "3",
+      "level": 310,
+      "description": "Interrelated historical, philosophical, and socio-cultural contexts of education with an emphasis on identifying, analyzing, and deliberating on contemporary ethical issues, problems, and applications. Students enrolled in colleges other than the College of Education are asked to confer with the College of Education director of student services before enrolling in 310. A-F only. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51335",
+          "number": "001",
+          "instructor": "Wendell Perry",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "52031",
+          "number": "002",
+          "instructor": "Kaeokulani Vasconcellos",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "54301",
+          "number": "003",
+          "instructor": "Mark McCormick",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "53809",
+          "number": "004",
+          "instructor": "Michael Cawdery",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "54073",
+          "number": "005",
+          "instructor": "William Wolff",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57351",
+          "number": "006",
+          "instructor": "Mark McCormick",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57390",
+          "number": "007",
+          "instructor": "Dawn Furushima",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57433",
+          "number": "008",
+          "instructor": "Jordan Antonio",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57820",
+          "number": "009",
+          "instructor": "Manca Sustarsic",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57821",
+          "number": "010",
+          "instructor": "James Parker",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EDEF 360",
+      "title": "Intro to Multicultural Educ",
+      "credits": "3",
+      "level": 360,
+      "description": "Concepts and methods to develop sensitivity and awareness of cultural influences on behavior as these relate to the schooling process. A-F only. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53682",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "54094",
+          "number": "002",
+          "instructor": "Hannah Tavares",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "56962",
+          "number": "003",
+          "instructor": "Varaporn Mann",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57179",
+          "number": "004",
+          "instructor": "Kaori Burkart",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57352",
+          "number": "005",
+          "instructor": "Akie Kozuka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57389",
+          "number": "006",
+          "instructor": "Aya Kouao",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57434",
+          "number": "007",
+          "instructor": "Betsie Cutrer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "58225",
+          "number": "008",
+          "instructor": "Akie Kozuka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "58226",
+          "number": "009",
+          "instructor": "Yuko Ida",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EDEF 450",
+      "title": "Comparative Education",
+      "credits": "3",
+      "level": 450,
+      "description": "Examines comparative and international education systems from cultural, political, and economic perspectives, with particular attention to recent global educational reform efforts. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69116",
+          "number": "001",
+          "instructor": "Katherine Li",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EDEF 460",
+      "title": "Children and Youth",
+      "credits": "3",
+      "level": 460,
+      "description": "Examines key global, cultural, and social factors that shape the lives and outcomes of children and youth across various contexts. Students analyze global challenges, policy responses, and interventions affecting children and youth worldwide. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68968",
+          "number": "001",
+          "instructor": "Alexander Means",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENG 300C",
+      "title": "Intro to Rhetoric: Contemp",
+      "credits": "3",
+      "level": 300,
+      "description": "History of theory and practices of rhetoric from Classical to contemporary periods; e.g., Plato, Aristotle, Cicero, Quintilian, Augustine, Sidney, K. Burke, DeMan; (B) Classical-Renaissance; (C) Enlightenment-Contemporary. Repeatable one time for different alphas. Pre: one ENG DL course or consent. DL",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DL",
+          "desc": "Diversification: Literatures"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56010",
+          "number": "001",
+          "instructor": "Daphne Desser",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ENG 311",
+      "title": "Autobiographical Writing",
+      "credits": "3",
+      "level": 311,
+      "description": "Writing clear, effective prose based on the writer’s own experiences and ideas with a focus on the ethical questions such writing entails. Pre: one ENG DL course or consent. DA",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DA",
+          "desc": "Diversification: Arts"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54983",
+          "number": "001",
+          "instructor": "Nandini Chandra",
+          "attributes": [
+            {
+              "code": "DA",
+              "desc": "Diversification: Arts"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EPET 321",
+      "title": "Intro to Human Spaceflight",
+      "credits": "4",
+      "level": 321,
+      "description": "Effects of spaceflight conditions on human physiology and psychology. Astronaut selection, training, crew composition. Ethics of space exploration. Politics & sociology of public and private human space flight. Selection of capstone project. Significant written communication. A-F only. Pre: EPET/ME 201 and PHYS 272. (Fall only)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56818",
+          "number": "001",
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EPET 400",
+      "title": "Space Mission Design",
+      "credits": "4",
+      "level": 400,
+      "description": "Covers all aspects of spacecraft design, subsystems, science payload, systems engineering, project management, budgets, and ethical issues that are important to consider in producing a fully successful mission. A-F only. Pre: 301. (Spring only) (Cross-listed as ME 400)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55214",
+          "number": "001",
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 308",
+      "title": "Race, Indigeneity, Environment",
+      "credits": "3",
+      "level": 308,
+      "description": "Introduction to environmental justice, explores the premise that all people have a right to a life-affirming environment. Will examine environmental racism, and the geographical dimensions of race and indigeneity. Pre: one DS or DH course, or consent. (Cross-listed as SUST 318) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57898",
+          "number": "001",
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 318",
+      "title": "Asian America",
+      "credits": "3",
+      "level": 318,
+      "description": "History of selected Asian immigrant groups from the 19th century to the present. Topics include: immigration and labor history, Asian American movements, literature and cultural productions, community adaptations and identity formation. Emphasis on ethics. Pre: junior standing or higher. (Cross-listed as AMST 318) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68724",
+          "number": "001",
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "70108",
+          "number": "002",
+          "instructor": "Lorena Joyce Mariano",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 330",
+      "title": "Japanese & Okinawans in Hawaii",
+      "credits": "3",
+      "level": 330,
+      "description": "Transoceanic context of Japanese and Okinawan migration; their history in labor, politics, and business; politics of gender, race, ethnicity, and class; contemporary ethical issues in light of changing economic, social, and political conditions in Hawaiʻi. Pre: one DS or DH course. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "50655",
+          "number": "001",
+          "instructor": "Eric Wada",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 338",
+      "title": "American Indian Experience",
+      "credits": "3",
+      "level": 338,
+      "description": "Provides a comprehensive look at the indigenous foundation of life and society in the Americas and elaborates on historical and contemporary importance of American Indian rights issues. Emphasis on teaching ethical issues and writing. Pre: one DS or DH course. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54287",
+          "number": "001",
+          "instructor": "Anthony Castanha",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 345",
+      "title": "Sounds of Race and Inequality",
+      "credits": "3",
+      "level": 345,
+      "description": "Explore inequality as manifested and contested in silence, music, dialect, nature, voice, and acoustic space by listening through a matrix of race, ethnicity, gender, class, and sexualities. Combination of hands-on work and current scholarship. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57861",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 381",
+      "title": "Social Movements in Hawaii",
+      "credits": "3",
+      "level": 381,
+      "description": "Examines, through writing and collaboration, interethnic movement building among Native Hawaiian, other Pacific Islander, and Asian peoples of Hawai‘i through intersectional theories of social change to evaluate strategies to create just and sustainable futures. Pre: one DS or DH course. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55121",
+          "number": "001",
+          "instructor": "Paul Kutzen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 390",
+      "title": "Gender & Race in US Society",
+      "credits": "3",
+      "level": 390,
+      "description": "Intersecting processes of racial and gender oppression and privilege; institutional contexts and lived experiences; ethical issues in past and present anti-racist feminist thought and activism in the United States and in Hawaiʻi. A-F only. Pre: 101 or WGSS 151 or junior standing. (Cross-listed as WGSS 390) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68723",
+          "number": "001",
+          "instructor": "Monisha Das Gupta",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 455C",
+      "title": "Haw Sovereignty in Pac Context",
+      "credits": "3",
+      "level": 455,
+      "description": "Causes and dynamics of ethnic conflicts with attention to problem resolution; (B) Middle East; (C) Hawaiian sovereignty in Pacific context; focuses on ethics and writing. Pre: one DS or DH course, or consent for (C). ((C) Cross-listed as SUST 455) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70545",
+          "number": "001",
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 470",
+      "title": "Latinx Experience in Hawai'i",
+      "credits": "3",
+      "level": 470,
+      "description": "Examines historical, socio-cultural, and contemporary Latinx presence; relations among Latinx, other immigrant, and Indigenous communities; causes and patterns of immigration; racism and discrimination; ethnicity and identity issues; struggles for justice. Pre: one DH or DS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54340",
+          "number": "001",
+          "instructor": "Anthony Castanha",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ES 493",
+      "title": "Oral History:Theory & Practice",
+      "credits": "3",
+      "level": 493,
+      "description": "Literature, methodology, ethics and project design of oral history research. Students develop and execute an oral history project. Junior standing or consent. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66090",
+          "number": "001",
+          "instructor": "Ty Tengan",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "FDM 471",
+      "title": "Global Trade and Sourcing",
+      "credits": "3",
+      "level": 471,
+      "description": "Theories, concepts, problems of international trade of textile and apparel products. Issues of importing and exporting apparel products globally. Social, economic, and ethical factors affecting textile and apparel trade.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53479",
+          "number": "001",
+          "instructor": "Young Jin Bahng",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GEO 433",
+      "title": "Gender Fashion & Globalization",
+      "credits": "3",
+      "level": 433,
+      "description": "Explores ethics of the present and historic expansions of the fashion industry and its environmental impact globally. Examines how gender/race/class shape garment production and consumption and fashion activism in world regions. Emphasis on oral/written communication. A-F only. Junior standing or higher. (Cross-listed as WGSS 433) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69222",
+          "number": "001",
+          "instructor": "Marina Karides",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "GES 311",
+      "title": "Changing Earth & Climate Sys",
+      "credits": "3",
+      "level": 311,
+      "description": "Covers the Earth system, including mass and energy transfers, biogeochemical cycles, natural and anthropogenic changes on regional and global scale. GES majors only. Pre: MATH 241, and GES 302 (or concurrent) and OCN 201 (or concurrent). DP",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DP",
+          "desc": "Diversification: Physical Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55419",
+          "number": "001",
+          "instructor": "Glenn Carter",
+          "attributes": [
+            {
+              "code": "DP",
+              "desc": "Diversification: Physical Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HDFS 365",
+      "title": "Soft Skills in the Workplace",
+      "credits": "3",
+      "level": 365,
+      "description": "Employers regard soft skills as a key criteria when hiring and retaining employees. Students learn critical skills essential to work place success. This class prepares students to be work ready.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54257",
+          "number": "001",
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "68766",
+          "number": "002",
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        },
+        {
+          "crn": "69149",
+          "number": "003",
+          "instructor": "Nathan Hardy",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HDFS 380",
+      "title": "Research Methodology",
+      "credits": "3",
+      "level": 380,
+      "description": "Fundamental scientific methodology, design and data collection; introduction to statistics and program evaluations, analysis of ethical issues. FDM, HDFS, or TPSS majors only. Pre: 230 or FDM 200 or TPSS 200/SUST 211, or consent. Co-requisite: 380L. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53876",
+          "number": "001",
+          "instructor": "Loriena Yancura",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HDFS 435",
+      "title": "Mindfulness & Skillful Living",
+      "credits": "3",
+      "level": 435,
+      "description": "Lecture, discussion, and experiential activities of principles and practice of an evidence-based contemplative science discipline. Focuses on development of writing skills and ethical applications to daily life, with implications for youth, families, and society. Pre: completed DS course (with a minimum grade of C).",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68763",
+          "number": "001",
+          "instructor": "Thao Le",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "68764",
+          "number": "002",
+          "instructor": "Thao Le",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HIST 327",
+      "title": "Beyond Palaces: Korea Origins",
+      "credits": "3",
+      "level": 327,
+      "description": "Survey of Korea's political, economic, social, and cultural developments from earliest times to 1800s. Ethical issues in nationhood, central hegemony, myth-making, warfare, and memory politics are discussed. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56863",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HIST 452D",
+      "title": "History and Film: Asia/Pacific",
+      "credits": "3",
+      "level": 452,
+      "description": "Explores the many relationships between history and film including how film has reflected and shaped society in the past and our relationship to the past. (B) United States; (C) Europe: emphasis on writing as historians and film critics; (D) Asia/Pacific; (E) world/ comparative: significant attention paid to developing writing skills that involve critically comparing history-related cinematic representations across regions and cultures. Repeatable one time for different alphas. (Once a year for (D)) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69050",
+          "number": "001",
+          "instructor": "Ned Bertz",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HIST 482",
+      "title": "Histories of Oceania II",
+      "credits": "3",
+      "level": 482,
+      "description": "Examines Oceania’s histories of protest during the colonial and post-colonial eras as responses to empire expansion. Explores ethical issues concerning these movements, emphasizing Hawai‘i experiences and their intersection with those across Oceania. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58090",
+          "number": "001",
+          "instructor": "Joseph Foukona",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HON 340",
+      "title": "Learn the Publication Process",
+      "credits": "3",
+      "level": 340,
+      "description": "Learn the publication process through a \"hands on\" experiential learning, emphasizing diverse knowledge systems, writing, and ethics. Learn how to solicit contributions, review, and edit articles as part of the Horizons Undergraduate Journal publication cycle. Repeatable one time. Honors students only. Pre: consent of Honors director and instructor. (Spring only)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54256",
+          "number": "001",
+          "instructor": "Siobhan Ní Dhonacha",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "HWST 461",
+      "title": "Hawai'i & Indigenous Economies",
+      "credits": "3",
+      "level": 461,
+      "description": "Students will map out indigenous economies by articulating cultural similarity and diversity between academic experience and professional experiences. A-F only. Pre: 107 or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69173",
+          "number": "001",
+          "instructor": "Cathy Kaiama",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ICS 390",
+      "title": "Computing Ethics for LAs",
+      "credits": "3",
+      "level": 390,
+      "description": "Lecture/discussion/internship on ethical issues and instructional techniques for students assisting computer sciences classes in various settings. The class uses multiple significant writing and oral presentation activities to help students learn course content. Pre: consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51654",
+          "number": "001",
+          "instructor": "Martha Crosby",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IP 364P",
+      "title": "IP PopularCulture: Philippines",
+      "credits": "3",
+      "level": 364,
+      "description": "Explores the Indo-Pacific popular culture; teaches how to produce, act, and perform in a select media form; & engages students in writing a critical analysis of these pop cultural expressions. (P) Philippines; (T) Thailand; (V) Vietnam. Sophomore standing or higher. A-F only. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66163",
+          "number": "001",
+          "instructor": "Alycia Kiyabu",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "66164",
+          "number": "002",
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "66165",
+          "number": "003",
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "66166",
+          "number": "004",
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IP 368P",
+      "title": "Intro to S/SE Asian Film: PHL",
+      "credits": "3",
+      "level": 368,
+      "description": null,
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58402",
+          "number": "001",
+          "instructor": "Nadezna Ortega",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "IP 391",
+      "title": "Literary-Cultural Relations",
+      "credits": "3",
+      "level": 391,
+      "description": "An appreciation, a re-examination, and an analysis of the literary and cultural relations among the various nation states of Southeast Asia. Various texts are examined to establish the connections of these nation states. Sophomore standing or higher, or consent. (Alt. years) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55302",
+          "number": "001",
+          "instructor": "Aurelio Agcaoili",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JOUR 360",
+      "title": "Jour History & Changing Media",
+      "credits": "3",
+      "level": 360,
+      "description": "Development of the news media and trends that may affect the future of journalism. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "69154",
+          "number": "001",
+          "instructor": "Julien Gorbach",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "JPN 370",
+      "title": "Language in Japanese Society",
+      "credits": "3",
+      "level": 370,
+      "description": "Introduction to basic concepts and issues surrounding language in Japanese society. Covers historical, cultural, and sociolinguistic dimensions of the Japanese language. Topics are closely linked with contemporary ethical issues. Pre: 301 or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55024",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KRS 395",
+      "title": "Personal Health and Wellness",
+      "credits": "3",
+      "level": 395,
+      "description": "Core concepts in health allow students to take responsibility for their own health-related behaviors by developing basic competencies in identifying, analyzing, and responsibly deliberating contemporary ethical issues related to health and wellness.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51863",
+          "number": "001",
+          "instructor": "Katherine Kim",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "57356",
+          "number": "002",
+          "instructor": "Katherine Kim",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "KRS 473",
+      "title": "Sociocultural Issues in PA",
+      "credits": "3",
+      "level": 473,
+      "description": "Contemporary and historical perspective on socio-cultural issues that influence health and physical activity settings. Understanding ethics and culturally responsive practice around race, gender, sexuality, class, etc. Emphasis on ethics and teaching writing for the profession. Sophomore standing or higher. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56088",
+          "number": "001",
+          "instructor": "Shoshana Cohen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "56089",
+          "number": "002",
+          "instructor": "Crystal Hafoka",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "56090",
+          "number": "003",
+          "instructor": "Erin Centeio",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "58063",
+          "number": "004",
+          "instructor": "Kiana-Marie Fuller",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57285",
+          "number": "005",
+          "instructor": "Shoshana Cohen",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LLEA 342",
+      "title": "German Fascism and Propaganda",
+      "credits": "3",
+      "level": 342,
+      "description": "Study of German Fascism and propaganda in German literature, art, film, and associated ethical issues. Sophomore standing or higher. A-F only. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68934",
+          "number": "001",
+          "instructor": "Katinka Hammerich",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LLEA 371",
+      "title": "Europeans in the Pacific",
+      "credits": "3",
+      "level": 371,
+      "description": "European presence in the Pacific, in relation to literature, art, culture, civilization. Not applicable to language requirement. DL",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DL",
+          "desc": "Diversification: Literatures"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57001",
+          "number": "001",
+          "instructor": "Niklaus Schweizer",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
+        },
+        {
+          "crn": "57541",
+          "number": "002",
+          "instructor": "Niklaus Schweizer",
+          "attributes": [
+            {
+              "code": "DL",
+              "desc": "Diversification: Literatures"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LTEC 442",
+      "title": "Technology in Education",
+      "credits": "3",
+      "level": 442,
+      "description": "Planning and implementation of computer systems and applications for effective integration into classroom settings. Emphasis is on methods and strategies for using digital technologies to enhance standards-based learning by K-12 students. Pre: upper division standing.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68894",
+          "number": "001",
+          "instructor": "Seungoh Paek",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "LTEC 448",
+      "title": "Social Media and Learning",
+      "credits": "3",
+      "level": 448,
+      "description": "Exploration of social media and effects on individuals, communities, and world. Analysis and evaluation of impacts and ethical implications of social media, with emphasis on writing. Includes service learning and research project. Pre: upper division standing (junior or higher).",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53297",
+          "number": "001",
+          "instructor": "Jessica Chillingworth",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57384",
+          "number": "002",
+          "instructor": "Natalie Perez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ME 400",
+      "title": "Space Mission Design",
+      "credits": "4",
+      "level": 400,
+      "description": "Covers all aspects of spacecraft design, subsystems, science payload, systems engineering, project management, budgets, and ethical issues that are important to consider in producing a fully successful mission. A-F only. Pre: 301. (Spring only) (Cross-listed as EPET 400)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55202",
+          "number": "001",
+          "instructor": "Peter Englert",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "ME 481",
+      "title": "Design Project I",
+      "credits": "4",
+      "level": 481,
+      "description": "(2 1-hr Lec, 2 2-hr Lab) Engineering ethics, engineering design methodology, design process, project planning, decision making, materials selection, economic analysis, quality control, finite element analysis, initiation of an open-ended design project. A-F only. Pre: 322, 341, 372, and 375; or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54595",
+          "number": "001",
+          "instructor": "John Allen",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MEDT 331",
+      "title": "Clinical Laboratory Management",
+      "credits": "3",
+      "level": 331,
+      "description": "Students will become familiar with fundamental administration of a clinical laboratory to include technical, personnel, and financial management areas. Ethical issues in clinical laboratory management will be discussed, with an emphasis on writing instruction. Repeatable one time. MEDT majors only. CR/NC only. Pre: consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52188",
+          "number": "001",
+          "instructor": null,
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MICR 314",
+      "title": "Research Ethics",
+      "credits": "1",
+      "level": 314,
+      "description": "Introduction to the ethical issues faced by individuals and institutions involved in scientific research. Based on case studies, students will discuss and write about ethical issues in research. Issues include humans and animals in research, mentoring, authorship, ownership of data, genetic technologies and record keeping. This course is designed for students with majors in the natural sciences. A-F only. Pre: BIOL 171 (or concurrent), or MATH 307 (or concurrent), or MATH 311 (or concurrent), or PHYS 170 (or concurrent), or CHEM 272 (or concurrent); or consent. (Cross-listed as MCB 314) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52911",
+          "number": "001",
+          "instructor": "David Haymer",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "MSL 402",
+      "title": "Transition to Lieutenant",
+      "credits": "4",
+      "level": 402,
+      "description": "(3 Lec, 2-hr Lab) Explores dynamics of leading in complex situations of current military operations. Examines differences in customs and courtesies, military law, principles of war, and rules of engagement in the face of international terrorism. Interaction with non-government organizations, civilians on the battlefield, and host nation support are examined and evaluated. Case studies, scenarios, and What Now, Lieutenant? exercises prepare cadets to lead as commissioned officers in the U.S. Army. A-F only. Pre: 401 or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51371",
+          "number": "001",
+          "instructor": "Patrick Kelley",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NAVL 402",
+      "title": "Leadership and Ethics",
+      "credits": "3",
+      "level": 402,
+      "description": "Introduces ethical theories in discussion-based formats, fostering understanding of diverse moral, ethical, and leadership philosophies. Enhances moral character, awareness of ethical decision-making tools, and addresses contemporary dilemmas through discussion, written journaling, and a research paper. A-F only. (Spring only)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56107",
+          "number": "001",
+          "instructor": "Todd Duez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "72719",
+          "number": "002",
+          "instructor": "Todd Duez",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NREM 302",
+      "title": "Natural Resource & Env Policy",
+      "credits": "3",
+      "level": 302,
+      "description": "Introduction to natural resource and environmental public policy at U.S. federal, Hawai‘i state, local, and international levels. Policy principles, legal structure, governmental agencies, statutes and programs, analytical techniques, program assessments, and contemporary ethical issues. A-F only. Pre: NREM/PEPS/SUST 210 or NREM/SOCS/TPSS 251 or (BIOL 101 or higher) or GEO 101 or (ERTH 101 or higher); and 220/SUST 220 or one ECON course or two DS courses. (Cross-listed as SUST 312) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55247",
+          "number": "001",
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "NURS 363",
+      "title": "Nursing Research",
+      "credits": "3",
+      "level": 363,
+      "description": "Introduction to the research process and an understanding of the applicability of the scientific approach to nursing. Analysis and resolution of contemporary medical ethics issues in research and general nursing practice are primary focuses. Repeatable one time. NURS majors only. A-F only. Pre: college-level statistics course.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52202",
+          "number": "001",
+          "instructor": "Joseph Mobley",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 310",
+      "title": "Survey Peace/Conflict Studies",
+      "credits": "3",
+      "level": 310,
+      "description": "Survey of basic concepts, ethical relationships, methods, and debates in modern peace research and the oral skills needed for conflict resolution studies. Pre: any social science 100- or 200-level course or consent. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56029",
+          "number": "001",
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 315",
+      "title": "Personal Peace:Stories of Hope",
+      "credits": "3",
+      "level": 315,
+      "description": "Interviewing, writing, and publishing stories of those who have overcome great difficulties to find personal peace. Pre: grade of B or better in ENG 100 or consent. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72483",
+          "number": "001",
+          "instructor": "Borjana Lubura-Winchester",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 316",
+      "title": "Environmental Governance",
+      "credits": "3",
+      "level": 316,
+      "description": "Centers around the ethical dilemmas of environmental and climate challenges and examines available mechanisms for solving them. Develops written communication skills through a critical lens from a political ecology and environmental justice perspective. Pre: any social science 100- or 200-level course or consent. (Cross-listed as SUST 319) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57022",
+          "number": "001",
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 373",
+      "title": "Nonviolent Political Alterntvs",
+      "credits": "3",
+      "level": 373,
+      "description": "Exploration of scientific and cultural resources for nonviolent alternatives in politics. Pre: Any 100- or 200-level POLS course; or consent. (Cross-listed as POLS 396) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "71449",
+          "number": "001",
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 387",
+      "title": "Meaning of War",
+      "credits": "3",
+      "level": 387,
+      "description": "Exploration of ethical questions related to the many facets of war–e.g., patriotism, tribalism, holy war, self-sacrifice, cowardice, media coverage, propaganda, torture, genocide, pillage, suicide tactics, battlefield immunity. (Cross-listed as PHIL 387) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57980",
+          "number": "001",
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57979",
+          "number": "002",
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 420",
+      "title": "Introduction to Human Rights",
+      "credits": "3",
+      "level": 420,
+      "description": "Introduction to international, regional, and domestic human rights law; comparative perspectives on the theoretical origins of human rights and policy debates on the protection of human rights, dispute resolution, and enforcement mechanisms. Pre: any 100 or 200 level social sciences course, or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68927",
+          "number": "001",
+          "instructor": "Petrice Flowers",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 430",
+      "title": "Leadership for Social Change",
+      "credits": "3",
+      "level": 430,
+      "description": "In-depth study of current models and emerging theories of ethical leadership in community service; development of tangible leadership skills, including communication, conflict resolution, team-building, and management skills. Sophomore standing or higher. A-F only. Pre: any 200-level DS course. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56108",
+          "number": "001",
+          "instructor": "Maya Soetoro",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 447",
+      "title": "Introduction to Mediation",
+      "credits": "3",
+      "level": 447,
+      "description": "Learn the core components of the mediation process and the tools for empowering mediation participants to reach customized resolutions. Emphasis on learning and applying the skills through exercises and mock mediation sessions.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51928",
+          "number": "001",
+          "instructor": "Jose Barzola",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 477",
+      "title": "Culture & Conflict Resolution",
+      "credits": "3",
+      "level": 477,
+      "description": "Conflict resolution techniques for major world culture. Emphasis on cultures of the Pacific Basin, Pacific Islands, and Asia. Pre: any DS course, or consent. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72635",
+          "number": "002",
+          "instructor": "Borjana Lubura-Winchester",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACE 479",
+      "title": "Indigenous Peace Building",
+      "credits": "3",
+      "level": 479,
+      "description": "Survey of the concepts and major theories of indigenous epistemology that can create social change. Pre: any 100- or 200-level DS course.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57034",
+          "number": "001",
+          "instructor": "Vicky Enos",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PACS 301",
+      "title": "Pacific Communities in Hawai'i",
+      "credits": "3",
+      "level": 301,
+      "description": "Examines Pacific Islander communities' experiences in Hawai`i through service learning, reading, writing, lecture, and discussion. Concerns about housing, employment, education, health, language, and culture are central. A-F only. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57615",
+          "number": "001",
+          "instructor": "Julianne Walsh",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PEPS 310",
+      "title": "Environment & Agriculture",
+      "credits": "3",
+      "level": 310,
+      "description": "Overview of environmental issues related to agriculture, specifically pest management issues, and options for environmentally responsible management and amelioration of these impacts. Ethical issues on impact of agriculture on the environment will be discussed. (Cross-listed as SUST 320)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53923",
+          "number": "001",
+          "instructor": "Hector Valenzuela",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PEPS 451",
+      "title": "Environmental Law",
+      "credits": "3",
+      "level": 451,
+      "description": "Exploration of federal laws, regulations, and precedents that govern our interaction with the environment. Analysis of laws regulating air, water, toxins, pests, endangered species, and environmental justice. Pre: junior or senior standing.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52917",
+          "number": "001",
+          "instructor": "Brent Sipes",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PH 441",
+      "title": "Introduction to One Health",
+      "credits": "3",
+      "level": 441,
+      "description": "Familiarizes students with the fundamentals of One Health–an interdisciplinary field of study linking ecosystems to human and animal health. It uses contemporary examples and emphasizes oceans and human health connections. Junior standing or higher. A-F only. Pre: (201, or ANSC 200, or BIOC 141, or BIOL 101, or BIOL 171, or BOT 101, or ERTH 101, or GES 102, or OEST 101, or OCN 102, or SOC 180) with a minimum grade of C or better; or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56940",
+          "number": "001",
+          "instructor": "Derek Johnson",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 301",
+      "title": "Ethical Theory",
+      "credits": "3",
+      "level": 301,
+      "description": "Problems and methods in theory of moral conduct and decision. Pre: any course 101 or above in PHIL or above 100 in POLS or SOC; or consent. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68715",
+          "number": "001",
+          "instructor": "Lok Chui Choo",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 310",
+      "title": "Ethics in Health Care",
+      "credits": "3",
+      "level": 310,
+      "description": "Ethical issues in application and organization of biomedical resources; professional responsibility, confidentiality, euthanasia, experimentation on human subjects, etc. Pre: any course 100 or above in PHIL or MED or NURS or with a DB designation; or consent. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55060",
+          "number": "001",
+          "instructor": "Taylor Hunter",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 319",
+      "title": "Ethical Issues in the Law",
+      "credits": "3",
+      "level": 319,
+      "description": "Exploration of ethical issues that have come before (mainly U.S.) courts, including but not confined to, medical and criminal justice ethics. Repeatable one time. A-F only. Pre: 101 or a course numbered 200 or above in PHIL or HIST or ENG or with a DS designation; or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68789",
+          "number": "001",
+          "instructor": "Burt Louden",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 326",
+      "title": "Ethics of AI",
+      "credits": "3",
+      "level": 326,
+      "description": "Addresses selected moral, social, and political issues raised by the development and deployment of artificial intelligence technologies. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57761",
+          "number": "001",
+          "instructor": "George Tsai",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 340",
+      "title": "Hawaiian Philos.: Aloha 'Aina",
+      "credits": "3",
+      "level": 340,
+      "description": "Introduction to Indigenous Hawaiian philosophy and how to engage with Aloha ‘Âina relying upon a methodology and pedagogy consistent with the philosophy being discussed. Pre: 100 or above, HAW 100, HWST 107, or consent. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55341",
+          "number": "001",
+          "instructor": "Bruce Watson",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 350",
+      "title": "Indian Philosophy",
+      "credits": "3",
+      "level": 350,
+      "description": "Survey of major orthodox and heterodox systems: Vedas, Upanishads, Bhagavadgita, Vedanta, Jainism, Buddhism. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55061",
+          "number": "001",
+          "instructor": "Vrinda Dalmiya",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 387",
+      "title": "Meaning of War",
+      "credits": "3",
+      "level": 387,
+      "description": "Exploration of ethical questions related to the many facets of war–e.g., patriotism, tribalism, holy war, self-sacrifice, cowardice, media coverage, propaganda, torture, genocide, pillage, suicide tactics, battlefield immunity.(Cross-listed as PACE 387) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "TXT0",
+          "desc": "Textbook Cost $0"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "56855",
+          "number": "001",
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        },
+        {
+          "crn": "57408",
+          "number": "002",
+          "instructor": "Neil Sims",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "TXT0",
+              "desc": "Textbook Cost $0"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHIL 418",
+      "title": "Feminist Issues in Philosophy",
+      "credits": "3",
+      "level": 418,
+      "description": "Examination of basic feminist issues in philosophy, and of responses to them. Pre: any course 200 or above in PHIL or WGSS, or consent. (Cross-listed as WGSS 419) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68752",
+          "number": "001",
+          "instructor": "Tamara Albertini",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "PHYS 485",
+      "title": "Prof Ethics for Physicists",
+      "credits": "1",
+      "level": 485,
+      "description": "Seminar on ethical principles and their application to physics, astronomy, and closely-related fields. Participants present and discuss current and historical examples of ethical issues. Emphasis on developing oral communication skills. PHYS, ASTP, and ASTR majors only. A-F only. Pre: 310 or ASTR 300 (or concurrent), or consent.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "54246",
+          "number": "001",
+          "instructor": "Peter Lewis",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "POLS 324",
+      "title": "Global Environmental Politics",
+      "credits": "3",
+      "level": 324,
+      "description": "Evolution of international politics, law and decision-making on a variety of environmental concerns; from endangered species to pollution to climate change. Interaction of population, development, and environment in global governance. (Cross-listed as SUST 324) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57021",
+          "number": "001",
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "POLS 377",
+      "title": "Topics in Law and Politics",
+      "credits": "3",
+      "level": 377,
+      "description": "Current issues; recent research findings; practical research undertaken by student. Sophomore standing or higher. Pre: consent. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68686",
+          "number": "001",
+          "instructor": "Debora Halbert",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "POLS 396",
+      "title": "Nonviolent Political Alterntvs",
+      "credits": "3",
+      "level": 396,
+      "description": "Exploration of scientific and cultural resources for nonviolent alternatives in politics. Pre: any 100- or 200-level POLS course, or consent. (Cross-listed as PACE 373) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "68682",
+          "number": "001",
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "REL 348",
+      "title": "Religion, Politics and Society",
+      "credits": "3",
+      "level": 348,
+      "description": "Exploration of the diverse approaches and perspectives that American religious groups embrace in addressing controversial and diverse issues of contemporary American life. Emphasis on considering and discussing ethical approaches and practicing oral communication. DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "OC",
+          "desc": "Oral Communication"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66277",
+          "number": "001",
+          "instructor": "Gregg Kinkley",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "OC",
+              "desc": "Oral Communication"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "STE 406",
+      "title": "Seminar in Teaching Residency",
+      "credits": "3",
+      "level": 406,
+      "description": "Analysis and resolution of current ethical issues and practices in classrooms; teaching skills and strategies; curriculum planning, professional growth and development; and integration of teaching experiences with professional standards. Instruction in preparing an extensive written portfolio. A-F only. Pre: successful completion of all required courses or consent. Co-requisite: 405(B, C, D, F, G, H, I, J, KI, L, M, or P)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58451",
+          "number": "003",
+          "instructor": "Kimberly Barclift",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 312",
+      "title": "Natural Resource & Env Policy",
+      "credits": "3",
+      "level": 312,
+      "description": "Introduction to natural resource and environmental public policy at U.S. federal, Hawai‘i state, local, and international levels. Policy principles, legal structure, governmental agencies, statutes and programs, analytical techniques, program assessments, and contemporary ethical issues. A-F only. Pre: SUST/NREM/PEPS 210 or or NREM/SOCS/TPSS 251 or (BIOL 101 or higher) or GEO 101 or (ERTH 101 or higher); and NREM/SUST 220 or one ECON course or two DS courses. (Cross-listed as NREM 302) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55534",
+          "number": "001",
+          "instructor": "Poonam Keral",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 318",
+      "title": "Race, Indigeneity, Environment",
+      "credits": "3",
+      "level": 318,
+      "description": "Introduction to environmental justice, explores the premise that all people have a right to a life-affirming environment. Will examine environmental racism, and the geographical dimensions of race and indigeneity. Pre: one DS or DH course, or consent. (Cross-listed as ES 308) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "58295",
+          "number": "001",
+          "instructor": "Ryan Moran",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 319",
+      "title": "Environmental Governance",
+      "credits": "3",
+      "level": 319,
+      "description": "Centers around the ethical dilemmas of environmental and climate challenges and examines available mechanisms for solving them. Develops written communication skills through a critical lens from a political ecology and environmental justice perspective. Pre: any social science 100- or 200-level course or consent. (Cross-listed as PACE 316) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72478",
+          "number": "001",
+          "instructor": "Micah Fisher",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 320",
+      "title": "Environment & Agriculture",
+      "credits": "3",
+      "level": 320,
+      "description": "Overview of environmental issues related to agriculture, specifically pest management issues, and options for environmentally responsible management and amelioration of these impacts. Ethical issues on impact of agriculture on the environment will be discussed. (Cross-listed as PEPS 310)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "53924",
+          "number": "001",
+          "instructor": "Hector Valenzuela",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 324",
+      "title": "Global Environmental Politics",
+      "credits": "3",
+      "level": 324,
+      "description": "Evolution of international politics, law and decision-making on a variety of environmental concerns; from endangered species to pollution to climate change. Interaction of population, development, and environment in global governance. (Cross-listed as POLS 324) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57158",
+          "number": "001",
+          "instructor": "Carolyn Stephenson",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 421",
+      "title": "Sust Tourism Policies & Pract",
+      "credits": "3",
+      "level": 421,
+      "description": "Seminar examining the social, environmental, economic factors of sustainable tourism development. Emphasis on methods and processes and the role of stakeholders (government, industry, host community, tourists). Group projects. A-F only. Pre: 101 and departmental approval. (Cross-listed as TIM 420)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57159",
+          "number": "001",
+          "instructor": "Joseph Patoskie",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "SUST 455",
+      "title": "Haw Sovereignty in Pac Context",
+      "credits": "3",
+      "level": 455,
+      "description": "Causes and dynamics of ethnic conflicts with attention to problem resolution. Hawaiian sovereignty in Pacific context; focuses on ethics and writing. Pre: one DS or DH course, or consent. (Cross-listed as ES 455C) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "HAP",
+          "desc": "Hawaiian Asian & Pacific Issue"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "70547",
+          "number": "001",
+          "instructor": "Maile Arvin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "HAP",
+              "desc": "Hawaiian Asian & Pacific Issue"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TIM 301",
+      "title": "Legal Environmnt of Travel Ind",
+      "credits": "3",
+      "level": 301,
+      "description": "Origin, development, and principles of common, statutory, constitutional, international, and maritime law relating to the travel industry, including applicable ethical precepts. Pre: 101. Recommended: BLAW 200.",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "51050",
+          "number": "001",
+          "instructor": "Wesley Fong",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TIM 321",
+      "title": "Sociocultural Issues in Toursm",
+      "credits": "3",
+      "level": 321,
+      "description": "Issues arising from the impacts of tourism on societies and cultures. Class discussions of the ethical dimensions of such impacts. Includes an emphasis on writing instruction. TIM majors only. Pre: 101. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "52690",
+          "number": "001",
+          "instructor": "Marcus Peng",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "TIM 420",
+      "title": "Sust Tourism Policies & Pract",
+      "credits": "3",
+      "level": 420,
+      "description": "Seminar examining the social, environmental, economic factors of sustainable tourism development. Emphasis on methods and processes and the role of stakeholders (government, industry, host community, tourists). Group projects. A-F only. Pre: 101 and departmental approval. (Cross-listed as SUST 421)",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "57107",
+          "number": "001",
+          "instructor": "Joseph Patoskie",
+          "attributes": [
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WGSS 350",
+      "title": "Sex Diffs in the Life Cycle",
+      "credits": "3",
+      "level": 350,
+      "description": "Human sex differences, their biological basis and significance, ethical considerations of genetic, hormonal, and behavioral determinants of sexual differentiation; biology of gender, sexuality, parenting, menopause, and aging. Pre: one semester of biological sciences. (Cross-listed as BIOL 350) DB",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DB",
+          "desc": "Diversification: Biological Sc"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55097",
+          "number": "001",
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "55098",
+          "number": "002",
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        },
+        {
+          "crn": "56264",
+          "number": "003",
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DB",
+              "desc": "Diversification: Biological Sc"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WGSS 390",
+      "title": "Gender & Race in US Society",
+      "credits": "3",
+      "level": 390,
+      "description": "Intersecting processes of racial and gender oppression and privilege; institutional contexts and lived experiences; ethical issues in past and present anti-racist feminist thought and activism in the United States and in Hawaiʻi. A-F only. Pre: 151 or ES 101 or junior standing. (Cross-listed as ES 390) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "66207",
+          "number": "001",
+          "instructor": "Monisha Das Gupta",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WGSS 392",
+      "title": "Sexualities",
+      "credits": "3",
+      "level": 392,
+      "description": "Multi-disciplinary course that draws from various disciplines in Social Science to explore human sexualities. Significant focus on ethical dilemmas and the utilization of ethical frameworks anchored in utilitarianism, rights, justice, virtue, and the common good. A-F only. Pre: one of 151, 202, 315 or 350; or consent. DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "55996",
+          "number": "001",
+          "instructor": "Lisa Vallin",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WGSS 419",
+      "title": "Feminist Issues in Philosophy",
+      "credits": "3",
+      "level": 419,
+      "description": "Examination of basic feminist issues in philosophy, and of responses to them. Pre: any course 200 or above in PHIL or WGSS, or consent. (Cross-listed as PHIL 418) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72112",
+          "number": "001",
+          "instructor": "Tamara Albertini",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WGSS 433",
+      "title": "Gender Fashion & Globalization",
+      "credits": "3",
+      "level": 433,
+      "description": "Explores ethics of the present and historic expansions of the fashion industry and its environmental impact globally. Examines how gender/race/class shape garment production and consumption and fashion activism in world regions. Emphasis on oral/written communication. A-F only. Junior standing or higher. (Cross-listed as GEO 433) DS",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DS",
+          "desc": "Diversification: Social Sci"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "72729",
+          "number": "001",
+          "instructor": "Marina Karides",
+          "attributes": [
+            {
+              "code": "DS",
+              "desc": "Diversification: Social Sci"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "WGSS 493",
+      "title": "Trans* Studies",
+      "credits": "3",
+      "level": 493,
+      "description": "Focus on various aspects of Trans* identities, biographies, cultural productions, and communities. It also addresses issues on racism, medical intervention, dating, societal condemnation, mental health, and incarceration. Junior standing or higher. (Cross-listed as AMST 437) DH",
+      "matchedAttribute": {
+        "code": "ETH",
+        "desc": "Contemporary Ethical Issues"
+      },
+      "attributes": [
+        {
+          "code": "DH",
+          "desc": "Diversification: Humanities"
+        },
+        {
+          "code": "ETH",
+          "desc": "Contemporary Ethical Issues"
+        },
+        {
+          "code": "WI",
+          "desc": "Writing Intensive"
+        }
+      ],
+      "sections": [
+        {
+          "crn": "71446",
+          "number": "001",
+          "instructor": "Ava Ladner",
+          "attributes": [
+            {
+              "code": "DH",
+              "desc": "Diversification: Humanities"
+            },
+            {
+              "code": "ETH",
+              "desc": "Contemporary Ethical Issues"
+            },
+            {
+              "code": "WI",
+              "desc": "Writing Intensive"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

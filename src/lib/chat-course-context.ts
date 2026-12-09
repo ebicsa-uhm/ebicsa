@@ -1,6 +1,11 @@
 // turns course rows from the database into text that we can give Gemini with each question
 // gemini is told to use ONLY this text for course facts, so its answers come from our DB, not its memory.
-import type { CourseMention, CourseWithSections } from '@/lib/db/courses'; // CourseMention = { code, guessed } from the new extractor
+import type { CourseMention, CourseWithSections, PathwayCourse } from '@/lib/db/courses'; // CourseMention = { code, guessed } from the new extractor
+import { DEGREE_PATHWAYS } from '@/data/icsCourses';          // Issue 37: the static list of degree pathways (same one the Profile dropdown uses)
+import type { DegreePathway } from '@/data/icsCourses';       // `import type` = only the TypeScript type, nothing is loaded when the code runs
+import type { Course } from '@/components/chat/types';         // the card shape the chat widget draws
+
+
 
 // the type of ONE meeting, which we can get w/ CourseWithSections: ['sections'] = the sections array, [number] = one section, etc.
 type MeetingRow = CourseWithSections['sections'][number]['meetings'][number];
@@ -28,7 +33,7 @@ const describeCourse = (course: CourseWithSections): string => {
   const lines = [                                                      // an array of lines we join with newlines at the end
     `${course.code}: ${course.title}`,                                 // "ICS 311: Algorithms"
     `  Credits: ${course.credits}`,
-    `  Prerequisites: ${course.prereqText ?? 'none listed'}`,          // prereqText is optional (String?), so give a fallback
+    `  Prerequisites: ${course.prereqText ?? 'NOT IN OUR DATA (needs confirmation; do not assume there are none)'}`,          // prereqText is optional (String?), so give a fallback
     `  Status: ${course.status}`,                                      // Core | Undergraduate | Graduate | Noncredit
   ];
   if (course.description) lines.push(`  Description: ${course.description}`); // only add optional fields when they have a value
@@ -85,3 +90,106 @@ export const buildCompletedContext = (completed: CompletedForChat[]): string => 
   const lines = completed.map((row) => `${row.courseCode} (grade: ${row.grade ?? 'not recorded'})`); // ?? = "use the right side if the left is null", so a missing grade becomes 'not recorded'
   return `STUDENT'S COMPLETED COURSES (from their profile): ${lines.join(', ')}`; // e.g. "ICS 111 (grade: A), ICS 211 (grade: not recorded)"
 };
+
+// Issue 37: finds the pathway for the major key the Profile page saved (e.g. 'ba-ics'), or undefined if there's no match.
+// A null major (never set) or an old/renamed key just finds nothing, and buildPathwayContext handles that case
+export const findPathway = (majorKey: string | null): DegreePathway | undefined =>
+  DEGREE_PATHWAYS.find((pathway) => pathway.key === majorKey); // .find returns the FIRST item where the check is true, or undefined
+
+// Issue 37 review: a course's status, worked out in CODE from the student's rows, so Gemini never has to guess it.
+// completed = a Map of courseCode -> grade (null when they only ticked the box), e.g. "completed, grade A"
+const courseStatus = (code: string, completed: Map<string, string | null>): string => {
+  if (!completed.has(code)) return 'not completed';          // .has = "is this key in the Map?"
+  const grade = completed.get(code);                          // .get = the value stored for that key
+  return grade ? `completed, grade ${grade}` : 'completed, grade not recorded';
+};
+
+// one requirement group as a line, with each course's status, e.g.
+// "- Core Courses: ICS 111 [completed, grade A], ICS 212 [not completed], ... (rule: ...)"
+// The rule (hint) is what tells Gemini a group is a CHOICE, not "take all of these"
+const describeRequirement = (
+  group: NonNullable<DegreePathway['requirements']>[number], // NonNullable removes the `undefined` from the optional field, [number] = one group
+  completed: Map<string, string | null>,                     // NEW: needed to label each course
+): string => {
+  if (group.text) return `- ${group.title}: ${group.text}`;  // free-text groups (e.g. MATH courses outside the ICS catalog) have no course list
+  const courses = group.courses
+    ?.map((code) => `${code} [${courseStatus(code, completed)}]`) // "ICS 111 [completed, grade A]"
+    .join(', ') ?? 'none listed';                                  // ?. = skip if the group has no course list
+  const rule = group.hint ? ` (rule: ${group.hint})` : '';         // only add the rule when the group has one
+  return `- ${group.title}: ${courses}${rule}`;
+};
+
+// one pathway course with its prerequisites, e.g. "ICS 311: Algorithms. Prerequisites: ICS 211 and ICS 241, ..."
+const describePathwayCourse = (course: PathwayCourse): string =>
+  `${course.code}: ${course.title}. Prerequisites: ${course.prereqText ?? 'NOT IN OUR DATA (needs confirmation; do not assume there are none)'}`; // prereqText is String? in the schema, so it can be null
+
+// the STUDENT'S DEGREE PATHWAY block for Gemini: the pathway's requirement groups + every pathway course's prerequisites.
+// The prerequisites are here because "what should I take next?" names no courses, so COURSE DATA would be empty
+export const buildPathwayContext = (
+  pathway: DegreePathway | undefined,
+  courses: PathwayCourse[],
+  completed: CompletedForChat[],        // NEW: the student's completed rows (same type buildCompletedContext uses)
+): string => {
+  if (!pathway) {
+    // no major saved, or the saved key isn't a pathway anymore: say so plainly so Gemini sends them to the Profile page instead of guessing a degree
+    return "STUDENT'S DEGREE PATHWAY: not set. The student has not chosen a major on their Profile page, so you do not know their degree requirements.";
+  }
+
+  const lines = [`STUDENT'S DEGREE PATHWAY: ${pathway.label}`];          // e.g. "B.A. ICS - General Track"
+  if (pathway.description) lines.push(pathway.description);              // explains BAM "double-count" pathways, which are NOT the whole B.S.
+  if (pathway.note) lines.push(`Note: ${pathway.note}`);                  // no pathway has a note today, but the field exists, so pass it on if one is added
+
+  // the 3 BAM keys start with 'bs-ms' and only list the double-count courses, not the whole B.S. degree
+  if (pathway.key.startsWith('bs-ms')) {
+    lines.push('Scope: this is only the BAM double-count pathway, not the full B.S. degree. Describe results as progress through this tracked pathway.');
+  }
+  // courseCode -> grade, so courseStatus can look each course up quickly. new Map([[key, value], ...]) builds it from pairs
+  const completedMap = new Map(completed.map((row) => [row.courseCode, row.grade] as const)); // as const = "exactly a [key, value] pair"
+
+  // the grouped requirements (core / choose-one / electives) are much clearer than the flat course list, so prefer them
+  if (pathway.requirements && pathway.requirements.length > 0) {
+    lines.push('Requirements (status from STUDENT\'S COMPLETED COURSES):', ...pathway.requirements.map((group) => describeRequirement(group, completedMap)));
+  } else {
+    lines.push(`Courses: ${pathway.courses.join(', ')}`);                 // fallback for a pathway without groups
+  }
+
+  // this list is only what EBICSA knows, so tell Gemini not to treat it as the full degree audit
+  lines.push('This pathway list does not cover every graduation requirement (general education, other non-ICS courses, total credits, minimum grades).');
+
+  lines.push('Pathway course prerequisites (from the UH course database):', ...courses.map(describePathwayCourse));
+  const found = new Set(courses.map((course) => course.code));            // Set = fast "is this in here?" checks
+  const missing = pathway.courses.filter((code) => !found.has(code));      // pathway codes our Course table doesn't have
+  if (missing.length > 0) lines.push(`No prerequisite data for: ${missing.join(', ')}`); // so Gemini doesn't make prerequisites up for them
+
+  return lines.join('\n');
+};
+
+const MAX_CARDS = 5; // same limit as courseCodes' maxItems in REPLY_SCHEMA; we re-check here because we never fully trust Gemini's output
+
+// the 5 card facts we copy from a DB row. Omit<Type, 'x'> = that type WITHOUT field x (taken is added below, from the student's rows)
+type CardSource = Omit<Course, 'taken'>;
+
+// Issue 37 review: builds the course cards for one reply. Gemini only picks WHICH codes; every fact on a card comes from our DB rows.
+// sources = the mentioned courses AND the pathway courses, so a pathway recommendation gets a card even when the student named no course
+export const buildCourseCards = (wantedCodes: string[], sources: CardSource[], completedCodes: string[]): Course[] => {
+  const byCode = new Map<string, CardSource>();                           // code -> DB row, for fast lookups
+  for (const course of sources) {
+    if (!byCode.has(course.code)) byCode.set(course.code, course);         // a code in both lists is the same course, so keep the first
+  }
+  const taken = new Set(completedCodes);                                   // fast "has the student completed this?" checks
+
+  const cleaned = wantedCodes.map((code) => code.trim().toUpperCase());   // ' ics 212' -> 'ICS 212'
+  return [...new Set(cleaned)]                                             // new Set drops duplicate codes; [...] turns it back into an array (Gemini's order is kept)
+    .map((code) => byCode.get(code))                                       // the DB row, or undefined if we don't have one
+    .filter((course): course is CardSource => course !== undefined)        // a "type guard": drop codes with no DB row, so Gemini can never invent a card
+    .slice(0, MAX_CARDS)
+    .map((course) => ({                                                    // copy ONLY the card fields, so sections/ids never reach the browser
+      code: course.code,
+      title: course.title,
+      credits: course.credits,
+      prereqText: course.prereqText,
+      status: course.status,
+      taken: taken.has(course.code),                                       // from the student's rows, never from Gemini
+    }));
+};
+

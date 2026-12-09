@@ -50,6 +50,10 @@ next-env.d.ts
 node_modules/
 package-lock.json
 
+# catalog refresh staging (promoted by courses/publish.ts)
+/courses/.staging/
+*.next
+
 # Playwright
 /test-results/
 /playwright-report/

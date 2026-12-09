@@ -1,0 +1,72 @@
+// Issue 37 review: regression tests for the chat's pathway block and course cards.
+// Run with:  npx tsx --test src/lib/chat-course-context.test.ts
+// Uses Node's built-in test runner (node:test), so no new packages. No database or Gemini: every row below is made up here for the sake of testing
+import { test } from 'node:test';              // test('name', () => {...}) = one test case
+import assert from 'node:assert/strict';       // assert.equal / assert.match / ... throw (= the test fails) when a check is false
+import { buildCourseCards, buildPathwayContext, findPathway } from '@/lib/chat-course-context';
+import type { PathwayCourse } from '@/lib/db/courses';
+
+// a fake pathway course row (same idea as getPathwayCourses returns). prereqText null = "we don't have the prerequisite text"
+const row = (code: string, prereqText: string | null): PathwayCourse => ({ code, title: `${code} title`, credits: '3', prereqText, status: 'Core' });
+
+const BA_ROWS = [
+  row('ICS 111', null),
+  row('ICS 212', 'ICS 211 (C or better)'),
+  row('ICS 312', 'ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C or concurrent), and ICS 314 (C)'),
+  row('ICS 351', null),
+];
+
+// the Issue 37 example: B.A. ICS with ICS 111/141/211 completed (ICS 141 ticked by hand, so no grade)
+const COMPLETED = [
+  { courseCode: 'ICS 111', grade: 'A' },
+  { courseCode: 'ICS 141', grade: null },
+  { courseCode: 'ICS 211', grade: 'B+' },
+];
+
+test('BA ICS: each course shows its status from the completed rows', () => {
+  const text = buildPathwayContext(findPathway('ba-ics'), BA_ROWS, COMPLETED);
+  assert.match(text, /STUDENT'S DEGREE PATHWAY: B\.A\. ICS - General Track/);
+  assert.match(text, /ICS 111 \[completed, grade A\]/);
+  assert.match(text, /ICS 212 \[not completed\]/);
+  assert.match(text, /rule: One course in each pair: 312\/331/);  // the choice rule reaches Gemini
+  assert.doesNotMatch(text, /Scope:/);                           // only BAM pathways get this line
+});
+
+test('a ticked box with no grade says the grade is not recorded', () => {
+  const text = buildPathwayContext(findPathway('ba-ics'), BA_ROWS, COMPLETED);
+  assert.match(text, /ICS 141 \[completed, grade not recorded\]/);
+});
+
+test('prerequisite alternatives are passed on word for word', () => {
+  const text = buildPathwayContext(findPathway('ba-ics'), BA_ROWS, COMPLETED);
+  assert.match(text, /ICS 312 title\. Prerequisites: ICS 311 or ECE 367 \(C\), ICS 212 or ECE 205 \(C or concurrent\), and ICS 314 \(C\)/);
+});
+
+test('missing prerequisite data never looks like "no prerequisites"', () => {
+  const text = buildPathwayContext(findPathway('ba-ics'), BA_ROWS, COMPLETED);
+  assert.match(text, /ICS 351 title\. Prerequisites: NOT IN OUR DATA/);   // row exists, text is null
+  assert.match(text, /No prerequisite data for: .*ICS 331/);             // no row at all
+  assert.doesNotMatch(text, /Prerequisites: none listed/);
+});
+
+test('BAM student with zero optional picks: Scope line and the "up to 2" group are shown', () => {
+  const text = buildPathwayContext(findPathway('bs-ms-cs'), [], COMPLETED);
+  assert.match(text, /Scope: this is only the BAM double-count pathway/);
+  assert.match(text, /Graduate Picks \(up to 2\): ICS 613 \[not completed\]/);
+});
+
+test('no major, or a key that is not a pathway, says "not set"', () => {
+  assert.match(buildPathwayContext(findPathway(null), [], COMPLETED), /STUDENT'S DEGREE PATHWAY: not set/);
+  assert.match(buildPathwayContext(findPathway('old-key'), [], COMPLETED), /STUDENT'S DEGREE PATHWAY: not set/);
+});
+
+test('a pathway-only recommendation gets a card, with the completion badge', () => {
+  const cards = buildCourseCards([' ics 212', 'ICS 111'], BA_ROWS, ['ICS 111']); // no mentioned courses, only pathway rows
+  assert.deepEqual(cards.map((card) => [card.code, card.taken]), [['ICS 212', false], ['ICS 111', true]]);
+});
+
+test('cards drop made-up codes and duplicates, and keep at most 5', () => {
+  const many = ['ICS 101', 'ICS 102', 'ICS 103', 'ICS 104', 'ICS 105', 'ICS 106'].map((code) => row(code, null));
+  const cards = buildCourseCards(['ICS 999', 'ICS 101', 'ICS 101', 'ICS 102', 'ICS 103', 'ICS 104', 'ICS 105', 'ICS 106'], many, []);
+  assert.deepEqual(cards.map((card) => card.code), ['ICS 101', 'ICS 102', 'ICS 103', 'ICS 104', 'ICS 105']);
+});
