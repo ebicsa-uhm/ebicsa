@@ -54,6 +54,9 @@ jobs:
       # and drop them, so the Playwright database above is left untouched.
       - name: Run unit tests
         run: npm run test:unit
+      # Uses Node's built-in runner, so vitest doesn't pick it up.
+      - name: Run chat tests
+        run: npx tsx --test src/lib/chat-course-context.test.ts
       - name: Run ESLint
         run: npm run lint
       - name: Build Next.js application
