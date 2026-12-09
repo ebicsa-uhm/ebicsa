@@ -30,6 +30,17 @@
   right: 0;
 }
 
+/* Issue 39: the draggable launcher */
+.launcher {
+  touch-action: none; /* on touch screens, dragging it moves it instead of scrolling the page */
+  user-select: none;  /* don't highlight text while dragging */
+  cursor: grab;
+}
+
+.launcher:active {
+  cursor: grabbing;
+}
+
 /* Issue 39: phone-sized screens. The panel fills the whole screen, so there's nothing to resize */
 @media (max-width: 575.98px) {
   .panel {

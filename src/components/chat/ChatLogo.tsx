@@ -15,7 +15,11 @@ const ChatLogo = ({ size }: Props) => (
     width={size}
     height={size}
     alt=""                         // decorative: the buttons have aria-labels and the headers have text, so screen readers skip the image
-    style={{ objectFit: 'contain' }} // a logo that isn't square still fits inside the box without being stretched
+    draggable={false}              // stop the browser's own "drag this picture" behavior, which stole presses on the launcher
+    style={{
+      objectFit: 'contain',        // a logo that isn't square still fits inside the box without being stretched
+      pointerEvents: 'none',       // clicks and drags pass straight through the image to the button underneath
+    }}
   />
 );
 

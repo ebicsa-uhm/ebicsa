@@ -43,6 +43,34 @@ const loadPanelWidth = (): number => {
   return saved >= MIN_PANEL_WIDTH ? saved : DEFAULT_PANEL_WIDTH;     // 0, NaN or a too-small value -> default
 };
 
+// Issue 39: the draggable launcher. It always rests on the left or right edge, some distance up from the bottom
+type LauncherSpot = { side: Side; bottom: number };    // bottom = px from the bottom of the window
+const LAUNCHER_SIZE = 56;                               // px: the round button is 3.5rem wide and tall
+const EDGE_GAP = 16;                                    // px: space between the launcher/popup and the window's edges
+const POPUP_GAP = 16;                                   // px: space between the launcher and the mini popup
+const DRAG_THRESHOLD = 5;                               // px: moving less than this still counts as a click
+const LAUNCHER_KEY = 'ebicsa.chat.launcher';            // localStorage key for the saved spot
+const DEFAULT_SPOT: LauncherSpot = { side: 'right', bottom: EDGE_GAP }; // bottom-right corner, like before
+
+// keeps the launcher fully on screen vertically, for a window that's `height` px tall
+const clampBottom = (bottom: number, height: number) =>
+  Math.round(Math.max(EDGE_GAP, Math.min(bottom, height - LAUNCHER_SIZE - EDGE_GAP)));
+
+// the saved spot, or the default when nothing valid is saved
+const loadLauncherSpot = (): LauncherSpot => {
+  if (typeof window === 'undefined') return DEFAULT_SPOT;
+  try {
+    const saved: unknown = JSON.parse(window.localStorage.getItem(LAUNCHER_KEY) ?? 'null'); // text -> object; throws on junk text
+    if (typeof saved === 'object' && saved !== null && 'side' in saved && 'bottom' in saved
+      && (saved.side === 'left' || saved.side === 'right') && typeof saved.bottom === 'number') {
+      return { side: saved.side, bottom: saved.bottom };
+    }
+  } catch {
+    // junk in localStorage: ignore it and use the default
+  }
+  return DEFAULT_SPOT;
+};
+
 
 
 
@@ -60,8 +88,19 @@ const ChatWidget = () => {
   // Issue 39: true while the expanded panel is sliding closed BECAUSE the student clicked "Shrink".
   // When the slide finishes (Offcanvas onExited below), we open the mini popup, so the two never overlap
   const [miniAfterClose, setMiniAfterClose] = useState(false);
-  // Issue 39: the side the chat is on. "as Side" keeps TypeScript from treating it as only ever 'right' (Step 5 makes it change)
-  const side = 'right' as Side;
+  // Issue 39: where the launcher rests (left/right edge + px from the bottom). The mini popup and the
+  // expanded panel open on the same side, so `side` comes from here
+  const [launcherSpot, setLauncherSpot] = useState(loadLauncherSpot);
+  const side = launcherSpot.side;
+  // Issue 39: the launcher's position WHILE it's being dragged (px from the window's top-left), or null when it isn't
+  const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
+  // Issue 39: the window's height, kept up to date so the launcher stays on screen after the window is resized
+  const [viewportHeight, setViewportHeight] = useState(() => (typeof window === 'undefined' ? 0 : window.innerHeight));
+  // Issue 39: the drag in progress: where the pointer went down, where inside the button it grabbed, and whether it really moved
+  // x/y = the latest dragged position, kept HERE (not only in dragPos state) because state may not have redrawn yet when the pointer is released
+  const launcherDrag = useRef<{ startX: number; startY: number; grabX: number; grabY: number; moved: boolean; x: number; y: number } | null>(null);
+  // Issue 39: true right after a drag, so the click the browser fires on release doesn't also open/close the chat
+  const suppressClick = useRef(false);
   // Issue 39: the expanded panel's width in px. Passing the FUNCTION loadPanelWidth (no ()) means React calls it once, on the first render
   const [panelWidth, setPanelWidth] = useState(loadPanelWidth);
   // Issue 39: where a resize drag started. A ref, not state: it changes on every drag but shouldn't redraw anything by itself
@@ -90,6 +129,13 @@ const ChatWidget = () => {
     window.addEventListener('hashchange', openFromLink); //tells browser call openFromLink when hash changes
     return () => window.removeEventListener('hashchange', openFromLink); //cleanup function. react runs this if the widget is ever removed
   }, []); // the empty [] means to run the event once when the widget first shows up. it sets up the listener once instead of every re-render
+
+  // Issue 39: re-check the launcher's position whenever the window is resized, so it can never end up off screen
+  useEffect(() => {
+    const onResize = () => setViewportHeight(window.innerHeight);
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize); // cleanup, same idea as the hashchange listener above
+  }, []);
 
   //adds a user msg to the chat, then async allows us to put await inside which waits for the reply, then adds it to the arr
   const sendMessage = async (text: string) => {
@@ -230,6 +276,65 @@ const ChatWidget = () => {
     event.preventDefault(); // stop the arrow keys from also scrolling the page
   };
 
+  // ---------- Issue 39: dragging the launcher ----------
+
+  const handleLauncherDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    suppressClick.current = false;                                // a fresh press: forget any earlier drag
+    const box = event.currentTarget.getBoundingClientRect();     // the button's current position and size on screen
+    event.currentTarget.setPointerCapture(event.pointerId);      // keep getting moves even if the pointer outruns the button
+    launcherDrag.current = {
+      startX: event.clientX, startY: event.clientY,
+      grabX: event.clientX - box.left, grabY: event.clientY - box.top, // where inside the button it was grabbed, so it doesn't jump
+      moved: false,
+      x: box.left, y: box.top,                                    // starts where the button already is
+    };
+  };
+
+  const handleLauncherMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const drag = launcherDrag.current;
+    if (!drag) return;                                            // not pressed: just hovering
+    // Math.hypot = straight-line distance. Tiny wobbles during a click don't count as a drag
+    if (!drag.moved && Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) < DRAG_THRESHOLD) return;
+    drag.moved = true;
+    // follow the pointer, but never leave the window
+    drag.x = Math.min(Math.max(event.clientX - drag.grabX, 0), window.innerWidth - LAUNCHER_SIZE);
+    drag.y = Math.min(Math.max(event.clientY - drag.grabY, 0), window.innerHeight - LAUNCHER_SIZE);
+    setDragPos({ x: drag.x, y: drag.y });                         // state = what's drawn; the ref = what release uses
+  };
+
+  const handleLauncherUp = () => {
+    const drag = launcherDrag.current;
+    launcherDrag.current = null;
+    if (!drag?.moved) return;                                     // it was a click: onClick handles it
+    suppressClick.current = true;                                 // the browser still fires a click on release: ignore that one
+    // snap to whichever edge the button's center is closer to. Uses the REF's x/y, which is always up to date
+    const newSide: Side = drag.x + LAUNCHER_SIZE / 2 < window.innerWidth / 2 ? 'left' : 'right';
+    const spot = { side: newSide, bottom: clampBottom(window.innerHeight - drag.y - LAUNCHER_SIZE, window.innerHeight) };
+    setLauncherSpot(spot);
+    setDragPos(null);
+    window.localStorage.setItem(LAUNCHER_KEY, JSON.stringify(spot)); // object -> text, since localStorage only stores text
+  };
+
+  const handleLauncherCancel = () => {                            // e.g. the phone took over the touch: drop the drag
+    launcherDrag.current = null;
+    setDragPos(null);
+  };
+
+  // where things go on screen, recomputed every render (so a window resize moves them back on screen)
+  const launcherBottom = clampBottom(launcherSpot.bottom, viewportHeight);
+  const launcherTop = viewportHeight - launcherBottom - LAUNCHER_SIZE;  // px from the top of the window
+  const edge = side === 'left' ? { left: EDGE_GAP } : { right: EDGE_GAP };
+  // while dragging, the button follows the pointer; otherwise it rests on its edge
+  const launcherPosition: React.CSSProperties = dragPos ? { left: dragPos.x, top: dragPos.y } : { ...edge, bottom: launcherBottom };
+  // the mini popup opens above the launcher when the launcher is in the bottom half of the window, below it otherwise
+  const popupAbove = launcherTop + LAUNCHER_SIZE / 2 > viewportHeight / 2;
+  const popupRoom = (popupAbove ? launcherTop : launcherBottom) - POPUP_GAP - EDGE_GAP; // px of space it can use
+  const popupPosition: React.CSSProperties = {
+    ...edge,
+    ...(popupAbove ? { bottom: launcherBottom + LAUNCHER_SIZE + POPUP_GAP } : { top: launcherTop + LAUNCHER_SIZE + POPUP_GAP }),
+    maxHeight: popupRoom, // never taller than the space it has, so it can't go off screen
+  };
+
   if (status !== 'authenticated') return null;
 
   // The <> </> (a Fragment) groups the popup, panel, and launcher together, because a component
@@ -241,7 +346,7 @@ const ChatWidget = () => {
         // position-fixed = stays in place while scrolling, shadow = drop shadow
         // right/bottom are inline styles (not Bootstrap's bottom-0 end-0) so the card sits ABOVE the round launcher
         // zIndex 1050 keeps it on top of the page content
-        <Card className="position-fixed shadow" style={{ width: '22rem', right: '1rem', bottom: '5.5rem', zIndex: 1050 }}>
+        <Card className="position-fixed shadow" style={{ width: '22rem', maxWidth: `calc(100vw - ${2 * EDGE_GAP}px)`, zIndex: 1050, ...popupPosition }}>
           {/* bg-success = Bootstrap green
               d-flex justify-content-between = title on the left, buttons pushed to the right
               align-items-center = vertically centers them */}
@@ -268,7 +373,7 @@ const ChatWidget = () => {
             </div>
           </Card.Header>
           {/* maxHeight caps the message area; overflowY: 'auto' adds a scrollbar instead of the card growing off screen lol */}
-          <Card.Body style={{ maxHeight: '20rem', overflowY: 'auto' }}>
+          <Card.Body style={{ maxHeight: '20rem', minHeight: 0, overflowY: 'auto' }}> {/* Issue 39: minHeight 0 lets it shrink when the popup has little room */}
             {conversation}
           </Card.Body>
           <Card.Footer className="bg-white">{inputBox}</Card.Footer>
@@ -337,10 +442,17 @@ const ChatWidget = () => {
       {view !== 'expanded' && (
         <Button
           variant="success" // solid Bootstrap green button
-          className="position-fixed bottom-0 end-0 m-3 rounded-circle shadow d-flex align-items-center justify-content-center" // pinned bottom-right, m-3 = space from the edges, rounded-circle = round, d-flex + align/justify center = icon centered
-          style={{width: '3.5rem', height: '3.5rem', zIndex: 1060}} // equal width/height makes a perfect circle; zIndex 1060 keeps it above the dimmed backdrop of the expanded panel
+          className={`position-fixed rounded-circle shadow d-flex align-items-center justify-content-center ${styles.launcher}`} // Issue 39: position comes from launcherPosition now, not bottom-0/end-0
+          style={{ width: LAUNCHER_SIZE, height: LAUNCHER_SIZE, zIndex: 1060, ...launcherPosition }} // equal width/height = a circle; zIndex 1060 keeps it above the expanded panel's dimmed backdrop
           aria-label={view === 'closed' ? 'Open chat assistant' : 'Close chat assistant'} // screen reader label changes depending on the view
-          onClick={() => setView(view === 'closed' ? 'mini' : 'closed')} // ternary: if closed, open the mini popup; otherwise close it
+          onPointerDown={handleLauncherDown} // Issue 39: drag to move it
+          onPointerMove={handleLauncherMove}
+          onPointerUp={handleLauncherUp}
+          onPointerCancel={handleLauncherCancel}
+          onClick={() => {
+            if (suppressClick.current) { suppressClick.current = false; return; } // Issue 39: that "click" was the end of a drag
+            setView(view === 'closed' ? 'mini' : 'closed'); // ternary: if closed, open the mini popup; otherwise close it
+          }}
         >
           {/* shows the chat icon when closed, and an X when the chat is open */}
           {view === 'closed' ? <ChatLogo size={30}/> : <XLg size={20} />}
