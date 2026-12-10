@@ -24,3 +24,26 @@ export function scheduleDraftHref(builder: 'generator' | 'manual', crns: string[
   const path = builder === 'generator' ? '/schedule-builder' : '/schedule-builder/manual';
   return `${path}?${params}`;
 }
+
+// Preferred courses survive Generator <-> Manual trips (per tab; course codes and options only).
+const PREFERRED_KEY = 'schedule-builder-preferred';
+export type PreferredDraft = {
+  chosen: string[]; approved: Record<string, string[] | undefined>; retakes: string[];
+  designations: Record<string, string | undefined>; byCourse: Record<string, unknown>;
+};
+
+export function readPreferredDraft(): PreferredDraft | null {
+  try {
+    const value = JSON.parse(sessionStorage.getItem(PREFERRED_KEY) ?? 'null');
+    return value && Array.isArray(value.chosen) ? value : null;
+  } catch { return null; }
+}
+
+export function writePreferredDraft(draft: PreferredDraft) {
+  try { sessionStorage.setItem(PREFERRED_KEY, JSON.stringify(draft)); } catch { /* storage unavailable: preferences just won't carry over */ }
+}
+
+export function addPreferredCodes(codes: string[]) {
+  const draft = readPreferredDraft() ?? { chosen: [], approved: {}, retakes: [], designations: {}, byCourse: {} };
+  writePreferredDraft({ ...draft, chosen: [...new Set([...draft.chosen, ...codes])] });
+}

@@ -221,3 +221,34 @@ describe('Generator schedule options', () => {
     expect(result.schedules).toEqual([]);
   });
 });
+
+describe('Generator sample-plan priority', () => {
+  const course = (code: string, category: Recommendation['category'], schedule: string, limits: string[] = []) => (
+    { code, title: code, reason: '', category, years: [3], sections: [section(code, schedule)], limits } satisfies Recommendation
+  );
+  const codes = (list: Recommendation[], target: number, limits = {}) => generateRecommendedSchedules(list, [], target, limits, preferences)
+    .schedules.map((option) => option.map(({ code }) => code).sort());
+
+  it('schedules sample-plan courses before Gen Ed fillers that conflict with them', () => {
+    const list = [
+      course('DS 101', 'Gen Eds', 'M 9:00 AM - 10:00 AM', ['filler-DS']),
+      course('ICS 321', 'ICS', 'M 9:00 AM - 10:00 AM'),
+      course('MATH 307', 'Requirements', 'T 9:00 AM - 10:00 AM'),
+    ];
+    expect(codes(list, 6)).toEqual([['ICS 321', 'MATH 307']]);
+  });
+
+  it('adds Gen Ed fillers around the plan courses, one per designation', () => {
+    const list = [
+      course('ICS 321', 'ICS', 'M 9:00 AM - 10:00 AM'),
+      course('DS 101', 'Gen Eds', 'M 10:00 AM - 11:00 AM', ['filler-DS']),
+      course('DS 102', 'Gen Eds', 'T 9:00 AM - 10:00 AM', ['filler-DS']),
+    ];
+    expect(codes(list, 12, { 'filler-DS': 1 }).every((option) => option.includes('ICS 321') && option.length === 2)).toBe(true);
+  });
+
+  it('never adds a completed course', () => {
+    const plan = getScheduleRecommendations(null, grades('ICS 111', 'MATH 241'), [section('ICS 111'), section('MATH 307', undefined, 'MATH 241')]);
+    expect(eligible(plan).map(({ code }) => code)).not.toContain('ICS 111');
+  });
+});

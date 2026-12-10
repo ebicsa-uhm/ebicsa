@@ -17,6 +17,8 @@ class ScheduleBuilder {
     const generation = this.page.getByRole('dialog', { name: 'Generating schedule' });
     await expect(generation).toBeVisible();
     await expect(generation).toHaveCount(0);
+    // The Generator may explain skipped plan courses after generating; close it so the test can continue.
+    await this.page.getByRole('dialog', { name: /plan courses weren’t scheduled/ }).getByRole('button', { name: 'Got it' }).click({ timeout: 6000 }).catch(() => undefined);
     await expect(this.page.getByText(`${credits} of ${credits} target credits`)).toBeVisible();
   }
 

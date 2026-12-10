@@ -2,7 +2,7 @@
   --builder-green: #064b38;
   --builder-line: #d2ddd3;
   --builder-header: #edf2ec;
-  --hour-height: 1.9rem;
+  --hour-height: 2.9rem;
   background: #f8f7f4;
   padding: 1rem max(1rem, calc((100% - 1200px) / 2)) 3rem;
 }
@@ -291,7 +291,7 @@
 .hour {
   height: var(--hour-height);
   padding: 0.1rem 0.25rem;
-  font-size: 0.7rem;
+  font-size: 0.8rem;
   border-bottom: 1px solid var(--builder-line);
 }
 
@@ -314,8 +314,8 @@
   color: #1b2721;
   border-left: 3px solid var(--course-edge);
   border-radius: 0.2rem;
-  font-size: 0.7rem;
-  line-height: 1.2;
+  font-size: 0.8rem;
+  line-height: 1.25;
 }
 
 .block strong, .block span { display: block; }
@@ -324,4 +324,14 @@
   .workspace { grid-template-columns: 1fr; }
   .header { padding-inline: 0; }
   .saveArea { flex-basis: auto; }
+}
+
+.editingBanner {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border-inline-start: 4px solid var(--builder-green);
+  border-radius: 0.4rem;
+  background: #e7f4eb;
+  color: #145139;
+  font-size: 0.9rem;
 }

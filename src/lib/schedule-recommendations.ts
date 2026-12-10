@@ -143,6 +143,8 @@ export function coversReviewedPrerequisites(course: Recommendation, claimedCodes
 }
 
 const globalTags = ['FGA', 'FGB', 'FGC'];
+// Gen Eds the sample plans list beside the major courses; the Generator fits them around those.
+const fillerTags = ['HSL', 'DS', 'DB', 'WI'];
 // These introductory courses have published open enrollment even when a
 // catalog row has no description attached.
 const knownIntroGlobal = new Set(['ANTH 151', 'OCN 105', 'ANTH 152', 'GEO 102', 'POLS 150', 'GEO 151', 'REL 150']);
@@ -374,6 +376,11 @@ export function getScheduleRecommendations(major: string | null, completions: Co
     genEdOnly.add(code);
     courseYears.set(code, [...planYears]);
     if (fg.length) items.get(code)?.limits.push('global-foundations', ...fg);
+    // One filler per designation keeps Gen Eds from crowding out sample-plan courses.
+    for (const tag of fillerTags.filter((fillerTag) => tags.has(fillerTag))) {
+      limits[`filler-${tag}`] = 1;
+      items.get(code)?.limits.push(`filler-${tag}`);
+    }
   }
 
   function categoryOf(code: string): Recommendation['category'] {

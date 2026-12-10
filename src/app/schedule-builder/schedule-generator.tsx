@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, Fragment, type ReactNode } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { Badge, Button, Modal } from 'react-bootstrap';
 import { CheckCircleFill, ExclamationTriangleFill, InfoCircle, Search, StarFill } from 'react-bootstrap-icons';
@@ -13,7 +13,8 @@ import { generateRecommendedSchedules, ICS_COURSE_TERM, type CoursePreferences, 
 import { storePrerequisiteDraft, type PrerequisiteConfirmation, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import { coversReviewedPrerequisites, type getScheduleRecommendations, type Recommendation } from '@/lib/schedule-recommendations';
 import CoursePreferencesModal from './course-preferences';
-import { scheduleDraftHref } from './schedule-draft';
+import SectionRow from './section-row';
+import { readPreferredDraft, scheduleDraftHref, writePreferredDraft } from './schedule-draft';
 import { formatScheduleTime as formatTime, scheduleCourseColor as colorAt, schedulePlanYearLabel } from './schedule-presentation';
 import PlanYearPicker from './plan-year-picker';
 import ScheduleSave from './schedule-save';
@@ -29,6 +30,31 @@ type Result = ReturnType<typeof generateRecommendedSchedules>;
 type GeneratedResult = Result & { year: SchedulePlanYear; confirmations: PrerequisiteConfirmation[] };
 type Sections = Result['schedules'][number];
 type GenerationSummary = { classes: number; options: number };
+type NoticeCourse = { code: string; title: string; category: Recommendation['category']; tags?: string[]; reason?: string; credits?: string; missing?: string[] };
+type GenerationNotice = { skipped: NoticeCourse[]; used: NoticeCourse[] };
+
+// Group by department only when more than one appears, e.g. ICS alongside MATH.
+function DepartmentGroups({ courses, mixed, action }: { courses: NoticeCourse[]; mixed: boolean; action?: (code: string) => ReactNode }) {
+  const grouped = Map.groupBy(courses, ({ code }) => code.split(' ')[0]);
+  return <>{[...grouped].map(([department, items]) => (
+    <Fragment key={department}>
+      {mixed && <h4 className={builderStyles.noticeDepartment}>{department}</h4>}
+      <ul className={builderStyles.noticeList}>
+        {items.map(({ code, title, category, tags, reason, credits }) => (
+          <li className={builderStyles.noticeItem} key={code}>
+            <span className={builderStyles.noticeLine}>
+              <span><span className={builderStyles.noticeCode}>{code}</span> · {title}</span>
+              {credits && <span className={builderStyles.noticeCredits}>{credits} cr</span>}
+            </span>
+            <CourseBadges code={code} category={category} tags={tags} />
+            {reason && <span className={builderStyles.noticeSub}>{reason}</span>}
+            {action?.(code)}
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ))}</>;
+}
 type GenerationFailure = Pick<Result, 'timeConflicts'> & { reason: string };
 type Generation = {
   show: boolean;
@@ -37,6 +63,7 @@ type Generation = {
   summary: GenerationSummary | null;
   result: GeneratedResult | null;
   failure: GenerationFailure | null;
+  notice: GenerationNotice | null;
 };
 
 function CourseBadges({ code, category, tags = [] }: {
@@ -56,6 +83,15 @@ function CourseBadges({ code, category, tags = [] }: {
 function readTime(value: FormDataEntryValue | null) {
   const [hour, minute] = String(value).split(':').map(Number);
   return hour * 60 + minute;
+}
+
+const formatLabels: Record<string, string> = { '': 'Any format', 'In-Person': 'In person' };
+
+function summarizePreferences(values: FormData) {
+  const chosen = values.getAll('days').map(String);
+  const dayText = chosen.length === days.length ? 'Mon–Fri' : chosen.join(', ') || 'No days';
+  const format = String(values.get('format') ?? '');
+  return `${dayText} · ${formatTime(readTime(values.get('start')))}–${formatTime(readTime(values.get('end')))} · ${formatLabels[format] ?? format}`;
 }
 
 function hasDesignation(section: IcsCourse, designation: string) {
@@ -136,18 +172,30 @@ export default function ScheduleGenerator({
   const [editing, setEditing] = useState<{ code: string; preferences: CoursePreferences } | null>(null);
   const [result, setResult] = useState<GeneratedResult | null>(null);
   const [option, setOption] = useState(0);
+  const [openSection, setOpenSection] = useState<string | null>(null);
   const [generation, setGeneration] = useState<Generation | null>(null);
+  const [preferenceSummary, setPreferenceSummary] = useState('Mon–Fri · 8:00 AM–9:00 PM · Any format');
+  const [offerFor, setOfferFor] = useState<string | null>(null);
+  const [offerGenerate, setOfferGenerate] = useState<string | null>(null);
+  const [generationNotice, setGenerationNotice] = useState<GenerationNotice | null>(null);
   const [generationFailure, setGenerationFailure] = useState<(GenerationFailure & { show: boolean }) | null>(null);
   const [message, setMessage] = useState('');
   const [savedOptions, setSavedOptions] = useState(() => new Set(initiallySaved
     ? [JSON.stringify(initialSections.map(({ crn }) => crn).sort())] : []));
   const [profileOpened, setProfileOpened] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  const [preferencesLoaded, setPreferencesLoaded] = useState(false);
+  // Saved preferences are only restored when coming back from the Manual Builder with a schedule, not on a fresh visit.
+  const cameWithSchedule = useRef(initialSections.length > 0);
   const saveButton = useRef<HTMLButtonElement>(null);
   const generateButton = useRef<HTMLButtonElement>(null);
+  const manualButton = useRef<HTMLButtonElement>(null);
+  const [highlightManual, setHighlightManual] = useState(false);
   const restoreGenerateFocus = useRef(false);
   const saveWhenClosed = useRef(false);
   const isGenerating = generation !== null;
+  const mixedDepartments = new Set([...(generationNotice?.skipped ?? []), ...(generationNotice?.used ?? [])]
+    .map(({ code }) => code.split(' ')[0])).size > 1;
   const catalog = profile?.recommendations ?? [];
   const completedCodes = new Set(catalog.filter(({ completed }) => completed).map(({ code }) => code));
   const preferred = chosenCourses
@@ -173,7 +221,7 @@ export default function ScheduleGenerator({
   };
   const inPlan = (course: Recommendation) => course.category === 'ICS' ? showIcsCourse(course) : planYear !== 'graduate';
   const confirmedCourses = new Set(catalog.flatMap((course) => inPlan(course) ? approved[course.code] ?? [] : []));
-  const eligible = catalog.flatMap((course) => {
+  const candidates = catalog.flatMap((course) => {
     if (confirmedCourses.has(course.code) || !inPlan(course)) return [];
     if (course.completed) {
       if (!retakes.includes(course.code) || !preferred.includes(course.code)) return [];
@@ -191,10 +239,34 @@ export default function ScheduleGenerator({
       return sections.length ? [{ ...course, sections }] : [];
     }
     const automatic = !course.browseOnly && (course.category !== 'Gen Eds'
-      || (planYear === 1 && course.limits.includes('global-foundations')));
+      || (planYear === 1 && course.limits.includes('global-foundations'))
+      || course.limits.some((limit) => limit.startsWith('filler-')));
     return course.years.includes(planYear) && automatic && course.sections.length ? [course] : [];
   });
+  // Gen Ed fillers only round out a schedule; without a plan course or preference there is nothing to build around.
+  const eligible = candidates.some((course) => course.category !== 'Gen Eds' || preferred.includes(course.code)
+    || (planYear === 1 && course.limits.includes('global-foundations'))) ? candidates : [];
   const eligibleByCode = new Map(eligible.map((course) => [course.code, course]));
+  // Year plan courses the schedule left out, and why, for the post-generation summary.
+  function skippedPlanCourses(used: Sections) {
+    if (planYear === 'graduate') return [];
+    const usedCodes = new Set(used.map(({ code }) => code));
+    const sharedGroups = (course: Recommendation) => course.limits.filter((group) => group !== 'ics-options' && group !== 'global-foundations');
+    const filledGroups = new Set(catalog.filter(({ code }) => usedCodes.has(code)).flatMap(sharedGroups));
+    return catalog.flatMap((course) => {
+      if (course.category === 'Gen Eds' || course.browseOnly || course.completed || !course.years.includes(planYear)
+        || usedCodes.has(course.code) || sharedGroups(course).some((group) => filledGroups.has(group))) return [];
+      const missing = course.prerequisiteCourses?.filter(({ recorded }) => !recorded).map(({ code }) => code) ?? [];
+      let reason = 'It didn’t fit with your other classes, time window or credit target.';
+      if (!course.sections.length) {
+        reason = course.sectionsToReview?.length
+          ? (missing.length ? `Its prerequisites aren’t recorded in My Profile: ${missing.join(', ')}.` : 'Its prerequisites couldn’t be verified from My Profile.')
+          : `No open sections are listed for ${ICS_COURSE_TERM}.`;
+      }
+      return [{ code: course.code, title: course.title, category: course.category, tags: course.genEdTags, reason,
+        missing: course.sections.length || !course.sectionsToReview?.length ? [] : missing }];
+    });
+  }
   const activePreferred = preferred.flatMap((code) => {
     const course = eligibleByCode.get(code);
     return course ? [course] : [];
@@ -228,6 +300,27 @@ export default function ScheduleGenerator({
     const completionOrder = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
     return completionOrder || Number(recommendedForYear(b)) - Number(recommendedForYear(a));
   });
+
+  /* eslint-disable react-hooks/set-state-in-effect -- sessionStorage is only readable after hydration */
+  useEffect(() => {
+    const saved = readPreferredDraft();
+    if (saved && cameWithSchedule.current) {
+      setChosenCourses(saved.chosen);
+      setApproved(saved.approved);
+      setRetakes(saved.retakes);
+      setPreferredDesignations(saved.designations);
+      setByCourse(saved.byCourse as Record<string, CoursePreferences | undefined>);
+    }
+    setPreferencesLoaded(true);
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  useEffect(() => {
+    // Wait until the saved values are in state, or the empty initial state would overwrite them.
+    if (preferencesLoaded) {
+      writePreferredDraft({ chosen: chosenCourses, approved, retakes, designations: preferredDesignations, byCourse });
+    }
+  }, [preferencesLoaded, chosenCourses, approved, retakes, preferredDesignations, byCourse]);
 
   useEffect(() => {
     if (generation === null && generationFailure === null && restoreGenerateFocus.current) {
@@ -322,7 +415,16 @@ export default function ScheduleGenerator({
       setPrerequisiteDialog({ ...prerequisiteDialog, stage: 'override' });
       return;
     }
+    if (offerFor === code) { setOfferFor(null); setOfferGenerate(code); }
     closePrerequisites();
+  }
+
+  // Scrolls to the Edit in Manual Builder button without opening it.
+  function showManualButton() {
+    manualButton.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    manualButton.current?.focus({ preventScroll: true });
+    setHighlightManual(true);
+    window.setTimeout(() => setHighlightManual(false), 1800);
   }
 
   function editInManualBuilder() {
@@ -363,10 +465,11 @@ export default function ScheduleGenerator({
       return;
     }
     setMessage('');
-    setGeneration({ show: true, barFilled: false, barGone: false, summary: null, result: null, failure: null });
+    setGeneration({ show: true, barFilled: false, barGone: false, summary: null, result: null, failure: null, notice: null });
     let summary: GenerationSummary = { classes: 0, options: 0 };
     let failure: GenerationFailure | null = null;
     let generated: GeneratedResult | null = null;
+    let notice: GenerationNotice | null = null;
     try {
       await new Promise<void>((resolve) => window.setTimeout(resolve, 200));
       const next = generateRecommendedSchedules(eligible, activePreferred.map(({ code }) => code), goal, profile.limits, { ...preferences, byCourse });
@@ -400,11 +503,18 @@ export default function ScheduleGenerator({
           });
         });
         generated = { ...next, year: planYear, confirmations };
+        const skipped = skippedPlanCourses(next.schedules[0]);
+        const byCode = new Map(catalog.map((course) => [course.code, course]));
+        const used = next.schedules[0].map(({ code, title, credits: sectionCredits }) => ({
+          code, title, credits: sectionCredits, category: byCode.get(code)?.category ?? 'Requirements' as const,
+          tags: byCode.get(code)?.genEdTags,
+        }));
+        if (skipped.length) notice = { skipped, used };
       }
     } catch {
       failure = { reason: 'Something went wrong during generation. Try again.', timeConflicts: [] };
     }
-    setGeneration((current) => current ? { ...current, summary, result: generated, failure } : null);
+    setGeneration((current) => current ? { ...current, summary, result: generated, failure, notice } : null);
   }
 
   return (
@@ -414,9 +524,8 @@ export default function ScheduleGenerator({
         <div className={styles.planHeader}>
           <div>
             <h1>Schedule Builder</h1>
-            <p className={styles.headerDescription}>We use your completed courses in My Profile to pick classes and sections that fit your preferences.</p>
           </div>
-          {!result && <button type="button" className="btn btn-outline-success" disabled={isGenerating}
+          {!currentSections.length && <button type="button" className="btn btn-outline-success" disabled={isGenerating}
             onClick={editInManualBuilder}>Manual Builder</button>}
         </div>
       </header>
@@ -424,28 +533,61 @@ export default function ScheduleGenerator({
       <div className={styles.workspace}>
         <section className={`${styles.panel} ${styles.picker}`} aria-label="Generator preferences">
           <div className={styles.summary}>
-            <h2>Build it for me</h2>
+            <h2 className={builderStyles.calendarHeading}>Build it for me
+              <span className={`${builderStyles.manualInfo} ${builderStyles.manualHint}`}>
+                <button type="button" className={builderStyles.manualHintButton} aria-describedby="build-info"
+                  aria-label="How the Generator picks classes">
+                  <InfoCircle size={16} aria-hidden="true" />
+                </button>
+                <span id="build-info" role="tooltip" className={`${builderStyles.manualTooltip} ${builderStyles.buildTip}`}>
+                  <strong>How this works</strong>
+                  <ul>
+                    <li>Uses your completed courses in My Profile.</li>
+                    <li>Picks classes and sections that fit your preferences.</li>
+                    {planYear !== 'graduate' && <li>
+                      Suggests Year {planYear} of your degree’s sample plan
+                      {graduationYear === planYear ? ', based on your expected graduation.' : graduationYear ? `. Your expected graduation puts you in Year ${graduationYear}.` : '.'}
+                    </li>}
+                  </ul>
+                </span>
+              </span>
+            </h2>
             <p>{ICS_COURSE_TERM}{profile && ` · ${profile.name}`}</p>
           </div>
           {!profile ? <p><Link href="/auth/signin">Sign in</Link> to generate a schedule.</p> : (
             <>
-              <form ref={form} onSubmit={generate} className={builderStyles.generatorForm}>
+              <form ref={form} onSubmit={generate} className={builderStyles.generatorForm}
+                onChange={(event) => setPreferenceSummary(summarizePreferences(new FormData(event.currentTarget)))}>
                 <fieldset disabled={isGenerating} className={builderStyles.generatorForm}>
                   <div className={styles.filters}>
                     <label>Target credits
                       <input className="form-control" type="number" min={1} max={20} required value={target}
                         onChange={(event) => { setTarget(event.target.value); setMessage(''); }} />
                     </label>
-                    <label>Class format
-                      <select className="form-select" name="format">
-                        <option value="">Any format</option>
-                        <option value="In-Person">In person</option>
-                        <option>Online</option>
-                        <option>Hybrid</option>
-                        <option>Online Async</option>
-                      </select>
-                    </label>
+                    <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
+                  completedPlanCourses={completedPlanCourses} inProgressPlanCourses={sections.map(({ code }) => code)} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
+                    setChosenYear(year);
+                    if (year === 'graduate') setGroup('ICS');
+                    setQuery('');
+                    setMessage('');
+                  }} />
                   </div>
+                </fieldset>
+                <details className={builderStyles.preferenceDetails}>
+                  <summary>
+                    <span>Adjust days, times and format</span>
+                    <small>{preferenceSummary}</small>
+                  </summary>
+                <fieldset disabled={isGenerating} className={builderStyles.generatorForm}>
+                  <label>Class format
+                    <select className="form-select" name="format">
+                      <option value="">Any format</option>
+                      <option value="In-Person">In person</option>
+                      <option>Online</option>
+                      <option>Hybrid</option>
+                      <option>Online Async</option>
+                    </select>
+                  </label>
                   <fieldset>
                     <legend className="fs-6 fw-semibold mb-1">Available days</legend>
                     <div className="d-flex flex-wrap gap-2">
@@ -464,18 +606,9 @@ export default function ScheduleGenerator({
                     </div>
                   </fieldset>
                 </fieldset>
-                <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
-                  completedPlanCourses={completedPlanCourses} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
-                    setChosenYear(year);
-                    if (year === 'graduate') setGroup('ICS');
-                    setQuery('');
-                    setMessage('');
-                  }} />
-                {planYear !== 'graduate' && <p className={styles.catalogNote}>
-                  Suggestions come from Year {planYear} of your degree’s sample plan.
-                  {graduationYear === planYear && ' This year is based on your expected graduation.'}
-                  {graduationYear && graduationYear !== planYear && ` Your expected graduation puts you in Year ${graduationYear}.`}
-                  {!graduationYear && <> Set your expected graduation in <Link href="/profile">My Profile</Link> for a starting year.</>}
+                </details>
+                {planYear !== 'graduate' && !graduationYear && <p className={styles.catalogNote}>
+                  Set your expected graduation in <Link href="/profile">My Profile</Link> for a starting year.
                 </p>}
                 {Number(target) > 20 && <p role="alert" className="small text-danger">You need a credit overload approval to take more than 20 credits.</p>}
                 <div className={builderStyles.generateAction} tabIndex={isEarlierYear ? 0 : undefined}
@@ -653,7 +786,8 @@ export default function ScheduleGenerator({
               {!visibleResult && sections.length > 0 && <p aria-live="polite">From Manual Builder · {credits} credits</p>}
             </div>
             <div className={`${styles.saveArea} ${builderStyles.scheduleActions}`}>
-              {visibleResult && sections.length > 0 && <button type="button" className={`btn btn-outline-success ${builderStyles.manualAction}`}
+              {sections.length > 0 && <button type="button" ref={manualButton} data-highlight={highlightManual}
+                className={`btn btn-outline-success ${builderStyles.manualAction}`}
                 onClick={editInManualBuilder} aria-label="Edit in Manual Builder" aria-describedby="manual-builder-info">
                 <span>Edit in Manual Builder</span>
                 <span className={builderStyles.manualInfo}>
@@ -680,17 +814,36 @@ export default function ScheduleGenerator({
             <button type="button" disabled={option === visibleResult.schedules.length - 1 || isGenerating}
               onClick={() => setOption(option + 1)}>Next ›</button>
           </div>}
-          <h2>Selected sections</h2>
-          {sections.length > 0 ? <div className={styles.selectedRows}>
-            {sections.map((section, index) => <div className={`${styles.section} ${styles.courseColor}`} key={section.crn} style={colorAt(index)}>
-              <div>
-                <strong>{section.code} · Section {section.section ?? section.crn}</strong>
-                <small>{section.crn} · {courseParticipation(section)} · {section.credits} credits</small>
-                <small>{section.schedule}</small>
-                {!!section.attrCodes?.length && <small>{section.attrCodes.join(' · ')}</small>}
-              </div>
-            </div>)}
-          </div> : <p className="small text-muted">No sections yet.</p>}
+          {sections.length > 0 && <>
+            <h2 className={builderStyles.calendarHeading}>Selected sections
+              {sections.length > 0 && <span className={`${builderStyles.manualInfo} ${builderStyles.manualHint}`}>
+              <button type="button" className={builderStyles.manualHintButton} aria-describedby="manual-mode-hint"
+                aria-label="Want to change this schedule? Go to Edit in Manual Builder" onClick={showManualButton}>
+                <InfoCircle size={16} aria-hidden="true" />
+              </button>
+              <span id="manual-mode-hint" role="tooltip" className={builderStyles.manualTooltip}>
+                Want to make changes or add classes manually? Try manual mode. Click to jump to Edit in Manual Builder.
+              </span>
+            </span>}
+            </h2>
+            <ul className={builderStyles.sectionRows}>
+              {sections.map((section, index) => <SectionRow key={section.crn} code={section.code} title={section.title}
+                heading={`${section.code} · Section ${section.section ?? section.crn}`} credits={section.credits} color={colorAt(index)}
+                time={section.schedule?.split(' + ')[0].split(',')[0]} open={openSection === section.crn}
+                onToggle={() => setOpenSection(openSection === section.crn ? null : section.crn)}>
+                <dl className={builderStyles.sectionFacts}>
+                  <dt>CRN</dt><dd>{section.crn}</dd>
+                  <dt>Format</dt><dd>{courseParticipation(section)}</dd>
+                  <dt>Credits</dt><dd>{section.credits}</dd>
+                  {section.schedule && <><dt>Meets</dt><dd>{section.schedule}</dd></>}
+                  {section.faculty && <><dt>Instructor</dt><dd>{section.faculty}</dd></>}
+                  {section.seatsOpen !== undefined && <><dt>Open seats</dt><dd>{section.seatsOpen}</dd></>}
+                  {!!section.attrCodes?.length && <><dt>Tags</dt><dd>{section.attrCodes.join(' · ')}</dd></>}
+                </dl>
+                {section.description && <p className={builderStyles.sectionDescription}>{section.description}</p>}
+              </SectionRow>)}
+            </ul>
+          </>}
           {visibleResult && credits < visibleResult.target && <p className="small" role="status">
             {visibleResult.searchLimited ? 'Below your target.' : 'Closest fit under your target.'}
           </p>}
@@ -706,6 +859,7 @@ export default function ScheduleGenerator({
             setOption(0);
           }
           if (generation?.failure) setGenerationFailure({ ...generation.failure, show: true });
+          else if (generation?.notice) setGenerationNotice(generation.notice);
           else restoreGenerateFocus.current = true;
           setGeneration(null);
         }}>
@@ -742,138 +896,216 @@ export default function ScheduleGenerator({
         </Modal.Body>
       </Modal>
 
+      <Modal show={generationNotice !== null} centered scrollable restoreFocus={false} aria-labelledby="generation-notice-title"
+        className={builderStyles.noticeModal} dialogClassName={builderStyles.noticeDialog}
+        onHide={() => setGenerationNotice(null)} onExited={() => { restoreGenerateFocus.current = true; }}>
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <div>
+            <Modal.Title as="h2" id="generation-notice-title" className={builderStyles.noticeTitle}>
+              Some Year {planYear} plan courses weren’t scheduled
+            </Modal.Title>
+            <p className={builderStyles.noticeIntro}>Here’s what the Generator tried first, and how you can fix it.</p>
+          </div>
+        </Modal.Header>
+        {generationNotice && <Modal.Body className={builderStyles.noticeBody}>
+          <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} data-kind="skipped" aria-labelledby="notice-skipped">
+            <h3 className={builderStyles.noticePanelTitle} id="notice-skipped">Tried to schedule</h3>
+            <DepartmentGroups courses={generationNotice.skipped} mixed={mixedDepartments} action={(code) => {
+              const course = catalog.find((item) => item.code === code);
+              return course && !preferred.includes(code) ? <button type="button" className={`btn btn-sm ${builderStyles.noticeButton}`}
+                onClick={() => { setGenerationNotice(null); setOfferFor(code); showPrerequisites(course, true); }}>Add as preference</button> : null;
+            }} />
+          </section>
+          <h3 className={builderStyles.noticePanelTitle}>How to fix it</h3>
+          <ol className="small mb-0">
+            <li>Mark finished prerequisites as completed in <Link href="/profile" target="_blank" rel="noopener" onClick={() => setProfileOpened(true)}>My Profile</Link>, then generate again.</li>
+            <li>Or add a course as a preference to confirm you meet its prerequisites.</li>
+            <li>Or pick sections yourself in the Manual Builder.</li>
+          </ol>
+        </Modal.Body>}
+        <Modal.Footer className={builderStyles.noticeFooter}>
+          <Button className={builderStyles.noticeButton} onClick={() => setGenerationNotice(null)}>Got it</Button>
+        </Modal.Footer>
+      </Modal>
+
+      <Modal show={offerGenerate !== null} centered aria-labelledby="offer-generate-title" onHide={() => setOfferGenerate(null)}
+        className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}>
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <Modal.Title as="h2" id="offer-generate-title" className={builderStyles.noticeTitle}>Generate a schedule now?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className={builderStyles.noticeBody}>
+          <p><strong>{offerGenerate}</strong> is now one of your preferred courses. Generate a new schedule with it?</p>
+          <p className={builderStyles.noticeSub}>Preferred courses: {preferred.join(', ')}</p>
+        </Modal.Body>
+        <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
+          <button type="button" className="btn btn-outline-secondary" onClick={() => setOfferGenerate(null)}>No</button>
+          <Button className={builderStyles.noticeButton} onClick={() => { setOfferGenerate(null); form.current?.requestSubmit(); }}>Yes, generate</Button>
+        </Modal.Footer>
+      </Modal>
+
       <Modal show={generationFailure?.show ?? false} centered scrollable backdrop="static" keyboard={false}
         restoreFocus={false} aria-labelledby="generation-failure-title"
+        className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`} dialogClassName={builderStyles.noticeWide}
         onHide={() => setGenerationFailure((current) => current ? { ...current, show: false } : null)}
         onExited={() => {
           restoreGenerateFocus.current = true;
           setGenerationFailure(null);
         }}>
-        <Modal.Header closeButton>
-          <Modal.Title as="h2" id="generation-failure-title" className="d-flex align-items-center gap-2">
-            <ExclamationTriangleFill className="text-warning flex-shrink-0" aria-hidden="true" />
-            No schedule generated
-          </Modal.Title>
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <Modal.Title as="h2" id="generation-failure-title" className={builderStyles.noticeTitle}>No schedule generated</Modal.Title>
         </Modal.Header>
-        {generationFailure && <Modal.Body>
-          <p className={generationFailure.timeConflicts.length ? undefined : 'mb-0'}>{generationFailure.reason}</p>
-          {generationFailure.timeConflicts.length > 0 && <>
-            <h3 className="h6">Overlapping section times</h3>
-            <ul className="list-group">
+        {generationFailure && <Modal.Body className={builderStyles.noticeBody}>
+          <p className={builderStyles.noticeCallout} data-kind="warn" role="alert">
+            <ExclamationTriangleFill className="me-2" aria-hidden="true" />{generationFailure.reason}
+          </p>
+          {generationFailure.timeConflicts.length > 0 && <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} aria-labelledby="failure-conflicts">
+            <h3 className={builderStyles.noticePanelTitle} id="failure-conflicts">Overlapping section times</h3>
+            <ul className={builderStyles.noticeList}>
               {generationFailure.timeConflicts.map(({ days: sharedDays, first, second }) => (
-                <li className="list-group-item" key={JSON.stringify([sharedDays, first, second])}>
-                  <strong>{sharedDays.join(' / ')}</strong>
+                <li className={builderStyles.noticeItem} key={JSON.stringify([sharedDays, first, second])}>
+                  <span className={builderStyles.noticeCode}>{sharedDays.join(' / ')}</span>
                   {[first, second].map(({ code, crn, section, start, end }) => (
-                    <div key={crn} className="small">
-                      {code} · Section {section ?? crn} · {formatTime(start)}–{formatTime(end)}
-                    </div>
+                    <span key={crn} className={builderStyles.noticeLine}>
+                      <span><span className={builderStyles.noticeCode}>{code}</span> · Section {section ?? crn}</span>
+                      <span className={builderStyles.noticeCredits}>{formatTime(start)}–{formatTime(end)}</span>
+                    </span>
                   ))}
                 </li>
               ))}
             </ul>
-          </>}
+          </section>}
         </Modal.Body>}
+        <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
+          <Button className={builderStyles.noticeButton}
+            onClick={() => setGenerationFailure((current) => current ? { ...current, show: false } : null)}>Got it</Button>
+        </Modal.Footer>
       </Modal>
 
       {genEdReview && genEdReviewCourse && (
-        <Modal show centered onHide={() => setGenEdReview(null)} aria-labelledby="gen-ed-preference-title">
-          <Modal.Header closeButton>
-            <Modal.Title id="gen-ed-preference-title">Prefer {genEdReviewCourse.code}?</Modal.Title>
+        <Modal show centered scrollable className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
+          dialogClassName={builderStyles.noticeWide} onHide={() => setGenEdReview(null)} aria-labelledby="gen-ed-preference-title">
+          <Modal.Header closeButton className={builderStyles.noticeHeader}>
+            <Modal.Title as="h2" id="gen-ed-preference-title" className={builderStyles.noticeTitle}>Prefer {genEdReviewCourse.code}?</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
-            <p className="alert alert-warning">
+          <Modal.Body className={builderStyles.noticeBody}>
+            <p className={builderStyles.noticeCallout} data-kind="warn">
               <ExclamationTriangleFill className="me-2" aria-hidden="true" />
               Check the prerequisites and enrollment restrictions in STAR before registering for this course.
             </p>
-            {!!genEdReviewRequirements?.length && <ul>
-              {genEdReviewRequirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
-            </ul>}
-            <p className="mb-0">Add this course as a preference for your generated schedule?</p>
+            <div className={builderStyles.noticeColumns}>
+              {!!genEdReviewRequirements?.length && <section className={builderStyles.noticePanel} data-kind="used" aria-labelledby="gen-ed-requirements">
+                <h3 className={builderStyles.noticePanelTitle} id="gen-ed-requirements">Requirements</h3>
+                <ul className={builderStyles.noticeList}>
+                  {genEdReviewRequirements.map((requirement) => <li className={builderStyles.noticeItem} key={requirement}>{requirement}</li>)}
+                </ul>
+              </section>}
+              <section className={builderStyles.noticePanel} data-kind="used">
+                <h3 className={builderStyles.noticePanelTitle}>Your schedule</h3>
+                <p className="mb-0">Add this course as a preference for your generated schedule?</p>
+              </section>
+            </div>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <Button variant="outline-secondary" onClick={() => setGenEdReview(null)}>Cancel</Button>
-            <Button variant="warning" onClick={confirmGenEdPreference}>Prefer anyway</Button>
+            <Button className={builderStyles.noticeWarn} onClick={confirmGenEdPreference}>Prefer anyway</Button>
           </Modal.Footer>
         </Modal>
       )}
 
-      {retakeCourse && <Modal show centered onHide={() => setRetakeCourse(null)} aria-labelledby="retake-title">
-        <Modal.Header closeButton>
-          <Modal.Title id="retake-title">Retake {retakeCourse.code}?</Modal.Title>
+      {retakeCourse && <Modal show centered className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
+        dialogClassName={builderStyles.noticeWide} onHide={() => setRetakeCourse(null)} aria-labelledby="retake-title">
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <Modal.Title as="h2" id="retake-title" className={builderStyles.noticeTitle}>Retake {retakeCourse.code}?</Modal.Title>
         </Modal.Header>
-        <Modal.Body>
-          My Profile already lists this course as completed. Do you want to include it in your next generated schedule?
+        <Modal.Body className={builderStyles.noticeBody}>
+          <section className={builderStyles.noticePanel} data-kind="used">
+            <h3 className={builderStyles.noticePanelTitle}>Already completed</h3>
+            <p className="mb-0">My Profile already lists this course as completed. Do you want to include it in your next generated schedule?</p>
+          </section>
         </Modal.Body>
-        <Modal.Footer>
+        <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
           <Button variant="outline-secondary" onClick={() => setRetakeCourse(null)}>Cancel</Button>
-          <Button variant="success" onClick={confirmRetake}>Prefer retake</Button>
+          <Button className={builderStyles.noticeButton} onClick={confirmRetake}>Prefer retake</Button>
         </Modal.Footer>
       </Modal>}
 
-      {prerequisiteDialog && dialogCourse && <Modal show centered
-        onHide={closePrerequisites} aria-labelledby="prerequisite-title">
-        <Modal.Header closeButton>
-          <Modal.Title id="prerequisite-title">
+      {prerequisiteDialog && dialogCourse && <Modal show centered scrollable className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
+        dialogClassName={builderStyles.noticeWide} onHide={closePrerequisites} aria-labelledby="prerequisite-title">
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <Modal.Title as="h2" id="prerequisite-title" className={builderStyles.noticeTitle}>
             {prerequisiteDialog.stage === 'override'
               ? `Add ${dialogCourse.code} without confirmed prerequisites?`
               : `${dialogCourse.code} prerequisites`}
           </Modal.Title>
         </Modal.Header>
         {prerequisiteDialog.stage === 'override' ? <>
-          <Modal.Body>
-            Are you sure you want to prefer this course? STAR may prevent you from registering if you don’t meet its prerequisites.
+          <Modal.Body className={builderStyles.noticeBody}>
+            <section className={builderStyles.noticePanel} data-kind="skipped">
+              <h3 className={builderStyles.noticePanelTitle}>Before you add it</h3>
+              <p className="mb-0">
+                Are you sure you want to prefer this course? STAR may prevent you from registering if you don’t meet its prerequisites.
+              </p>
+            </section>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <Button variant="outline-secondary"
               onClick={() => setPrerequisiteDialog({ ...prerequisiteDialog, stage: 'prefer' })}>Review prerequisites</Button>
-            <Button variant="warning" onClick={confirmPreference}>Add anyway</Button>
+            <Button className={builderStyles.noticeDanger} onClick={confirmPreference}>Add anyway</Button>
           </Modal.Footer>
         </> : <>
-          <Modal.Body>
+          <Modal.Body className={builderStyles.noticeBody}>
             {prerequisiteDialog.stage === 'prefer' && !verifiedInProfile && (
               canAddPreference
-                ? <p>Check STAR for any grade or placement requirements before registering.</p>
-                : <p className="alert alert-warning">Your prerequisites are still unverified.</p>
+                ? <p className={builderStyles.noticeCallout} data-kind="ok">Check STAR for any grade or placement requirements before registering.</p>
+                : <p className={builderStyles.noticeCallout} data-kind="warn" role="alert">Your prerequisites are still unverified.</p>
             )}
-            {dialogCourse.prerequisites?.length ? <ul>
-              {dialogCourse.prerequisites.map((text) => <li key={text}>{text}</li>)}
-            </ul> : <p>Prerequisites are unavailable in this catalog snapshot.</p>}
-            <p>
-              Want to update your completed courses? Go to{' '}
-              <Link href="/profile" target="_blank" rel="noopener"
-                onClick={() => setProfileOpened(true)}>My Profile</Link>.
-            </p>
-            {profileOpened && prerequisiteDialog.stage === 'prefer' && (
-              <Button variant="link" className="p-0 mb-2" onClick={() => router.refresh()}>
-                Refresh completed courses
-              </Button>
-            )}
-            {prerequisiteDialog.stage === 'prefer' && <>
-              <p className="mb-1 fw-semibold">Recorded in My Profile</p>
-              <p>{dialogCourse.prerequisiteCourses?.filter(({ recorded }) => recorded)
-                .map(({ code, grade }) => `${code} (${grade ?? 'no grade recorded'})`).join(', ') || 'No listed prerequisite courses are recorded.'}</p>
-              {!verifiedInProfile && missingPrerequisites.length > 0 && <fieldset>
-                <legend className="fs-6 fw-semibold">Which prerequisites have you completed with the required grades?</legend>
-                {missingPrerequisites.map(({ code }) => (
-                  <label key={code} className="d-block">
-                    <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-2`} checked={claimedCodes.includes(code)}
-                      onChange={(event) => {
-                        const checked = event.target.checked;
-                        setClaimedCodes((current) => checked ? [...current, code] : current.filter((claim) => claim !== code));
-                      }} />
-                    {code}
-                  </label>
-                ))}
-                <p className="small mt-2 mb-0">Checked courses are added to My Profile when you save a schedule that uses them as prerequisites.</p>
-              </fieldset>}
-            </>}
+            <div className={builderStyles.noticeColumns}>
+              <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} data-kind="used" aria-labelledby="prerequisite-list">
+                <h3 className={builderStyles.noticePanelTitle} id="prerequisite-list">Prerequisites</h3>
+                {dialogCourse.prerequisites?.length ? <ul className={builderStyles.noticeList}>
+                  {dialogCourse.prerequisites.map((text) => <li className={builderStyles.noticeItem} key={text}>{text}</li>)}
+                </ul> : <p className="mb-0">Prerequisites are unavailable in this catalog snapshot.</p>}
+                {(() => {
+                  const recorded = dialogCourse.prerequisiteCourses?.filter(({ recorded: isRecorded }) => isRecorded) ?? [];
+                  return <p className={builderStyles.noticeSub}>{recorded.length
+                    ? `Recorded in My Profile: ${recorded.map(({ code, grade }) => `${code} (${grade ?? 'no grade recorded'})`).join(', ')}`
+                    : 'No listed prerequisite courses are recorded.'}</p>;
+                })()}
+              </section>
+              <section className={builderStyles.noticePanel} data-kind="used" aria-label="Completed courses">
+                {prerequisiteDialog.stage === 'prefer' && !verifiedInProfile && missingPrerequisites.length > 0 && <fieldset className="mb-2">
+                  <legend className={builderStyles.noticePanelTitle}>Which have you completed with the required grades?</legend>
+                  {missingPrerequisites.map(({ code }) => (
+                    <label key={code} className="d-block">
+                      <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-2`} checked={claimedCodes.includes(code)}
+                        onChange={(event) => {
+                          const checked = event.target.checked;
+                          setClaimedCodes((current) => checked ? [...current, code] : current.filter((claim) => claim !== code));
+                        }} />
+                      {code}
+                    </label>
+                  ))}
+                  <p className="small mt-2 mb-0">Checked courses are added to My Profile when you save a schedule that uses them as prerequisites.</p>
+                </fieldset>}
+                <p className="mb-0 small">
+                  Want to update your completed courses? Go to{' '}
+                  <Link href="/profile" target="_blank" rel="noopener"
+                    onClick={() => setProfileOpened(true)}>My Profile</Link>.
+                </p>
+                {profileOpened && prerequisiteDialog.stage === 'prefer' && (
+                  <Button variant="link" className="p-0 text-start small" onClick={() => router.refresh()}>
+                    Refresh completed courses
+                  </Button>
+                )}
+              </section>
+            </div>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <Button variant="outline-secondary" onClick={closePrerequisites}>
               {prerequisiteDialog.stage === 'prefer' ? 'Cancel' : 'Close'}
             </Button>
             {prerequisiteDialog.stage === 'prefer' && (
-              <Button variant={canAddPreference ? 'success' : 'warning'} onClick={confirmPreference}>
+              <Button className={canAddPreference ? builderStyles.noticeButton : builderStyles.noticeWarn} onClick={confirmPreference}>
                 {canAddPreference ? 'Add' : 'Add with warning'}
               </Button>
             )}

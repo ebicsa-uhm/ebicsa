@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
-import { CheckLg, InfoCircle } from 'react-bootstrap-icons';
+import { CheckLg, ClockFill, InfoCircle } from 'react-bootstrap-icons';
 import { schedulePlanYears, type SchedulePlanYear } from '@/lib/schedule-builder';
 import { samplePlanCourseCode, type SamplePlan } from '@/lib/schedule-plan';
 import { schedulePlanYearLabel } from './schedule-presentation';
@@ -9,11 +9,12 @@ import styles from './manual/manual-builder.module.css';
 import builderStyles from './schedule-builder.module.css';
 
 export default function PlanYearPicker({
-  year, samplePlan, planSource, completedPlanCourses, open, disabled, onYearChange, onOpenChange,
+  year, samplePlan, planSource, completedPlanCourses, inProgressPlanCourses = [], open, disabled, onYearChange, onOpenChange,
 }: {
   year: SchedulePlanYear;
   samplePlan: SamplePlan;
   completedPlanCourses: string[];
+  inProgressPlanCourses?: string[];
   planSource: string;
   open: boolean;
   disabled?: boolean;
@@ -26,6 +27,7 @@ export default function PlanYearPicker({
   const closeButton = useRef<HTMLButtonElement>(null);
   const sample = year === 'graduate' ? null : samplePlan[year];
   const completed = new Set(completedPlanCourses);
+  const inProgress = new Set(inProgressPlanCourses);
 
   useEffect(() => {
     if (open) closeButton.current?.focus({ preventScroll: true });
@@ -76,6 +78,10 @@ export default function PlanYearPicker({
                   {line.split(samplePlanCourseCode).map((part, index) => completed.has(part) ? (
                     <span key={index} className={builderStyles.completedPlanCourse} title="Completed in My Profile">
                       <CheckLg aria-hidden="true" /> {part}<span className="visually-hidden"> (completed)</span>
+                    </span>
+                  ) : inProgress.has(part) ? (
+                    <span key={index} className={builderStyles.inProgressPlanCourse} title="In your schedule">
+                      <ClockFill aria-hidden="true" /> {part}<span className="visually-hidden"> (in your schedule)</span>
                     </span>
                   ) : part)}
                 </li>)}

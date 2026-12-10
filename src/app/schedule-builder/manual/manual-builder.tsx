@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Badge, Modal } from 'react-bootstrap';
-import { ExclamationTriangleFill, InfoCircle, Search, StarFill } from 'react-bootstrap-icons';
+import { ArrowLeftRight, ExclamationTriangleFill, InfoCircle, Search, StarFill, XLg } from 'react-bootstrap-icons';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import { genEdDesignations } from '@/lib/schedule-gen-ed';
 import type { CourseStatus } from '@/data/icsCourses';
@@ -14,8 +14,10 @@ import type { SamplePlan } from '@/lib/schedule-plan';
 import { readPrerequisiteDraft, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import type { MeetingData } from '@/lib/parse-meetings';
 import PlanYearPicker from '../plan-year-picker';
-import { scheduleDraftHref } from '../schedule-draft';
+import SectionRow from '../section-row';
+import { addPreferredCodes, scheduleDraftHref } from '../schedule-draft';
 import { formatScheduleTime as timeLabel, scheduleCourseColor } from '../schedule-presentation';
+import ScheduleCalendar from '../schedule-calendar';
 import ScheduleSave from '../schedule-save';
 import { useScheduleLeaveWarning } from '../use-schedule-leave-warning';
 import builderStyles from '../schedule-builder.module.css';
@@ -96,39 +98,8 @@ function SectionTimes({ section }: { section: Section }) {
 
 function Calendar({ selected, color }: { selected: Selection[]; color: (code: string) => CSSProperties | undefined }) {
   const meetings = selected.flatMap(({ code, section }) => section.meetings.filter(isTimed)
-    .filter(({ date }) => !date).map((meeting) => ({ code, meeting })));
-  const visibleDays = days.filter(([day], index) => index < 5 || meetings.some(({ meeting }) => meeting.days.includes(day)));
-  const start = Math.floor(Math.min(8 * 60, ...meetings.map(({ meeting }) => meeting.startMin)) / 60);
-  const end = Math.ceil(Math.max(17 * 60, ...meetings.map(({ meeting }) => meeting.endMin)) / 60);
-  const duration = (end - start) * 60;
-  const hours = Array.from({ length: end - start }, (_, index) => start + index);
-
-  return (
-    <div className={styles.calendarScroll}>
-      <div className={styles.calendar} role="group" aria-label="Recurring weekly meetings"
-        style={{ gridTemplateColumns: `4rem repeat(${visibleDays.length}, minmax(0, 1fr))` }}>
-        <div>
-          <div className={styles.day}>Time</div>
-          {hours.map((hour) => <div className={styles.hour} key={hour}>{timeLabel(hour * 60)}</div>)}
-        </div>
-        {visibleDays.map(([day, name]) => (
-          <div key={day}>
-            <div className={styles.day}>{name}</div>
-            <div className={styles.dayBody} style={{ '--hours': hours.length } as CSSProperties}>
-              {meetings.filter(({ meeting }) => meeting.days.includes(day)).map(({ code, meeting }, index) => (
-                <div key={index} className={styles.block}
-                  style={{ ...color(code), top: `${(meeting.startMin - start * 60) / duration * 100}%`, height: `${(meeting.endMin - meeting.startMin) / duration * 100}%` }}
-                  aria-label={`${code}, ${name}, ${timeLabel(meeting.startMin)} to ${timeLabel(meeting.endMin)}`}>
-                  <strong>{code}</strong>
-                  <span>{timeLabel(meeting.startMin)}–{timeLabel(meeting.endMin)}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+    .filter(({ date }) => !date).map(({ days, startMin, endMin }) => ({ code, days, startMin, endMin })));
+  return <ScheduleCalendar meetings={meetings} color={color} />;
 }
 
 export default function ManualBuilder({
@@ -163,6 +134,7 @@ export default function ManualBuilder({
   const [crnQuery, setCrnQuery] = useState('');
   const [designation, setDesignation] = useState('');
   const [changing, setChanging] = useState<string | null>(null);
+  const [openSection, setOpenSection] = useState<string | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [selected, setSelected] = useState<Selection[]>(initialSelection);
   const [saved, setSaved] = useState(() => new Set(initiallySaved
@@ -267,7 +239,7 @@ export default function ManualBuilder({
       const isCurrent = current?.crn === section.crn;
       const conflict = conflictingCourse(item.code, section);
       return (
-        <div key={section.crn} className={`${styles.section} ${isCurrent ? styles.courseColor : ''}`} style={color(item.code)}>
+        <div key={section.crn} className={builderStyles.swapOption} data-current={isCurrent} style={color(item.code)}>
           <div>
             <strong>Section {section.number}</strong>
             <small>{section.crn} · {section.format} · {section.status}</small>
@@ -276,7 +248,7 @@ export default function ManualBuilder({
             {section.prerequisite?.verified === false && <small className={styles.conflict}>Check prerequisites</small>}
             {conflict && <small className={styles.conflict}>Conflicts with {conflict}</small>}
           </div>
-          <button type="button" className="btn btn-sm btn-outline-success" disabled={isCurrent || Boolean(conflict)}
+          <button type="button" className={`btn btn-sm ${builderStyles.noticeButton}`} disabled={isCurrent || Boolean(conflict)}
             onClick={() => {
               const retake = !current && item.completed;
               const confirmedInDraft = section.prerequisite?.verified === false && prerequisiteDraft
@@ -303,23 +275,38 @@ export default function ManualBuilder({
               <h1>Schedule Builder</h1>
               <span className={styles.manualBadge}>Manual</span>
             </div>
-            <p className={styles.headerDescription}>Browse the full catalog and choose the exact sections you want on your calendar.</p>
           </div>
           <button type="button" className="btn btn-outline-success"
-            onClick={() => router.push(scheduleDraftHref('generator', crns, prerequisiteDraft?.token, planYear))}>
+            onClick={() => {
+              addPreferredCodes(selected.map(({ code }) => code));
+              router.push(scheduleDraftHref('generator', crns, prerequisiteDraft?.token, planYear));
+            }}>
             Back to Generator
           </button>
         </div>
+        {initialSelection.length > 0 && <p className={styles.editingBanner} role="note">
+          <strong>Editing your generated schedule.</strong> Swap sections, remove classes or add more, then save.
+        </p>}
       </header>
 
       <div className={styles.workspace}>
         <section className={`${styles.panel} ${styles.picker}`} aria-label="Course picker">
           <div className={styles.summary}>
-            <h2>Pick my own sections</h2>
+            <h2 className={builderStyles.calendarHeading}>Pick my own sections
+              <span className={`${builderStyles.manualInfo} ${builderStyles.manualHint}`}>
+                <button type="button" className={builderStyles.manualHintButton} aria-describedby="manual-info"
+                  aria-label="About Manual Builder">
+                  <InfoCircle size={16} aria-hidden="true" />
+                </button>
+                <span id="manual-info" role="tooltip" className={`${builderStyles.manualTooltip} ${builderStyles.buildTip}`}>
+                  Browse the full catalog and choose the exact sections you want on your calendar.
+                </span>
+              </span>
+            </h2>
             <p>{term} · {planName}</p>
           </div>
           <PlanYearPicker year={planYear} samplePlan={samplePlan} planSource={planSource}
-            completedPlanCourses={completedPlanCourses} open={showPlan}
+            completedPlanCourses={completedPlanCourses} inProgressPlanCourses={selected.map(({ code }) => code)} open={showPlan}
             onYearChange={(year) => {
               setChosenYear(year);
               setActive(null);
@@ -340,23 +327,6 @@ export default function ManualBuilder({
               setActive(null);
             }}>{label}</button>)}
           </div>
-          <div className={styles.filters}>
-            <div>
-              <label htmlFor="manual-format">Class format</label>
-              <select id="manual-format" className="form-select" value={format} onChange={(event) => setFormat(event.target.value)}>
-                <option value="">Any format</option>
-                {formats.map((value) => <option key={value} value={value}>{value === 'In-Person' ? 'In person' : value}</option>)}
-              </select>
-            </div>
-            <div>
-              <label htmlFor="manual-seat-status">Seat status</label>
-              <select id="manual-seat-status" className="form-select" value={seatStatus}
-                onChange={(event) => setSeatStatus(event.target.value)}>
-                <option value="">Any status</option>
-                {seatStatuses.map((status) => <option key={status}>{status}</option>)}
-              </select>
-            </div>
-          </div>
           {group === 'Requirements' && <p className={builderStyles.requirementNotice}>
             <a href={degreeCatalog} target="_blank" rel="noreferrer">UH Mānoa degree requirements</a>
           </p>}
@@ -366,38 +336,63 @@ export default function ManualBuilder({
             <input id="manual-course-search" className="form-control" type="search" placeholder="Search courses"
               value={query} onChange={(event) => setQuery(event.target.value)} />
           </div>
-          {group === 'ICS' ? (planYear !== 'graduate' && <div className={styles.controls} role="group" aria-label="ICS category">
+          {group === 'ICS' && planYear !== 'graduate' && <div className={styles.controls} role="group" aria-label="ICS category">
             {categories.map((label) => (
               <button key={label} type="button" aria-pressed={category === label}
                 onClick={() => setCategory(label)}>{label}</button>
             ))}
-          </div>) : (
+          </div>}
+          <details className={builderStyles.preferenceDetails}>
+            <summary>
+              <span>Filters</span>
+              <small>{[format || 'Any format', seatStatus || 'Any status', group !== 'ICS' && subject, group !== 'ICS' && crnQuery && `CRN ${crnQuery}`,
+                group === 'Gen Eds' && designation].filter(Boolean).join(' · ')}</small>
+            </summary>
             <div className={styles.filters}>
               <div>
-                <label htmlFor="manual-subject">Department</label>
-                <select id="manual-subject" className="form-select" value={subject} onChange={(event) => setSubject(event.target.value)}>
-                  <option value="">All departments</option>
-                  {subjects.map((code) => <option key={code}>{code}</option>)}
+                <label htmlFor="manual-format">Class format</label>
+                <select id="manual-format" className="form-select" value={format} onChange={(event) => setFormat(event.target.value)}>
+                  <option value="">Any format</option>
+                  {formats.map((value) => <option key={value} value={value}>{value === 'In-Person' ? 'In person' : value}</option>)}
                 </select>
               </div>
               <div>
-                <label htmlFor="manual-crn">CRN</label>
-                <input id="manual-crn" className="form-control" type="search" inputMode="numeric" maxLength={5}
-                  value={crnQuery} onChange={(event) => setCrnQuery(event.target.value.replace(/\D/g, ''))} />
+                <label htmlFor="manual-seat-status">Seat status</label>
+                <select id="manual-seat-status" className="form-select" value={seatStatus}
+                  onChange={(event) => setSeatStatus(event.target.value)}>
+                  <option value="">Any status</option>
+                  {seatStatuses.map((status) => <option key={status}>{status}</option>)}
+                </select>
               </div>
-              {group === 'Gen Eds' && (
-                <label className={`${styles.requirementFilter} ${builderStyles.designationPicker}`}>Designation
-                  <select className="form-select" value={designation} onChange={(event) => setDesignation(event.target.value)}>
-                    <option value="">All designations</option>
-                    {genEdDesignations.filter((code) => designations.has(code)).map((code) => (
-                      <option key={code} value={code}>{code} · {ATTRIBUTE_LABELS[code]}</option>
-                    ))}
-                  </select>
-                  <span className="small text-muted" aria-live="polite">{matching.length} courses · Designations vary by section</span>
-                </label>
-              )}
             </div>
-          )}
+            {group !== 'ICS' && (
+              <div className={styles.filters}>
+                <div>
+                  <label htmlFor="manual-subject">Department</label>
+                  <select id="manual-subject" className="form-select" value={subject} onChange={(event) => setSubject(event.target.value)}>
+                    <option value="">All departments</option>
+                    {subjects.map((code) => <option key={code}>{code}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="manual-crn">CRN</label>
+                  <input id="manual-crn" className="form-control" type="search" inputMode="numeric" maxLength={5}
+                    value={crnQuery} onChange={(event) => setCrnQuery(event.target.value.replace(/\D/g, ''))} />
+                </div>
+                {group === 'Gen Eds' && (
+                  <label className={`${styles.requirementFilter} ${builderStyles.designationPicker}`}>Designation
+                    <select className="form-select" value={designation} onChange={(event) => setDesignation(event.target.value)}>
+                      <option value="">All designations</option>
+                      {genEdDesignations.filter((code) => designations.has(code)).map((code) => (
+                        <option key={code} value={code}>{code} · {ATTRIBUTE_LABELS[code]}</option>
+                      ))}
+                    </select>
+                    <span className="small text-muted" aria-live="polite">{matching.length} courses · Designations vary by section</span>
+                  </label>
+                )}
+              </div>
+            )}
+          </details>
           {matching.length > 0 ? <ul className={`${styles.results} ${builderStyles.suggestions}`} aria-label={`${group} search results`} tabIndex={0}>
             {matching.map((item) => {
               const tags = group === 'Gen Eds'
@@ -415,25 +410,29 @@ export default function ManualBuilder({
                     setShowPlan(false);
                     setActive(item.code);
                   }}>
-                  <button type="button" className={styles.manualCourseTitle} aria-expanded={shownCourseCode === item.code}>
-                    <strong>{item.code}</strong> · {item.title}
-                    {isIcs && <CourseBadges status={item.status} />}
-                    {tags.length > 0 && <span className={styles.badges}>{tags.map((tag) => (
-                      <span key={tag} className={builderStyles.courseTag} title={group === 'Gen Eds' ? ATTRIBUTE_LABELS[tag] : undefined}>{tag}</span>
-                    ))}</span>}
-                  </button>
+                  <div className={builderStyles.resultLine}>
+                    <button type="button" className={styles.manualCourseTitle} aria-expanded={shownCourseCode === item.code}>
+                      <strong>{item.code}</strong> · {item.title}
+                      {isIcs && <CourseBadges status={item.status} />}
+                      {tags.length > 0 && <span className={styles.badges}>{tags.map((tag) => (
+                        <span key={tag} className={builderStyles.courseTag} title={group === 'Gen Eds' ? ATTRIBUTE_LABELS[tag] : undefined}>{tag}</span>
+                      ))}</span>}
+                    </button>
+                    <span className={builderStyles.resultIcons}>
+                      {(isIcs || item.requirement || item.sections.some(({ prerequisite }) => prerequisite)) && (
+                        <button type="button" className={builderStyles.iconAction} aria-label={`Prerequisites for ${item.code}`} title="Prerequisites"
+                          onClick={() => setPrerequisiteDialog({ code: item.code })}>
+                          <InfoCircle aria-hidden="true" />
+                        </button>
+                      )}
+                    </span>
+                  </div>
                   {item.completed && <small className="d-block fw-semibold">Completed in My Profile</small>}
                   {recommendedForYear(item) && <span className={builderStyles.recommendedBadge}>
                     <StarFill aria-hidden="true" /> Recommended for Year {planYear}
                   </span>}
-                  {(isIcs || item.requirement || item.sections.some(({ prerequisite }) => prerequisite)) && (
-                    <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
-                      <button type="button" aria-label={`Prerequisites for ${item.code}`}
-                        onClick={() => setPrerequisiteDialog({ code: item.code })}>
-                        <InfoCircle aria-hidden="true" /> Prerequisites
-                      </button>
-                    </div>
-                  )}
+                  <small className="d-block">{item.sections.length > 0
+                    ? `${item.sections.length} open ${item.sections.length === 1 ? 'section' : 'sections'}` : 'No open sections'}</small>
                 </div>
               </li>;
             })}
@@ -488,92 +487,107 @@ export default function ManualBuilder({
           {draftNotice && <p className="alert alert-warning" role="alert">{draftNotice}</p>}
           {initiallySaved && <p className={styles.catalogNote}>Save your changes as a new schedule when you’re ready.</p>}
           <Calendar selected={selected} color={color} />
-          <h2>Selected sections</h2>
-          {!selected.length && <p className="small text-muted">No sections yet.</p>}
-          <div className={styles.selectedRows}>
-            {selected.map(({ code, section }) => (
-              <div className={`${styles.section} ${styles.courseColor}`} style={color(code)} key={code}>
-                <div>
-                  <strong>{code} · Section {section.number}</strong>
-                  <small>{section.crn} · {section.format} · {section.credits} credits</small>
-                  {section.attributes.length > 0 && <small>{section.attributes.join(' · ')}</small>}
-                  <SectionTimes section={section} />
-                </div>
-                <div className={styles.controls}>
-                  <button type="button" className={styles.changeAction} aria-label={`Change ${code}`} onClick={() => setChanging(code)}>Change</button>
-                  <button type="button" className={styles.removeAction} aria-label={`Remove ${code}`}
-                    onClick={() => setSelected((previous) => previous.filter((item) => item.code !== code))}>Remove</button>
-                </div>
-              </div>
-            ))}
-          </div>
+          {selected.length > 0 && <>
+            <h2>Selected sections</h2>
+            <ul className={builderStyles.sectionRows}>
+              {selected.map(({ code, section }) => (
+                <SectionRow key={code} code={code} title={courses.find((item) => item.code === code)?.title ?? code}
+                  heading={`${code} · Section ${section.number}`} credits={section.credits} color={color(code)}
+                  time={section.meetings[0] ? meetingLabel(section.meetings[0]).replace(' · ', ' ') : 'TBA'}
+                  open={openSection === code} onToggle={() => setOpenSection(openSection === code ? null : code)}
+                  actions={<>
+                    <button type="button" className={builderStyles.iconAction} aria-label={`Change ${code}`} title="Change section" onClick={() => setChanging(code)}>
+                      <ArrowLeftRight aria-hidden="true" />
+                    </button>
+                    <button type="button" className={builderStyles.iconAction} data-danger="true" aria-label={`Remove ${code}`} title="Remove"
+                      onClick={() => setSelected((previous) => previous.filter((item) => item.code !== code))}>
+                      <XLg aria-hidden="true" />
+                    </button>
+                  </>}>
+                  <dl className={builderStyles.sectionFacts}>
+                    <dt>CRN</dt><dd>{section.crn}</dd>
+                    <dt>Format</dt><dd>{section.format}</dd>
+                    <dt>Credits</dt><dd>{section.credits}</dd>
+                    <dt>Meets</dt><dd><SectionTimes section={section} /></dd>
+                    {section.attributes.length > 0 && <><dt>Tags</dt><dd>{section.attributes.join(' · ')}</dd></>}
+                  </dl>
+                </SectionRow>
+              ))}
+            </ul>
+          </>}
         </section>
       </div>
 
       <Modal show={Boolean(changeCourse || reviewedCourse)} centered scrollable aria-labelledby="manual-section-modal-title"
+        className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`} dialogClassName={builderStyles.noticeWide}
         onHide={() => prerequisiteDialog ? closePrerequisites() : setChanging(null)}>
         {reviewedCourse ? <>
-          <Modal.Header closeButton>
-            <Modal.Title id="manual-section-modal-title">
+          <Modal.Header closeButton className={builderStyles.noticeHeader}>
+            <Modal.Title as="h2" id="manual-section-modal-title" className={builderStyles.noticeTitle}>
               {prerequisiteDialog?.retake ? `Retake ${reviewedCourse.code}?` : `${reviewedCourse.code} prerequisites`}
             </Modal.Title>
           </Modal.Header>
-          <Modal.Body>
-            {prerequisiteDialog?.retake && <p>My Profile already lists this course as completed. Add it to this schedule again?</p>}
-            {reviewedSection?.prerequisite?.verified === false && <p className="alert alert-warning">
+          <Modal.Body className={builderStyles.noticeBody}>
+            {prerequisiteDialog?.retake && <p className={builderStyles.noticeCallout} data-kind="ok">
+              My Profile already lists this course as completed. Add it to this schedule again?
+            </p>}
+            {reviewedSection?.prerequisite?.verified === false && <p className={builderStyles.noticeCallout} data-kind="warn" role="alert">
               <ExclamationTriangleFill className="me-2" aria-hidden="true" />
               My Profile doesn’t verify the prerequisites for this section. Check STAR before registering.
             </p>}
-            {prerequisiteTexts.length ? <ul>{prerequisiteTexts.map((text) => <li key={text}>{text}</li>)}</ul>
-              : !reviewedSection && <p>Prerequisites are unavailable in this catalog snapshot.</p>}
-            {recordedPrerequisites.size > 0 && <>
-              <p className="mb-1 fw-semibold">Recorded in My Profile</p>
-              <ul>{[...recordedPrerequisites].map(([code, grade]) => (
-                <li key={code}>{code} ({grade ?? 'no grade recorded'})</li>
-              ))}</ul>
-            </>}
-            {(!reviewedSection || prerequisiteTexts.length > 0) && <>
-              <p>Want to update your completed courses? Go to{' '}
-                <Link href="/profile" target="_blank" rel="noopener" onClick={() => setProfileOpened(true)}>My Profile</Link>.
-              </p>
-              {profileOpened && <button type="button" className="btn btn-link p-0" onClick={() => router.refresh()}>
+            <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} data-kind="used" aria-labelledby="manual-prerequisite-list">
+              <h3 className={builderStyles.noticePanelTitle} id="manual-prerequisite-list">Prerequisites</h3>
+              {prerequisiteTexts.length ? <ul className={builderStyles.noticeList}>
+                {prerequisiteTexts.map((text) => <li className={builderStyles.noticeItem} key={text}>{text}</li>)}
+              </ul> : !reviewedSection && <p className="mb-0">Prerequisites are unavailable in this catalog snapshot.</p>}
+              <p className={builderStyles.noticeSub}>{recordedPrerequisites.size > 0
+                ? `Recorded in My Profile: ${[...recordedPrerequisites].map(([code, grade]) => `${code} (${grade ?? 'no grade recorded'})`).join(', ')}`
+                : 'No listed prerequisite courses are recorded.'}</p>
+            </section>
+            {(!reviewedSection || prerequisiteTexts.length > 0) && <p className="small mt-3 mb-0">
+              Want to update your completed courses? Go to{' '}
+              <Link href="/profile" target="_blank" rel="noopener" onClick={() => setProfileOpened(true)}>My Profile</Link>.
+              {profileOpened && <button type="button" className="btn btn-link btn-sm p-0 ms-2" onClick={() => router.refresh()}>
                 Refresh completed courses
               </button>}
-            </>}
+            </p>}
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <button type="button" className="btn btn-outline-secondary" onClick={closePrerequisites}>
               {reviewedSection ? 'Cancel' : 'Close'}
             </button>
             {reviewedSection && <button type="button"
-              className={`btn ${reviewedSection.prerequisite?.verified === false ? 'btn-warning' : 'btn-success'}`}
+              className={`btn ${reviewedSection.prerequisite?.verified === false ? builderStyles.noticeWarn : builderStyles.noticeButton}`}
               onClick={() => selectSection(reviewedCourse.code, reviewedSection)}>
               {reviewedSection.prerequisite?.verified === false ? 'Add anyway'
                 : prerequisiteDialog?.retake ? 'Add retake' : 'Add section'}
             </button>}
           </Modal.Footer>
         </> : <>
-          <Modal.Header closeButton>
-            <Modal.Title id="manual-section-modal-title">Change {changeCourse?.code} section</Modal.Title>
+          <Modal.Header closeButton className={builderStyles.noticeHeader}>
+            <Modal.Title as="h2" id="manual-section-modal-title" className={builderStyles.noticeTitle}>Change {changeCourse?.code} section</Modal.Title>
           </Modal.Header>
-          <Modal.Body className={styles.sections}>{changeCourse && sectionOptions(changeCourse)}</Modal.Body>
-          <Modal.Footer>
+          <Modal.Body className={`${styles.sections} ${builderStyles.noticeBody}`}>{changeCourse && sectionOptions(changeCourse)}</Modal.Body>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <button type="button" className="btn btn-outline-secondary" onClick={() => setChanging(null)}>Cancel</button>
           </Modal.Footer>
         </>}
       </Modal>
 
       <Modal show={leave.show} onHide={leave.stay} centered aria-labelledby="manual-leave-title"
+        className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
         onExited={() => {
           if (!focusSaveAfterExit.current) return;
           focusSaveAfterExit.current = false;
           saveButton.current?.click();
         }}>
-        <Modal.Header closeButton><Modal.Title id="manual-leave-title">Leave without saving?</Modal.Title></Modal.Header>
-        <Modal.Body>Your selected sections will be cleared when you leave.</Modal.Body>
-        <Modal.Footer>
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <Modal.Title as="h2" id="manual-leave-title" className={builderStyles.noticeTitle}>Leave without saving?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className={builderStyles.noticeBody}>Your selected sections will be cleared when you leave.</Modal.Body>
+        <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
           <button type="button" className="btn btn-outline-secondary" onClick={leave.leave}>Leave Builder</button>
-          <button type="button" className="btn btn-success" onClick={() => {
+          <button type="button" className={`btn ${builderStyles.noticeButton}`} onClick={() => {
             focusSaveAfterExit.current = true;
             leave.stay();
           }}>Stay and save</button>

@@ -1,6 +1,6 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
-import { CATALOG_TERM } from '@/data/courseCatalog';
+import { allCourses, CATALOG_TERM } from '@/data/courseCatalog';
 import { confirmedPrerequisiteCodes } from '@/lib/schedule-recommendations';
 import type { PrerequisiteConfirmation } from '@/lib/schedule-prerequisite-confirmations';
 import { completionSource, linkCompletionSource } from '@/lib/schedule-completion';
@@ -153,11 +153,16 @@ export function createSavedSchedule(
 
     const sections = await tx.section.findMany({
       where: { crn: { in: crns }, term: CATALOG_TERM, active: true, closed: false },
-      select: { id: true, courseId: true },
+      select: { id: true, courseId: true, crn: true },
     });
     if (sections.length !== crns.length) {
+      // Usually the database wasn't re-seeded after a catalog refresh, or the section closed since it was listed.
+      const found = new Set(sections.map(({ crn }) => crn));
+      const names = crns.filter((crn) => !found.has(crn))
+        .map((crn) => allCourses.find((row) => row.crn === crn)?.code ?? `CRN ${crn}`);
       throw new ScheduleError(
-        'Some sections are missing from the course database. Try generating a new schedule.',
+        `${[...new Set(names)].join(', ')} ${names.length === 1 ? 'isn’t' : 'aren’t'} in the course database for ${ICS_COURSE_TERM} (the section may have closed, or the database needs refreshing). `
+        + 'Remove it or generate a new schedule, then try saving again.',
       );
     }
     if (new Set(sections.map((section) => section.courseId)).size !== sections.length) {

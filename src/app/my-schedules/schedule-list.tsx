@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { Badge, Button, Modal, Spinner } from 'react-bootstrap';
 import { courseNumber, courseStatus, type CourseStatus } from '@/data/icsCourses';
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { CheckCircleFill, XCircleFill } from 'react-bootstrap-icons';
+import { CheckCircleFill, Plus, XCircleFill } from 'react-bootstrap-icons';
 import type { CSSProperties } from 'react';
 import type { SavedSchedule, ScheduleChange } from '@/lib/db/schedules';
 import { completionSource } from '@/lib/schedule-completion';
 import { ICS_COURSE_TERM, isPastScheduleTerm } from '@/lib/schedule-builder';
 import { scheduleDraftHref } from '../schedule-builder/schedule-draft';
+import ScheduleCalendar from '../schedule-builder/schedule-calendar';
+import { scheduleCourseColor } from '../schedule-builder/schedule-presentation';
 import { changeSchedule } from './actions';
 import styles from './my-schedules.module.css';
 
@@ -82,8 +84,8 @@ function getMeetings(schedule?: SavedSchedule) {
       return [{
         id,
         days: meetingDays,
-        start: startMin,
-        end: endMin,
+        startMin,
+        endMin,
         code: course.code,
       }];
     })
@@ -93,62 +95,9 @@ function getMeetings(schedule?: SavedSchedule) {
 type CalendarMeetings = ReturnType<typeof getMeetings>;
 
 function getCalendarRange(meetings: CalendarMeetings) {
-  const firstHour = Math.min(8, ...meetings.map((m) => Math.floor(m.start / 60)));
-  const lastHour = Math.max(17, ...meetings.map((m) => Math.ceil(m.end / 60)));
+  const firstHour = Math.min(8, ...meetings.map((m) => Math.floor(m.startMin / 60)));
+  const lastHour = Math.max(17, ...meetings.map((m) => Math.ceil(m.endMin / 60)));
   return { start: firstHour * 60, end: lastHour * 60 };
-}
-
-function Calendar({ meetings, range, colors }: {
-  meetings: CalendarMeetings;
-  range: ReturnType<typeof getCalendarRange>;
-  colors: CourseColors;
-}) {
-  const duration = range.end - range.start;
-  const hours = Array.from(
-    { length: duration / 60 },
-    (_, index) => range.start + index * 60,
-  );
-
-  return (
-    <div className={styles.calendarScroll}>
-      <div
-        className={styles.calendar}
-        style={{ '--hours': hours.length } as CSSProperties}
-      >
-        <div className={styles.calendarColumn}>
-          <strong>Time</strong>
-          <div className={styles.calendarBody}>
-            {hours.map((hour) => <span key={hour}>{formatTime(hour)}</span>)}
-          </div>
-        </div>
-
-        {days.map(({ code, label }) => (
-          <div className={styles.calendarColumn} key={code}>
-            <strong>{label}</strong>
-            <div className={styles.calendarBody}>
-              {meetings.filter((meeting) => meeting.days.includes(code)).map((meeting) => (
-                <div
-                  key={meeting.id}
-                  className={styles.courseBlock}
-                  title={`${meeting.code} · ${formatTime(meeting.start)} – ${formatTime(meeting.end)}`}
-                  style={{
-                    ...colors(meeting.code),
-                    top: `${100 * (meeting.start - range.start) / duration}%`,
-                    height: `${100 * (meeting.end - meeting.start) / duration}%`,
-                  }}
-                >
-                  <b>{meeting.code}</b>
-                  <small>{formatTime(meeting.start)} – {formatTime(meeting.end)}</small>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-
-        <div className={styles.endTime}>{formatTime(range.end)}</div>
-      </div>
-    </div>
-  );
 }
 
 const statusBadge: Record<CourseStatus, string> = {
@@ -188,6 +137,20 @@ function ClassDetails({ sections, colors }: {
             <div key={meeting.id}>{formatMeeting(meeting)}</div>
           ))}
           {meetings.length === 0 && <div>Meeting time to be announced</div>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ClassRows({ sections, colors }: { sections: Section[]; colors: CourseColors }) {
+  return (
+    <ul className={styles.classRows}>
+      {sections.map(({ course, crn, meetings }) => (
+        <li key={crn} style={colors(course.code)}>
+          <strong>{course.code}</strong>
+          <span>{course.title}</span>
+          <small>{meetings.length ? meetings.map(formatMeeting).join(' + ') : 'Meeting time to be announced'}</small>
         </li>
       ))}
     </ul>
@@ -250,11 +213,11 @@ const visibleRows = differencesOnly ? rows.filter((row) => row.difference) : row
               <h3 key={schedule.id}>{scheduleLabel(schedule)}</h3>
             ))}
             {pair.map((schedule, index) => (
-              <Calendar
+              <ScheduleCalendar
                 key={`calendar-${schedule.id}`}
                 meetings={blocks[index]}
                 range={range}
-                colors={colors}
+                color={colors}
               />
             ))}
           </div>
@@ -391,11 +354,7 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError, 
   )].sort();
 
   function colors(code: string): CSSProperties {
-    const hue = (148 + courseCodes.indexOf(code) * 137.508) % 360;
-    return {
-      backgroundColor: `hsl(${hue} 45% 91%)`,
-      borderLeft: `4px solid hsl(${hue} 48% 34%)`,
-    };
+    return scheduleCourseColor(courseCodes.indexOf(code));
   }
 
   const left = schedules.find((schedule) => schedule.id === pairIds[0]);
@@ -483,8 +442,11 @@ async function confirmDelete() {
   return (
     <main className={styles.page}>
       <header className={styles.titleBar}>
-        <span><Link href="/">Home</Link> / My Schedules</span>
-        <h1>My Schedules</h1>
+        <div>
+          <span><Link href="/">Home</Link> / My Schedules</span>
+          <h1>My Schedules</h1>
+        </div>
+        <Link className={styles.buildLink} href="/schedule-builder"><Plus size={22} aria-hidden="true" /> Build a schedule</Link>
       </header>
 
       {mode === 'compare' && left && right ? (
@@ -537,41 +499,31 @@ async function confirmDelete() {
         </section>
       ) : (
         <>
-          <section className={styles.toolbar} aria-label="Schedule filters">
-            <select
-              aria-label="Semester"
-              value={selectedTerm}
-              onChange={(event) => setTermFilter(event.target.value)}
-            >
-              <option value="">All semesters</option>
-              {terms.map((term) => (
-                <option key={term} value={term}>{formatTerm(term)}</option>
-              ))}
-            </select>
-
-            <label>
-              <input
-                type="checkbox"
-                role="switch"
-                checked={bookmarkedOnly}
-                onChange={(event) => setBookmarkedOnly(event.target.checked)}
-              />
-              Bookmarked only
-            </label>
-
-            <label>
-              <input type="checkbox" role="switch" checked={pastOnly} onChange={(event) => setHistoryView(event.target.checked)} />
-              Past schedules only
-            </label>
-
-            <Link className={styles.buildLink} href="/schedule-builder">
-              Build a schedule
-            </Link>
-          </section>
-
           <div className={styles.panels}>
             <section className={styles.card}>
-              <h2>{pastOnly ? 'Past schedules' : 'Saved schedules'}</h2>
+              <div className={styles.cardHead}>
+                <h2>{pastOnly ? 'Past schedules' : 'Saved schedules'}</h2>
+                <button type="button" className={styles.compareButton} disabled={schedules.length < 2} onClick={beginComparison}
+                  aria-label="Compare schedules" title={schedules.length < 2 ? 'Save at least two schedules to compare them.' : undefined}>
+                  Compare
+                </button>
+              </div>
+              <div className={styles.filters} role="group" aria-label="Schedule filters">
+                <select aria-label="Semester" value={selectedTerm} onChange={(event) => setTermFilter(event.target.value)}>
+                  <option value="">All semesters</option>
+                  {terms.map((term) => (
+                    <option key={term} value={term}>{formatTerm(term)}</option>
+                  ))}
+                </select>
+                <label>
+                  <input type="checkbox" role="switch" checked={bookmarkedOnly} onChange={(event) => setBookmarkedOnly(event.target.checked)} />
+                  Bookmarked only
+                </label>
+                <label>
+                  <input type="checkbox" role="switch" checked={pastOnly} onChange={(event) => setHistoryView(event.target.checked)} />
+                  Past schedules only
+                </label>
+              </div>
               {(loadError || error) && <p role="alert">{loadError || error}</p>}
 
               {!loadError && visibleSchedules.length === 0 && (
@@ -649,7 +601,7 @@ async function confirmDelete() {
                       >
                         {schedule.name}
                         <small className={styles.scheduleTerm}>
-                          {formatTerm(schedule.plannedTerm)}
+                          {formatTerm(schedule.plannedTerm)} · {getScheduleSummary(schedule)}
                         </small>
                       </button>
 
@@ -768,28 +720,17 @@ async function confirmDelete() {
 
               {selected && (
                 <p className={styles.meta}>
-                  {formatTerm(selected.plannedTerm)} · {getScheduleSummary(selected)}
+                  {formatTerm(selected.plannedTerm)} · {selected.sections.length} {selected.sections.length === 1 ? 'course' : 'courses'} · {getScheduleSummary(selected)}
                 </p>
               )}
 
-              <Calendar meetings={meetings} range={getCalendarRange(meetings)} colors={colors} />
+              <ScheduleCalendar meetings={meetings} color={colors} />
 
               <h3>Classes in this schedule</h3>
               {selected?.sections.length
-                ? <ClassDetails sections={selected.sections} colors={colors} />
+                ? <ClassRows sections={selected.sections} colors={colors} />
                 : <p>No classes to display.</p>}
 
-                <footer className={styles.compareFooter}>
-            <button
-              type="button"
-              className="btn btn-success"
-              disabled={schedules.length < 2}
-              onClick={beginComparison}
-            >
-              Compare schedules
-            </button>
-            {schedules.length < 2 && <small>Save at least two schedules to compare them.</small>}
-          </footer>
             </section>
           </div>
 
