@@ -1,10 +1,10 @@
 'use client';
 
-import { memo, Suspense, useDeferredValue, useEffect, useMemo, useState } from 'react';
+import { memo, Suspense, useDeferredValue, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
   Badge,
-  Breadcrumb,
   Button,
   Card,
   Collapse,
@@ -16,6 +16,17 @@ import {
 } from 'react-bootstrap';
 import { GridFill, List } from 'react-bootstrap-icons';
 import { parseMeetings } from '@/lib/parse-meetings';
+import {
+  emptyCourseSearchSnapshot,
+  mergeSearchPrefs,
+  parseCourseSearch,
+  readCourseSearchSnapshot,
+  resolveFilters,
+  subscribeToCourseSearch,
+  writeCourseSearch,
+} from '@/lib/course-search-state';
+import { formatPrereqDisplay } from '@/lib/format-prereq';
+import { seatFraction, seatTooltip } from '@/lib/format-seats';
 import { allCourses, CATALOG_SYNCED_AT, CATALOG_TERM } from '@/data/courseCatalog';
 import { termLabel } from '@/lib/catalog-term';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
@@ -58,7 +69,7 @@ const STATUS_BADGE: Record<CourseStatus, string> = {
   Graduate: 'info',
   Noncredit: 'secondary',
 };
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 12;
 const BLOCK_PAGE_SIZE = 12;
 
 /** Search scopes shown in the dropdown beside the search bar. */
@@ -205,9 +216,86 @@ const ScheduleList = ({ patterns }: { patterns: SchedulePattern[] }) => {
   );
 };
 
+const attributeBadgeBg = (code: string) => {
+  const label = ATTRIBUTE_LABELS[code] ?? '';
+  if (label.startsWith('Focus')) return 'info';
+  if (label.startsWith('Diversification')) return 'secondary';
+  if (label.startsWith('Foundations')) return 'success';
+  return 'dark';
+};
+
+const AttributeBadges = ({ course }: { course: IcsCourse }) => {
+  // dedupe by label so alias codes (E/ETH, W/WI, ...) don't double up
+  const byLabel = new Map<string, string>();
+  for (const code of course.attrCodes ?? []) {
+    const label = ATTRIBUTE_LABELS[code] ?? code;
+    if (!byLabel.has(label)) byLabel.set(label, code);
+  }
+  if (byLabel.size === 0) return null;
+  return (
+    <>
+      {[...byLabel.entries()].map(([label, code]) => (
+        <Badge
+          key={code}
+          bg={attributeBadgeBg(code)}
+          className="me-1 fw-normal"
+          title={label}
+        >
+          {code}
+        </Badge>
+      ))}
+    </>
+  );
+};
+
+/** Pill-style filter dropdown; used instead of Form.Select so menus can animate. */
+const FilterDropdown = ({
+  options,
+  value,
+  onSelect,
+  ariaLabel,
+  className,
+}: {
+  options: { value: string; label: string }[];
+  value: string;
+  onSelect: (v: string) => void;
+  ariaLabel: string;
+  className?: string;
+}) => (
+  <Dropdown className={className}>
+    <Dropdown.Toggle
+      variant="outline-secondary"
+      className="rounded-pill w-100 d-flex justify-content-between align-items-center"
+      aria-label={ariaLabel}
+    >
+      {options.find((o) => o.value === value)?.label ?? value}
+    </Dropdown.Toggle>
+    <Dropdown.Menu className={`${styles['filter-menu']} w-100`}>
+      {options.map((o) => (
+        <Dropdown.Item
+          key={o.value}
+          active={o.value === value}
+          onClick={() => onSelect(o.value)}
+        >
+          {o.label}
+        </Dropdown.Item>
+      ))}
+    </Dropdown.Menu>
+  </Dropdown>
+);
+
 const CourseDetail = ({ course }: { course: IcsCourse }) => (
-  <td colSpan={9} className="bg-light">
-    <div className="small">{course.description ?? 'No description available.'}</div>
+  <td colSpan={10} className="bg-light">
+    <div className="small text-muted mb-1">
+      {[
+        course.faculty,
+        locationsOf(parseSchedule(course.schedule)).join(', ') || null,
+        courseParticipation(course),
+      ]
+        .filter(Boolean)
+        .join(' · ')}
+    </div>
+    <div className="small" style={{ whiteSpace: 'pre-line' }}>{formatPrereqDisplay(course).description}</div>
     {course.notes && (
       <div className="small text-muted mt-1 fst-italic" style={{ whiteSpace: 'pre-line' }}>
         {course.notes}
@@ -243,6 +331,9 @@ const CourseRow = memo(function CourseRow({ course }: { course: IcsCourse }) {
         </td>
         <td className="text-nowrap fw-semibold">
           {course.code}
+          <div style={{ whiteSpace: 'normal' }}>
+            <AttributeBadges course={course} />
+          </div>
           {course.crn && (
             <div className="text-muted small fw-normal">
               CRN {course.crn}
@@ -254,15 +345,20 @@ const CourseRow = memo(function CourseRow({ course }: { course: IcsCourse }) {
           {course.title}
         </td>
         <td className="text-center">
-          <Badge bg={STATUS_BADGE[status]}>{status}</Badge>
+          <Badge bg={STATUS_BADGE[status]} title={seatTooltip(course)}>{status}</Badge>
         </td>
-        <td>{course.faculty ?? '—'}</td>
-        <td className="small">{locations.length ? locations.join(', ') : '—'}</td>
-        <td className="small">{course.prerequisites ?? 'Unknown'}</td>
-        <td className="small">
+        <td className="d-none d-xl-table-cell text-center">{course.faculty ?? '—'}</td>
+        <td className="small d-none d-xl-table-cell text-center">
+          {locations.length ? locations.join(', ') : '—'}
+        </td>
+        <td className="small d-none d-xl-table-cell text-center">{formatPrereqDisplay(course).prereq}</td>
+        <td className="small text-center">
           <ScheduleList patterns={patterns} />
         </td>
-        <td className="text-nowrap">{courseParticipation(course)}</td>
+        <td className="text-nowrap d-none d-xl-table-cell">{courseParticipation(course)}</td>
+        <td className="text-nowrap text-center pe-4" title={seatTooltip(course)}>
+          {seatFraction(course) ?? '—'}
+        </td>
       </tr>
       <tr className={open ? styles['course-detail'] : `${styles['course-detail']} d-none`}>
         <CourseDetail course={course} />
@@ -281,6 +377,9 @@ const CourseCard = memo(function CourseCard({ course }: { course: IcsCourse }) {
         <div className="d-flex justify-content-between align-items-start gap-2">
           <div>
             <span className="fw-semibold">{course.code}</span>
+            <span className="ms-2">
+              <AttributeBadges course={course} />
+            </span>
             {course.crn && (
               <span className="text-muted small ms-2">
                 CRN {course.crn}
@@ -288,9 +387,17 @@ const CourseCard = memo(function CourseCard({ course }: { course: IcsCourse }) {
               </span>
             )}
           </div>
-          <Badge bg={STATUS_BADGE[status]}>{status}</Badge>
+          <Badge bg={STATUS_BADGE[status]} title={seatTooltip(course)}>{status}</Badge>
         </div>
         <div className="fw-semibold">{course.title}</div>
+        <details className="small text-muted mt-1">
+          <summary style={{ cursor: 'pointer' }}>
+            Description
+          </summary>
+          <div className="mt-1" style={{ whiteSpace: 'pre-line' }}>
+            {formatPrereqDisplay(course).description}
+          </div>
+        </details>
         {course.notes && (
           <details className="small text-muted mt-1">
             <summary className="fst-italic" style={{ cursor: 'pointer' }}>
@@ -309,8 +416,11 @@ const CourseCard = memo(function CourseCard({ course }: { course: IcsCourse }) {
             locations.length ? locations.join(', ') : '—',
             course.faculty ?? '—',
             courseParticipation(course),
-            `Pre-req: ${course.prerequisites ?? 'Unknown'}`,
-          ].join(' · ')}
+            seatFraction(course) && `Seats ${seatFraction(course)}`,
+            `Pre-req: ${formatPrereqDisplay(course).prereq}`,
+          ]
+            .filter(Boolean)
+            .join(' · ')}
         </div>
       </Card.Body>
     </Card>
@@ -331,7 +441,7 @@ const DEFAULT_FILTERS: Filters = {
   participation: 'Any',
   pathway: 'Any',
   status: 'Open',
-  subject: 'Any',
+  subject: 'ICS',
   attribute: 'Any',
 };
 
@@ -347,24 +457,9 @@ const ATTRIBUTE_OPTIONS = [
   (ATTRIBUTE_LABELS[a] ?? a).localeCompare(ATTRIBUTE_LABELS[b] ?? b)
 );
 
-type SortKey = 'code' | 'title' | 'status' | 'faculty' | 'meets' | 'participation';
+type SortKey = 'code' | 'title';
 
-const sortValue = (c: IcsCourse, key: SortKey): string => {
-  switch (key) {
-    case 'code':
-      return c.code;
-    case 'title':
-      return c.title;
-    case 'status':
-      return courseStatus(c.code);
-    case 'faculty':
-      return c.faculty ?? '';
-    case 'meets':
-      return c.schedule ?? '';
-    case 'participation':
-      return courseParticipation(c);
-  }
-};
+const sortValue = (c: IcsCourse, key: SortKey): string => (key === 'code' ? c.code : c.title);
 
 const SortableTh = ({
   label,
@@ -401,17 +496,82 @@ const SortableTh = ({
 /** The ICS course browser page, styled after the Harvard DCE course catalog. */
 const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
   // Filters apply live; the search query is deferred so typing stays smooth.
-  const [filters, setFilters] = useState<Filters>({ ...DEFAULT_FILTERS, query: initialQuery });
   const [page, setPage] = useState(1);
   const [sortKey, setSortKey] = useState<SortKey>('code');
   const [sortDir, setSortDir] = useState<1 | -1>(1);
   const [pathwayOpen, setPathwayOpen] = useState(true);
-  const [view, setView] = useState<'table' | 'block'>('table');
-  const [searchField, setSearchField] = useState('all');
+
+  // Search state (filters, scope, view) is persisted in localStorage so
+  // returning users pick up where they left off; a ?q= URL param always wins.
+  const snapshot = useSyncExternalStore(
+    subscribeToCourseSearch,
+    readCourseSearchSnapshot,
+    emptyCourseSearchSnapshot
+  );
+  const saved = useMemo(() => {
+    try {
+      return (
+        parseCourseSearch<{
+          filters?: Record<string, unknown>;
+          searchField?: unknown;
+          view?: unknown;
+        }>(snapshot) ?? {}
+      );
+    } catch {
+      return {};
+    }
+  }, [snapshot]);
+
+  // In-session edits live in memory first, so typing and filtering work even
+  // when browser storage is blocked or full; saves are best-effort on top.
+  const [local, setLocal] = useState<{
+    filters?: Record<string, string>;
+    searchField?: string;
+    view?: 'table' | 'block';
+  }>({});
+
+  const filters = useMemo<Filters>(
+    () =>
+      // A ?q= link starts from neutral filters — saved ones (or even the ICS
+      // default) could hide the linked section. Everything stays editable.
+      resolveFilters({
+        defaults: initialQuery
+          ? ({
+              ...DEFAULT_FILTERS,
+              query: initialQuery,
+              status: 'Any',
+              subject: 'Any',
+            } as Filters)
+          : DEFAULT_FILTERS,
+        saved: initialQuery ? undefined : saved.filters,
+        local: local.filters,
+      }),
+    [saved, local, initialQuery]
+  );
+  const searchField =
+    local.searchField ??
+    (typeof saved.searchField === 'string' ? saved.searchField : 'all');
+  const view: 'table' | 'block' =
+    local.view ?? (saved.view === 'block' ? 'block' : 'table');
   const deferredQuery = useDeferredValue(filters.query);
 
+  const persist = (patch: {
+    filters?: Record<string, string>;
+    searchField?: string;
+    view?: 'table' | 'block';
+  }) => {
+    setLocal((l) => ({
+      ...l,
+      ...patch,
+      filters: patch.filters ? { ...l.filters, ...patch.filters } : l.filters,
+    }));
+    // Merge key-by-key so a linked session doesn't clobber saved filters it
+    // never touched; the link's own query is only saved if the user types it.
+    writeCourseSearch(mergeSearchPrefs(saved, patch));
+  };
+
   const setFilter = <K extends keyof Filters>(key: K, value: Filters[K]) => {
-    setFilters((prev) => ({ ...prev, [key]: value }));
+    persist({ filters: { [key]: value } });
     setPage(1);
   };
 
@@ -497,7 +657,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
     [filtered, sortKey, sortDir]
   );
 
-  // Bootstrap's md breakpoint (< 768px = mobile) keeps the 10-per-page list;
+  // Bootstrap's md breakpoint (< 768px = mobile) keeps the 12-per-page list;
   // block view gets 12 per page on wider screens.
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
@@ -515,6 +675,16 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
   const pageCount = Math.ceil(sorted.length / pageSize);
   // Switching views or resizing can leave the stored page past the end.
   const currentPage = Math.min(page, Math.max(pageCount, 1));
+
+  // Recompute the page around the first visible course rather than carrying
+  // the page number over — if page sizes ever diverge again, the same page
+  // number would show different items in each view.
+  const switchView = (v: 'table' | 'block') => {
+    const newSize = v === 'block' && !isMobile ? BLOCK_PAGE_SIZE : PAGE_SIZE;
+    const firstIdx = (currentPage - 1) * pageSize;
+    setPage(Math.floor(firstIdx / newSize) + 1);
+    persist({ view: v });
+  };
 
   // Windowed page numbers: current page ±2, always including page 1 and the
   // last page, with 'ellipsis' markers for skipped ranges. The window slides
@@ -578,11 +748,10 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
   return (
     <main>
       <Container className="py-4">
-        <Breadcrumb className="justify-content-center">
-          <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-          <Breadcrumb.Item active>Search Courses</Breadcrumb.Item>
-        </Breadcrumb>
-        <h1 className="text-center">Search Courses</h1>
+        <header className={styles.titleBar}>
+          <span><Link href="/">Home</Link> / Search Courses</span>
+          <h1>Search Courses</h1>
+        </header>
 
         <div className={`d-flex justify-content-center gap-2 mb-3 ${styles['no-print']}`}>
           <Dropdown className="flex-shrink-0">
@@ -596,30 +765,27 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             </Dropdown.Toggle>
             <Dropdown.Menu>
               <Dropdown.Header>Search in</Dropdown.Header>
-              {SEARCH_FIELDS.map(([key, label]) => (
+              {SEARCH_FIELDS.filter(([key]) => key !== 'alpha').map(([key, label]) => (
                 <Dropdown.Item
                   key={key}
                   active={searchField === key}
-                  onClick={() => setSearchField(key)}
+                  onClick={() => persist({ searchField: key })}
                 >
                   {label}
                 </Dropdown.Item>
               ))}
             </Dropdown.Menu>
           </Dropdown>
-          <Form.Select
+          <FilterDropdown
             value={filters.subject}
-            onChange={(e) => setFilter('subject', e.target.value)}
-            className="rounded-pill flex-shrink-0 w-auto"
-            aria-label="Filter by subject"
-          >
-            <option value="Any">All Subjects</option>
-            {SUBJECT_OPTIONS.map((s) => (
-              <option key={s} value={s}>
-                {s}
-              </option>
-            ))}
-          </Form.Select>
+            onSelect={(v) => setFilter('subject', v)}
+            className="flex-shrink-0 w-auto"
+            ariaLabel="Filter by subject"
+            options={[
+              { value: 'Any', label: 'All Subjects' },
+              ...SUBJECT_OPTIONS.map((s) => ({ value: s, label: s })),
+            ]}
+          />
           <Form.Control
             id="course-search"
             type="search"
@@ -633,69 +799,62 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
 
         <div className={`row g-2 justify-content-center mb-2 ${styles['no-print']}`}>
           <div className="col-12 col-sm-6 col-lg-3">
-            <Form.Select
+            <FilterDropdown
               value={filters.participation}
-              onChange={(e) =>
-                setFilter('participation', e.target.value as 'Any' | Participation)
+              onSelect={(v) =>
+                setFilter('participation', v as 'Any' | Participation)
               }
-              className="rounded-pill w-100"
-              aria-label="Filter by participation"
-            >
-              {PARTICIPATION.map((p) => (
-                <option key={p} value={p}>
-                  {p === 'Any' ? 'Any Participation' : p}
-                </option>
-              ))}
-            </Form.Select>
+              className="w-100"
+              ariaLabel="Filter by participation"
+              options={PARTICIPATION.map((p) => ({
+                value: p,
+                label: p === 'Any' ? 'Any Participation' : p,
+              }))}
+            />
           </div>
 
           <div className="col-12 col-sm-6 col-lg-3">
-            <Form.Select
+            <FilterDropdown
               value={filters.pathway}
-              onChange={(e) => setFilter('pathway', e.target.value)}
-              className="rounded-pill w-100"
-              aria-label="Filter by degree pathway"
-            >
-              <option value="Any">Any Pathway</option>
-              {DEGREE_PATHWAYS.map((p) => (
-                <option key={p.key} value={p.key}>
-                  {p.label}
-                </option>
-              ))}
-            </Form.Select>
+              onSelect={(v) => setFilter('pathway', v)}
+              className="w-100"
+              ariaLabel="Filter by degree pathway"
+              options={[
+                { value: 'Any', label: 'Any Pathway' },
+                ...DEGREE_PATHWAYS.map((p) => ({ value: p.key, label: p.label })),
+              ]}
+            />
           </div>
 
           <div className="col-12 col-sm-6 col-lg-3">
-            <Form.Select
+            <FilterDropdown
               value={filters.status}
-              onChange={(e) =>
-                setFilter('status', e.target.value as 'Any' | SectionStatus)
+              onSelect={(v) =>
+                setFilter('status', v as 'Any' | SectionStatus)
               }
-              className="rounded-pill w-100"
-              aria-label="Filter by section status"
-            >
-              {STATUS_OPTIONS.map((st) => (
-                <option key={st} value={st}>
-                  {st === 'Any' ? 'Any Status' : st}
-                </option>
-              ))}
-            </Form.Select>
+              className="w-100"
+              ariaLabel="Filter by section status"
+              options={STATUS_OPTIONS.map((st) => ({
+                value: st,
+                label: st === 'Any' ? 'Any Status' : st,
+              }))}
+            />
           </div>
 
           <div className="col-12 col-sm-6 col-lg-3">
-            <Form.Select
+            <FilterDropdown
               value={filters.attribute}
-              onChange={(e) => setFilter('attribute', e.target.value)}
-              className="rounded-pill w-100"
-              aria-label="Filter by course attribute"
-            >
-              <option value="Any">Any Attribute</option>
-              {ATTRIBUTE_OPTIONS.map((code) => (
-                <option key={code} value={code}>
-                  {ATTRIBUTE_LABELS[code] ?? code}
-                </option>
-              ))}
-            </Form.Select>
+              onSelect={(v) => setFilter('attribute', v)}
+              className="w-100"
+              ariaLabel="Filter by course attribute"
+              options={[
+                { value: 'Any', label: 'Any Attribute' },
+                ...ATTRIBUTE_OPTIONS.map((code) => ({
+                  value: code,
+                  label: ATTRIBUTE_LABELS[code] ?? code,
+                })),
+              ]}
+            />
           </div>
         </div>
 
@@ -800,7 +959,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             <Button
               variant="link"
               className={effectiveView === 'table' ? 'active' : ''}
-              onClick={() => setView('table')}
+              onClick={() => switchView('table')}
               aria-pressed={effectiveView === 'table'}
               aria-label="Table view"
               title="Table view"
@@ -810,7 +969,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             <Button
               variant="link"
               className={effectiveView === 'block' ? 'active' : ''}
-              onClick={() => setView('block')}
+              onClick={() => switchView('block')}
               aria-pressed={effectiveView === 'block'}
               aria-label="Block view"
               title="Block view"
@@ -860,12 +1019,13 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
                   </th>
                   <SortableTh label="Course #" sortKey="code" {...thProps} />
                   <SortableTh label="Title" sortKey="title" {...thProps} />
-                  <SortableTh label="Status" sortKey="status" {...thProps} className="text-center" />
-                  <SortableTh label="Faculty" sortKey="faculty" {...thProps} />
-                  <th>Location</th>
-                  <th>Prerequisites</th>
-                  <SortableTh label="Meets" sortKey="meets" {...thProps} className={styles['meets-col']} />
-                  <SortableTh label="Participation" sortKey="participation" {...thProps} />
+                  <th className="text-center">Status</th>
+                  <th className="d-none d-xl-table-cell text-center">Faculty</th>
+                  <th className="d-none d-xl-table-cell text-center">Location</th>
+                  <th className="d-none d-xl-table-cell text-center">Prerequisites</th>
+                  <th className={`${styles['meets-col']} text-center`}>Meets</th>
+                  <th className="d-none d-xl-table-cell text-center">Participation</th>
+                  <th className="text-center pe-4">Seats</th>
                 </tr>
               </thead>
               <tbody>
@@ -894,13 +1054,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             ))}
           </div>
         )}
-        <p className="text-muted small mt-3 mb-0">
-          Showing {sorted.length} section{sorted.length === 1 ? '' : 's'} across{' '}
-          {new Set(sorted.map((c) => c.code)).size} course
-          {new Set(sorted.map((c) => c.code)).size === 1 ? '' : 's'} (of{' '}
-          {allCourses.length} listings)
-        </p>
-        <p className="text-muted small">
+        <p className="text-muted small mt-3">
           {termLabel(CATALOG_TERM)} (Banner term {CATALOG_TERM})
           {CATALOG_SYNCED_AT &&
             ` · Complete snapshot as of ${new Date(CATALOG_SYNCED_AT).toLocaleString()} · refreshed weekly`}

@@ -34,6 +34,11 @@ export type IcsCourse = {
   notes?: string;
   seatsOpen?: number;
   waitlistOpen?: number;
+  /** Enrollment/capacity, for the "seats taken of total" fraction. */
+  enrolled?: number;
+  maxEnrollment?: number;
+  /** Students already on the waitlist; capacity = waitlistOpen + waitlistCount. */
+  waitlistCount?: number;
   /** Catalog-only entry not offered in the current term; shows 'Closed'. */
   closed?: boolean;
 };
@@ -1830,6 +1835,17 @@ const CALC_RELATED_CODES = [...CALC_I_CODES, ...CALC_II_CODES];
 const CALC_RELATED_HINT =
   'Calc I: MATH 215, 241, or 251A — Calc II: MATH 216, 242, or 252A';
 
+/** Discrete-math + stats related requirements shared by the CCM and
+ *  Data Science tracks, in the order the department lists them:
+ *  MATH 301, then MATH 307 or 311, then MATH 372. */
+const DS_MATH_CODES = ['MATH 301', 'MATH 307', 'MATH 311', 'MATH 372'];
+const DS_MATH_HINT = 'MATH 301, MATH 307 or 311, and MATH 372';
+
+/** Shared BAM pathway notes. */
+const BAM_690_HINT = 'BAM students also take ICS 690 (1 cr)';
+const MATH_307_OR_372_HINT =
+  'Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)';
+
 const BA_CORE_COURSES = [
   'ICS 111',
   'ICS 141',
@@ -1856,6 +1872,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 141',
       'ICS 211',
       'ICS 212',
+      'ICS 222',
       'ICS 241',
       'ICS 311',
       'ICS 312',
@@ -1865,9 +1882,8 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 331',
       'ICS 332',
       'ICS 351',
-      'ICS 361',
-      'ICS 222',
       'ICS 355',
+      'ICS 361',
       'ICS 451',
     ],
     description:
@@ -1886,7 +1902,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
           'ICS 222',
           'ICS 355',
         ],
-        hint: 'Choose one course from two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451 — plus ICS 222 and ICS 355',
+        hint: 'Choose two of the four options — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451, or both ICS 222 and 355',
       },
       {
         title: 'Concentration',
@@ -1910,12 +1926,12 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 332',
       'ICS 222',
       'ICS 351',
-      'ICS 451',
       'ICS 355',
       'ICS 423',
       'ICS 425',
       'ICS 426',
       'ICS 428',
+      'ICS 451',
       'ICS 455',
       'ICS 495',
       'ECE 406',
@@ -1960,6 +1976,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
     key: 'ba-ics-ccm',
     label: 'B.A. ICS - Creative Computational Media',
     courses: [
+      'ICS 110D',
       'ICS 111',
       'ICS 211',
       'ICS 212',
@@ -1969,21 +1986,18 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 321',
       'ICS 355',
       'ICS 369',
-      'ICS 481',
-      'ICS 487',
       'ICS 464',
+      'ICS 481',
       'ICS 482',
       'ICS 484',
       'ICS 485',
       'ICS 486',
+      'ICS 487',
       'ICS 488',
       'ICS 489',
       'ICS 496',
       ...CALC_RELATED_CODES,
-      'MATH 301',
-      'MATH 307',
-      'MATH 311',
-      'MATH 372',
+      ...DS_MATH_CODES,
     ],
     description:
       'The B.A. ICS Creative Computational Media track blends the ICS core with electives in computer graphics, games, and digital content creation.',
@@ -1991,6 +2005,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       {
         title: 'Core Courses',
         courses: [
+          'ICS 110D',
           'ICS 111',
           'ICS 211',
           'ICS 212',
@@ -2006,7 +2021,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
         hint: 'ICS 235 is offered Fall only',
       },
       {
-        title: 'Electives',
+        title: 'Electives (pick 4)',
         courses: [
           'ICS 464',
           'ICS 482',
@@ -2020,14 +2035,8 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       },
       {
         title: 'Related Courses',
-        courses: [
-          ...CALC_RELATED_CODES,
-          'MATH 301',
-          'MATH 307',
-          'MATH 311',
-          'MATH 372',
-        ],
-        hint: `${CALC_RELATED_HINT}; also MATH 301, MATH 307 or 311, and MATH 372`,
+        courses: [...CALC_RELATED_CODES, ...DS_MATH_CODES],
+        hint: `${CALC_RELATED_HINT}; also ${DS_MATH_HINT}`,
       },
     ],
   },
@@ -2059,12 +2068,12 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       {
         title: 'Graduate Picks (up to 2)',
         courses: ['ICS 613', 'ICS 621', 'ICS 632', 'ICS 664', 'ICS 691'],
-        hint: 'BAM students also take ICS 690 (1 cr)',
+        hint: BAM_690_HINT,
       },
       {
         title: 'Related Courses',
         courses: ['MATH 307', 'MATH 372'],
-        hint: 'Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)',
+        hint: MATH_307_OR_372_HINT,
       },
     ],
   },
@@ -2082,10 +2091,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       'ICS 622',
       'ICS 664',
       'ICS 691',
-      'MATH 301',
-      'MATH 307',
-      'MATH 311',
-      'MATH 372',
+      ...DS_MATH_CODES,
     ],
     description:
       'Double-count pathway for the CS/Data Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.',
@@ -2098,12 +2104,12 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       {
         title: 'Graduate Picks (up to 2)',
         courses: ['ICS 613', 'ICS 621', 'ICS 622', 'ICS 664', 'ICS 691'],
-        hint: 'BAM students also take ICS 690 (1 cr)',
+        hint: BAM_690_HINT,
       },
       {
         title: 'Related Courses',
-        courses: ['MATH 301', 'MATH 307', 'MATH 311', 'MATH 372'],
-        hint: 'MATH 301, MATH 372, and MATH 307 or 311',
+        courses: DS_MATH_CODES,
+        hint: DS_MATH_HINT,
       },
     ],
   },
@@ -2131,17 +2137,16 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
       {
         title: 'Undergraduate Pick (1)',
         courses: ['ICS 423', 'ICS 426', 'ICS 455', 'ICS 495'],
-        hint: 'BAM double-count choices per UH: ICS 423, 426, 455, or 495',
       },
       {
         title: 'Graduate Picks (up to 2)',
         courses: ['ICS 621', 'ICS 623', 'ICS 655', 'ICS 691'],
-        hint: 'BAM students also take ICS 690 (1 cr)',
+        hint: BAM_690_HINT,
       },
       {
         title: 'Related Courses',
         courses: ['MATH 307', 'MATH 372'],
-        hint: 'Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)',
+        hint: MATH_307_OR_372_HINT,
       },
     ],
   },
