@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useSession } from 'next-auth/react'; // v5 compatible
 import { usePathname } from 'next/navigation';
 import { Container, Nav, Navbar, NavDropdown } from 'react-bootstrap';
@@ -10,7 +11,7 @@ const NavBar: React.FC = () => {
   const pathName = usePathname();
   if (status === 'loading') return null;
   const currentUser = session?.user?.email;
-//  const role = session?.user?.role;
+  //  const role = session?.user?.role;
 
   const dropdownTitle = (label?: string | null) => (
     <>
@@ -22,24 +23,27 @@ const NavBar: React.FC = () => {
   );
 
   return (
-    <Navbar bg="dark" data-bs-theme="dark" expand="lg">
+    <Navbar bg="dark" data-bs-theme="dark" expand="lg" className="navbar">
       <Container>
-        <Navbar.Brand href="/">EBICSA</Navbar.Brand>
+        <Navbar.Brand href="/" className="brand">
+          {/* the "on-dark" version, made for dark green backgrounds */}
+          <Image src="/ebicsa-logo-on-dark.svg" width={32} height={32} alt="" />
+          EBICSA
+        </Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="ms-auto align-items-lg-center gap-lg-4">
             {currentUser && (
               <>
-                {/* Navbar Items, link later  */}
-                <Nav.Link id="add-stuff-nav" href="/courses" active={pathName === '/courses'}>
+                <Nav.Link id="courses-nav" href="/courses" active={pathName === '/courses'}>
                   <Search className="nav-icon" />
                   Courses
                 </Nav.Link>
-                <Nav.Link id="list-stuff-nav" href="/schedule-builder" active={pathName === '/schedule-builder'}>
+                <Nav.Link id="schedule-builder-nav" href="/schedule-builder" active={pathName === '/schedule-builder'}>
                   <Calendar className="nav-icon" />
                   Schedule Builder
                 </Nav.Link>
-                <Nav.Link id="list-stuff-nav" href="/my-schedules" active={pathName === '/my-schedules'}>
+                <Nav.Link id="my-schedules-nav" href="/my-schedules" active={pathName === '/my-schedules'}>
                   <Bookmark className="nav-icon" />
                   My Schedules
                 </Nav.Link>

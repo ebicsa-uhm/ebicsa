@@ -17,12 +17,19 @@ body {
 }
 
 .navbar {
-  background-color: #024731 !important;
+  background-image: linear-gradient(120deg, #01301f, #024731 68%, #3f8f5b);
 }
 
 .navbar .nav-icon {
   margin-right: 0.7rem;
   vertical-align: -0.125em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
 }
 
 /* ---------- Footer ---------- */
