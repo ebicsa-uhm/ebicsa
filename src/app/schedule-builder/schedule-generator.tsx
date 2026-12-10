@@ -205,6 +205,7 @@ export default function ScheduleGenerator({
   );
   const missingPrerequisites = dialogCourse?.prerequisiteCourses?.filter(({ recorded }) => !recorded) ?? [];
   const selectedClaims = missingPrerequisites.filter(({ code }) => claimedCodes.includes(code)).map(({ code }) => code);
+  const ungradedPrerequisites = dialogCourse?.prerequisiteCourses?.filter(({ recorded, grade }) => recorded && grade === null) ?? [];
   const verifiedInProfile = Boolean(dialogCourse?.sections.length || dialogCourse?.retakeSections?.length);
   const canAddPreference = verifiedInProfile || (dialogCourse && coversReviewedPrerequisites(dialogCourse, selectedClaims));
   const genEdCatalog = catalog.filter(({ category }) => category === 'Gen Eds');
@@ -705,7 +706,7 @@ export default function ScheduleGenerator({
                         return <li key={code}>
                           <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
                             <div><strong>{code}</strong> · {title}{badges}</div>
-                            {completed && <small className="d-block fw-semibold">Completed in My Profile</small>}
+                            {completed && <small className="d-block fw-semibold">Already completed</small>}
                             {recommendedForYear(course) && <span className={builderStyles.recommendedBadge}>
                               <StarFill aria-hidden="true" /> Recommended for Year {planYear}
                             </span>}
@@ -738,7 +739,7 @@ export default function ScheduleGenerator({
                         return <li key={code}>
                           <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
                             <div><strong>{code}</strong> · {title}{badges}</div>
-                            {completed ? <small className="d-block fw-semibold">Completed in My Profile</small> : (
+                            {completed ? <small className="d-block fw-semibold">Already completed</small> : (
                               <span className={builderStyles.requirementWarning}>
                                 {canReview && <ExclamationTriangleFill aria-hidden="true" />}
                                 {canReview ? 'Check prerequisites' : 'No open weekday sections'}
@@ -1057,8 +1058,16 @@ export default function ScheduleGenerator({
             {prerequisiteDialog.stage === 'prefer' && !verifiedInProfile && (
               canAddPreference
                 ? <p className={builderStyles.noticeCallout} data-kind="ok">Check STAR for any grade or placement requirements before registering.</p>
-                : <p className={builderStyles.noticeCallout} data-kind="warn" role="alert">Your prerequisites are still unverified.</p>
+                : <p className={builderStyles.noticeCallout} data-kind="warn" role="alert">
+                  {missingPrerequisites.length
+                    ? `${dialogCourse.code} lists ${missingPrerequisites.map(({ code }) => code).join(', ')}. ${missingPrerequisites.length === 1 ? 'That course isn’t' : 'Those courses aren’t'} on your completed-course list.`
+                    : 'Your prerequisites are still unverified.'}
+                </p>
             )}
+            {ungradedPrerequisites.length > 0 && <p className={builderStyles.noticeCallout} data-kind="warn">
+              {ungradedPrerequisites.map(({ code }) => code).join(', ')} {ungradedPrerequisites.length === 1 ? 'is' : 'are'} checked in My Profile with no grade.
+              Confirm you earned the minimum grade listed below before registering.
+            </p>}
             <div className={builderStyles.noticeColumns}>
               <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} data-kind="used" aria-labelledby="prerequisite-list">
                 <h3 className={builderStyles.noticePanelTitle} id="prerequisite-list">Prerequisites</h3>

@@ -105,12 +105,12 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await page.getByRole('button', { name: 'Requirements', exact: true }).click();
     await courseSearch.fill('MATH 307');
     const completedMath = suggestions.getByRole('listitem').filter({ hasText: 'MATH 307' });
-    await expect(completedMath.getByText('Completed in My Profile')).toBeVisible();
+    await expect(completedMath.getByText('Already completed')).toBeVisible();
     await expect(completedMath.locator('[data-completed="true"]')).toHaveCSS('background-color', 'rgb(240, 241, 242)');
 
     await page.getByRole('button', { name: 'ICS', exact: true }).click();
     await courseSearch.fill('ICS 111');
-    await expect(suggestions.getByText('Completed in My Profile')).toBeVisible();
+    await expect(suggestions.getByText('Already completed')).toBeVisible();
     const retake = suggestions.getByRole('button', { name: 'Retake ICS 111' });
     const retakeDialog = page.getByRole('dialog', { name: 'Retake ICS 111?' });
     await retake.click();
