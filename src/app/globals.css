@@ -68,6 +68,13 @@ body {
 }
 
 /* ---------- Hero ---------- */
+.hero-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
 @keyframes heroFadeUp {
   from {
     opacity: 0;
@@ -272,8 +279,9 @@ body {
   background:
     linear-gradient(rgba(2, 71, 49, 0.55), rgba(2, 71, 49, 0.55)),
     url('/uh-manoa-campus-center.jpg') center / cover no-repeat;
-  align-items: flex-end; /* pushes text to the bottom */
+  align-items: flex-end;
   min-height: 760px;
+  background-attachment: fixed;
 }
 
 .signin-image-text {
