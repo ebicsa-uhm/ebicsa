@@ -463,10 +463,10 @@ export default function ManualBuilder({
           <div className={styles.planHeader}>
             <div className={styles.summary}>
               <h2>Weekly calendar</h2>
-              <p aria-live="polite">
-                {term} · {selected.length} {selected.length === 1 ? 'section' : 'sections'} selected
-                {totalCredits !== null && ` · ${totalCredits} ${totalCredits === 1 ? 'credit' : 'credits'}`}
-              </p>
+              <div className={styles.summaryMeta}>
+                <p>{term} · {selected.length} {selected.length === 1 ? 'section' : 'sections'} selected</p>
+                {totalCredits !== null && <span className={styles.creditsBadge} aria-live="polite">{totalCredits} {totalCredits === 1 ? 'credit' : 'credits'}</span>}
+              </div>
             </div>
             <div className={styles.saveArea}>
               <ScheduleSave key={key} term={term} crns={crns} disabled={!crns.length} buttonRef={saveButton} reveal="beside" prerequisiteDraft={prerequisiteDraft}

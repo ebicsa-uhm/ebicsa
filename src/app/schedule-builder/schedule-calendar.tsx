@@ -33,8 +33,8 @@ export default function ScheduleCalendar({ meetings, color, range }: {
           <div key={day}>
             <div className={styles.day}>{name}</div>
             <div className={styles.dayBody} style={{ '--hours': hours.length } as CSSProperties}>
-              {meetings.filter((meeting) => has(meeting, day)).map((meeting, index) => (
-                <div key={index} className={styles.block}
+              {meetings.filter((meeting) => has(meeting, day)).map((meeting) => (
+                <div key={`${meeting.code}-${meeting.startMin}-${meeting.endMin}`} className={styles.block}
                   style={{ ...color(meeting.code), top: `${(meeting.startMin - start * 60) / duration * 100}%`, height: `${(meeting.endMin - meeting.startMin) / duration * 100}%` }}
                   aria-label={`${meeting.code}, ${name}, ${timeLabel(meeting.startMin)} to ${timeLabel(meeting.endMin)}`}>
                   <strong>{meeting.code}</strong>

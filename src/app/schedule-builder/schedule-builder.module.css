@@ -599,7 +599,14 @@ fieldset.noticePanel { margin: 0; }
 
 .sectionRows { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
 
-.sectionItem { position: relative; border-bottom: 1px solid var(--builder-line); }
+.sectionItem { position: relative; border-bottom: 1px solid var(--builder-line); animation: revealRow 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+
+@keyframes revealRow {
+  from { opacity: 0; transform: translateY(0.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) { .sectionItem { animation: none; } }
 
 .sectionRow {
   display: grid;
@@ -636,7 +643,7 @@ fieldset.noticePanel { margin: 0; }
   border-radius: 0.5rem;
   background: #f0f6f1;
   box-shadow: 0 6px 16px rgb(6 75 56 / 15%);
-  animation: revealSectionPanel 180ms ease-out both;
+  animation: revealSectionPanel 180ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 .sectionPanelHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; color: #183c31; }
@@ -647,7 +654,7 @@ fieldset.noticePanel { margin: 0; }
 .sectionDescription { margin: 0.6rem 0 0; padding-top: 0.5rem; border-top: 1px solid var(--builder-line); font-size: 0.8125rem; line-height: 1.45; }
 
 @keyframes revealSectionPanel {
-  from { opacity: 0; transform: translateX(0.85rem); }
+  from { opacity: 0; transform: translateX(0.75rem); }
   to { opacity: 1; transform: translateX(0); }
 }
 
@@ -743,4 +750,47 @@ fieldset.noticePanel { margin: 0; }
 
 @media (max-width: 575px) {
   .noticePanel[data-kind='skipped'] .noticeItem { padding-inline-end: 0.6rem; padding-top: 2.25rem; }
+}
+
+/* Slide the preference dropdowns open and closed. Browsers without ::details-content just open instantly. */
+@supports selector(::details-content) {
+  .preferenceDetails,
+  .coursePreferences { interpolate-size: allow-keywords; }
+
+  .preferenceDetails::details-content,
+  .coursePreferences::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 220ms cubic-bezier(0.2, 0, 0, 1), opacity 180ms ease-out, content-visibility 220ms allow-discrete;
+  }
+
+  .preferenceDetails[open]::details-content,
+  .coursePreferences[open]::details-content { block-size: auto; opacity: 1; }
+
+  .preferenceDetails > summary { transition: margin-bottom 220ms cubic-bezier(0.2, 0, 0, 1); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .preferenceDetails::details-content,
+    .coursePreferences::details-content,
+    .preferenceDetails > summary { transition: none; }
+  }
+}
+
+/* One open/close motion for every builder popup (the generating popup keeps its own). */
+.popup:global(.modal.fade) :global(.modal-dialog),
+.noticeModal:global(.modal.fade) :global(.modal-dialog) {
+  transform: translateY(0.75rem) scale(0.97);
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.popup:global(.modal.show) :global(.modal-dialog),
+.noticeModal:global(.modal.show) :global(.modal-dialog) { transform: none; }
+
+.popup:global(.modal.fade),
+.noticeModal:global(.modal.fade) { transition-duration: 200ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .popup:global(.modal.fade) :global(.modal-dialog),
+  .noticeModal:global(.modal.fade) :global(.modal-dialog) { transform: none; transition: none; }
 }

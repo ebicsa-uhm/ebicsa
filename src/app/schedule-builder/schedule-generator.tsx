@@ -782,8 +782,14 @@ export default function ScheduleGenerator({
           <div className={styles.planHeader}>
             <div className={styles.summary}>
               <h2>Weekly calendar</h2>
-              {visibleResult && <p aria-live="polite"><span>{schedulePlanYearLabel(visibleResult.year)} · </span><span>{credits} of {visibleResult.target} target credits</span></p>}
-              {!visibleResult && sections.length > 0 && <p aria-live="polite">From Manual Builder · {credits} credits</p>}
+              {visibleResult && <div className={styles.summaryMeta}>
+                <p>{schedulePlanYearLabel(visibleResult.year)}</p>
+                <span className={styles.creditsBadge} aria-live="polite">{credits} of {visibleResult.target} target credits</span>
+              </div>}
+              {!visibleResult && sections.length > 0 && <div className={styles.summaryMeta}>
+                <p>From Manual Builder</p>
+                <span className={styles.creditsBadge} aria-live="polite">{credits} credits</span>
+              </div>}
             </div>
             <div className={`${styles.saveArea} ${builderStyles.scheduleActions}`}>
               {sections.length > 0 && <button type="button" ref={manualButton} data-highlight={highlightManual}
@@ -1121,7 +1127,7 @@ export default function ScheduleGenerator({
           setEditing(null);
         }} />}
 
-      <Modal show={warning.show} onHide={warning.stay} centered aria-labelledby="leave-builder-title"
+      <Modal show={warning.show} onHide={warning.stay} centered aria-labelledby="leave-builder-title" className={builderStyles.popup}
         onExited={() => {
           if (saveWhenClosed.current) {
             saveWhenClosed.current = false;

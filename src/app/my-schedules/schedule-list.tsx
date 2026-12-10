@@ -14,6 +14,7 @@ import ScheduleCalendar from '../schedule-builder/schedule-calendar';
 import { scheduleCourseColor } from '../schedule-builder/schedule-presentation';
 import { changeSchedule } from './actions';
 import styles from './my-schedules.module.css';
+import builderStyles from '../schedule-builder/schedule-builder.module.css';
 
 const days = [
   { code: 'M', label: 'Mon' },
@@ -310,6 +311,9 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError, 
   const [error, setError] = useState('');
   const [completion, setCompletion] = useState<SavedSchedule | null>(null);
   const [dragId, setDragId] = useState<number | null>(null);
+  const [poppedId, setPoppedId] = useState<number | null>(null);
+  const stopDragGhost = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopDragGhost.current?.(), []);
   const [drop, setDrop] = useState<{ id: number; side: 'before' | 'after' } | null>(null);
   const [deleteDialog, setDeleteDialog] = useState<DeleteDialog | null>(null);
   const [isUpdating, startUpdate] = useTransition();
@@ -561,6 +565,7 @@ async function confirmDelete() {
                           const side = event.clientY < bounds.top + bounds.height / 2 ? 'before' : 'after';
                           saveChanges(dragId, { type: 'move', targetId: schedule.id, side });
                         }
+                        stopDragGhost.current?.();
                         setDragId(null);
                         setDrop(null);
                       }}
@@ -574,8 +579,15 @@ async function confirmDelete() {
                         onDragStart={(event) => {
                           event.dataTransfer.setData('text/plain', String(schedule.id));
                           event.dataTransfer.effectAllowed = 'move';
-                          // Capture an opaque card so the name and semester travel with the pointer.
+                          // The browser's own drag image is faded, so hide it and move a solid copy of the row with the pointer.
+                          // Must be attached to the page, or Chrome ignores it and shows the faded default image.
+                          const blank = document.createElement('div');
+                          blank.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.01;pointer-events:none';
+                          document.body.append(blank);
+                          event.dataTransfer.setDragImage(blank, 0, 0);
+                          setTimeout(() => blank.remove(), 0);
                           const preview = document.createElement('div');
+                          preview.style.width = `${event.currentTarget.closest('li')?.offsetWidth ?? 0}px`;
                           preview.className = styles.dragPreview;
                           preview.setAttribute('aria-hidden', 'true');
                           const title = document.createElement('strong');
@@ -584,11 +596,15 @@ async function confirmDelete() {
                           semester.textContent = formatTerm(schedule.plannedTerm);
                           preview.append(title, semester);
                           document.body.append(preview);
-                          event.dataTransfer.setDragImage(preview, 18, 16);
-                          requestAnimationFrame(() => preview.remove());
+                          const follow = (moved: DragEvent) => {
+                            if (moved.clientX || moved.clientY) preview.style.transform = `translate(${moved.clientX + 12}px, ${moved.clientY + 12}px)`;
+                          };
+                          follow(event.nativeEvent);
+                          document.addEventListener('dragover', follow);
+                          stopDragGhost.current = () => { document.removeEventListener('dragover', follow); preview.remove(); };
                           setDragId(schedule.id);
                         }}
-                        onDragEnd={() => { setDragId(null); setDrop(null); }}
+                        onDragEnd={() => { stopDragGhost.current?.(); setDragId(null); setDrop(null); }}
                         onKeyDown={(event) => {
                           if (!event.altKey || isUpdating || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
                           event.preventDefault();
@@ -609,11 +625,13 @@ async function confirmDelete() {
                         type="button"
                         aria-label={`Bookmark ${schedule.name}`}
                         aria-pressed={schedule.bookmarked}
+                        className={styles.bookmark}
+                        data-pop={(poppedId === schedule.id && schedule.bookmarked) || undefined}
                         disabled={isUpdating}
-                        onClick={() => saveChanges(
-                          schedule.id,
-                          { type: 'bookmark', bookmarked: !schedule.bookmarked },
-                        )}
+                        onClick={() => {
+                          setPoppedId(schedule.id);
+                          saveChanges(schedule.id, { type: 'bookmark', bookmarked: !schedule.bookmarked });
+                        }}
                       >
                         <svg width="17" height="20" viewBox="0 0 18 22" aria-hidden="true">
                           <path
@@ -718,6 +736,7 @@ async function confirmDelete() {
                 )}
               </div>
 
+              <div key={selected?.id ?? 'none'} className={styles.previewSwap}>
               {selected && (
                 <p className={styles.meta}>
                   {formatTerm(selected.plannedTerm)} · {selected.sections.length} {selected.sections.length === 1 ? 'course' : 'courses'} · {getScheduleSummary(selected)}
@@ -730,6 +749,7 @@ async function confirmDelete() {
               {selected?.sections.length
                 ? <ClassRows sections={selected.sections} colors={colors} />
                 : <p>No classes to display.</p>}
+              </div>
 
             </section>
           </div>
@@ -738,30 +758,30 @@ async function confirmDelete() {
         </>
       )}
       {completedName && (
-        <Modal show centered onHide={() => setCompletedName(null)} aria-labelledby="completion-success-title">
-          <Modal.Header closeButton>
-            <Modal.Title id="completion-success-title">Courses marked complete</Modal.Title>
+        <Modal show centered onHide={() => setCompletedName(null)} aria-labelledby="completion-success-title" className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}>
+          <Modal.Header closeButton className={builderStyles.noticeHeader}>
+            <Modal.Title as="h2" id="completion-success-title" className={builderStyles.noticeTitle}>Courses marked complete</Modal.Title>
           </Modal.Header>
-          <Modal.Body className="text-center" role="status">
+          <Modal.Body className={`text-center ${builderStyles.noticeBody}`} role="status">
             <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
             <p className="mb-0">The courses from <strong>{completedName}</strong> are on your <Link href="/profile">completed-course checklist</Link>. The schedule is in Past schedules.</p>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <Button variant="success" onClick={() => setCompletedName(null)}>Done</Button>
           </Modal.Footer>
         </Modal>
       )}
       {completion && (
-        <Modal show centered onHide={() => setCompletion(null)} aria-labelledby="complete-courses-title">
-          <Modal.Header closeButton>
-            <Modal.Title id="complete-courses-title">Mark courses complete?</Modal.Title>
+        <Modal show centered onHide={() => setCompletion(null)} aria-labelledby="complete-courses-title" className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}>
+          <Modal.Header closeButton className={builderStyles.noticeHeader}>
+            <Modal.Title as="h2" id="complete-courses-title" className={builderStyles.noticeTitle}>Mark courses complete?</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body className={builderStyles.noticeBody}>
             Add the courses from <strong>{completion.name}</strong> to your Profile checklist?
             <p className="my-2">{completion.sections.map(({ course }) => course.code).join(', ')}</p>
             Existing grades and completed-course records will be kept.
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <Button variant="outline-secondary" onClick={() => setCompletion(null)}>Cancel</Button>
             <Button variant="success" disabled={isUpdating} onClick={() => {
               saveChanges(completion.id, { type: 'completeCourses' });
@@ -775,24 +795,25 @@ async function confirmDelete() {
     show
     centered
     aria-labelledby="delete-schedule-title"
+    className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
     backdrop={deleteDialog.stage === 'deleting' ? 'static' : true}
     keyboard={deleteDialog.stage !== 'deleting'}
     onHide={() => {
       if (deleteDialog.stage !== 'deleting') setDeleteDialog(null);
     }}
   >
-    <Modal.Header closeButton={deleteDialog.stage !== 'deleting'}>
-      <Modal.Title id="delete-schedule-title">
+    <Modal.Header closeButton={deleteDialog.stage !== 'deleting'} className={builderStyles.noticeHeader}>
+      <Modal.Title as="h2" id="delete-schedule-title" className={builderStyles.noticeTitle}>
         {{
           confirm: 'Delete this schedule?',
           deleting: 'Deleting schedule…',
-          success: 'Schedule succesfully deleted!',
+          success: 'Schedule successfully deleted!',
           error: 'Deletion issue',
         }[deleteDialog.stage]}
       </Modal.Title>
     </Modal.Header>
 
-    <Modal.Body>
+    <Modal.Body className={builderStyles.noticeBody}>
       {deleteDialog.stage === 'confirm' && (
         <>
           <p className={deleteDialog.inHistory || deleteDialog.completedCodes.length ? undefined : 'mb-0'}>
@@ -835,7 +856,7 @@ async function confirmDelete() {
     </Modal.Body>
 
     {deleteDialog.stage !== 'deleting' && (
-      <Modal.Footer>
+      <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
         {deleteDialog.stage === 'confirm' ? (
           <>
             <Button
