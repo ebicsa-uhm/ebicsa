@@ -27,8 +27,7 @@ import {
 } from '@/lib/course-search-state';
 import { formatPrereqDisplay } from '@/lib/format-prereq';
 import { seatFraction, seatTooltip } from '@/lib/format-seats';
-import { allCourses, CATALOG_SYNCED_AT, CATALOG_TERM } from '@/data/courseCatalog';
-import { termLabel } from '@/lib/catalog-term';
+import { allCourses } from '@/data/courseCatalog';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import {
   courseLevel,
@@ -322,6 +321,7 @@ const CourseRow = memo(function CourseRow({ course }: { course: IcsCourse }) {
             size="sm"
             variant="link"
             className="p-0 text-secondary"
+            style={{ fontSize: '1.25rem', lineHeight: 1 }}
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-label={`${open ? 'Hide' : 'Show'} details for ${course.code}`}
@@ -711,6 +711,50 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
     [sorted, currentPage, pageSize]
   );
 
+  // Same page scroller above and below the course list; compact form on
+  // mobile, where the windowed numbers don't fit.
+  const pager =
+    pageCount > 1 &&
+    (isMobile ? (
+      <Pagination className={`${styles['pagination-compact']} mb-0 ms-auto`}>
+        <Pagination.Prev
+          disabled={currentPage <= 1}
+          onClick={() => setPage((p) => p - 1)}
+        />
+        <Pagination.Item active disabled>
+          {currentPage} / {pageCount}
+        </Pagination.Item>
+        <Pagination.Next
+          disabled={currentPage >= pageCount}
+          onClick={() => setPage((p) => p + 1)}
+        />
+      </Pagination>
+    ) : (
+      <Pagination className={`${styles['pagination-compact']} mb-0 ms-auto`}>
+        <Pagination.Prev
+          disabled={currentPage <= 1}
+          onClick={() => setPage((p) => p - 1)}
+        />
+        {pageItems.map((item, idx) =>
+          item === 'ellipsis' ? (
+            <Pagination.Ellipsis key={`ellipsis-${idx}`} />
+          ) : (
+            <Pagination.Item
+              key={item}
+              active={currentPage === item}
+              onClick={() => setPage(item)}
+            >
+              {item}
+            </Pagination.Item>
+          )
+        )}
+        <Pagination.Next
+          disabled={currentPage >= pageCount}
+          onClick={() => setPage((p) => p + 1)}
+        />
+      </Pagination>
+    ));
+
   const activeChips: { label: string; clear: () => void }[] = [];
   if (filters.query)
     activeChips.push({
@@ -978,31 +1022,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             </Button>
           </div>
           )}
-          {pageCount > 1 && (
-            <Pagination className={`${styles['pagination-compact']} mb-0`}>
-              <Pagination.Prev
-                disabled={currentPage <= 1}
-                onClick={() => setPage((p) => p - 1)}
-              />
-              {pageItems.map((item, idx) =>
-                item === 'ellipsis' ? (
-                  <Pagination.Ellipsis key={`ellipsis-${idx}`} />
-                ) : (
-                  <Pagination.Item
-                    key={item}
-                    active={currentPage === item}
-                    onClick={() => setPage(item)}
-                  >
-                    {item}
-                  </Pagination.Item>
-                )
-              )}
-              <Pagination.Next
-                disabled={currentPage >= pageCount}
-                onClick={() => setPage((p) => p + 1)}
-              />
-            </Pagination>
-          )}
+          {pager}
         </div>
 
         {effectiveView === 'table' && (
@@ -1054,11 +1074,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             ))}
           </div>
         )}
-        <p className="text-muted small mt-3">
-          {termLabel(CATALOG_TERM)} (Banner term {CATALOG_TERM})
-          {CATALOG_SYNCED_AT &&
-            ` · Complete snapshot as of ${new Date(CATALOG_SYNCED_AT).toLocaleString()} · refreshed weekly`}
-        </p>
+        <div className="d-flex justify-content-end mt-3">{pager}</div>
       </Container>
     </main>
   );
