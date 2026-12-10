@@ -106,6 +106,8 @@ const ChatWidget = () => {
   const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
   // Issue 39: the window's height, kept up to date so the launcher stays on screen after the window is resized
   const [viewportHeight, setViewportHeight] = useState(() => (typeof window === 'undefined' ? 0 : window.innerHeight));
+  // Issue 39: the window's width, kept up to date so the expanded panel never ends up wider than the window
+  const [viewportWidth, setViewportWidth] = useState(() => (typeof window === 'undefined' ? 0 : window.innerWidth));
   // Issue 39: the drag in progress: where the pointer went down, where inside the button it grabbed, and whether it really moved
   // x/y = the latest dragged position, kept HERE (not only in dragPos state) because state may not have redrawn yet when the pointer is released
   const launcherDrag = useRef<{ startX: number; startY: number; grabX: number; grabY: number; moved: boolean; x: number; y: number } | null>(null);
@@ -113,6 +115,9 @@ const ChatWidget = () => {
   const suppressClick = useRef(false);
   // Issue 39: the expanded panel's width in px. Passing the FUNCTION loadPanelWidth (no ()) means React calls it once, on the first render
   const [panelWidth, setPanelWidth] = useState(loadPanelWidth);
+  // the width actually shown: the saved width, but never wider than the window. panelWidth itself is left alone, so a
+  // wide saved width comes back once the window is big again (the phone layout still uses the CSS full-width override)
+  const shownWidth = Math.min(panelWidth, viewportWidth);
   // Issue 39: where a resize drag started. A ref, not state: it changes on every drag but shouldn't redraw anything by itself
   const dragStart = useRef<{ x: number; width: number } | null>(null);
   // which view's message list is scrolled up away from the newest message (shows the "jump to latest" button there),
@@ -155,9 +160,12 @@ const ChatWidget = () => {
     return () => window.removeEventListener('hashchange', openFromLink); //cleanup function. react runs this if the widget is ever removed
   }, []); // the empty [] means to run the event once when the widget first shows up. it sets up the listener once instead of every re-render
 
-  // Issue 39: re-check the launcher's position whenever the window is resized, so it can never end up off screen
+  // Issue 39: re-check the launcher's position and the panel's width whenever the window is resized, so neither can end up off screen
   useEffect(() => {
-    const onResize = () => setViewportHeight(window.innerHeight);
+    const onResize = () => {
+      setViewportHeight(window.innerHeight);
+      setViewportWidth(window.innerWidth);
+    };
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize); // cleanup, same idea as the hashchange listener above
   }, []);
@@ -319,7 +327,8 @@ const ChatWidget = () => {
   // pointer = mouse, finger, or pen. setPointerCapture keeps sending moves to the handle even if the pointer slides off it
   const handleResizeStart = (event: React.PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
-    dragStart.current = { x: event.clientX, width: panelWidth }; // clientX = pointer's distance from the window's left edge
+    // clientX = pointer's distance from the window's left edge. Start from the width ON SCREEN, which can be less than the saved one
+    dragStart.current = { x: event.clientX, width: shownWidth };
   };
 
   const handleResizeMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -340,8 +349,8 @@ const ChatWidget = () => {
   const handleResizeKey = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const wider = side === 'right' ? 'ArrowLeft' : 'ArrowRight';
     const narrower = side === 'right' ? 'ArrowRight' : 'ArrowLeft';
-    if (event.key === wider) commitWidth(panelWidth + RESIZE_STEP);
-    else if (event.key === narrower) commitWidth(panelWidth - RESIZE_STEP);
+    if (event.key === wider) commitWidth(shownWidth + RESIZE_STEP);
+    else if (event.key === narrower) commitWidth(shownWidth - RESIZE_STEP);
     else if (event.key === 'Home') resetWidth();
     else return;            // any other key (Tab, letters...): leave it alone
     event.preventDefault(); // stop the arrow keys from also scrolling the page
@@ -449,7 +458,7 @@ const ChatWidget = () => {
         aria-label="Ask EBICSA chat" // the header title is a plain div now, so name the panel for screen readers here
         // Issue 39: Bootstrap reads the panel width from this CSS variable. "as React.CSSProperties" because
         // TypeScript's style type doesn't list custom --variables
-        style={{ '--bs-offcanvas-width': `${panelWidth}px` } as React.CSSProperties}
+        style={{ '--bs-offcanvas-width': `${shownWidth}px` } as React.CSSProperties}
         // runs once the slide-IN animation has finished. The auto-scroll effect fires while the panel is still sliding in,
         // when Bootstrap still has its contents hidden, so the browser ignores it; this scrolls to the newest message for real
         onEntered={() => expandedBottomRef.current?.scrollIntoView({ block: 'end' })}
@@ -467,8 +476,10 @@ const ChatWidget = () => {
           role="separator"                // screen readers announce it as a divider
           aria-orientation="vertical"
           aria-label="Resize chat panel"
-          aria-valuenow={panelWidth}
-          aria-valuemin={MIN_PANEL_WIDTH}
+          aria-valuenow={shownWidth}
+          // min/max = the same limits clampWidth enforces. Math.min keeps min <= max on a window narrower than 360px
+          aria-valuemin={Math.min(MIN_PANEL_WIDTH, viewportWidth)}
+          aria-valuemax={viewportWidth}
           tabIndex={0}                    // Tab can focus it, so arrow keys can resize without a mouse
           className={`${styles.resizeHandle} ${side === 'right' ? styles.handleOnLeft : styles.handleOnRight}`}
           onPointerDown={handleResizeStart}
