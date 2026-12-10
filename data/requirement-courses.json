@@ -222,6 +222,11 @@
   {
     "pathwayKey": "ba-ics-ccm",
     "groupOrder": 0,
+    "courseCode": "ICS 110D"
+  },
+  {
+    "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 0,
     "courseCode": "ICS 111"
   },
   {
@@ -361,6 +366,441 @@
   },
   {
     "pathwayKey": "ba-ics-ccm",
+    "groupOrder": 2,
+    "courseCode": "MATH 372"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 321"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 332"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 355"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 0,
+    "courseCode": "ICS 496"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 312"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 331"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 313"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 361"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 351"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 1,
+    "courseCode": "ICS 451"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 3,
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "groupOrder": 3,
+    "courseCode": "MATH 372"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 235"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 321"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 355"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 434"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 435"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 438"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 0,
+    "courseCode": "ICS 484"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 422"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 475"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 483"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 1,
+    "courseCode": "ICS 496"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "MATH 301"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "MATH 311"
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "groupOrder": 2,
+    "courseCode": "MATH 372"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 321"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 222"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 0,
+    "courseCode": "ICS 355"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 351"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 451"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 312"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 331"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 1,
+    "courseCode": "ICS 332"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 423"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 425"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 426"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 428"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 455"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ICS 495"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 2,
+    "courseCode": "ECE 406"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 3,
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "groupOrder": 3,
+    "courseCode": "MATH 372"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 110D"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 235"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 321"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 355"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 369"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 481"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 487"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 488"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 496"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 464"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 482"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 484"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 485"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 486"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 489"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "MATH 301"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "MATH 311"
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
     "groupOrder": 2,
     "courseCode": "MATH 372"
   },
@@ -636,6 +1076,101 @@
   },
   {
     "pathwayKey": "bs-ms-cs-sec",
+    "groupOrder": 3,
+    "courseCode": "MATH 372"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 111"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 141"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 211"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 212"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 241"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 311"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 0,
+    "courseCode": "ICS 314"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 487"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 1,
+    "courseCode": "ICS 488"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "ICS 621"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "ICS 664"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "ICS 681"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "ICS 684"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "ICS 685"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 2,
+    "courseCode": "ICS 691"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 3,
+    "courseCode": "MATH 301"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 3,
+    "courseCode": "MATH 307"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "groupOrder": 3,
+    "courseCode": "MATH 311"
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
     "groupOrder": 3,
     "courseCode": "MATH 372"
   }
