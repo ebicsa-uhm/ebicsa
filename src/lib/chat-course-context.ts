@@ -6,7 +6,7 @@ import type { DegreePathway } from '@/data/icsCourses';       // `import type` =
 import type { Course } from '@/components/chat/types';         // the card shape the chat widget draws
 import { CATALOG_TERM } from '@/data/courseCatalog'; // Issue 57: the Banner term code our sections are for, e.g. '202730' (the same code getCoursesByCodes filters by)
 import { termLabel } from '@/lib/catalog-term';       // Issue 57: turns a term code into a label, '202730' -> 'Spring 2027'
-
+import { ATTRIBUTE_LABELS } from '@/data/attributeLabels'; // Issue 57: gen-ed code -> full name, e.g. 'WI' -> 'Focus: Writing Intensive'
 
 // the type of ONE meeting, which we can get w/ CourseWithSections: ['sections'] = the sections array, [number] = one section, etc.
 type MeetingRow = CourseWithSections['sections'][number]['meetings'][number];
@@ -29,6 +29,26 @@ const describeMeeting = (meeting: MeetingRow): string => {
   return meeting.online ? `${time}, online (synchronous)` : `${time}, ${meeting.location ?? 'location TBA'}`;
 };
 
+// Issue 57: a section's gen-ed tags as text, e.g. '["WI","ETH"]' -> "; gen ed: Focus: Writing Intensive (WI), Focus: Ethical Issues (ETH)"
+// attrCodes is JSON text in the DB (or null). Returns '' when there are no tags we know, so the section line just doesn't mention gen ed
+export const describeGenEd = (attrCodes: string | null): string => {
+  if (!attrCodes) return '';                       // null or '' = no tags on this section
+
+  let codes: unknown;                              // unknown = "not checked yet", same pattern as parseGeminiReply in route.ts
+  try {
+    codes = JSON.parse(attrCodes);                 // '["WI","ETH"]' -> ['WI', 'ETH']. THROWS on broken text...
+  } catch {
+    return '';                                     // ...so a bad row just shows no tags instead of crashing the chat
+  }
+  if (!Array.isArray(codes)) return '';            // must be a list
+
+  const labels = codes
+    .filter((code): code is string => typeof code === 'string' && Object.hasOwn(ATTRIBUTE_LABELS, code)) // keep only codes we have a name for (drops 'NI')
+    .map((code) => `${ATTRIBUTE_LABELS[code]} (${code})`);                                             // 'WI' -> 'Focus: Writing Intensive (WI)'
+
+  return labels.length > 0 ? `; gen ed: ${labels.join(', ')}` : ''; // starts with "; " because it goes at the END of the section line
+};
+
 // one whole course as a block of text: the course facts come first, then one line per section
 const describeCourse = (course: CourseWithSections): string => {
   const lines = [                                                      // an array of lines we join with newlines at the end
@@ -49,7 +69,7 @@ const describeCourse = (course: CourseWithSections): string => {
         ? section.meetings.map(describeMeeting).join('; ')             // several meetings, e.g. a lecture + a lab
         : 'meeting time TBA';                                          // seed skips unparsed times like "TBA", so no rows
       const closed = section.closed ? ', CLOSED' : '';                 // only mention it when the section is full
-      lines.push(`  Section ${section.number} (CRN ${section.crn}${closed}): ${meetings}; instructor: ${section.instructor ?? 'TBA'}`);
+      lines.push(`  Section ${section.number} (CRN ${section.crn}${closed}): ${meetings}; instructor: ${section.instructor ?? 'TBA'}${describeGenEd(section.attrCodes)}`); // Issue 57: + gen-ed tags, per SECTION because they can differ between sections of one course
     }
   }
   return lines.join('\n');                                             // '\n' = newline, so each line is on its own row

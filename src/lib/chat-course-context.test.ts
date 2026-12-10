@@ -3,7 +3,7 @@
 // Uses Node's built-in test runner (node:test), so no new packages. No database or Gemini: every row below is made up here for the sake of testing
 import { test } from 'node:test';              // test('name', () => {...}) = one test case
 import assert from 'node:assert/strict';       // assert.equal / assert.match / ... throw (= the test fails) when a check is false
-import { buildCourseCards, buildCourseContext, buildPathwayContext, DATA_TERM, findPathway } from '@/lib/chat-course-context'; // Issue 57: + buildCourseContext and DATA_TERM for the term tests
+import { buildCourseCards, buildCourseContext, buildPathwayContext, DATA_TERM, describeGenEd, findPathway } from '@/lib/chat-course-context'; // Issue 57: + buildCourseContext and DATA_TERM for the term tests
 import type { PathwayCourse } from '@/lib/db/courses';
 import { extractCourseMentions } from '@/lib/db/courses'; // Issue 57: tests for the reply-code lookup (no DB query runs; this only reads text)
 
@@ -98,4 +98,17 @@ test("the student's own codes come first under the 5-course cap", () => {
   const mentions = extractCourseMentions('ICS 111 ICS 211 ICS 212 ICS 241 ICS 311', 'Try ICS 313.');
   assert.equal(mentions.length, 5);
   assert.ok(!mentions.some((m) => m.code === 'ICS 313')); // .some = "is ANY item like this?"; the reply's code lost the cap
+});
+
+// Issue 57: gen-ed tags reach Gemini with their full names
+test('gen-ed codes become full names with the short code kept', () => {
+  const text = describeGenEd('["WI","ETH"]');
+  assert.match(text, /Focus: Writing Intensive \(WI\)/);  // \( \) = literal brackets in a regex
+  assert.match(text, /Focus: Ethical Issues \(ETH\)/);
+});
+
+test('unknown codes, no tags and broken JSON add nothing', () => {
+  assert.equal(describeGenEd('["NI"]'), '');   // not a gen-ed code we know
+  assert.equal(describeGenEd(null), '');        // section has no tags
+  assert.equal(describeGenEd('not json'), '');  // bad data doesn't crash
 });
