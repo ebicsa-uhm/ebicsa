@@ -1,1 +1,491 @@
-/* widget styles */
+/* Chat widget theme: light chat area, Manoa green gradient header, dark input bar
+   Why selectors are doubled (.panel.panel): react-bootstrap adds its own classes (.card, .btn-success, .card-header)
+   with the same weight as one module class. Doubling makes these rules win no matter which stylesheet loads first. */
+
+.theme {
+  --cw-g1: #01301f;      /* darkest green: input bar, text on pale green */
+  --cw-g2: #024731;      /* main green */
+  --cw-g3: #3f8f5b;      /* light end of the gradient */
+  --cw-accent: #cfe8a9;  /* pale green: send button, leaves */
+  --cw-sub: #d3ead9;     /* subtitle and placeholder text on dark green */
+  --cw-body: #f4f8f4;    /* chat background */
+  --cw-line: #d5e3d8;    /* borders */
+  --cw-text: #0c2a1c;    /* message text */
+  --cw-gradient: linear-gradient(120deg, var(--cw-g1), var(--cw-g2) 68%, var(--cw-g3));
+}
+
+/* ---------- panel (mini popup) ----------
+   Position (left/right, top/bottom, max-height, transform-origin) is set inline in ChatWidget.tsx,
+   because it follows the draggable launcher (Issue 39). Only the look lives here. */
+
+.panel.panel {
+  width: 22rem;
+  z-index: 1050;
+  border: 1px solid var(--cw-line);
+  border-radius: 2rem;
+  overflow: hidden;
+  background: var(--cw-body);
+  color: var(--cw-text);
+  box-shadow: 0 12px 36px rgba(1, 48, 31, 0.25);
+  isolation: isolate; /* lets the faint leaves sit behind the messages */
+
+  /* closed is the default: the popup stays on the page so it can animate out */
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  visibility: hidden;   /* also removes it from Tab order and screen readers */
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+
+.panel.panelOpen {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: none;
+  animation: cwPopIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes cwPopIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- panel (expanded) ---------- */
+
+.expanded.expanded {
+  background: var(--cw-body);
+  color: var(--cw-text);
+  --bs-offcanvas-border-color: var(--cw-line); /* Bootstrap draws the inner border on whichever side the panel opens */
+  max-width: 100vw;   /* Issue 39: never wider than the window, even after the window is made smaller */
+  isolation: isolate;
+}
+
+/* ---------- header (both views) ---------- */
+
+.header.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 1rem 2.1rem 1.25rem; /* extra bottom space for the wave */
+  border: 0;
+  border-radius: 0;
+  background: var(--cw-gradient);
+  color: #fff;
+}
+
+.headerLogo {
+  flex: none;
+  width: 2.25rem;            /* same width as the artwork; the image's transparent edges hang over the gap */
+  display: flex;
+  justify-content: center;
+}
+
+.headerLogo > * {
+  flex: none;                /* never squeeze the image itself */
+}
+
+.titleBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 0.8125rem;
+  color: var(--cw-sub);
+}
+
+.headerButtons {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.headerBtn.headerBtn {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  /* Bootstrap's pressed state reads these variables; without them outline-light flashes white while pressed */
+  --bs-btn-active-bg: rgba(255, 255, 255, 0.28);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: #fff;
+}
+
+.headerBtn.headerBtn:hover,
+.headerBtn.headerBtn:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #fff;
+  color: #fff;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1.5rem;
+  fill: var(--cw-body);
+  pointer-events: none;
+}
+
+/* ---------- leaves ---------- */
+
+.leaf {
+  position: absolute;
+  pointer-events: none;
+}
+
+.leafHeaderA {
+  right: 7rem;
+  top: 0.375rem;
+  width: 1.625rem;
+  transform: rotate(100deg);
+  opacity: 0.85;
+  fill: var(--cw-accent);
+}
+
+.leafHeaderB {
+  left: 9.375rem;
+  bottom: 0.875rem;
+  width: 1rem;
+  transform: rotate(-30deg);
+  opacity: 0.7;
+  fill: var(--cw-accent);
+}
+
+.leafBodyA {
+  z-index: -1;
+  right: -1.625rem;
+  top: 13rem;
+  width: 9.375rem;
+  transform: rotate(18deg);
+  opacity: 0.16;
+  fill: var(--cw-g2);
+}
+
+.leafBodyB {
+  z-index: -1;
+  left: -2.125rem;
+  top: 20rem;
+  width: 6.875rem;
+  transform: rotate(200deg);
+  opacity: 0.13;
+  fill: var(--cw-g3);
+}
+
+/* ---------- messages ---------- */
+
+.messages.messages {
+  max-height: 20rem;
+  min-height: 0;      /* Issue 39: lets the message area shrink when the popup has little room on screen */
+  overflow-y: auto;
+  padding: 0.5rem 1.125rem 0.75rem;
+  background: transparent;
+}
+
+.messagesExpanded {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0.25rem 0.75rem;
+}
+
+.bubble {
+  max-width: 80%;
+  white-space: pre-line;
+  padding: 0.75rem 1.0625rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.bubbleAssistant {
+  background: #fff;
+  border: 1px solid var(--cw-line);
+  border-radius: 1.5rem 1.5rem 1.5rem 0.375rem;
+  color: var(--cw-text);
+}
+
+.bubbleUser {
+  background: linear-gradient(120deg, var(--cw-g1), var(--cw-g2));
+  border-radius: 1.5rem 1.5rem 0.375rem 1.5rem;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* ---------- "jump to latest" button ---------- */
+
+.jumpWrap {
+  position: sticky;     /* stays pinned to the bottom of the visible message area while the list scrolls */
+  bottom: 0.25rem;
+  height: 0;            /* takes no room in the list; the button hangs just above this line */
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1;           /* above the messages it floats over */
+  pointer-events: none; /* only the button is clickable, not the empty strip around it */
+}
+
+.jumpBtn {
+  pointer-events: auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cw-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--cw-g1);
+  box-shadow: 0 6px 16px rgba(1, 48, 31, 0.2);
+  animation: cwJumpIn 0.18s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.jumpBtn:hover,
+.jumpBtn:focus-visible {
+  background: var(--cw-g2);
+  color: #fff;
+  outline: none;
+}
+
+.jumpBtn:active {
+  transform: scale(0.94);
+}
+
+@keyframes cwJumpIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- suggestion chips ---------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.5rem;
+}
+
+.chip.chip {
+  min-height: 2.75rem;
+  padding: 0 0.9375rem;
+  border: 1.5px solid var(--cw-g2);
+  border-radius: 1.375rem;
+  background: #fff;
+  color: var(--cw-g1);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  --bs-btn-active-bg: var(--cw-g1);     /* pressed state, read by Bootstrap's .btn:active */
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-border-color: var(--cw-g1);
+}
+
+.chip.chip:hover,
+.chip.chip:focus-visible {
+  background: var(--cw-g2);
+  color: #fff;
+}
+
+/* ---------- input bar ---------- */
+
+.footer.footer {
+  padding: 0 0.875rem 0.875rem;
+  border: 0;
+  background: transparent;
+}
+
+.footerExpanded {
+  padding-top: 0.75rem;
+}
+
+.inputBar.inputBar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.375rem 0.375rem 1.25rem;
+  border-radius: 1.875rem;
+  background: var(--cw-g1);
+}
+
+.inputBar.inputBar .input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #fff;
+  font-size: 0.875rem;
+}
+
+.inputBar.inputBar .input::placeholder {
+  color: var(--cw-sub);
+  opacity: 0.85;
+}
+
+/* keyboard focus shows on the whole pill instead of the bare input */
+.inputBar.inputBar:focus-within {
+  outline: 2px solid var(--cw-g3);
+  outline-offset: 2px;
+}
+
+.inputBar.inputBar .sendBtn {
+  flex: none;
+  width: 4rem;
+  height: 2.75rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  /* !important: Bootstrap's .input-group > :not(:first-child)... rule is far more specific and would
+     square off the left corners and nudge the button 1px left */
+  border-radius: 1.375rem !important;
+  margin-left: 0 !important;
+  background: var(--cw-accent);
+  color: var(--cw-g1);
+  --bs-btn-active-bg: #e2f3c4;
+  --bs-btn-active-color: var(--cw-g1);
+}
+
+.inputBar.inputBar .sendBtn:hover:not(:disabled) {
+  background: #e2f3c4;
+}
+
+.inputBar.inputBar .sendBtn:disabled {
+  opacity: 0.5;
+}
+
+.counter {
+  display: block;
+  padding: 0.25rem 1.25rem 0;
+}
+
+/* ---------- launcher ----------
+   Position and size are set inline in ChatWidget.tsx (Issue 39: it's draggable and snaps to an edge). */
+
+.launcher.launcher {
+  position: fixed;
+  z-index: 1060;      /* above the expanded panel's dimmed backdrop */
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 1.8125rem 0.5rem 1.8125rem 0.5rem; /* leaf shape */
+  background: var(--cw-gradient);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(1, 48, 31, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  /* Issue 39: dragging */
+  touch-action: none; /* on touch screens, dragging it moves it instead of scrolling the page */
+  user-select: none;  /* don't highlight text while dragging */
+  cursor: grab;
+}
+
+/* Issue 39: on the left edge the leaf is mirrored, so its pointed corners still face the page */
+.launcher.launcherLeft {
+  border-radius: 0.5rem 1.8125rem 0.5rem 1.8125rem;
+}
+
+.launcher.launcher:hover,
+.launcher.launcher:focus-visible {
+  filter: brightness(1.12);
+  color: #fff;
+}
+
+.launcher.launcher:active {
+  transform: scale(0.92);
+  cursor: grabbing;
+}
+
+.launcherIcon {
+  display: flex;
+  animation: cwIconIn 0.2s ease;
+}
+
+@keyframes cwIconIn {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* small press response on the other buttons */
+.headerBtn.headerBtn,
+.chip.chip,
+.inputBar.inputBar .sendBtn {
+  transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.headerBtn.headerBtn:active,
+.chip.chip:active,
+.inputBar.inputBar .sendBtn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+/* ---------- Issue 39: resize handle on the expanded panel's inner edge ---------- */
+
+.resizeHandle {
+  position: absolute; /* placed relative to the panel */
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;  /* the <-> cursor */
+  z-index: 2;         /* above the header and messages, so it can be grabbed */
+  touch-action: none; /* on touch screens, dragging it resizes instead of scrolling the page */
+}
+
+.resizeHandle:hover,
+.resizeHandle:focus-visible {
+  background: rgba(63, 143, 91, 0.4); /* a light green strip shows where to grab (and where keyboard focus is) */
+  outline: none;
+}
+
+.handleOnLeft {
+  left: 0;
+}
+
+.handleOnRight {
+  right: 0;
+}
+
+/* Issue 39: phone-sized screens. The panel fills the whole screen, so there's nothing to resize */
+@media (max-width: 575.98px) {
+  .expanded.expanded {
+    --bs-offcanvas-width: 100vw !important; /* !important beats the width set inline from JavaScript */
+  }
+
+  .resizeHandle {
+    display: none;
+  }
+}
+
+/* people who turn off motion in their system settings get instant changes */
+@media (prefers-reduced-motion: reduce) {
+  .panel.panel,
+  .panel.panelOpen,
+  .launcher.launcher,
+  .launcherIcon,
+  .headerBtn.headerBtn,
+  .chip.chip,
+  .inputBar.inputBar .sendBtn,
+  .jumpBtn {
+    animation: none;
+    transition: none;
+  }
+}
