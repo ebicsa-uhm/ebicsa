@@ -5,7 +5,18 @@
 //   Gen Ed, all four parts + D-not-D- grade:     current UH Mānoa Catalog, "Undergraduate General Education Requirements"
 //                                                (checked by hand), and https://manoa.hawaii.edu/gened/req/
 //   HSL for the College of Natural Sciences:     https://manoa.hawaii.edu/undergrad/mac/hawaiian-second-language-requirements/
-//   CNS B.S. science and math:                   https://manoa.hawaii.edu/catalog-2022-23/schools-colleges/nat-sci/
+//   FQ replaced FS in Fall 2018:                 https://manoa.hawaii.edu/gened/req/foundations/ (current gen-ed site)
+//   FQ courses (ICS 141, MATH 215, 241, 251A):   2022-23 catalog "FQ/FS Courses" list,
+//                                                https://manoa.hawaii.edu/catalog-2022-23/undergrad/undergrad-requirements/
+//                                                Still FQ in our own data: ICS 141's catalog description ends in "FQ"
+//                                                (courses/*/catalog.json), and MATH 215 and 241 carry the FQ tag in the
+//                                                Spring 2027 sections (src/data/generated-gened-courses.ts). MATH 251A
+//                                                had no sections that term, so it rests on the 2022-23 list only.
+//   CNS B.S. science and math:                   2022-23 UH Mānoa Catalog (not the current year; the current catalog
+//                                                site couldn't be checked), https://manoa.hawaii.edu/catalog-2022-23/schools-colleges/nat-sci/
+//                                                The ICS department's B.S. CS page (read 2026-12-10) lists the same
+//                                                Calculus I options (MATH 215, 241, 251A) but doesn't list the chem/physics
+//                                                courses, so those come from the 2022-23 catalog only.
 //   Credits, GPA, Credit/No Credit:              current UH Mānoa Catalog, "Credits and Grades" (checked by hand)
 //                                                https://catalog.manoa.hawaii.edu/content.php?catoid=2&navoid=422
 // Left out on purpose: a "30 credits at UH Mānoa" residency rule. It showed up in search results but not on the
