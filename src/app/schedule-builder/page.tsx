@@ -1,7 +1,6 @@
 import { allCourses } from '@/data/courseCatalog';
 import { getCurrentUserId } from '@/lib/db/current-user';
-import { findSavedScheduleBySections } from '@/lib/db/schedules';
-import { prisma } from '@/lib/prisma';
+import { findSavedScheduleBySections, getScheduleProfile } from '@/lib/db/schedules';
 import { getScheduleCourseProgress, getScheduleRecommendations } from '@/lib/schedule-recommendations';
 import { ICS_COURSE_TERM, parseSection } from '@/lib/schedule-builder';
 import { planYearFromGraduation, samplePlanCourseYears } from '@/lib/schedule-plan';
@@ -27,16 +26,15 @@ export default async function ScheduleBuilderPage({ searchParams }: { searchPara
   const key = JSON.stringify([validTerm, sectionCrns, token, draftNotice, planYear]);
   if (userId === null) return <ScheduleGenerator key={key} profile={null} draftYear={planYear} initialSections={initialSections} draftNotice={draftNotice} />;
   const prerequisiteDraft = validTerm && token ? { token, ownerId: userId } : undefined;
-  const [student, completed, saved] = await Promise.all([
-    prisma.user.findUnique({ where: { id: userId }, select: { major: true, expectedGrad: true } }),
-    prisma.completedCourse.findMany({ where: { userId }, select: { courseCode: true, grade: true } }),
+  const [{ major, expectedGrad, completed }, saved] = await Promise.all([
+    getScheduleProfile(userId),
     sectionCrns.length > 0 ? findSavedScheduleBySections(userId, sectionCrns) : null,
   ]);
 
-  const profile = getScheduleRecommendations(student?.major ?? null, completed);
+  const profile = getScheduleRecommendations(major, completed);
   const progress = getScheduleCourseProgress(completed);
   const completedPlanCourses = [...samplePlanCourseYears(profile.samplePlan).keys()].filter(progress.completed);
-  const graduationYear = planYearFromGraduation(student?.expectedGrad ?? null, ICS_COURSE_TERM);
+  const graduationYear = planYearFromGraduation(expectedGrad, ICS_COURSE_TERM);
   const initialYear = graduationYear ?? profile.initialYear;
   return <ScheduleGenerator key={key} profile={{ ...profile, initialYear }} graduationYear={graduationYear}
     ownerId={userId} draftYear={planYear} completedPlanCourses={completedPlanCourses}

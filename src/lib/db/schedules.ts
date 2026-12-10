@@ -308,3 +308,11 @@ export function updateSavedSchedule(email: string, id: number, change: ScheduleC
     }
   });
 }
+// The Profile data both builders need: degree and graduation term, plus completed courses with grades.
+export async function getScheduleProfile(userId: number) {
+  const [student, completed] = await Promise.all([
+    prisma.user.findUnique({ where: { id: userId }, select: { major: true, expectedGrad: true } }),
+    prisma.completedCourse.findMany({ where: { userId }, select: { courseCode: true, grade: true } }),
+  ]);
+  return { major: student?.major ?? null, expectedGrad: student?.expectedGrad ?? null, completed };
+}

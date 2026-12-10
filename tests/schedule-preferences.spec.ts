@@ -357,6 +357,7 @@ test('confirmed prerequisites survive both builders and are recorded only after 
       warning.getByRole('link', { name: 'My Profile' }).click(),
     ]);
     await profilePage.waitForLoadState('networkidle');
+    await profilePage.getByRole('button', { name: '100-Level' }).click(); // completed courses sit in a collapsed accordion
     const profilePrerequisite = profilePage.getByRole('checkbox', { name: /^ICS 111 ·/ });
     await profilePrerequisite.check();
     await expect.poll(() => prisma.completedCourse.count({ where: { userId: user.id, courseCode: 'ICS 111' } })).toBe(1);

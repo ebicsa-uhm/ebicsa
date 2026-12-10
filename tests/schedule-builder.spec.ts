@@ -114,6 +114,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await page.getByLabel('Past schedules only').uncheck();
     await expect(page.getByRole('button', { name: /^MWF classes\b/ })).toBeVisible();
     await page.goto('http://localhost:3000/profile');
+    await page.getByRole('button', { name: '100-Level' }).click(); // completed courses sit in a collapsed accordion
     await expect(page.getByRole('checkbox', { name: /^ICS 111 ·/ })).toBeChecked();
     await expect(page.getByRole('checkbox', { name: /^ICS 141 ·/ })).toBeChecked();
 
@@ -142,6 +143,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(page.getByText('was removed from My Schedules.')).toBeVisible();
 
     await page.goto('http://localhost:3000/profile');
+    await page.getByRole('button', { name: '100-Level' }).click(); // completed courses sit in a collapsed accordion
     await expect(page.getByRole('checkbox', { name: /^ICS 141 ·/ })).not.toBeChecked();
     await expect(page.getByRole('checkbox', { name: /^ICS 111 ·/ })).toBeChecked();
     await expect(prisma.completedCourse.findUnique({
