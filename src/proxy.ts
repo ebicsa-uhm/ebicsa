@@ -1,1 +1,19 @@
-export { auth as proxy } from "@/lib/auth"
+import { NextResponse } from 'next/server';
+import { auth } from '@/lib/auth';
+
+const protectedPaths = ['/courses', '/schedule-builder', '/my-schedules'];
+
+export const proxy = auth((req) => {
+  const { pathname } = req.nextUrl;
+  const isProtected = protectedPaths.some(
+    (path) => pathname === path || pathname.startsWith(`${path}/`),
+  );
+
+  if (isProtected && !req.auth) {
+    const signInUrl = new URL('/auth/signin', req.nextUrl.origin);
+    signInUrl.searchParams.set('callbackUrl', pathname);
+    return NextResponse.redirect(signInUrl);
+  }
+
+  return NextResponse.next();
+});
