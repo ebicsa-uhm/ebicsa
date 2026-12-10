@@ -5,12 +5,12 @@ import { Button, Card, Form, InputGroup, Offcanvas } from "react-bootstrap";
 import ChatMessage from "./ChatMessage";
 import type { Message } from "./types"; //import type means this is only used for type checking; not importing something like a component or function
 import { useEffect, useRef, useState } from "react"; // useRef = handle to a real page element, useEffect = run code after the page updates
-import { ArrowRight, ArrowsAngleContract, ArrowsAngleExpand, DashLg, XLg } from "react-bootstrap-icons";
+import { ArrowDown, ArrowRight, ArrowsAngleContract, ArrowsAngleExpand, DashLg, XLg } from "react-bootstrap-icons";
 import { getAssistantReply } from "./placeholderReplies";
 import { MAX_USER_CHARS } from "./limits";
 import { useSession } from "next-auth/react"; // Issue 39: tells the widget whether someone is signed in
-import ChatLogo from "./ChatLogo"; // Issue 39: the EBICSA logo (placeholder until the real one is ready)
-import styles from "./ChatWidget.module.css"; // Issue 39: panel width + resize handle styles
+import ChatLogo from "./ChatLogo"; // Issue 39: the EBICSA logo (launcher + both headers)
+import styles from "./ChatWidget.module.css"; // the "Manoa green" theme + Issue 39 resize/drag styles
 
 
 type ChatView = 'closed' | 'mini' | 'expanded'; // the only 3 views the widget can be in
@@ -24,7 +24,10 @@ const sampleMessages: Message[] = [
 // outside the component so that the impure error doesn't pop up
 const makeId = () => Date.now();
 
-// Issue 39: which edge of the screen the chat sits on. Step 5 lets the launcher choose; for now it's always 'right'
+// how far (px) above the newest message the student must scroll before the "jump to latest" button appears
+const JUMP_THRESHOLD = 80;
+
+// Issue 39: which edge of the screen the chat sits on. The launcher decides (drag it to the other side to switch)
 type Side = 'left' | 'right';
 
 // Issue 39: expanded panel width limits, and where the chosen width is remembered between visits
@@ -45,7 +48,7 @@ const loadPanelWidth = (): number => {
 
 // Issue 39: the draggable launcher. It always rests on the left or right edge, some distance up from the bottom
 type LauncherSpot = { side: Side; bottom: number };    // bottom = px from the bottom of the window
-const LAUNCHER_SIZE = 56;                               // px: the round button is 3.5rem wide and tall
+const LAUNCHER_SIZE = 58;                               // px: the leaf-shaped launcher is 3.625rem wide and tall
 const EDGE_GAP = 16;                                    // px: space between the launcher/popup and the window's edges
 const POPUP_GAP = 16;                                   // px: space between the launcher and the mini popup
 const DRAG_THRESHOLD = 5;                               // px: moving less than this still counts as a click
@@ -73,6 +76,13 @@ const loadLauncherSpot = (): LauncherSpot => {
 
 
 
+
+// one leaf shape (decoration only), reused at different sizes/rotations through the className
+const Leaf = ({ className }: { className: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 40 40" className={`${styles.leaf} ${className}`}>
+    <path d="M4 36C4 16 16 4 36 4c0 20-12 32-32 32z" />
+  </svg>
+);
 
 // block body => { } instead of => ( ) because we need to run code (useState, messageList) before returning
 const ChatWidget = () => {
@@ -105,14 +115,29 @@ const ChatWidget = () => {
   const [panelWidth, setPanelWidth] = useState(loadPanelWidth);
   // Issue 39: where a resize drag started. A ref, not state: it changes on every drag but shouldn't redraw anything by itself
   const dragStart = useRef<{ x: number; width: number } | null>(null);
+  // which view's message list is scrolled up away from the newest message (shows the "jump to latest" button there),
+  // or null. Remembering the VIEW (not just true/false) means switching views never leaves a stale button behind
+  const [jumpView, setJumpView] = useState<ChatView | null>(null);
+  // forget the jump button whenever the view changes (open, close, expand, shrink). Without this, a list that was scrolled
+  // up when the chat closed shows the button for a split second on reopen, until the auto-scroll catches up.
+  // Setting state DURING render like this is React's recommended way to reset state when something changes
+  const [lastView, setLastView] = useState<ChatView>(view);
+  if (view !== lastView) {
+    setLastView(view);
+    setJumpView(null);
+  }
 
 
-  // points at an invisible div at the very bottom of the conversation, so we can scroll to it
-  const bottomRef = useRef<HTMLDivElement>(null);
+  // invisible divs at the very bottom of each conversation, so we can scroll to them. ONE PER VIEW: the mini popup now
+  // stays on the page (hidden) to animate, so both can exist at once; a shared ref would point at whichever rendered last
+  const miniBottomRef = useRef<HTMLDivElement>(null);
+  const expandedBottomRef = useRef<HTMLDivElement>(null);
 
-  // after React draws a new message / typing bubble / chips, or switches views, scroll to the bottom marker
+  // after React draws a new message / typing bubble / chips, or switches views, scroll the VISIBLE view to the bottom
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (view === 'closed') return; // nothing visible to scroll
+    const target = view === 'expanded' ? expandedBottomRef : miniBottomRef;
+    target.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }, [messages, isTyping, view]);
 
 
@@ -182,21 +207,44 @@ const ChatWidget = () => {
 
   const lastMessage = messages[messages.length - 1];
   const suggestionChips = !isTyping && lastMessage.suggestions && (
-    <div className="d-flex flex-wrap gap-2 mt-1 mb-2">
+    <div className={styles.chips}>
       {lastMessage.suggestions.map((suggestion) => (
-        <Button key={suggestion} variant="outline-success" size="sm" className="rounded-pill" onClick={() => sendMessage(suggestion)}>
+        <Button key={suggestion} variant="outline-success" className={styles.chip} onClick={() => sendMessage(suggestion)}>
           {suggestion}
         </Button>
       ))}
     </div>
   );
 
-  //adding up existing messages & "typing..." bubble while waiting for reply, then the little suggestion blobs after
-  const conversation = (
+  // runs on every scroll of a message list: shows the "jump to latest" button once the student is more than
+  // JUMP_THRESHOLD px above the newest message. scrollHeight = full list height, scrollTop = how far down it's scrolled,
+  // clientHeight = the visible part; so the difference is the distance left to the bottom
+  const handleConversationScroll = (event: React.UIEvent<HTMLElement>) => {
+    const list = event.currentTarget;
+    const awayFromBottom = list.scrollHeight - list.scrollTop - list.clientHeight > JUMP_THRESHOLD;
+    setJumpView(awayFromBottom ? view : null); // React skips the re-render when the value didn't change
+  };
+
+  //adding up existing messages & "typing..." bubble while waiting for reply, then the little suggestion blobs after.
+  // a function (not a variable) so each view gets its OWN bottom marker ref
+  const conversation = (bottomRef: React.RefObject<HTMLDivElement | null>) => (
     <>
       {messageList}
       {isTyping && <ChatMessage role="assistant" text="EBICSA is typing..."></ChatMessage>}
       {suggestionChips}
+      {/* "jump to latest": pinned (sticky) to the bottom of the visible messages while the student has scrolled up */}
+      {jumpView === view && (
+        <div className={styles.jumpWrap}>
+          <button
+            type="button"
+            className={styles.jumpBtn}
+            aria-label="Jump to the latest messages"
+            onClick={() => bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })} // the scroll event then hides it
+          >
+            <ArrowDown size={18}/>
+          </button>
+        </div>
+      )}
       <div ref={bottomRef}/>  {/* invisible marker at the bottom; we scroll this into view */}
     </>
   );
@@ -205,21 +253,22 @@ const ChatWidget = () => {
   // this is the input box & send button, stored in a var so both the mini popup and expanded view can use it
   const inputBox = (
     <Form onSubmit ={handleSubmit}>
-      <InputGroup> {/* puts the text box and button together into one rounded bar lie the mockup */}
-        <Form.Control 
+      <InputGroup className={styles.inputBar}> {/* the dark green pill holding the text box and the send button */}
+        <Form.Control
+          className={styles.input}
           placeholder="Ask about a course or prerequisite..." 
           aria-label="Message the chat assistant" 
           value={draft} 
           maxLength={MAX_USER_CHARS} // the browser itself stops typing/pasting past this many characters
           onChange={(event) => setDraft(event.target.value)} // onChange={. . .} means that on every keystroke, draft is updated to what's in the box. event.target is the input element, and .value is its current text
         />
-        <Button type="submit" variant="success" aria-label="Send message" disabled={draft.trim() === '' || isTyping}> {/* the disabled={} greys out button when box is empty AND when assistant is typing a response*/}
+        <Button type="submit" variant="success" className={styles.sendBtn} aria-label="Send message" disabled={draft.trim() === '' || isTyping}> {/* the disabled={} greys out button when box is empty AND when assistant is typing a response*/}
           <ArrowRight/>
         </Button>
       </InputGroup>
       {/* only show the counter once they're 80% of the way to the limit, so it doesn't clutter normal use */}
       {draft.length > MAX_USER_CHARS * 0.8 && (
-        <Form.Text className={draft.length >= MAX_USER_CHARS ? 'text-danger' : 'text-muted'}>
+        <Form.Text className={`${styles.counter} ${draft.length >= MAX_USER_CHARS ? 'text-danger' : 'text-muted'}`}>
           {draft.length}/{MAX_USER_CHARS} characters
         </Form.Text>
       )}
@@ -227,9 +276,31 @@ const ChatWidget = () => {
     </Form>
   );
 
-  // Issue 39: signed-out visitors can't use the chat (/api/chat answers 401), so render nothing at all.
-  // This MUST come after every useState/useEffect above: React needs the same hooks to run in the
-  // same order on every render, so returning early ABOVE them would crash the widget once the student signs in
+  // the gradient header, shared by the mini popup and the expanded panel. Only the first button differs between views
+  const headerContent = (sizeButton: React.ReactNode) => (
+    <>
+      <Leaf className={styles.leafHeaderA} />
+      <Leaf className={styles.leafHeaderB} />
+      {/* the EBICSA logo (capsule + leaves), the version made for dark backgrounds. The box is narrower than the image
+          because the artwork only fills the middle of its square canvas, so the title keeps its room */}
+      <div className={styles.headerLogo}><ChatLogo size={56}/></div>
+      <div className={styles.titleBlock}>
+        <div className={styles.title}>Ask EBICSA</div>
+        <div className={styles.subtitle}>your ICS advising assistant</div>
+      </div>
+      <div className={styles.headerButtons}>
+        {sizeButton}
+        <Button className={styles.headerBtn} variant="outline-light" aria-label="Minimize chat" onClick={() => setView('closed')}>
+          <DashLg />
+        </Button>
+      </div>
+      {/* the wavy bottom edge that cuts into the light chat area */}
+      <svg className={styles.wave} aria-hidden="true" viewBox="0 0 360 24" preserveAspectRatio="none">
+        <path d="M0 24V10c60-16 120 14 190 4s120-14 170-2v12z" />
+      </svg>
+    </>
+  );
+
   // ---------- Issue 39: resizing the expanded panel ----------
 
   // sets the width AND remembers it for the next visit
@@ -333,8 +404,12 @@ const ChatWidget = () => {
     ...edge,
     ...(popupAbove ? { bottom: launcherBottom + LAUNCHER_SIZE + POPUP_GAP } : { top: launcherTop + LAUNCHER_SIZE + POPUP_GAP }),
     maxHeight: popupRoom, // never taller than the space it has, so it can't go off screen
+    transformOrigin: `${popupAbove ? 'bottom' : 'top'} ${side}`, // the pop-in animation grows out of the launcher's corner
   };
 
+  // Issue 39: signed-out visitors can't use the chat (/api/chat answers 401), so render nothing at all.
+  // This MUST come after every useState/useEffect above: React needs the same hooks to run in the
+  // same order on every render, so returning early ABOVE them would crash the widget once the student signs in
   if (status !== 'authenticated') return null;
 
   // The <> </> (a Fragment) groups the popup, panel, and launcher together, because a component
@@ -342,41 +417,26 @@ const ChatWidget = () => {
   return (
     <>
       {/*--- Mini Popup HERE ---*/}
-      {view === 'mini' && ( // && means: only render the Card if view is 'mini'; otherwise render nothing
-        // position-fixed = stays in place while scrolling, shadow = drop shadow
-        // right/bottom are inline styles (not Bootstrap's bottom-0 end-0) so the card sits ABOVE the round launcher
-        // zIndex 1050 keeps it on top of the page content
-        <Card className="position-fixed shadow" style={{ width: '22rem', maxWidth: `calc(100vw - ${2 * EDGE_GAP}px)`, zIndex: 1050, ...popupPosition }}>
-          {/* bg-success = Bootstrap green
-              d-flex justify-content-between = title on the left, buttons pushed to the right
-              align-items-center = vertically centers them */}
-          <Card.Header className="bg-success text-white d-flex justify-content-between align-items-center">
-            {/* Issue 39: logo to the left of the title; d-flex + gap-2 puts them side by side with a small space */}
-            <div className="d-flex align-items-center gap-2">
-              <ChatLogo size={32}/>
-              <div>
-                <div className="fw-bold">Ask EBICSA</div>
-                <small>your ICS advising assistant</small>
-              </div>
-            </div>
-            {/* gap-1 = small space between the two header buttons */}
-            <div className="d-flex gap-1">
-              {/* variant="outline-light" = white outlined button
-                  aria-label = text a screen reader says, since the button only has an icon
-                  onClick uses () => so setView runs WHEN clicked; onClick={setView('expanded')} would run immediately and loop forever */}
-              <Button variant="outline-light" size="sm" aria-label="Expand chat" onClick={() => setView('expanded')}>
-                <ArrowsAngleExpand/>
+      {/* stays on the page while closed (hidden by CSS) so it can animate in AND out; removed only while expanded.
+          panelOpen = the "open" look; without it .panel is invisible and skipped by Tab and screen readers */}
+      {view !== 'expanded' && (
+        <Card
+          className={`position-fixed ${styles.theme} ${styles.panel} ${view === 'mini' ? styles.panelOpen : ''}`}
+          style={{ maxWidth: `calc(100vw - ${2 * EDGE_GAP}px)`, ...popupPosition }} // Issue 39: position follows the launcher
+        >
+          <Leaf className={styles.leafBodyA} />
+          <Leaf className={styles.leafBodyB} />
+          <Card.Header className={styles.header}>
+            {headerContent(
+              <Button className={styles.headerBtn} variant="outline-light" aria-label="Expand chat" onClick={() => setView('expanded')}>
+                <ArrowsAngleExpand />
               </Button>
-              <Button variant="outline-light" size="sm" aria-label="Minimize chat" onClick={() => setView('closed')}>
-                <DashLg/>
-              </Button>
-            </div>
+            )}
           </Card.Header>
-          {/* maxHeight caps the message area; overflowY: 'auto' adds a scrollbar instead of the card growing off screen lol */}
-          <Card.Body style={{ maxHeight: '20rem', minHeight: 0, overflowY: 'auto' }}> {/* Issue 39: minHeight 0 lets it shrink when the popup has little room */}
-            {conversation}
+          <Card.Body className={styles.messages} onScroll={handleConversationScroll}>
+            {conversation(miniBottomRef)}
           </Card.Body>
-          <Card.Footer className="bg-white">{inputBox}</Card.Footer>
+          <Card.Footer className={styles.footer}>{inputBox}</Card.Footer>
         </Card>
       )}
 
@@ -385,10 +445,14 @@ const ChatWidget = () => {
         show={view === 'expanded'}
         onHide={() => setView('closed')}
         placement={side === 'right' ? 'end' : 'start'} // Issue 39: 'end' = slides in from the right, 'start' = from the left
-        className={styles.panel}
+        className={`${styles.theme} ${styles.expanded}`}
+        aria-label="Ask EBICSA chat" // the header title is a plain div now, so name the panel for screen readers here
         // Issue 39: Bootstrap reads the panel width from this CSS variable. "as React.CSSProperties" because
         // TypeScript's style type doesn't list custom --variables
         style={{ '--bs-offcanvas-width': `${panelWidth}px` } as React.CSSProperties}
+        // runs once the slide-IN animation has finished. The auto-scroll effect fires while the panel is still sliding in,
+        // when Bootstrap still has its contents hidden, so the browser ignores it; this scrolls to the newest message for real
+        onEntered={() => expandedBottomRef.current?.scrollIntoView({ block: 'end' })}
         // Issue 39: runs once the slide-out animation has FINISHED. Only opens the mini popup if Shrink asked for it,
         // so closing with Minimize, the X, or Esc still just closes
         onExited={() => {
@@ -414,36 +478,28 @@ const ChatWidget = () => {
           onDoubleClick={resetWidth}
           onKeyDown={handleResizeKey}
         />
-        <Offcanvas.Header className="bg-success text-white d-flex justify-content-between align-items-center">
-          <div className="d-flex align-items-center gap-2">
-            <ChatLogo size={36}/>
-            <div>
-              <Offcanvas.Title className="fw-bold">Ask EBICSA</Offcanvas.Title>
-              <small>your ICS advising assistant</small>
-            </div>
-          </div>
-          <div className="d-flex gap-1">
-            <Button variant="outline-light" size="sm" aria-label="Shrink chat" onClick={() => { setMiniAfterClose(true); setView('closed'); }}>
-              <ArrowsAngleContract/>
+        <Offcanvas.Header className={styles.header}>
+          {headerContent(
+            // Issue 39: Shrink closes the panel FIRST; onExited above opens the mini popup once the slide-out finishes
+            <Button className={styles.headerBtn} variant="outline-light" aria-label="Shrink chat" onClick={() => { setMiniAfterClose(true); setView('closed'); }}>
+              <ArrowsAngleContract />
             </Button>
-            <Button variant="outline-light" size="sm" aria-label="Minimize chat" onClick={() => setView('closed')}>
-              <DashLg/>
-            </Button>
-          </div>
+          )}
         </Offcanvas.Header>
         {/* d-flex flex-column stacks messages and input vertically */}
         <Offcanvas.Body className="d-flex flex-column">
-          <div className="flex-grow-1 overflow-auto">{conversation}</div>
-          <div className="pt-3 border-top">{inputBox}</div>
+          <div className={styles.messagesExpanded} onScroll={handleConversationScroll}>{conversation(expandedBottomRef)}</div>
+          <div className={styles.footerExpanded}>{inputBox}</div>
         </Offcanvas.Body>
       </Offcanvas>
 
       {/*--- Round Launcher Button HERE ---*/}
       {view !== 'expanded' && (
         <Button
-          variant="success" // solid Bootstrap green button
-          className={`position-fixed rounded-circle shadow d-flex align-items-center justify-content-center ${styles.launcher}`} // Issue 39: position comes from launcherPosition now, not bottom-0/end-0
-          style={{ width: LAUNCHER_SIZE, height: LAUNCHER_SIZE, zIndex: 1060, ...launcherPosition }} // equal width/height = a circle; zIndex 1060 keeps it above the expanded panel's dimmed backdrop
+          variant="success"
+          // leaf-shaped gradient button; launcherLeft mirrors the leaf when it sits on the left edge
+          className={`${styles.theme} ${styles.launcher} ${side === 'left' ? styles.launcherLeft : ''}`}
+          style={{ width: LAUNCHER_SIZE, height: LAUNCHER_SIZE, ...launcherPosition }} // Issue 39: size + position (it's draggable)
           aria-label={view === 'closed' ? 'Open chat assistant' : 'Close chat assistant'} // screen reader label changes depending on the view
           onPointerDown={handleLauncherDown} // Issue 39: drag to move it
           onPointerMove={handleLauncherMove}
@@ -454,8 +510,11 @@ const ChatWidget = () => {
             setView(view === 'closed' ? 'mini' : 'closed'); // ternary: if closed, open the mini popup; otherwise close it
           }}
         >
-          {/* shows the chat icon when closed, and an X when the chat is open */}
-          {view === 'closed' ? <ChatLogo size={30}/> : <XLg size={20} />}
+          {/* shows the logo when closed, and an X when the chat is open. Changing the key makes React treat it as a
+              new element, which replays the small turn-in animation on each swap */}
+          <span key={view === 'closed' ? 'open' : 'close'} className={styles.launcherIcon}>
+            {view === 'closed' ? <ChatLogo size={44}/> : <XLg size={20} />}
+          </span>
         </Button>
       )}
     </>
