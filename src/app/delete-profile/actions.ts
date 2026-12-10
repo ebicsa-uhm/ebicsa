@@ -1,36 +1,33 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { compare } from 'bcrypt'; // or 'bcryptjs', whichever your sign-in uses
 import { signOut } from '@/lib/auth';
 import { getCurrentUserId } from '@/lib/db/current-user';
-import { prisma } from '@/lib/prisma'; // swap for your db client
+import { deleteMyAccountAndSchedules, getMyPasswordHash } from '@/lib/db/account';
 
-export async function deleteAccount(password: string) {
+export async function deleteAccount(password: string): Promise<{ error: string }> {
   // always re-check on the server; never trust the client
   const userId = await getCurrentUserId();
   if (userId === null) redirect('/auth/signin');
   if (!password) return { error: 'Please enter your password.' };
 
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { password: true },
-  });
+  const passwordHash = await getMyPasswordHash();
+  if (!passwordHash) return { error: 'This account has no password to verify.' };
 
-  if (!user?.password) {
-    return { error: 'This account has no password to verify.' };
-  }
-
-  const matches = await compare(password, user.password);
+  const matches = await compare(password, passwordHash);
   if (!matches) return { error: 'Incorrect password.' };
 
   try {
-    await prisma.user.delete({ where: { id: userId } });
-  } catch {
+    await deleteMyAccountAndSchedules();
+  } catch (err) {
+    console.error('deleteAccount failed:', err);
     return { error: 'Something went wrong deleting your account. Please try again.' };
   }
 
-  // keep this outside the try/catch: redirects work by throwing
+  // keep these outside the try/catch: redirect() works by throwing
   await signOut({ redirect: false });
-  return { success: true };
+  revalidatePath('/', 'layout'); // re-render every page (and the Navbar's layout) as signed out
+  redirect('/delete-profile-success');
 }

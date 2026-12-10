@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import { signOut } from 'next-auth/react';
 import { Alert, Button, Form } from 'react-bootstrap';
 import { deleteAccount } from './actions';
 
@@ -16,8 +17,12 @@ const DeleteAccountForm = () => {
     setError(null);
     startTransition(async () => {
       const result = await deleteAccount(password);
-      // on success the action signs out and redirects, so we only get here on failure
-      if (result?.error) setError(result.error);
+      if ('error' in result) {
+        setError(result.error);
+        return;
+      }
+      // the account is gone: clear the session cookie, then go to the success page
+      await signOut({ callbackUrl: '/delete-profile-success' });
     });
   };
 
