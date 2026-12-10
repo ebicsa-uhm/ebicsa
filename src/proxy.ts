@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 
-const protectedPaths = ['/courses', '/schedule-builder', '/my-schedules'];
+const protectedPaths = ['/schedule-builder', '/my-schedules'];
 
 export const proxy = auth((req) => {
   const { pathname } = req.nextUrl;
@@ -17,3 +17,7 @@ export const proxy = auth((req) => {
 
   return NextResponse.next();
 });
+
+export const config = {
+  matcher: ['/((?!api|_next/static|_next/image|favicon.ico|.*\\.(?:png|jpg|jpeg|gif|svg|webp|ico)$).*)'],
+};
