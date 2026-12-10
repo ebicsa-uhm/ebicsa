@@ -31,5 +31,6 @@ export async function deleteAccount(password: string) {
   }
 
   // keep this outside the try/catch: redirects work by throwing
-  await signOut({ redirectTo: '/' });
+  await signOut({ redirect: false });
+  return { success: true };
 }
