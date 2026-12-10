@@ -1,0 +1,337 @@
+.page {
+  --builder-green: #064b38;
+  --builder-line: #d2ddd3;
+  --builder-header: #edf2ec;
+  --hour-height: 2.9rem;
+  background: #f8f7f4;
+  padding: 1rem max(1rem, calc((100% - 1200px) / 2)) 3rem;
+}
+
+.section, .controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.section { justify-content: space-between; }
+
+.header {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  padding-inline: 0.85rem;
+  font-size: 0.875rem;
+}
+
+.header h1 {
+  margin: 0;
+  color: #183c31;
+  font: 700 clamp(1.8rem, 3.2vw, 2.55rem)/1.15 'IBM Plex Serif', serif;
+}
+
+.header a { color: var(--builder-green); }
+
+.headerDescription { margin: 0.35rem 0 0; }
+
+/* Match Bootstrap's active nav color on the Manual Builder route. */
+:global(body):has(.manualPage) :global(.navbar-nav .nav-link[href='/schedule-builder']) {
+  color: var(--bs-navbar-active-color);
+}
+
+.manualHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.manualBadge {
+  border-radius: 0.25rem;
+  padding: 0.2rem 0.45rem;
+  background: var(--builder-green);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.panel {
+  min-width: 0;
+  border: 1px solid var(--builder-line);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(30 45 38 / 5%);
+  padding: clamp(0.75rem, 1.5vw, 1rem);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.picker > label { margin-top: 0.125rem; }
+.picker > label { font-weight: 600; font-size: 0.875rem; }
+
+.catalogNote { font-size: 0.875rem; }
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem;
+}
+.filters label { min-width: 0; font-size: 0.875rem; }
+.requirementFilter { grid-column: 1 / -1; }
+
+.searchField { position: relative; }
+.searchField svg {
+  position: absolute;
+  inset-inline-start: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchField input { padding-inline-start: 2rem; }
+
+.planHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.summary { display: grid; gap: 0.2rem; }
+.summary p { color: #4f5851; font-size: 0.875rem; }
+.saveArea { margin-inline-start: auto; min-width: 0; max-width: 100%; }
+.saveArea [data-save-layout="beside"] { position: relative; }
+
+.saveArea [data-save-layout="beside"] > [data-save-panel] {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 0;
+  inset-inline-end: calc(100% + 0.5rem);
+  width: 18rem;
+  background: #f0f6f1;
+  border: 1px solid var(--builder-line);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  box-shadow: 0 6px 16px rgb(6 75 56 / 15%);
+  animation: revealSave 180ms ease-out both;
+}
+
+@keyframes revealSave {
+  from { opacity: 0; transform: translateX(0.85rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saveArea [data-save-layout="beside"] > [data-save-panel] { animation: none; }
+}
+
+@media (max-width: 480px) {
+  .saveArea [data-save-layout="beside"] > [data-save-panel] {
+    inset-block-start: calc(100% + 0.5rem);
+    inset-inline-end: 0;
+    width: min(18rem, calc(100vw - 4rem));
+  }
+}
+.saveArea > section > div:first-child > button {
+  background: var(--builder-green);
+  border-color: var(--builder-green);
+  border-radius: 0.5rem !important;
+}
+
+.panel h2 { color: #183c31; font-size: 1.2rem; font-weight: 700; margin: 0; }
+.panel p { margin: 0; }
+
+.controls button, .results button {
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--builder-line);
+  border-radius: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.controls button[aria-pressed="true"], .results button[aria-expanded="true"] {
+  background: #e1f1e7;
+  color: var(--builder-green);
+  border-color: var(--builder-green);
+}
+
+.results, .times { list-style: none; padding: 0; margin: 0; }
+.results {
+  display: grid;
+  gap: 0.35rem;
+  max-height: 9rem;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: 0.25rem;
+}
+
+.badges { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; margin-inline-start: 0.35rem; }
+
+.controls button:hover, .results button:hover {
+  box-shadow: 0 2px 7px rgb(6 75 56 / 24%);
+}
+
+.controls .changeAction:hover, .controls .changeAction:focus-visible {
+  background: var(--builder-green);
+  border-color: var(--builder-green);
+  color: #fff;
+}
+
+.controls .removeAction:hover, .controls .removeAction:focus-visible {
+  background: #a22323;
+  border-color: #a22323;
+  color: #fff;
+}
+
+.section.courseColor, .manualPage .results .courseColor {
+  background: var(--course-fill);
+  border-left: 4px solid var(--course-edge);
+  padding: 0.5rem;
+  border-radius: 0.3rem;
+}
+.results button { width: 100%; text-align: left; overflow-wrap: anywhere; }
+
+.manualCourseCard { cursor: pointer; }
+
+.manualPage .results .manualCourseTitle {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  box-shadow: none;
+}
+
+.manualCourseCard:hover { box-shadow: 0 2px 7px rgb(6 75 56 / 24%); }
+.manualCourseTitle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.picker { position: relative; }
+
+.sectionDrawer {
+  position: absolute;
+  z-index: 3;
+  inset: 0 auto auto calc(100% + 0.5rem);
+  width: min(25rem, 55vw);
+  max-height: min(34rem, 70vh);
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--builder-line);
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgb(6 75 56 / 18%);
+  padding: 0.9rem;
+  animation: revealSections 190ms ease-out both;
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+}
+
+@keyframes revealSections {
+  from { opacity: 0; transform: translateX(-1rem); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sectionDrawer { animation: none; }
+}
+
+@media (max-width: 767px) {
+  .sectionDrawer {
+    position: fixed;
+    inset: 5rem 1rem auto auto;
+    width: min(25rem, calc(100% - 2rem));
+  }
+}
+.sections { display: grid; gap: 0.45rem; }
+.section { border-top: 1px solid var(--builder-line); padding: 0.55rem 0 0.125rem; }
+.selectedRows { display: grid; gap: 0.5rem; }
+.selectedRows .section.courseColor {
+  background: #fff;
+  border: 1px solid var(--builder-line);
+  border-left: 4px solid var(--course-edge);
+  border-radius: 0.45rem;
+  padding: 0.55rem 0.75rem;
+}
+.section small { display: block; }
+.times { font-size: 0.875rem; }
+.conflict { color: #922f1e; font-weight: 600; }
+
+.calendarScroll { overflow-x: auto; }
+
+.calendar {
+  min-width: 25rem;
+  display: grid;
+  border: 1px solid var(--builder-line);
+  border-radius: 0.45rem;
+  overflow: hidden;
+}
+
+.calendar > div + div { border-left: 1px solid var(--builder-line); }
+.day {
+  text-align: center;
+  font-weight: 650;
+  background: var(--builder-header);
+  padding: 0.3rem 0.25rem;
+  border-bottom: 1px solid var(--builder-line);
+}
+
+.hour {
+  height: var(--hour-height);
+  padding: 0.1rem 0.25rem;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--builder-line);
+}
+
+.dayBody {
+  position: relative;
+  height: calc(var(--hours) * var(--hour-height));
+  background: repeating-linear-gradient(to bottom,
+    transparent 0 calc(var(--hour-height) - 1px),
+    var(--builder-line) calc(var(--hour-height) - 1px) var(--hour-height));
+
+}
+
+.block {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  overflow: hidden;
+  padding: 0.15rem 0.2rem;
+  background: var(--course-fill);
+  color: #1b2721;
+  border-left: 3px solid var(--course-edge);
+  border-radius: 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.block strong, .block span { display: block; }
+
+@media (max-width: 767px) {
+  .workspace { grid-template-columns: 1fr; }
+  .header { padding-inline: 0; }
+  .saveArea { flex-basis: auto; }
+}
+
+.editingBanner {
+  margin: 0.75rem 0 0;
+  padding: 0.6rem 0.9rem;
+  border-inline-start: 4px solid var(--builder-green);
+  border-radius: 0.4rem;
+  background: #e7f4eb;
+  color: #145139;
+  font-size: 0.9rem;
+}

@@ -3,7 +3,10 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Button, Modal } from 'react-bootstrap';
-import type { CoursePreferences } from '@/lib/schedule-builder';
+import type { IcsCourse } from '@/data/icsCourses';
+import { coursePreferenceOptions, type CoursePreferences } from '@/lib/schedule-builder';
+
+import styles from './schedule-builder.module.css';
 
 function inputTime(minutes?: number) {
   if (minutes === undefined) return '';
@@ -20,15 +23,30 @@ function readTime(value: FormDataEntryValue | null) {
 }
 
 export default function CoursePreferencesModal({
-  code, weekdays, preferences, onClose, onApply,
+  code, dataTerm, weekdays, preferences, sections, onClose, onApply,
 }: {
   code: string;
+  dataTerm: string;
   weekdays: string[];
+  sections?: IcsCourse[];
   preferences?: CoursePreferences;
   onClose: () => void;
   onApply: (preferences?: CoursePreferences) => void;
 }) {
   const [error, setError] = useState('');
+
+  const options = coursePreferenceOptions(code, dataTerm, sections);
+  const formats = [...options.keys()];
+  const initialFormat = preferences?.format && options.has(preferences.format)
+    ? preferences.format : formats.length === 1 ? formats[0] : '';
+  const [format, setFormat] = useState(initialFormat);
+  const availableDays = weekdays.filter((day) => format
+    ? options.get(format)?.has(day)
+    : formats.some((choice) => options.get(choice)?.has(day)));
+  const [chosenDays, setChosenDays] = useState(() => {
+    const initial = availableDays.filter((day) => preferences?.days?.includes(day));
+    return initial.length || preferences?.days?.length === 0 ? initial : availableDays;
+  });
 
   function apply(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
@@ -58,17 +76,39 @@ export default function CoursePreferencesModal({
 
       <form onSubmit={apply}>
         <Modal.Body>
+          <label className="form-label fw-semibold" htmlFor="course-format">Class format</label>
+          <select
+            id="course-format"
+            name="format"
+            className="form-select mb-3"
+            value={format}
+            disabled={!formats.length}
+            onChange={(event) => {
+              const next = event.target.value;
+              setFormat(next);
+              setChosenDays(weekdays.filter((day) => next
+                ? options.get(next)?.has(day)
+                : formats.some((choice) => options.get(choice)?.has(day))));
+            }}
+          >
+            {!formats.length && <option value="">No open sections with meeting data</option>}
+            {formats.length > 1 && <option value="">Any format</option>}
+            {formats.map((choice) => <option key={choice} value={choice}>{choice}</option>)}
+          </select>
+
           <fieldset className="mb-3">
             <legend className="fs-6 fw-semibold">Available days</legend>
             <div className="d-flex flex-wrap gap-3">
-              {weekdays.map((day) => (
+              {availableDays.map((day) => (
                 <label key={day}>
                   <input
-                    className="form-check-input me-1"
+                    className={`${styles.scheduleCheckbox} me-1`}
                     type="checkbox"
                     name="days"
                     value={day}
-                    defaultChecked={preferences?.days?.includes(day)}
+                    checked={chosenDays.includes(day)}
+                    onChange={(event) => setChosenDays(event.target.checked
+                      ? [...chosenDays, day] : chosenDays.filter((selected) => selected !== day))}
                   />
                   {day}
                 </label>
@@ -76,18 +116,9 @@ export default function CoursePreferencesModal({
             </div>
           </fieldset>
 
-          <label className="form-label fw-semibold" htmlFor="course-format">Class format</label>
-          <select
-            id="course-format"
-            name="format"
-            className="form-select mb-3"
-            defaultValue={preferences?.format ?? ''}
-          >
-            <option value="">Any format</option>
-            <option value="In-Person">In person</option>
-            <option>Online</option>
-            <option>Hybrid</option>
-          </select>
+          {formats.length > 0 && !availableDays.length && (
+            <p className="text-muted">These sections have no scheduled meeting days.</p>
+          )}
 
           <fieldset>
             <legend className="fs-6 fw-semibold">Time window</legend>
