@@ -228,6 +228,9 @@ const entries: IcsCourse[] = allSections.map((row) => {
       extractPrereqs(courseDesc, code.split(' ')[0]) || undefined,
     seatsOpen: count?.seatsAvail,
     waitlistOpen: count?.waitAvail,
+    enrolled: count?.enrl,
+    maxEnrollment: count?.maxEnrl,
+    waitlistCount: count?.waitCount,
     closed: row.cstaCode === 'C' || row.sstsCode === 'C',
   };
 });

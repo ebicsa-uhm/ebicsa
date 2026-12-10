@@ -326,6 +326,9 @@ const icsEntries: IcsCourse[] = sectionInfos.map((s) => {
       undefined,
     seatsOpen: s.count?.seatsAvail,
     waitlistOpen: s.count?.waitAvail,
+    enrolled: s.count?.enrl,
+    maxEnrollment: s.count?.maxEnrl,
+    waitlistCount: s.count?.waitCount,
     closed: s.row.cstaCode === 'C' || s.row.sstsCode === 'C',
   };
 });
