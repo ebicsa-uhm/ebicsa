@@ -71,7 +71,9 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await chemistryReview.getByRole('button', { name: 'Close', exact: true }).last().click();
 
     await prisma.completedCourse.createMany({
-      data: ['ICS 111', 'MATH 307'].map((courseCode) => ({ userId: user.id, courseCode, grade: 'B', source: 'manual' })),
+      data: ['ICS 111', 'MATH 307'].map((courseCode) => ({
+        userId: user.id, courseCode, grade: 'B', term: 'fall-2026', source: 'transcript',
+      })),
     });
     await page.reload();
     await page.waitForLoadState('networkidle');

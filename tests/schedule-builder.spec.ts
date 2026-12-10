@@ -83,7 +83,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     const past = await prisma.savedSchedule.create({
       data: { name: 'Past semester', plannedTerm: 'fall-2020', userId: user.id, pos: 2, sections: { connect: sections } },
     });
-    await prisma.completedCourse.create({ data: { userId: user.id, courseCode: 'ICS 111', grade: 'A', source: 'manual' } });
+    await prisma.completedCourse.create({ data: { userId: user.id, courseCode: 'ICS 111', grade: 'A', term: 'fall-2020', source: 'transcript' } });
     await duplicate.getByRole('link', { name: 'MWF classes' }).click();
     await page.getByLabel('Past schedules only').check();
     await page.getByRole('button', { name: /^Past semester\b/ }).click();
@@ -111,7 +111,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
       where: { userId: user.id }, orderBy: { courseCode: 'asc' },
       select: { courseCode: true, grade: true, term: true, source: true },
     })).toEqual([
-      { courseCode: 'ICS 111', grade: 'A', term: null, source: `manual|schedules=${past.id}` },
+      { courseCode: 'ICS 111', grade: 'A', term: 'fall-2020', source: `transcript|schedules=${past.id}` },
       { courseCode: 'ICS 141', grade: null, term: 'fall-2020', source: `schedule:${past.id}` },
       { courseCode: 'MATH 241', grade: 'A', term: null, source: 'manual' },
     ]);
@@ -133,6 +133,10 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await page.goto('http://localhost:3000/profile');
     await expect(page.getByRole('checkbox', { name: /^ICS 141 ·/ })).not.toBeChecked();
     await expect(page.getByRole('checkbox', { name: /^ICS 111 ·/ })).toBeChecked();
+    await expect(prisma.completedCourse.findUnique({
+      where: { userId_courseCode: { userId: user.id, courseCode: 'ICS 111' } },
+      select: { grade: true, term: true, source: true },
+    })).resolves.toEqual({ grade: 'A', term: 'fall-2020', source: 'transcript' });
 
     await page.goto('http://localhost:3000/my-schedules');
     await page.getByRole('button', { name: /^MWF classes\b/ }).click();
