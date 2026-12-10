@@ -3,6 +3,7 @@
 
 import CourseCard from "./CourseCard";
 import { Course } from "./types";
+import styles from "./ChatWidget.module.css"; // the bubble styles live with the rest of the chat theme
 
 type ChatMessageProps = { // describes props this component accepts
   role: 'user' | 'assistant'; 
@@ -16,9 +17,8 @@ const ChatMessage = ({ role, text, courses }: ChatMessageProps) => {
   return (
     <div className="mb-2">
     <div className={`d-flex mb-2 ${isUser ? 'justify-content-end' : 'justify-content-start'}`}>  
-      <div
-        className={`px-3 py-2 rounded-3 ${isUser ? 'bg-success text-white' : 'bg-white border'}`}
-        style={{maxWidth: '80%', whiteSpace: 'pre-line'}}>
+      {/* user = dark green gradient, assistant = white with a thin border; each has one tighter corner */}
+      <div className={`${styles.bubble} ${isUser ? styles.bubbleUser : styles.bubbleAssistant}`}>
           {text}
       </div>
     </div>

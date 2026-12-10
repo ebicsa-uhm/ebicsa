@@ -1,9 +1,56 @@
+/* Title bar matching the schedule-builder / my-schedules header format. */
+.titleBar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.titleBar h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+}
+.titleBar span {
+  color: #555;
+  font-size: 0.875rem;
+}
+.titleBar a {
+  color: #064b38;
+}
+@media (max-width: 800px) {
+  .titleBar {
+    grid-template-columns: 1fr;
+  }
+}
+
 .course-description {
   display: -webkit-box;
   -webkit-line-clamp: 3;
   line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* Scroll-unroll reveal for dropdown menus and expandable card sections. */
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+:global(.dropdown-menu) {
+  animation: menu-in 0.2s ease-out;
+}
+.filter-menu {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+:global(details[open]) > :global(*:not(summary)) {
+  animation: menu-in 0.2s ease-out;
 }
 
 /* Borderless pagination - plain numbers instead of boxed buttons. */
@@ -91,8 +138,13 @@
   color: var(--bs-primary);
 }
 
-/* Keep the Meets column wide enough for schedule bullets even on pages
-   dominated by closed catalog entries (whose cells are just "—"). */
+/* Keep the Meets column wide enough for schedule bullets on wide screens;
+   below xl (where Faculty/Location/Prerequisites hide) let it shrink. */
 .course-table .meets-col {
-  min-width: 12rem;
+  min-width: 9rem;
+}
+@media (min-width: 1200px) {
+  .course-table .meets-col {
+    min-width: 12rem;
+  }
 }

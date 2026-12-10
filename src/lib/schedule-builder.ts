@@ -13,7 +13,6 @@ const dayNames = {
   S: 'Sat',
   U: 'Sun',
 } as const;
-const resultLimit = 50;
 export const planYears = [1, 2, 3, 4] as const;
 export type PlanYear = (typeof planYears)[number];
 export const schedulePlanYears = [...planYears, 'graduate'] as const;
@@ -171,116 +170,13 @@ export type CoursePreferences = {
   end?: number;
 };
 
-export function generateSchedules(
-  courses: string[],
-  preferences: {
-    term: string;
-    days: string[];
-    start: number;
-    end: number;
-    format: string;
-    byCourse?: Record<string, CoursePreferences | undefined>;
-  },
-) {
-  const schedules: Section[][] = [];
-  const unavailableCourses: { code: string; reason: string }[] = [];
-const termSections = sectionsByTerm.get(preferences.term) ?? [];
-
-const choices = courses.map((code) => {
-  function unavailable(reason: string): Section[] {
-    unavailableCourses.push({ code, reason });
-    return [];
-  }
-
-  const listed = termSections.filter((section) => section.code === code);
-  const offered = openSections(listed);
-
-  if (offered.length === 0) {
-    if (listed.some((section) => section.closed)) {
-      return unavailable(
-        `EBICSA lists this course as not offered in ${preferences.term}. Try another term or choose a different course.`,
-      );
-    }
-
-    return unavailable(
-      `No sections are listed for ${preferences.term} in EBICSA. Try another term or choose a different course.`,
-    );
-  }
-
-    const override = preferences.byCourse?.[code];
-    const days = override?.days ?? preferences.days;
-    const format = override?.format ?? preferences.format;
-    const start = override?.start ?? preferences.start;
-    const end = override?.end ?? preferences.end;
-
-    if (start >= end) {
-      return unavailable(
-        'This course’s start time must be before its end time. Check its preferences and the builder’s time window.',
-      );
-    }
-
-    const matchingFormat = offered.filter((section) => (
-      !format || courseParticipation(section) === format
-    ));
-
-  if (matchingFormat.length === 0) {
-    const formats = [...new Set(offered.map(courseParticipation))].join(', ');
-    return unavailable(`The listed sections are offered in these formats: ${formats}. Try Any format.`);
-  }
-
-  const scheduled = matchingFormat.map(parseSection).filter((section) => section !== null);
-
-  if (scheduled.length === 0) {
-    return unavailable(
-      'The sections for your selected format lack usable meeting details. Check the course listing or try another format.',
-    );
-  }
-
-  const matchingDays = scheduled.filter((section) => section.meetings.every((meeting) => (
-    meeting.days.every((day) => days.includes(day))
-  )));
-
-  if (matchingDays.length === 0) {
-    return unavailable(
-      'Sections with meeting details in your selected format meet on days outside your availability. Try adding more days.',
-    );
-  }
-
-  const eligible = matchingDays.filter((section) => section.meetings.every((meeting) => (
-    meeting.start >= start && meeting.end <= end
-  )));
-
-  if (eligible.length === 0) {
-    return unavailable(
-      'Sections that match your format and days meet outside your time window. Try an earlier start or later end.',
-    );
-  }
-
-  return eligible;
-});
-
-  function visit(index: number, chosen: Section[], meetings: Meeting[]) {
-    if (index === choices.length) {
-      schedules.push(chosen);
-      return;
-    }
-
-    for (const section of choices[index]) {
-      if (schedules.length > resultLimit) break;
-      if (section.meetings.some((meeting) => meetings.some((other) => overlaps(meeting, other)))) continue;
-      visit(index + 1, [...chosen, section], [...meetings, ...section.meetings]);
-    }
-  }
-
-  if (courses.length && unavailableCourses.length === 0) visit(0, [], []);
-
-  return {
-    term: preferences.term,
-    schedules: schedules.slice(0, resultLimit),
-    hasMore: schedules.length > resultLimit,
-    unavailableCourses,
-  };
-}
+type SchedulePreferences = {
+  days: string[];
+  start: number;
+  end: number;
+  format: string;
+  byCourse?: Record<string, CoursePreferences | undefined>;
+};
 
 type ConflictMeeting = Pick<Section, 'code' | 'crn' | 'section'> & Pick<Meeting, 'start' | 'end'>;
 type ScheduleTimeConflict = { days: string[]; first: ConflictMeeting; second: ConflictMeeting };
@@ -290,7 +186,7 @@ export function generateRecommendedSchedules(
   required: string[],
   target: number,
   limits: Record<string, number>,
-  preferences: Omit<Parameters<typeof generateSchedules>[1], 'term'>,
+  preferences: SchedulePreferences,
 ) {
   const choices = recommendations.map(({ code, sections, limits: groups, category }, priority) => {
     const override = preferences.byCourse?.[code];

@@ -34,7 +34,8 @@ test('signed-in user can update their profile and completed courses', async ({ p
   // the form lists every field it saved, so this proves all 3 were sent
   await expect(page.getByText('Saved name, major, expected graduation term!')).toBeVisible();
 
-  // 4. tick ICS 111. Checkbox labels look like "ICS 111 · Introduction to Computer Science I", so match the start with a regex
+  // 4. ICS courses are grouped in a collapsed accordion now, so open the 100-Level section first
+  await page.getByRole('button', { name: '100-Level' }).click();
   const ics111 = page.getByRole('checkbox', { name: /^ICS 111 ·/ });
   await ics111.check();                                       // check() clicks it AND fails if it doesn't end up ticked
   await expect(ics111).toBeEnabled();                         // the box is disabled while saving, so "enabled again" = the save finished
@@ -49,6 +50,7 @@ test('signed-in user can update their profile and completed courses', async ({ p
   await expect(nameBox).toHaveValue('Profile Tester');
   await expect(majorBox).not.toHaveValue('');                 // '' = the placeholder, so "not ''" = a major is saved
   await expect(termBox).not.toHaveValue('');
+  await page.getByRole('button', { name: '100-Level' }).click(); // the reload closes the accordion again
   await expect(ics111).toBeChecked();
   await expect(page.getByText('MATH 241', { exact: true })).toBeVisible();
 });

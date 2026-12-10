@@ -2,12 +2,11 @@ import { allCourses } from '@/data/courseCatalog';
 import { courseParticipation, courseStatus, sectionStatus } from '@/data/icsCourses';
 import { getCurrentUserId } from '@/lib/db/current-user';
 import { parseMeetings } from '@/lib/parse-meetings';
-import { prisma } from '@/lib/prisma';
 import { sectionGenEdTags } from '@/lib/schedule-gen-ed';
 import { getScheduleCourseProgress, getScheduleRecommendations, prerequisiteCourseCodes } from '@/lib/schedule-recommendations';
 import { planYearFromGraduation, samplePlanCourseYears } from '@/lib/schedule-plan';
 import { ICS_COURSE_TERM } from '@/lib/schedule-builder';
-import { findSavedScheduleBySections } from '@/lib/db/schedules';
+import { findSavedScheduleBySections, getScheduleProfile } from '@/lib/db/schedules';
 import { readScheduleDraft, type ScheduleDraftParams } from '../schedule-draft';
 import ManualBuilder from './manual-builder';
 import type { ManualCourse, Selection } from './manual-builder';
@@ -17,15 +16,13 @@ export default async function ManualBuilderPage({ searchParams }: {
 }) {
   const { validTerm, crns: requested, token, planYear } = readScheduleDraft(await searchParams);
   const ownerId = await getCurrentUserId();
-  const [student, completed] = ownerId === null ? [null, []] : await Promise.all([
-    prisma.user.findUnique({ where: { id: ownerId }, select: { major: true, expectedGrad: true } }),
-    prisma.completedCourse.findMany({ where: { userId: ownerId }, select: { courseCode: true, grade: true } }),
-  ]);
-  const plan = getScheduleRecommendations(student?.major ?? null, completed);
-  const initialYear = planYear ?? planYearFromGraduation(student?.expectedGrad ?? null, ICS_COURSE_TERM) ?? plan.initialYear;
+  const { major, expectedGrad, completed } = ownerId === null
+    ? { major: null, expectedGrad: null, completed: [] } : await getScheduleProfile(ownerId);
+  const plan = getScheduleRecommendations(major, completed);
+  const initialYear = planYear ?? planYearFromGraduation(expectedGrad, ICS_COURSE_TERM) ?? plan.initialYear;
   const progress = getScheduleCourseProgress(completed);
   const completedPlanCourses = [...samplePlanCourseYears(plan.samplePlan).keys()].filter(progress.completed);
-  const degreeCatalog = student?.major?.startsWith('ba-') ? plan.planSource
+  const degreeCatalog = major?.startsWith('ba-') ? plan.planSource
     : 'https://catalog.manoa.hawaii.edu/preview_program.php?catoid=4&poid=1682&print';
   const degreeCourses = new Set(plan.degreeCourses);
   const recommendations = new Map(plan.recommendations.map((course) => [course.code, course]));
