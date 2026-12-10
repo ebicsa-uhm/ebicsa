@@ -25,6 +25,7 @@ model User {
   name             String?           // NEW
   major            String?           // NEW, e.g. "BS ICS"
   expectedGrad     String?           // NEW, e.g. "Spring 2028"
+  profilePicture   String?           // path to a preset image, e.g. "/pfp/devin-pfp-01.png"; null = no picture yet
   schedules        SavedSchedule[]   // a user has many saved schedules
   chatUsage        ChatUsage[]       // other side of the ChatUsage relation: one user has many usage rows (no DB column, Prisma just requires both sides)
   completedCourses CompletedCourse[] // other side of the CompletedCourse relation: one user has many completed courses (no DB column)

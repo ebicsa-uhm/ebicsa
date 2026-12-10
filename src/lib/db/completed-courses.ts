@@ -4,7 +4,7 @@
 import { prisma } from '@/lib/prisma';                       // the shared database client
 import { requireCurrentUserId } from '@/lib/db/current-user'; // Step 1: who's signed in (throws if nobody)
 import { normalizeCourseCode } from '@/lib/course-code';      // Issue 38: moved to its own file so the transcript import uses the SAME rule
-import { checkTranscriptRows } from '@/lib/transcript';        // Issue 38: re-checks preview rows before saving (never trust the browser)
+import { checkTranscriptRows, GRADE_OPTIONS } from '@/lib/transcript'; // Issue 38: re-checks preview rows before saving (never trust the browser); GRADE_OPTIONS = the grades the import accepts
 import type { TranscriptRow } from '@/lib/transcript';         // `import type` = only the type, nothing is loaded at runtime
 
 // every course the signed-in user has completed, A-Z by code.
@@ -48,6 +48,35 @@ export async function removeMyCompletedCourse(courseCode: string): Promise<void>
   // deleteMany instead of delete: delete THROWS when no row matches; deleteMany just deletes 0 rows.
   // And because userId is in the where, it can only ever delete the signed-in user's own row
   await prisma.completedCourse.deleteMany({ where: { userId, courseCode: code } });
+}
+
+// what setMyCourseGrade sends back: the grade that was saved (null = cleared), or a message we can show
+type GradeResult = { ok: true; grade: string | null } | { ok: false; error: string };
+
+// sets or clears the grade on ONE of the signed-in user's completed courses.
+// It changes ONLY the grade: term and source stay as they are, because the transcript import fills term
+// and Rocky's schedule code keeps the saved schedule it came from in source.
+// It never creates a row: the course has to be ticked/added first.
+export async function setMyCourseGrade(courseCode: string, grade: string): Promise<GradeResult> {
+  const userId = await requireCurrentUserId();
+  const code = normalizeCourseCode(courseCode);
+  if (!code) return { ok: false, error: `"${courseCode}" doesn't look like a course code.` };
+
+  // the grade comes from the BROWSER, so check it against the same list the import accepts.
+  // saved exactly like "B+" or "C" (Rocky's prereq check compares against those); '' means "no grade"
+  const cleaned = typeof grade === 'string' ? grade.trim().toUpperCase() : '';
+  if (cleaned && !GRADE_OPTIONS.includes(cleaned)) {
+    return { ok: false, error: `"${grade}" isn't a grade we accept.` };
+  }
+
+  // updateMany instead of update: it returns how many rows changed instead of throwing, and userId in the where
+  // means it can only ever touch the signed-in user's own row
+  const { count } = await prisma.completedCourse.updateMany({
+    where: { userId, courseCode: code },
+    data: { grade: cleaned || null },                            // ONLY the grade
+  });
+  if (count === 0) return { ok: false, error: `${code} isn't in your completed courses yet.` };
+  return { ok: true, grade: cleaned || null };
 }
 
 // Issue 38: saves the rows from the transcript preview after the student clicks Save.
