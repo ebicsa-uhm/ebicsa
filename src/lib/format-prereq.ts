@@ -10,9 +10,10 @@ export const capitalizeFirst = (s: string): string =>
  * The stored `prerequisites` field keeps the real requirement text (the chat
  * needs it for eligibility); this only controls what the UI renders:
  * - prereq of 30 chars or fewer: shown capitalized in the prereq column
- * - longer, or missing: the column shows "See description" and the prereq
- *   text is appended to the description when it isn't already there
- *   (Banner descriptions usually list it)
+ * - longer, or missing: the column shows "See description"
+ * - either way, the prereq text is appended to the description when it
+ *   isn't already there (Banner descriptions usually list it), so the
+ *   expanded row still shows it when the prereq column is hidden below xl
  */
 export function formatPrereqDisplay(course: {
   prerequisites?: string;
@@ -26,8 +27,10 @@ export function formatPrereqDisplay(course: {
   let description = desc ?? '';
   // Banner descriptions usually carry their own "Pre: …" clause, often worded
   // differently from the stored field — if one is there, don't add ours too.
+  // Append for any length: the prereq column hides below the xl breakpoint,
+  // so the expanded row is the only place a short prereq can appear.
   const descListsPrereq = desc ? /\bpre\s*:|prereq|prerequisite/i.test(desc) : false;
-  if (tooLong && !descListsPrereq) {
+  if (prereq && !descListsPrereq) {
     description = `${description ? `${description}\n` : ''}Prerequisites: ${prereq}`;
   }
 

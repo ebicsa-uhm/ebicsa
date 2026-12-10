@@ -56,7 +56,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
     "enrolled": 27,
     "maxEnrollment": 34,
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -74,7 +74,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
     "enrolled": 21,
     "maxEnrollment": 34,
-    "seatsOpen": 12,
+    "seatsOpen": 13,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -92,7 +92,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
     "enrolled": 11,
     "maxEnrollment": 34,
-    "seatsOpen": 24,
+    "seatsOpen": 23,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -110,7 +110,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
     "enrolled": 27,
     "maxEnrollment": 34,
-    "seatsOpen": 6,
+    "seatsOpen": 7,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -144,9 +144,9 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "T 9:00 AM - 10:15 AM, UHM ART 132 + W 10:30 AM - 11:45 AM, UHM POST 318A + Online async",
     "faculty": "Michael-Brian Ogawa",
     "description": "Fundamental information technology concepts and computing terminology, productivity software for problem solving, computer technology trends and impact on individuals and society. Emphasizes the utilization of operating systems and the production of professional documents, spreadsheets, etc.",
-    "enrolled": 17,
+    "enrolled": 19,
     "maxEnrollment": 34,
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -162,9 +162,9 @@ export const icsCourses: IcsCourse[] = [
     "schedule": "MW 1:30 PM - 2:45 PM, UHM POST 318B",
     "faculty": "Kyungim Baek",
     "description": "Basic concepts needed to write computer programs. Simple program design and implementation using a specific programming language; (C) C; (D) through animations; (P) Python. Each alpha repeatable unlimited times, but credit earned one time only. ((P) Cross-listed as DATA 110P)",
-    "enrolled": 15,
+    "enrolled": 14,
     "maxEnrollment": 40,
-    "seatsOpen": 27,
+    "seatsOpen": 26,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -183,7 +183,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "Recommended: computer experience",
     "enrolled": 9,
     "maxEnrollment": 40,
-    "seatsOpen": 32,
+    "seatsOpen": 31,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -200,9 +200,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Kyle Berney",
     "description": "Overview of the fundamentals of computer science emphasizing problem solving, algorithm development, implementation, and debugging/testing using an object-oriented programming language. Pre: Recommended: computer experience.",
     "prerequisites": "Recommended: computer experience",
-    "enrolled": 11,
+    "enrolled": 9,
     "maxEnrollment": 40,
-    "seatsOpen": 29,
+    "seatsOpen": 31,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -263,7 +263,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 215, 241, or 251A (C or better)",
     "enrolled": 30,
     "maxEnrollment": 40,
-    "seatsOpen": 8,
+    "seatsOpen": 10,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -309,7 +309,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 111 (C or better)",
     "enrolled": 25,
     "maxEnrollment": 40,
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -332,7 +332,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 111 (C or better)",
     "enrolled": 21,
     "maxEnrollment": 40,
-    "seatsOpen": 18,
+    "seatsOpen": 19,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -355,7 +355,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 211 (C or better)",
     "enrolled": 13,
     "maxEnrollment": 40,
-    "seatsOpen": 28,
+    "seatsOpen": 27,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -422,7 +422,7 @@ export const icsCourses: IcsCourse[] = [
     "maxEnrollment": 50,
     "seatsOpen": 0,
     "waitlistCount": 1,
-    "waitlistOpen": 20,
+    "waitlistOpen": 19,
     "closed": false
   },
   {
@@ -437,9 +437,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Peter-Michael Seidel",
     "description": "Machine organization, machine instructions, addressing modes, assembler language, subroutine linkage, linking to higher-level languages, interface to operating systems, introduction to assemblers, loaders and compilers. Pre: (212 or ECE 205) (or concurrent), (311 or ECE 367), and 314; or consent.",
     "prerequisites": "ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C or concurrent), and ICS 314 (C)",
-    "enrolled": 19,
+    "enrolled": 20,
     "maxEnrollment": 75,
-    "seatsOpen": 58,
+    "seatsOpen": 55,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -456,9 +456,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Kimberly Binsted",
     "description": "Syntax, semantics, control structures, variable binding and scopes, data and control abstractions. Programming in functional (LISP) and logic (Prolog) programming styles. Pre: (212 or ECE 205), (311 or ECE 367), and 314; or consent.",
     "prerequisites": "ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C), and ICS 314 (C)",
-    "enrolled": 29,
+    "enrolled": 30,
     "maxEnrollment": 50,
-    "seatsOpen": 22,
+    "seatsOpen": 20,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -532,9 +532,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Depeng Li",
     "description": "Introduction to relational database systems, data modeling, query processing, transaction processing, storage, and indexing. Pre: (311 or ECE 367) and 314, or consent.",
     "prerequisites": "ICS 311 or ECE 367 (C) and ICS 314 (C)",
-    "enrolled": 38,
+    "enrolled": 39,
     "maxEnrollment": 80,
-    "seatsOpen": 43,
+    "seatsOpen": 41,
     "waitlistCount": 0,
     "waitlistOpen": 12,
     "closed": false
@@ -570,9 +570,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Peter-Michael Seidel",
     "description": "Security and trust in computers, networks, and society. Security models. Access and authorization. Availability and Denial-of-Service. Trust processes and network interactions. Pre: 241 or (MATH 301 and 372).",
     "prerequisites": "ICS 241 or MATH 301 & 372 (C or better)",
-    "enrolled": 42,
+    "enrolled": 44,
     "maxEnrollment": 60,
-    "seatsOpen": 20,
+    "seatsOpen": 16,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -595,9 +595,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Martha Crosby",
     "description": "Lecture/discussion/internship on ethical issues and instructional techniques for students assisting computer sciences classes in various settings. The class uses multiple significant writing and oral presentation activities to help students learn course content. Pre: consent.",
     "prerequisites": "Consent",
-    "enrolled": 15,
+    "enrolled": 16,
     "maxEnrollment": 20,
-    "seatsOpen": 6,
+    "seatsOpen": 4,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -616,7 +616,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 311 or ECE 367 (C) and ICS 314 (C)",
     "enrolled": 17,
     "maxEnrollment": 40,
-    "seatsOpen": 24,
+    "seatsOpen": 23,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -635,7 +635,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 355 (C or better)",
     "enrolled": 45,
     "maxEnrollment": 50,
-    "seatsOpen": 6,
+    "seatsOpen": 5,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -656,7 +656,7 @@ export const icsCourses: IcsCourse[] = [
     "maxEnrollment": 40,
     "seatsOpen": 0,
     "waitlistCount": 2,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -690,9 +690,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Peter Sadowski",
     "description": "Introduction to machine learning concepts with a focus on relevant ideas from computational neuroscience. Information processing and learning in the nervous system. Neural networks. Supervised and unsupervised learning. Basics of statistical learning theory. Pre: 235, or consent. Recommended: MATH 307. (Once a year) (Cross-listed as DATA 435)",
     "prerequisites": "ICS 235 (C or better)",
-    "enrolled": 17,
+    "enrolled": 18,
     "maxEnrollment": 30,
-    "seatsOpen": 13,
+    "seatsOpen": 12,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -711,7 +711,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 311 or ECE 367 (C), ICS 212 or ECE 205 (C), ICS 314 (C), and PHYS 151 or 170 (D- or better)",
     "enrolled": 15,
     "maxEnrollment": 30,
-    "seatsOpen": 16,
+    "seatsOpen": 15,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -753,7 +753,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 311 or ECE 367 (C) and ICS 314 (C)",
     "enrolled": 17,
     "maxEnrollment": 20,
-    "seatsOpen": 4,
+    "seatsOpen": 3,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -791,7 +791,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "ICS 369 (C or better)",
     "enrolled": 7,
     "maxEnrollment": 20,
-    "seatsOpen": 14,
+    "seatsOpen": 13,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -885,9 +885,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Nodar Sitchinava",
     "description": "Analysis and design of algorithms: modeling, comparison, measures, applications. Pre: graduate standing, or consent.",
     "prerequisites": "Graduate standing or consent",
-    "enrolled": 8,
+    "enrolled": 9,
     "maxEnrollment": 20,
-    "seatsOpen": 13,
+    "seatsOpen": 11,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -904,9 +904,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Depeng Li",
     "description": "Taxonomy of security properties: methods for defining and proving security. Randomness, pseudorandomness, and indistinguishability. Functional encryption and obfuscation. Zero knowledge. Pre: graduate standing, or consent.",
     "prerequisites": "Graduate standing or consent",
-    "enrolled": 8,
+    "enrolled": 9,
     "maxEnrollment": 20,
-    "seatsOpen": 12,
+    "seatsOpen": 11,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -925,9 +925,9 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "Consent",
     "enrolled": 23,
     "maxEnrollment": 20,
-    "seatsOpen": -2,
-    "waitlistCount": 6,
-    "waitlistOpen": 5,
+    "seatsOpen": -3,
+    "waitlistCount": 8,
+    "waitlistOpen": 2,
     "closed": false
   },
   {
@@ -944,9 +944,9 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "Graduate standing or consent",
     "enrolled": 30,
     "maxEnrollment": 30,
-    "seatsOpen": 1,
-    "waitlistCount": 0,
-    "waitlistOpen": 10,
+    "seatsOpen": 0,
+    "waitlistCount": 1,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -980,9 +980,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Andrey Popov",
     "description": "Selected topics in numerical analysis, mathematical software, and scientific computation; examples include sparse matrix methods, finite element methods, mathematical programming. Pre: consent.",
     "prerequisites": "Consent",
-    "enrolled": 13,
+    "enrolled": 14,
     "maxEnrollment": 20,
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -1040,8 +1040,8 @@ export const icsCourses: IcsCourse[] = [
     "enrolled": 7,
     "maxEnrollment": 8,
     "seatsOpen": 1,
-    "waitlistCount": 0,
-    "waitlistOpen": 10,
+    "waitlistCount": 1,
+    "waitlistOpen": 9,
     "closed": false
   },
   {
@@ -1056,9 +1056,9 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Mehdi Tarrit Mirakhorli",
     "description": "Reflects special interests of faculty in various areas of computer science. (B) area 1; (C) area 2; (D) area 3; (E) area 4; (G) general. Repeatable unlimited times in different topics and different areas. Pre: consent.",
     "prerequisites": "Consent",
-    "enrolled": 18,
+    "enrolled": 19,
     "maxEnrollment": 20,
-    "seatsOpen": 3,
+    "seatsOpen": 1,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -1126,7 +1126,7 @@ export const icsCourses: IcsCourse[] = [
     "maxEnrollment": 25,
     "seatsOpen": -4,
     "waitlistCount": 6,
-    "waitlistOpen": 5,
+    "waitlistOpen": 4,
     "closed": false
   },
   {
@@ -1146,11 +1146,11 @@ export const icsCourses: IcsCourse[] = [
     "faculty": "Julian Hachmeister",
     "description": "Basic concepts; differentiation, differential equations and integration with applications directed primarily to the life sciences. Pre: 140X or placement exam. FQ",
     "prerequisites": "MATH 140X or placement exam",
-    "enrolled": 25,
+    "enrolled": 24,
     "maxEnrollment": 25,
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistCount": 2,
-    "waitlistOpen": 9,
+    "waitlistOpen": 8,
     "closed": false
   },
   {
@@ -1172,7 +1172,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 140X or placement exam",
     "enrolled": 15,
     "maxEnrollment": 25,
-    "seatsOpen": 11,
+    "seatsOpen": 10,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -1195,7 +1195,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 215 or consent",
     "enrolled": 54,
     "maxEnrollment": 60,
-    "seatsOpen": 7,
+    "seatsOpen": 6,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -1293,7 +1293,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
     "enrolled": 29,
     "maxEnrollment": 30,
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistCount": 0,
     "waitlistOpen": 10,
     "closed": false
@@ -1315,9 +1315,9 @@ export const icsCourses: IcsCourse[] = [
     "description": "Basic concepts; differentiation with applications; integration. Pre: 140X or 215 or placement exam. FQ",
     "notes": "MATH 241 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 24 and Wed. April 14.",
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
-    "enrolled": 21,
+    "enrolled": 22,
     "maxEnrollment": 30,
-    "seatsOpen": 10,
+    "seatsOpen": 8,
     "waitlistCount": 0,
     "waitlistOpen": 20,
     "closed": false
@@ -1390,7 +1390,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 140X or MATH 215 or placement exam",
     "enrolled": 30,
     "maxEnrollment": 30,
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistCount": 0,
     "waitlistOpen": 20,
     "closed": false
@@ -1416,8 +1416,8 @@ export const icsCourses: IcsCourse[] = [
     "enrolled": 29,
     "maxEnrollment": 30,
     "seatsOpen": 1,
-    "waitlistCount": 8,
-    "waitlistOpen": 0,
+    "waitlistCount": 7,
+    "waitlistOpen": 3,
     "closed": false
   },
   {
@@ -1436,9 +1436,9 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "enrolled": 21,
+    "enrolled": 22,
     "maxEnrollment": 30,
-    "seatsOpen": 9,
+    "seatsOpen": 8,
     "waitlistCount": 0,
     "waitlistOpen": 20,
     "closed": false
@@ -1482,7 +1482,7 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "enrolled": 28,
+    "enrolled": 29,
     "maxEnrollment": 30,
     "seatsOpen": 1,
     "waitlistCount": 0,
@@ -1507,7 +1507,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
     "enrolled": 28,
     "maxEnrollment": 30,
-    "seatsOpen": 1,
+    "seatsOpen": 2,
     "waitlistCount": 0,
     "waitlistOpen": 20,
     "closed": false
@@ -1553,9 +1553,9 @@ export const icsCourses: IcsCourse[] = [
     "description": "Integration techniques and applications, series and approximations, differential equations. Pre: 241 or 251A or a grade of B or better in 215; or consent.",
     "notes": "MATH 242 common exams are scheduled from 6:00-7:15 PM HST on Wed. Feb. 17 and Wed. April 7.",
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
-    "enrolled": 30,
+    "enrolled": 29,
     "maxEnrollment": 30,
-    "seatsOpen": 2,
+    "seatsOpen": 1,
     "waitlistCount": 0,
     "waitlistOpen": 20,
     "closed": false
@@ -1579,7 +1579,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
     "enrolled": 30,
     "maxEnrollment": 30,
-    "seatsOpen": 1,
+    "seatsOpen": 0,
     "waitlistCount": 20,
     "waitlistOpen": 0,
     "closed": false
@@ -1605,7 +1605,7 @@ export const icsCourses: IcsCourse[] = [
     "maxEnrollment": 30,
     "seatsOpen": 0,
     "waitlistCount": 14,
-    "waitlistOpen": 5,
+    "waitlistOpen": 6,
     "closed": false
   },
   {
@@ -1651,7 +1651,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 241 or MATH 251A or a grade of B or better in MATH 215; or consent",
     "enrolled": 29,
     "maxEnrollment": 30,
-    "seatsOpen": 0,
+    "seatsOpen": 1,
     "waitlistCount": 0,
     "waitlistOpen": 20,
     "closed": false
@@ -1757,9 +1757,9 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 242 or MATH 252A, or consent",
     "enrolled": 34,
     "maxEnrollment": 35,
-    "seatsOpen": 0,
-    "waitlistCount": 3,
-    "waitlistOpen": 16,
+    "seatsOpen": 1,
+    "waitlistCount": 2,
+    "waitlistOpen": 18,
     "closed": false
   },
   {
@@ -1777,7 +1777,7 @@ export const icsCourses: IcsCourse[] = [
     "maxEnrollment": 35,
     "seatsOpen": 0,
     "waitlistCount": 8,
-    "waitlistOpen": 13,
+    "waitlistOpen": 12,
     "closed": false
   },
   {
@@ -1795,7 +1795,7 @@ export const icsCourses: IcsCourse[] = [
     "maxEnrollment": 35,
     "seatsOpen": 0,
     "waitlistCount": 20,
-    "waitlistOpen": 1,
+    "waitlistOpen": 0,
     "closed": false
   },
   {
@@ -1811,7 +1811,7 @@ export const icsCourses: IcsCourse[] = [
     "prerequisites": "MATH 242 or MATH 252A, or consent",
     "enrolled": 5,
     "maxEnrollment": 30,
-    "seatsOpen": 29,
+    "seatsOpen": 25,
     "waitlistCount": 0,
     "waitlistOpen": 20,
     "closed": false
@@ -1851,7 +1851,7 @@ export const icsCourses: IcsCourse[] = [
     "maxEnrollment": 30,
     "seatsOpen": 0,
     "waitlistCount": 4,
-    "waitlistOpen": 7,
+    "waitlistOpen": 6,
     "closed": false
   }
 ];

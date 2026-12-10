@@ -20,6 +20,7 @@ const FILES = [
 type SeatInfo = {
   enrolled?: number | null;
   maxEnrollment?: number | null;
+  seatsAvailable?: number | null;
   waitlistAvailable?: number | null;
   waitlistCount?: number | null;
 };
@@ -67,6 +68,7 @@ for (const subject of subjects) {
         seatsByCrn.set(r.crn, {
           enrolled: r.enrl,
           maxEnrollment: r.maxEnrl,
+          seatsAvailable: r.seatsAvail,
           waitlistAvailable: r.waitAvail,
           waitlistCount: r.waitCount,
         });
@@ -90,11 +92,19 @@ for (const { file, text, start, end, entries } of parsed) {
     const next: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(e)) {
       if (k === 'seatsOpen' && s) {
+        // Every seat field comes from the same snapshot, so availability and
+        // enrollment never disagree (e.g. "6/34 open, 27 enrolled").
+        next.seatsOpen = s.seatsAvailable ?? v;
         if (s.enrolled != null) next.enrolled = s.enrolled;
         if (s.maxEnrollment != null) next.maxEnrollment = s.maxEnrollment;
         if (next.enrolled !== undefined || next.maxEnrollment !== undefined) patched++;
+        continue;
       }
-      if (k === 'waitlistOpen' && s?.waitlistCount != null) next.waitlistCount = s.waitlistCount;
+      if (k === 'waitlistOpen' && s) {
+        next.waitlistOpen = s.waitlistAvailable ?? v;
+        if (s.waitlistCount != null) next.waitlistCount = s.waitlistCount;
+        continue;
+      }
       next[k] = v;
     }
     return next;

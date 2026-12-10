@@ -18,14 +18,17 @@ import { GridFill, List } from 'react-bootstrap-icons';
 import { parseMeetings } from '@/lib/parse-meetings';
 import {
   emptyCourseSearchSnapshot,
+  mergeSearchPrefs,
   parseCourseSearch,
   readCourseSearchSnapshot,
+  resolveFilters,
   subscribeToCourseSearch,
   writeCourseSearch,
 } from '@/lib/course-search-state';
 import { formatPrereqDisplay } from '@/lib/format-prereq';
 import { seatFraction, seatTooltip } from '@/lib/format-seats';
-import { allCourses } from '@/data/courseCatalog';
+import { allCourses, CATALOG_SYNCED_AT, CATALOG_TERM } from '@/data/courseCatalog';
+import { termLabel } from '@/lib/catalog-term';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import {
   courseLevel,
@@ -519,26 +522,56 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
     }
   }, [snapshot]);
 
-  const filters = useMemo<Filters>(() => {
-    const merged: Filters = {
-      ...DEFAULT_FILTERS,
-      ...(initialQuery ? { query: initialQuery } : {}),
-    };
-    for (const k of Object.keys(DEFAULT_FILTERS) as (keyof Filters)[]) {
-      const v = saved.filters?.[k];
-      if (typeof v === 'string') (merged as Record<keyof Filters, string>)[k] = v;
-    }
-    return merged;
-  }, [saved, initialQuery]);
-  const searchField = typeof saved.searchField === 'string' ? saved.searchField : 'all';
-  const view: 'table' | 'block' = saved.view === 'block' ? 'block' : 'table';
+  // In-session edits live in memory first, so typing and filtering work even
+  // when browser storage is blocked or full; saves are best-effort on top.
+  const [local, setLocal] = useState<{
+    filters?: Record<string, string>;
+    searchField?: string;
+    view?: 'table' | 'block';
+  }>({});
+
+  const filters = useMemo<Filters>(
+    () =>
+      // A ?q= link starts from neutral filters — saved ones (or even the ICS
+      // default) could hide the linked section. Everything stays editable.
+      resolveFilters({
+        defaults: initialQuery
+          ? ({
+              ...DEFAULT_FILTERS,
+              query: initialQuery,
+              status: 'Any',
+              subject: 'Any',
+            } as Filters)
+          : DEFAULT_FILTERS,
+        saved: initialQuery ? undefined : saved.filters,
+        local: local.filters,
+      }),
+    [saved, local, initialQuery]
+  );
+  const searchField =
+    local.searchField ??
+    (typeof saved.searchField === 'string' ? saved.searchField : 'all');
+  const view: 'table' | 'block' =
+    local.view ?? (saved.view === 'block' ? 'block' : 'table');
   const deferredQuery = useDeferredValue(filters.query);
 
-  const persist = (update: Record<string, unknown>) =>
-    writeCourseSearch({ filters, searchField, view, ...update });
+  const persist = (patch: {
+    filters?: Record<string, string>;
+    searchField?: string;
+    view?: 'table' | 'block';
+  }) => {
+    setLocal((l) => ({
+      ...l,
+      ...patch,
+      filters: patch.filters ? { ...l.filters, ...patch.filters } : l.filters,
+    }));
+    // Merge key-by-key so a linked session doesn't clobber saved filters it
+    // never touched; the link's own query is only saved if the user types it.
+    writeCourseSearch(mergeSearchPrefs(saved, patch));
+  };
 
   const setFilter = <K extends keyof Filters>(key: K, value: Filters[K]) => {
-    persist({ filters: { ...filters, [key]: value } });
+    persist({ filters: { [key]: value } });
     setPage(1);
   };
 
@@ -1021,6 +1054,11 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             ))}
           </div>
         )}
+        <p className="text-muted small mt-3">
+          {termLabel(CATALOG_TERM)} (Banner term {CATALOG_TERM})
+          {CATALOG_SYNCED_AT &&
+            ` · Complete snapshot as of ${new Date(CATALOG_SYNCED_AT).toLocaleString()} · refreshed weekly`}
+        </p>
       </Container>
     </main>
   );
