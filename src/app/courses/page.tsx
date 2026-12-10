@@ -711,6 +711,13 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
     [sorted, currentPage, pageSize]
   );
 
+  // Page changes scroll back to the top so the first course on the new
+  // page is in view.
+  const goTo = (n: number) => {
+    setPage(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   // Same page scroller above and below the course list; compact form on
   // mobile, where the windowed numbers don't fit.
   const pager =
@@ -719,21 +726,21 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
       <Pagination className={`${styles['pagination-compact']} mb-0 ms-auto`}>
         <Pagination.Prev
           disabled={currentPage <= 1}
-          onClick={() => setPage((p) => p - 1)}
+          onClick={() => goTo(currentPage - 1)}
         />
         <Pagination.Item active disabled>
           {currentPage} / {pageCount}
         </Pagination.Item>
         <Pagination.Next
           disabled={currentPage >= pageCount}
-          onClick={() => setPage((p) => p + 1)}
+          onClick={() => goTo(currentPage + 1)}
         />
       </Pagination>
     ) : (
       <Pagination className={`${styles['pagination-compact']} mb-0 ms-auto`}>
         <Pagination.Prev
           disabled={currentPage <= 1}
-          onClick={() => setPage((p) => p - 1)}
+          onClick={() => goTo(currentPage - 1)}
         />
         {pageItems.map((item, idx) =>
           item === 'ellipsis' ? (
@@ -742,7 +749,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
             <Pagination.Item
               key={item}
               active={currentPage === item}
-              onClick={() => setPage(item)}
+              onClick={() => goTo(item)}
             >
               {item}
             </Pagination.Item>
@@ -750,7 +757,7 @@ const CourseBrowser = ({ initialQuery = '' }: { initialQuery?: string }) => {
         )}
         <Pagination.Next
           disabled={currentPage >= pageCount}
-          onClick={() => setPage((p) => p + 1)}
+          onClick={() => goTo(currentPage + 1)}
         />
       </Pagination>
     ));
