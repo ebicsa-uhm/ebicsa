@@ -6,14 +6,16 @@
 //                                                (checked by hand), and https://manoa.hawaii.edu/gened/req/
 //   HSL for the College of Natural Sciences:     https://manoa.hawaii.edu/undergrad/mac/hawaiian-second-language-requirements/
 //   CNS B.S. science and math:                   https://manoa.hawaii.edu/catalog-2022-23/schools-colleges/nat-sci/
-//   Credits, GPA, residency:                     https://catalog.manoa.hawaii.edu/content.php?catoid=2&navoid=422
-// TODO before merging: the credits/GPA/residency line came from search results. Confirm it on the current catalog's
-// "Credits and Grades (M5.308)" page in a browser (the catalog site blocks automated reads).
+//   Credits, GPA, Credit/No Credit:              current UH Mānoa Catalog, "Credits and Grades" (checked by hand)
+//                                                https://catalog.manoa.hawaii.edu/content.php?catoid=2&navoid=422
+// Left out on purpose: a "30 credits at UH Mānoa" residency rule. It showed up in search results but not on the
+// Credits and Grades page, so we don't tell students something we couldn't verify.
 
 // every ICS student (B.A. and B.S.): campus-wide rules + the College of Natural Sciences language rule
 export const GENERAL_REQUIREMENTS: string[] = [
-  'At least 120 credits in total, at least 45 of them at the 300 level or above, and at least 30 taken at UH Mānoa.',
-  'A cumulative GPA of at least 2.0.',
+  'At least 120 credits in total, at least 45 of them at the 300 level or above.',
+  'A cumulative GPA of at least 2.0 (a C, not C-, average), counting only work taken at UH Mānoa.',
+  'Credit/No Credit: at most 40 CR credits count toward the degree, and CR/NC can only be used for electives, never for a general education, college or major requirement (unless the course is only offered CR/NC).',
   'Foundations, 12 credits (100/200 level, usually in the first year): FW Written Communication (3 credits); FQ Quantitative Reasoning (3 credits; ICS 141 and MATH 215, 241 or 251A count as FQ; FQ replaced FS in Fall 2018); FG Global and Multicultural Perspectives (6 credits from two different groups: FGA, FGB, FGC). A Foundations course cannot also count as Diversification or Focus, but it can count toward the major.',
   'Diversification, 19 credits: Arts, Humanities and Literatures, 6 credits from two of DA, DH, DL; Social Sciences (DS), 6 credits from two different departments; Natural Sciences, 7 credits: Biological (DB) 3, Physical (DP) 3, and a lab (DY) 1.',
   'Focus: 5 Writing Intensive (WI) courses, at least 2 at the 300 level or above; 1 Contemporary Ethical Issues (ETH) course at the 300 level or above; 1 Oral Communication (OC) course at the 300 level or above; 1 Hawaiian, Asian and Pacific Issues (HAP) course at any level. One course can carry more than one Focus tag, and Focus courses can also count toward the major or Diversification. A course counts for Focus only if it had the Focus tag in the semester it was taken (tags change each semester and show in STAR).',
