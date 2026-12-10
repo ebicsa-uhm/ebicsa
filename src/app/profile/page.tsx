@@ -47,8 +47,7 @@ const ProfilePage = async () => {
     name: profileData?.name ?? '',
     major: profileData?.major ?? '',
     expectedGrad: profileData?.expectedGrad ?? '',
-    // TODO: replace with profileData?.profilePicture ?? '' once the schema field is merged
-    profilePicture: '',
+    profilePicture: profileData?.profilePicture ?? '',
   };
 
   const initialMajor = MAJOR_OPTIONS.find((m) => m.key === profile.major)?.key ?? '';
