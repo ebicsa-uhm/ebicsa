@@ -2307,7 +2307,7 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
   },
   {
     key: 'bs-ms-cs-ccm',
-    label: 'B.S. CS/Creative Computational Media + M.S. CS',
+    label: 'B.S. CS/CCM + M.S. CS',
     courses: [
       ...SHARED_PATHWAY_COURSES,
       'ICS 487',
