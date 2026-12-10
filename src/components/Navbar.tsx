@@ -25,7 +25,7 @@ const NavBar: React.FC = () => {
   return (
     <Navbar bg="dark" data-bs-theme="dark" expand="lg" className="navbar">
       <Container>
-        <Navbar.Brand href="/" className="brand">
+        <Navbar.Brand href="/" className="navbar-brand">
           {/* the "on-dark" version, made for dark green backgrounds */}
           <Image src="/ebicsa-logo-on-dark.svg" width={32} height={32} alt="" />
           EBICSA
