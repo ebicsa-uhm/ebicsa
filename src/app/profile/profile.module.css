@@ -246,3 +246,13 @@
   color: #6c757d;
   font-size: 0.875rem;
 }
+
+/* ---------- danger zone ---------- */
+.dangerCard {
+  border: 1px solid #dc3545;
+}
+
+.dangerTitle {
+  color: #dc3545;
+  font-weight: 700;
+}

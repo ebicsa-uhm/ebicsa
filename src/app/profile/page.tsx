@@ -99,6 +99,14 @@ const ProfilePage = async () => {
           </Button>
         </Card>
       </Container>
+
+      <Card className={`${styles.card} ${styles.dangerCard}`}>
+        <h2 className={`${styles.sectionTitle} ${styles.dangerTitle}`}>DANGER ZONE</h2>
+        <p className="subText1"><strong>PERMANENTLY DELETE</strong> your profile and <strong>ALL</strong> of its data.</p>
+        <Button href="/delete-profile" variant="danger">
+          Delete profile
+        </Button>
+      </Card>
     </main>
   );
 };
