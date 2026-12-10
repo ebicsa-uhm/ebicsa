@@ -57,8 +57,6 @@ const ProfilePage = async () => {
   const terms = buildTermOptions();
   if (profile.expectedGrad && !terms.includes(profile.expectedGrad)) terms.unshift(profile.expectedGrad);
 
-  const initialCompleted = completedRows.map((c) => c.courseCode);
-
   return (
     <main className={styles.page}>
       <Container>
@@ -87,9 +85,9 @@ const ProfilePage = async () => {
           <p className="subText1">Check off completed ICS courses or add prerequisite courses by code.</p>
           <TranscriptImport />
           <CompletedCourses
-            key={completedRows.map((row) => row.courseCode).join(',')} // Issue 38: when a transcript save adds courses, this changes, so the checklist rebuilds ticked
+            key={completedRows.map((row) => `${row.courseCode}:${row.grade ?? ''}:${row.term ?? ''}`).join(',')}
             icsCourses={icsCourses}
-            initialCompleted={initialCompleted}
+            initialCompleted={completedRows}
           />
         </Card>
 
