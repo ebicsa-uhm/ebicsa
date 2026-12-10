@@ -197,7 +197,10 @@ export async function POST(request: Request) {
       .reverse()                          // newest first
       .join('\n');                        // one big string for the regex to search
 
-    const mentions = extractCourseMentions(userText);                              // e.g. [{ code: 'ICS 314', guessed: true }, { code: 'MATH 241', guessed: false }]
+    // Issue 57: the chat's most recent reply, so a follow-up like "any sections?" finds a course the CHAT named (e.g. ICS 313)
+    // findLast = like find, but searches from the END; ?.text ?? '' = "no reply yet -> empty text"
+    const lastReply = recent.findLast((m) => m.role === 'assistant')?.text ?? '';
+    const mentions = extractCourseMentions(userText, lastReply);                    // student's codes first, then full codes from the last reply    
     const courses = await getCoursesByCodes(mentions.map((mention) => mention.code)); // DB rows for the ones we have; .map pulls out just the codes
     const courseContext = buildCourseContext(mentions, courses);                     // course details + "NOT IN DATABASE: MATH 241"
     const completed = await getMyCompletedCourses();                       // [{ courseCode: 'ICS 111', grade, term, source }, ...]

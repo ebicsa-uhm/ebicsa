@@ -5,6 +5,7 @@ import { test } from 'node:test';              // test('name', () => {...}) = on
 import assert from 'node:assert/strict';       // assert.equal / assert.match / ... throw (= the test fails) when a check is false
 import { buildCourseCards, buildCourseContext, buildPathwayContext, DATA_TERM, findPathway } from '@/lib/chat-course-context'; // Issue 57: + buildCourseContext and DATA_TERM for the term tests
 import type { PathwayCourse } from '@/lib/db/courses';
+import { extractCourseMentions } from '@/lib/db/courses'; // Issue 57: tests for the reply-code lookup (no DB query runs; this only reads text)
 
 // a fake pathway course row (same idea as getPathwayCourses returns). prereqText null = "we don't have the prerequisite text"
 const row = (code: string, prereqText: string | null): PathwayCourse => ({ code, title: `${code} title`, credits: '3', prereqText, status: 'Core' });
@@ -79,4 +80,22 @@ test('DATA_TERM is a real term label like "Spring 2027"', () => {
 test('COURSE DATA names the term, even when no course was found', () => {
   const text = buildCourseContext([], []);                                // [] = no mentions and no courses: the "none" case
   assert.match(text, new RegExp(`Section data term: ${DATA_TERM}\\.`));  // new RegExp(...) builds a regex from a string; \\. = a literal dot
+});
+
+
+// Issue 57: courses the chat named in its last reply get looked up too
+test('full codes in the chat reply are looked up', () => {
+  const mentions = extractCourseMentions('any sections next semester?', 'You could take ICS 313 or MATH 307 next.');
+  assert.deepEqual(mentions.map((m) => m.code), ['ICS 313', 'MATH 307']); // deepEqual compares arrays item by item
+});
+
+test('bare numbers, everyday words and room names in a reply are ignored', () => {
+  const mentions = extractCourseMentions('when does it meet?', 'It is 313, 3 credits, and meets in POST 318A.');
+  assert.deepEqual(mentions, []); // "is 313" -> guessed, "POST 318A" -> unknown subject: both dropped
+});
+
+test("the student's own codes come first under the 5-course cap", () => {
+  const mentions = extractCourseMentions('ICS 111 ICS 211 ICS 212 ICS 241 ICS 311', 'Try ICS 313.');
+  assert.equal(mentions.length, 5);
+  assert.ok(!mentions.some((m) => m.code === 'ICS 313')); // .some = "is ANY item like this?"; the reply's code lost the cap
 });
