@@ -27,10 +27,32 @@
 .header h1 {
   margin: 0;
   color: #183c31;
-  font: 700 clamp(1.8rem, 3.2vw, 2.55rem)/1.15 Georgia, serif;
+  font: 700 clamp(1.8rem, 3.2vw, 2.55rem)/1.15 'IBM Plex Serif', serif;
 }
 
 .header a { color: var(--builder-green); }
+
+/* Match Bootstrap's active nav color on the Manual Builder route. */
+:global(body):has(.manualPage) :global(.navbar-nav .nav-link[href='/schedule-builder']) {
+  color: var(--bs-navbar-active-color);
+}
+
+.manualHeading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.manualBadge {
+  border-radius: 0.25rem;
+  padding: 0.2rem 0.45rem;
+  background: var(--builder-green);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
 
 .workspace {
   display: grid;
@@ -168,13 +190,27 @@
   color: #fff;
 }
 
-.section.courseColor, .results button.courseColor {
+.section.courseColor, .manualPage .results .courseColor {
   background: var(--course-fill);
   border-left: 4px solid var(--course-edge);
   padding: 0.5rem;
   border-radius: 0.3rem;
 }
 .results button { width: 100%; text-align: left; overflow-wrap: anywhere; }
+
+.manualCourseCard { cursor: pointer; }
+
+.manualPage .results .manualCourseTitle {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  box-shadow: none;
+}
+
+.manualCourseCard:hover { box-shadow: 0 2px 7px rgb(6 75 56 / 24%); }
+.manualCourseTitle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .picker { position: relative; }
 

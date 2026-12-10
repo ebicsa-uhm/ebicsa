@@ -86,9 +86,9 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await prisma.completedCourse.create({ data: { userId: user.id, courseCode: 'ICS 111', grade: 'A', source: 'manual' } });
     await duplicate.getByRole('link', { name: 'MWF classes' }).click();
     await page.getByLabel('Past schedules only').check();
-    await page.getByRole('button', { name: /Past semester/ }).click();
+    await page.getByRole('button', { name: /^Past semester\b/ }).click();
     await expect(page.getByRole('heading', { name: 'Past semester' })).toBeVisible();
-    await expect(page.getByRole('button', { name: /MWF classes/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^MWF classes\b/ })).toHaveCount(0);
     for (let attempt = 0; attempt < 2; attempt += 1) {
       await page.getByLabel('Actions for Past semester').click();
       await page.getByRole('button', { name: 'Mark courses complete' }).click();
@@ -100,12 +100,12 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
       await success.getByRole('button', { name: 'Done' }).click();
     }
     // Completing one schedule must not archive a different save that shares its courses.
-    await expect(page.getByRole('button', { name: /MWF classes/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^MWF classes\b/ })).toHaveCount(0);
     await page.getByLabel('Past schedules only').uncheck();
-    await expect(page.getByRole('button', { name: /MWF classes/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^MWF classes\b/ })).toBeVisible();
     await page.goto('http://localhost:3000/profile');
-    await expect(page.getByRole('checkbox', { name: /ICS 111/ })).toBeChecked();
-    await expect(page.getByRole('checkbox', { name: /ICS 141/ })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /^ICS 111 ·/ })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /^ICS 141 ·/ })).toBeChecked();
 
     expect(await prisma.completedCourse.findMany({
       where: { userId: user.id }, orderBy: { courseCode: 'asc' },
@@ -131,11 +131,11 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(page.getByText('was removed from My Schedules.')).toBeVisible();
 
     await page.goto('http://localhost:3000/profile');
-    await expect(page.getByRole('checkbox', { name: /ICS 141/ })).not.toBeChecked();
-    await expect(page.getByRole('checkbox', { name: /ICS 111/ })).toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /^ICS 141 ·/ })).not.toBeChecked();
+    await expect(page.getByRole('checkbox', { name: /^ICS 111 ·/ })).toBeChecked();
 
     await page.goto('http://localhost:3000/my-schedules');
-    await page.getByRole('button', { name: /MWF classes/ }).click();
+    await page.getByRole('button', { name: /^MWF classes\b/ }).click();
     await page.getByLabel('Actions for MWF classes').click();
     await page.getByRole('button', { name: 'Mark courses complete' }).click();
     await page.getByRole('dialog', { name: 'Mark courses complete?' })

@@ -1,16 +1,21 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { Badge, Button, Modal } from 'react-bootstrap';
-import { CheckCircleFill, ExclamationTriangleFill, InfoCircle, Search } from 'react-bootstrap-icons';
-import { courseParticipation, courseStatus, type IcsCourse } from '@/data/icsCourses';
+import { CheckCircleFill, ExclamationTriangleFill, InfoCircle, Search, StarFill } from 'react-bootstrap-icons';
+import { courseNumber, courseParticipation, courseStatus, type IcsCourse } from '@/data/icsCourses';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import { genEdDesignations } from '@/lib/schedule-gen-ed';
-import { generateRecommendedSchedules, ICS_COURSE_TERM, planYears, type CoursePreferences, type PlanYear } from '@/lib/schedule-builder';
-import type { getScheduleRecommendations, Recommendation } from '@/lib/schedule-recommendations';
+import { generateRecommendedSchedules, ICS_COURSE_TERM, type CoursePreferences, type SchedulePlanYear } from '@/lib/schedule-builder';
+import { storePrerequisiteDraft, type PrerequisiteConfirmation, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
+import { coversReviewedPrerequisites, type getScheduleRecommendations, type Recommendation } from '@/lib/schedule-recommendations';
 import CoursePreferencesModal from './course-preferences';
+import { scheduleDraftHref } from './schedule-draft';
+import { formatScheduleTime as formatTime, scheduleCourseColor as colorAt, schedulePlanYearLabel } from './schedule-presentation';
+import PlanYearPicker from './plan-year-picker';
 import ScheduleSave from './schedule-save';
 import { useScheduleLeaveWarning } from './use-schedule-leave-warning';
 import styles from './manual/manual-builder.module.css';
@@ -18,20 +23,19 @@ import builderStyles from './schedule-builder.module.css';
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const groups = ['Eligible', 'ICS', 'Requirements', 'Gen Eds'] as const;
-const colors = [
-  ['#d9ecdf', '#08753b'], ['#d9e8f8', '#2568ad'], ['#f6e8cd', '#a86e17'],
-  ['#e6def2', '#7856a7'], ['#f5dfe6', '#992c55'],
-];
 const badgeColors = { Core: 'success', Undergraduate: 'primary', Graduate: 'info', Noncredit: 'secondary' };
 type Result = ReturnType<typeof generateRecommendedSchedules>;
+type GeneratedResult = Result & { year: SchedulePlanYear; confirmations: PrerequisiteConfirmation[] };
 type Sections = Result['schedules'][number];
 type GenerationSummary = { classes: number; options: number };
+type GenerationFailure = Pick<Result, 'timeConflicts'> & { reason: string };
 type Generation = {
   show: boolean;
   barFilled: boolean;
   barGone: boolean;
   summary: GenerationSummary | null;
-  error: string;
+  result: GeneratedResult | null;
+  failure: GenerationFailure | null;
 };
 
 function CourseBadges({ code, category, tags = [] }: {
@@ -48,11 +52,6 @@ function CourseBadges({ code, category, tags = [] }: {
   </span>;
 }
 
-function formatTime(minutes: number) {
-  const hour = Math.floor(minutes / 60);
-  return `${hour % 12 || 12}:${String(minutes % 60).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
-}
-
 function readTime(value: FormDataEntryValue | null) {
   const [hour, minute] = String(value).split(':').map(Number);
   return hour * 60 + minute;
@@ -60,11 +59,6 @@ function readTime(value: FormDataEntryValue | null) {
 
 function hasDesignation(section: IcsCourse, designation: string) {
   return designation ? section.attrCodes?.includes(designation) : Boolean(section.attrCodes?.length);
-}
-
-function colorAt(index: number) {
-  const [fill, edge] = colors[index % colors.length];
-  return { '--course-fill': fill, '--course-edge': edge } as CSSProperties;
 }
 
 function WeeklyCalendar({ sections }: { sections: Sections }) {
@@ -75,16 +69,17 @@ function WeeklyCalendar({ sections }: { sections: Sections }) {
   const end = Math.ceil(Math.max(1020, ...meetings.map((meeting) => meeting.end)) / 60);
   const hours = Array.from({ length: end - start }, (_, index) => start + index);
   const duration = hours.length * 60;
+  const calendarDays = [...days, ...['Sat', 'Sun'].filter((day) => meetings.some((meeting) => meeting.days.includes(day)))];
 
   return (
     <div className={styles.calendarScroll}>
       <div className={styles.calendar} role="group" aria-label="Recurring weekly meetings"
-        style={{ gridTemplateColumns: `4rem repeat(${days.length}, minmax(0, 1fr))` }}>
+        style={{ gridTemplateColumns: `4rem repeat(${calendarDays.length}, minmax(0, 1fr))` }}>
         <div>
           <div className={styles.day}>Time</div>
           {hours.map((hour) => <div className={styles.hour} key={hour}>{formatTime(hour * 60)}</div>)}
         </div>
-        {days.map((day) => (
+        {calendarDays.map((day) => (
           <div key={day}>
             <div className={styles.day}>{day}</div>
             <div className={styles.dayBody} style={{ '--hours': hours.length } as CSSProperties}>
@@ -105,26 +100,46 @@ function WeeklyCalendar({ sections }: { sections: Sections }) {
   );
 }
 
-export default function ScheduleGenerator({ profile }: { profile: ReturnType<typeof getScheduleRecommendations> | null }) {
-  const [group, setGroup] = useState<(typeof groups)[number]>('Eligible');
-  const [planYear, setPlanYear] = useState<PlanYear>(profile?.initialYear ?? 1);
+export default function ScheduleGenerator({
+  profile, ownerId, initialSections, initiallySaved, prerequisiteDraft, draftNotice, draftYear,
+}: {
+  profile: ReturnType<typeof getScheduleRecommendations> | null;
+  ownerId?: number;
+  initialSections: Sections;
+  initiallySaved?: boolean;
+  prerequisiteDraft?: PrerequisiteDraft;
+  draftNotice?: string;
+  draftYear?: SchedulePlanYear;
+}) {
+  const router = useRouter();
+  const [group, setGroup] = useState<(typeof groups)[number]>(draftYear === 'graduate' ? 'ICS' : 'Eligible');
+  const [chosenYear, setChosenYear] = useState<SchedulePlanYear | null>(draftYear ?? null);
+  const planYear = chosenYear ?? profile?.initialYear ?? 1;
   const [showPlan, setShowPlan] = useState(false);
   const [query, setQuery] = useState('');
   const [target, setTarget] = useState('14');
   const [designation, setDesignation] = useState('');
+  const [genEdReview, setGenEdReview] = useState<{ code: string; designation: string } | null>(null);
   const [preferredDesignations, setPreferredDesignations] = useState<Record<string, string | undefined>>({});
-  const [preferred, setPreferred] = useState<string[]>(() => (
-    profile?.freshman && profile.recommendations.some(({ code }) => code === 'ICS 111') ? ['ICS 111'] : []
+  const [hasStarterPreference, setHasStarterPreference] = useState(() => (
+    Boolean(profile?.freshman && profile.recommendations.some(({ code, sections }) => code === 'ICS 111' && sections.length))
   ));
+  const [chosenCourses, setChosenCourses] = useState<string[]>([]);
+  const [retakes, setRetakes] = useState<string[]>([]);
+  const [retakeCourse, setRetakeCourse] = useState<Recommendation | null>(null);
   const [byCourse, setByCourse] = useState<Record<string, CoursePreferences | undefined>>({});
+  const [approved, setApproved] = useState<Record<string, string[] | undefined>>({});
+  const [prerequisiteDialog, setPrerequisiteDialog] = useState<{ course: Recommendation; stage: 'details' | 'prefer' | 'override' } | null>(null);
+  const [claimedCodes, setClaimedCodes] = useState<string[]>([]);
   const [editing, setEditing] = useState<{ code: string; preferences: CoursePreferences } | null>(null);
-  const [result, setResult] = useState<(Result & { year: PlanYear }) | null>(null);
+  const [result, setResult] = useState<GeneratedResult | null>(null);
   const [option, setOption] = useState(0);
   const [generation, setGeneration] = useState<Generation | null>(null);
+  const [generationFailure, setGenerationFailure] = useState<(GenerationFailure & { show: boolean }) | null>(null);
   const [message, setMessage] = useState('');
-  const [savedOptions, setSavedOptions] = useState(() => new Set<string>());
-  const planButton = useRef<HTMLButtonElement>(null);
-  const planCloseButton = useRef<HTMLButtonElement>(null);
+  const [savedOptions, setSavedOptions] = useState(() => new Set(initiallySaved
+    ? [JSON.stringify(initialSections.map(({ crn }) => crn).sort())] : []));
+  const [profileOpened, setProfileOpened] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const saveButton = useRef<HTMLButtonElement>(null);
   const generateButton = useRef<HTMLButtonElement>(null);
@@ -132,16 +147,46 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
   const saveWhenClosed = useRef(false);
   const isGenerating = generation !== null;
   const catalog = profile?.recommendations ?? [];
-  const sample = profile?.samplePlan[planYear];
+  const completedCodes = new Set(catalog.filter(({ completed }) => completed).map(({ code }) => code));
+  const preferred = (hasStarterPreference && planYear === 1 ? ['ICS 111', ...chosenCourses] : chosenCourses)
+    .filter((code) => !completedCodes.has(code) || retakes.includes(code));
+  const dialogCourse = prerequisiteDialog && (
+    catalog.find(({ code }) => code === prerequisiteDialog.course.code) ?? prerequisiteDialog.course
+  );
+  const missingPrerequisites = dialogCourse?.prerequisiteCourses?.filter(({ recorded }) => !recorded) ?? [];
+  const selectedClaims = missingPrerequisites.filter(({ code }) => claimedCodes.includes(code)).map(({ code }) => code);
+  const verifiedInProfile = Boolean(dialogCourse?.sections.length || dialogCourse?.retakeSections?.length);
+  const canAddPreference = verifiedInProfile || (dialogCourse && coversReviewedPrerequisites(dialogCourse, selectedClaims));
   const genEdCatalog = catalog.filter(({ category }) => category === 'Gen Eds');
-  const recommendations = catalog.filter(({ years }) => years.includes(planYear));
+  const genEdReviewCourse = genEdCatalog.find(({ code }) => code === genEdReview?.code);
+  const genEdReviewRequirements = genEdReview && [...new Set(genEdReviewCourse?.sectionsToReview
+    ?.filter((section) => hasDesignation(section, genEdReview.designation))
+    .flatMap(({ prerequisites }) => prerequisites ? [prerequisites] : []))];
+  const showIcsCourse = (course: Recommendation) => {
+    const graduate = courseStatus(course.code) === 'Graduate';
+    return planYear === 'graduate' ? graduate : !graduate && (course.core || (planYear === 4 && courseNumber(course.code) >= 400));
+  };
+  const inPlan = (course: Recommendation) => course.category === 'ICS' ? showIcsCourse(course) : planYear !== 'graduate';
+  const confirmedCourses = new Set(catalog.flatMap((course) => inPlan(course) ? approved[course.code] ?? [] : []));
   const eligible = catalog.flatMap((course) => {
+    if (confirmedCourses.has(course.code) || !inPlan(course)) return [];
+    if (course.completed) {
+      if (!retakes.includes(course.code) || !preferred.includes(course.code)) return [];
+      const sections = approved[course.code] ? course.sectionsToReview : course.retakeSections;
+      return sections?.length ? [{ ...course, sections }] : [];
+    }
     const selectedTag = preferredDesignations[course.code];
     if (selectedTag !== undefined) {
-      const sections = course.sections.filter((section) => hasDesignation(section, selectedTag));
+      const candidates = approved[course.code] ? [...course.sections, ...(course.sectionsToReview ?? [])] : course.sections;
+      const sections = candidates.filter((section) => hasDesignation(section, selectedTag));
+      return sections.length ? [{ ...course, sections, limits: approved[course.code] ? [] : course.limits }] : [];
+    }
+    if (preferred.includes(course.code)) {
+      const sections = approved[course.code] ? course.sectionsToReview ?? [] : course.sections;
       return sections.length ? [{ ...course, sections }] : [];
     }
-    const automatic = course.category !== 'Gen Eds' || (planYear === 1 && course.limits.includes('global-foundations'));
+    const automatic = !course.browseOnly && (course.category !== 'Gen Eds'
+      || (planYear === 1 && course.limits.includes('global-foundations')));
     return course.years.includes(planYear) && automatic && course.sections.length ? [course] : [];
   });
   const eligibleByCode = new Map(eligible.map((course) => [course.code, course]));
@@ -149,48 +194,140 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
     const course = eligibleByCode.get(code);
     return course ? [course] : [];
   });
-  const sections = result?.schedules[option] ?? [];
-  const key = JSON.stringify(sections.map(({ crn }) => crn).sort());
+  const visibleResult = isGenerating ? null : result;
+  const currentSections = result?.schedules[option] ?? initialSections;
+  const activeDraft = result ? undefined : prerequisiteDraft;
+  const sections = isGenerating ? [] : currentSections;
+  const crns = sections.map(({ crn }) => crn);
+  const confirmations = visibleResult?.confirmations.filter(({ crn }) => crns.includes(crn)) ?? [];
+  const key = JSON.stringify(currentSections.map(({ crn }) => crn).sort());
   const credits = sections.reduce((total, section) => total + Number(section.credits), 0);
-  const warning = useScheduleLeaveWarning(sections.length > 0 && !savedOptions.has(key));
+  const warning = useScheduleLeaveWarning(currentSections.length > 0 && !savedOptions.has(key));
   const subjects = group === 'Gen Eds' ? genEdCatalog.filter(({ genEdTags }) => (
     designation ? genEdTags?.includes(designation) : genEdTags?.length
-  )) : group === 'Requirements' ? recommendations : eligible;
-  const matches = subjects.filter(({ code, title, category }) => {
-    if (group !== 'Eligible' && group !== 'Gen Eds' && category !== group) return false;
+  )) : group === 'Requirements' ? catalog.filter(({ category }) => category === 'Requirements')
+    : group === 'ICS' ? catalog.filter((course) => course.category === 'ICS' && showIcsCourse(course)) : eligible;
+  const recommendedForYear = ({ browseOnly, years }: Recommendation) => planYear !== 'graduate' && !browseOnly && years.includes(planYear);
+  const visibleGroups = planYear === 'graduate' ? groups.filter((label) => label === 'ICS' || label === 'Eligible') : groups;
+  const matches = subjects.filter(({ code, title }) => {
     const search = query.trim().toLowerCase();
     return code.toLowerCase().replaceAll(' ', '').includes(search.replaceAll(' ', '')) || title.toLowerCase().includes(search);
+  }).sort((a, b) => {
+    if (group !== 'ICS' && group !== 'Requirements') return 0;
+    const completionOrder = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
+    return completionOrder || Number(recommendedForYear(b)) - Number(recommendedForYear(a));
   });
 
   useEffect(() => {
-    if (showPlan) planCloseButton.current?.focus({ preventScroll: true });
-  }, [showPlan]);
-
-  useEffect(() => {
-    if (generation === null && restoreGenerateFocus.current) {
+    if (generation === null && generationFailure === null && restoreGenerateFocus.current) {
       restoreGenerateFocus.current = false;
       generateButton.current?.focus({ preventScroll: true });
     }
-  }, [generation]);
+  }, [generation, generationFailure]);
 
   useEffect(() => {
     if (!generation?.show || !generation.barGone) return;
     const timer = window.setTimeout(() => {
-      setMessage(generation.error);
       setGeneration((current) => current ? { ...current, show: false } : null);
     }, 1100);
     return () => window.clearTimeout(timer);
   }, [generation]);
 
-  function closePlan() {
-    setShowPlan(false);
-    planButton.current?.focus({ preventScroll: true });
-  }
+  useEffect(() => {
+    if (!profileOpened) return;
+    function refreshProfile() {
+      router.refresh();
+    }
+    function refreshWhenVisible() {
+      if (document.visibilityState === 'visible') refreshProfile();
+    }
+    window.addEventListener('focus', refreshProfile);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
+    return () => {
+      window.removeEventListener('focus', refreshProfile);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
+    };
+  }, [profileOpened, router]);
 
   function toggle(code: string, tag?: string) {
     const selected = preferred.includes(code);
-    setPreferred((current) => selected ? current.filter((item) => item !== code) : [...current, code]);
+    if (code === 'ICS 111') setHasStarterPreference(false);
+    setChosenCourses((current) => {
+      const otherCourses = current.filter((item) => item !== code);
+      return selected ? otherCourses : [...otherCourses, code];
+    });
     setPreferredDesignations((current) => ({ ...current, [code]: selected ? undefined : tag }));
+    if (selected) {
+      setApproved((current) => ({ ...current, [code]: undefined }));
+      setRetakes((current) => current.filter((retake) => retake !== code));
+    }
+  }
+
+  function confirmGenEdPreference() {
+    if (!genEdReview) return;
+    const { code, designation: selectedDesignation } = genEdReview;
+    setApproved((current) => ({ ...current, [code]: [] }));
+    toggle(code, selectedDesignation);
+    setGenEdReview(null);
+  }
+
+  function closePrerequisites() {
+    setProfileOpened(false);
+    setPrerequisiteDialog(null);
+  }
+
+  function showPrerequisites(course: Recommendation, confirm = false) {
+    setClaimedCodes([]);
+    setPrerequisiteDialog({ course, stage: confirm ? 'prefer' : 'details' });
+  }
+
+  function confirmRetake() {
+    if (!retakeCourse) return;
+    const { code, retakeSections } = retakeCourse;
+    setRetakeCourse(null);
+    if (retakeSections?.length) {
+      setRetakes((current) => [...current, code]);
+      toggle(code);
+    } else {
+      showPrerequisites(retakeCourse, true);
+    }
+  }
+
+  function confirmPreference() {
+    if (!prerequisiteDialog || !dialogCourse) return;
+    const { code } = dialogCourse;
+    if (verifiedInProfile) {
+      if (dialogCourse.completed) setRetakes((current) => [...current, code]);
+      toggle(code);
+    } else if (canAddPreference || prerequisiteDialog.stage === 'override') {
+      if (dialogCourse.completed) setRetakes((current) => [...current, code]);
+      setApproved((current) => ({
+        ...current, ...Object.fromEntries(selectedClaims.map((claim) => [claim, undefined])), [code]: selectedClaims,
+      }));
+      setPreferredDesignations((current) => ({
+        ...current, ...Object.fromEntries(selectedClaims.map((claim) => [claim, undefined])), [code]: undefined,
+      }));
+      if (code === 'ICS 111' || selectedClaims.includes('ICS 111')) setHasStarterPreference(false);
+      setChosenCourses((current) => [...current.filter((item) => item !== code && !selectedClaims.includes(item)), code]);
+    } else {
+      setPrerequisiteDialog({ ...prerequisiteDialog, stage: 'override' });
+      return;
+    }
+    closePrerequisites();
+  }
+
+  function editInManualBuilder() {
+    let token = activeDraft?.token;
+    if (visibleResult?.confirmations.length && ownerId !== undefined) {
+      try {
+        token = crypto.randomUUID();
+        storePrerequisiteDraft({ token, ownerId }, visibleResult.confirmations);
+      } catch {
+        setMessage('Browser storage is unavailable. Save this option in the Generator to keep your prerequisite confirmations.');
+        return;
+      }
+    }
+    router.push(scheduleDraftHref('manual', crns, token, planYear));
   }
 
   function readPreferences(values: FormData): Required<CoursePreferences> {
@@ -217,27 +354,48 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
       return;
     }
     setMessage('');
-    setGeneration({ show: true, barFilled: false, barGone: false, summary: null, error: '' });
+    setGeneration({ show: true, barFilled: false, barGone: false, summary: null, result: null, failure: null });
     let summary: GenerationSummary = { classes: 0, options: 0 };
-    let error = '';
+    let failure: GenerationFailure | null = null;
+    let generated: GeneratedResult | null = null;
     try {
       await new Promise<void>((resolve) => window.setTimeout(resolve, 200));
       const next = generateRecommendedSchedules(eligible, activePreferred.map(({ code }) => code), goal, profile.limits, { ...preferences, byCourse });
       if (!next.schedules.length) {
-        let detail = 'Try widening your time window, choosing more days, or changing your preferred courses.';
-        if (next.unavailable.length) detail = `${next.unavailable.join(', ')} has no section that matches your preferences.`;
-        else if (next.requiredMinimum > goal) detail = `Your preferred courses need at least ${next.requiredMinimum} credits. Raise the target or remove a preference.`;
-        else if (activePreferred.length > 1) detail = 'Choose preferred courses that can fit together. Sections may overlap or courses may fulfill the same requirement.';
-        error = `No schedule fits. ${detail}`;
+        let reason = 'No combination fit your preferences. Try widening your time window or changing your preferred courses.';
+        if (next.unavailable.length) {
+          reason = `${next.unavailable.join(', ')} had no sections that matched your days, time window, and class format.`;
+        } else if (next.requiredMinimum > goal) {
+          reason = `Your preferred courses need at least ${next.requiredMinimum} credits. Raise the target or remove a preference.`;
+        } else if (next.minimumAvailableCredits === null) {
+          reason = 'No eligible sections matched your days, time window, and class format.';
+        } else if (next.minimumAvailableCredits > goal) {
+          reason = `The lowest-credit course that matches your preferences is ${next.minimumAvailableCredits} credits. Raise your credit target.`;
+        } else if (next.searchLimited) {
+          reason = 'The search reached its limit before it found a fit. Try changing your preferred courses or time window.';
+        } else if (next.blockedRequirements.length) {
+          reason = `The remaining degree requirements limited which preferred courses could be scheduled together, including ${next.blockedRequirements.join(', ')}.`;
+        } else if (next.timeConflicts.length) {
+          reason = 'Preferred sections overlap. Try changing a course’s time preferences or removing it from the preferred list.';
+        }
+        failure = { reason, timeConflicts: next.timeConflicts };
       } else {
         summary = { classes: next.schedules[0].length, options: next.schedules.length };
-        setOption(0);
-        setResult({ ...next, year: planYear });
+        const includedCourses = new Set(next.schedules.flat().map(({ code }) => code));
+        const confirmations = [...includedCourses].flatMap((code) => {
+          const claims = approved[code] ?? [];
+          if (!claims.length) return [];
+          return Object.entries(eligibleByCode.get(code)?.prerequisiteCodesByCrn ?? {}).flatMap(([crn, allowed]) => {
+            const codes = claims.filter((claim) => allowed.includes(claim));
+            return codes.length ? [{ crn, codes }] : [];
+          });
+        });
+        generated = { ...next, year: planYear, confirmations };
       }
     } catch {
-      error = 'Could not generate schedules. Try again.';
+      failure = { reason: 'Something went wrong during generation. Try again.', timeConflicts: [] };
     }
-    setGeneration((current) => current ? { ...current, summary, error } : null);
+    setGeneration((current) => current ? { ...current, summary, result: generated, failure } : null);
   }
 
   return (
@@ -246,62 +404,28 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
         <span><Link href="/">Home</Link> / Schedule Builder</span>
         <div className={styles.planHeader}>
           <h1>Schedule Builder</h1>
-          <Link href="/schedule-builder/manual">Manual Builder</Link>
+          {!result && <button type="button" className="btn btn-outline-success" disabled={isGenerating}
+            onClick={editInManualBuilder}>Manual Builder</button>}
         </div>
       </header>
 
       <div className={styles.workspace}>
-        <section className={`${styles.panel} ${styles.picker}`} aria-label="Generator preferences" onKeyDown={(event) => {
-          if (showPlan && event.key === 'Escape') {
-            event.preventDefault();
-            closePlan();
-          }
-        }}>
+        <section className={`${styles.panel} ${styles.picker}`} aria-label="Generator preferences">
           <div className={styles.summary}>
             <h2>Suggested courses</h2>
             <p>{ICS_COURSE_TERM}{profile && ` · ${profile.name}`}</p>
           </div>
           {!profile ? <p><Link href="/auth/signin">Sign in</Link> for course suggestions.</p> : (
             <>
-              <div className={builderStyles.yearPicker}>
-                <label>Plan year
-                  <select className="form-select" value={planYear} disabled={isGenerating} onChange={(event) => {
-                    setPlanYear(Number(event.target.value) as PlanYear);
-                    setQuery('');
-                    setMessage('');
-                  }}>
-                    {planYears.map((year) => <option key={year} value={year}>Year {year}</option>)}
-                  </select>
-                </label>
-                <button type="button" ref={planButton} className={builderStyles.yearPlanInfo}
-                  aria-label={showPlan ? 'Hide year plan' : 'View year plan'} title={showPlan ? 'Hide year plan' : 'View year plan'}
-                  aria-expanded={showPlan} aria-controls={showPlan ? 'year-plan-panel' : undefined}
-                  onClick={() => showPlan ? closePlan() : setShowPlan(true)}>
-                  <InfoCircle size={19} aria-hidden="true" />
-                </button>
-              </div>
-              {showPlan && sample && <section id="year-plan-panel" className={`${styles.sectionDrawer} ${builderStyles.yearPlan}`}
-                aria-labelledby="sample-plan-title">
-                <div className={styles.drawerHeader}>
-                  <div>
-                    <h3 id="sample-plan-title">Year {planYear} sample plan</h3>
-                    <a className="small" href={profile.planSource}>Plan source</a>
-                  </div>
-                  <button type="button" className="btn-close" ref={planCloseButton} aria-label="Close year plan" onClick={closePlan} />
-                </div>
-                <div className={builderStyles.semesters}>
-                  {(['fall', 'spring'] as const).map((semester) => (
-                    <div key={semester}>
-                      <h4>{semester === 'fall' ? 'Fall' : 'Spring'}</h4>
-                      <ul>
-                        {sample[semester].map((course) => <li key={course}>{course}</li>)}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </section>}
+              <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
+                open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
+                  setChosenYear(year);
+                  if (year === 'graduate') setGroup('ICS');
+                  setQuery('');
+                  setMessage('');
+                }} />
               <div className={`${styles.controls} ${builderStyles.courseGroups}`} role="group" aria-label="Course group">
-                {groups.map((label) => <button key={label} type="button" data-group={label} aria-pressed={group === label}
+                {visibleGroups.map((label) => <button key={label} type="button" data-group={label} aria-pressed={group === label}
                   onClick={() => setGroup(label)}>{label}</button>)}
               </div>
               <div className={styles.searchField}>
@@ -322,35 +446,73 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
                 EBICSA only sees courses recorded in your <Link href="/profile">Profile</Link>. Check STAR for transfer credit, placement, and prerequisites.
               </p>}
               {matches.length > 0 ? <ul className={`${styles.results} ${builderStyles.suggestions}`} aria-label="Suggested courses" tabIndex={0}>
-                {matches.map(({ code, title, reason, category, sections: courseSections, available, prerequisites, genEdTags, openGenEdTags }) => {
+                {matches.map((course) => {
+                  const { code, title, reason, category, sections: courseSections, available, prerequisites,
+                    genEdTags, sectionsToReview, completed, retakeSections } = course;
                   const selected = preferred.includes(code);
                   const browsingGenEd = group === 'Gen Eds';
                   const cardGroup = browsingGenEd ? 'Gen Eds' : category;
                   const tags = browsingGenEd || category === 'Gen Eds' ? genEdTags ?? [] : [];
-                  const sectionOpen = browsingGenEd
-                    ? (designation ? openGenEdTags?.includes(designation) : Boolean(openGenEdTags?.length)) : available;
                   const canPrefer = browsingGenEd
                     ? courseSections.some((section) => hasDesignation(section, designation)) : courseSections.length > 0;
                   const badges = <CourseBadges code={code} category={cardGroup} tags={tags} />;
-                  if (!canPrefer && !selected) return <li key={code}>
-                    <details className={builderStyles.requirementCard} data-group={cardGroup}>
-                      <summary>
-                        <strong>{code}</strong> · {title}{tags.length > 0 && badges}
-                        <span className={builderStyles.requirementMeta}>
-                          {!browsingGenEd && <span>{reason}</span>}
+                  if (category !== 'Gen Eds') {
+                    const needsReview = !canPrefer && Boolean(sectionsToReview?.length);
+                    const canRetake = completed && Boolean(retakeSections?.length || sectionsToReview?.length);
+                    const actionName = selected ? 'Remove preference for' : completed ? 'Retake' : 'Prefer';
+                    return <li key={code}>
+                      <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
+                        <div><strong>{code}</strong> · {title}{badges}</div>
+                        {completed && <small className="d-block fw-semibold">Completed in My Profile</small>}
+                        {recommendedForYear(course) && <span className={builderStyles.recommendedBadge}>
+                          <StarFill aria-hidden="true" /> Recommended for Year {planYear}
+                        </span>}
+                        {group === 'Requirements' && <small className="d-block">{reason}</small>}
+                        <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
+                          {(prerequisites?.length || !canPrefer) ? <button type="button"
+                            aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
+                            <InfoCircle aria-hidden="true" /> Prerequisites
+                          </button> : null}
+                          {(canPrefer || needsReview || canRetake || selected) && <button type="button" aria-pressed={selected}
+                            disabled={isGenerating || (!selected && confirmedCourses.has(code))}
+                            aria-label={`${actionName} ${code}`}
+                            onClick={() => {
+                              if (selected) toggle(code);
+                              else if (completed) setRetakeCourse(course);
+                              else if (needsReview) showPrerequisites(course, true);
+                              else toggle(code);
+                            }}>
+                            {selected ? 'Preferred' : actionName}
+                          </button>}
+                          {!available && <small>No open weekday sections</small>}
+                        </div>
+                      </div>
+                    </li>;
+                  }
+                  if (!canPrefer && !selected) {
+                    const selectedDesignation = browsingGenEd ? designation : '';
+                    const canReview = !completed && sectionsToReview?.some((section) => hasDesignation(section, selectedDesignation));
+                    return <li key={code}>
+                      <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
+                        <div><strong>{code}</strong> · {title}{badges}</div>
+                        {completed ? <small className="d-block fw-semibold">Completed in My Profile</small> : (
                           <span className={builderStyles.requirementWarning}>
-                            {sectionOpen && <ExclamationTriangleFill aria-hidden="true" />}
-                            {sectionOpen ? 'Check prerequisites' : 'No open weekday sections'}
+                            {canReview && <ExclamationTriangleFill aria-hidden="true" />}
+                            {canReview ? 'Check prerequisites' : 'No open weekday sections'}
                           </span>
-                        </span>
-                      </summary>
-                      {prerequisites?.length ? (
-                        <ul className={builderStyles.prerequisiteList}>
-                          {prerequisites.map((text) => <li key={text}>{text}</li>)}
-                        </ul>
-                      ) : <p className="small px-2 pb-2">Check the UH catalog for prerequisites.</p>}
-                    </details>
-                  </li>;
+                        )}
+                        <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
+                          {!!prerequisites?.length && <button type="button" aria-label={`Prerequisites for ${code}`}
+                            onClick={() => showPrerequisites(course)}>
+                            <InfoCircle aria-hidden="true" /> Prerequisites
+                          </button>}
+                          {canReview && <button type="button" aria-label={`Prefer ${code}`}
+                            disabled={isGenerating || confirmedCourses.has(code)}
+                            onClick={() => setGenEdReview({ code, designation: selectedDesignation })}>Prefer</button>}
+                        </div>
+                      </div>
+                    </li>;
+                  }
                   return <li key={code}>
                     <button type="button" data-group={cardGroup} aria-pressed={selected} disabled={isGenerating} onClick={() => toggle(code, browsingGenEd ? designation : undefined)}
                       aria-label={`${selected ? 'Remove preference for' : 'Prefer'} ${code}`}>
@@ -437,19 +599,32 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
           <div className={styles.planHeader}>
             <div className={styles.summary}>
               <h2>Weekly calendar</h2>
-              {result && <p aria-live="polite"><span>Year {result.year} · </span><span>{credits} of {result.target} target credits</span></p>}
+              {visibleResult && <p aria-live="polite"><span>{schedulePlanYearLabel(visibleResult.year)} · </span><span>{credits} of {visibleResult.target} target credits</span></p>}
+              {!visibleResult && sections.length > 0 && <p aria-live="polite">From Manual Builder · {credits} credits</p>}
             </div>
-            <div className={styles.saveArea}>
-              <ScheduleSave key={key} term={ICS_COURSE_TERM} crns={sections.map(({ crn }) => crn)}
-                disabled={!sections.length || isGenerating} reveal="beside" buttonRef={saveButton}
+            <div className={`${styles.saveArea} ${builderStyles.scheduleActions}`}>
+              {visibleResult && sections.length > 0 && <button type="button" className={`btn btn-outline-success ${builderStyles.manualAction}`}
+                onClick={editInManualBuilder} aria-label="Edit in Manual Builder" aria-describedby="manual-builder-info">
+                <span>Edit in Manual Builder</span>
+                <span className={builderStyles.manualInfo}>
+                  <InfoCircle size={16} aria-hidden="true" />
+                  <span id="manual-builder-info" role="tooltip" className={builderStyles.manualTooltip}>
+                    Open this schedule with its sections selected. Add classes, swap sections, or remove classes,
+                    then save when you’re ready.
+                  </span>
+                </span>
+              </button>}
+              <ScheduleSave key={key} term={ICS_COURSE_TERM} crns={crns} confirmations={confirmations}
+                prerequisiteDraft={activeDraft} disabled={!sections.length || isGenerating} reveal="beside" buttonRef={saveButton}
                 onSaved={() => setSavedOptions((current) => new Set(current).add(key))} />
             </div>
           </div>
+          {!result && draftNotice && <p className="alert alert-warning" role="alert">{draftNotice}</p>}
           <WeeklyCalendar sections={sections} />
-          {result && result.schedules.length > 1 && <div className={styles.controls} aria-label="Schedule options">
+          {visibleResult && visibleResult.schedules.length > 1 && <div className={styles.controls} aria-label="Schedule options">
             <button type="button" disabled={option === 0 || isGenerating} onClick={() => setOption(option - 1)}>‹ Previous</button>
-            <span aria-live="polite" className="small">{option + 1} of {result.schedules.length} options</span>
-            <button type="button" disabled={option === result.schedules.length - 1 || isGenerating}
+            <span aria-live="polite" className="small">{option + 1} of {visibleResult.schedules.length} options</span>
+            <button type="button" disabled={option === visibleResult.schedules.length - 1 || isGenerating}
               onClick={() => setOption(option + 1)}>Next ›</button>
           </div>}
           <h2>Selected sections</h2>
@@ -463,8 +638,8 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
               </div>
             </div>)}
           </div> : <p className="small text-muted">No sections yet.</p>}
-          {result && credits < result.target && <p className="small" role="status">
-            {result.searchLimited ? 'Below your target.' : 'Closest fit under your target.'}
+          {visibleResult && credits < visibleResult.target && <p className="small" role="status">
+            {visibleResult.searchLimited ? 'Below your target.' : 'Closest fit under your target.'}
           </p>}
         </section>
       </div>
@@ -473,21 +648,26 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
         aria-labelledby="schedule-generation-title" className={builderStyles.generationModal}
         dialogClassName={builderStyles.generationDialog}
         onExited={() => {
-          restoreGenerateFocus.current = true;
+          if (generation?.result) {
+            setResult(generation.result);
+            setOption(0);
+          }
+          if (generation?.failure) setGenerationFailure({ ...generation.failure, show: true });
+          else restoreGenerateFocus.current = true;
           setGeneration(null);
         }}>
         <Modal.Title as="h2" id="schedule-generation-title" className="visually-hidden">Generating schedule</Modal.Title>
         <Modal.Body className={builderStyles.generationBody}>
           {generation?.barGone && generation.summary ? (
             <div className={builderStyles.generationStatus} role="status">
-              {generation.summary.options > 0 ? <>
+              {generation.failure ? <>
+                <ExclamationTriangleFill className="text-warning" size={32} aria-hidden="true" />
+                <strong className="fs-5">No schedules generated</strong>
+              </> : <>
                 <CheckCircleFill className="text-success" size={32} aria-hidden="true" />
                 <strong className="fs-5 text-success">Success!</strong>
                 <strong>{generation.summary.classes} {generation.summary.classes === 1 ? 'class' : 'classes'} in the first schedule</strong>
                 <span>{generation.summary.options} {generation.summary.options === 1 ? 'schedule option' : 'schedule options'} generated</span>
-              </> : <>
-                <ExclamationTriangleFill className="text-warning" size={28} aria-hidden="true" />
-                <strong>0 classes generated</strong>
               </>}
             </div>
           ) : (
@@ -508,6 +688,145 @@ export default function ScheduleGenerator({ profile }: { profile: ReturnType<typ
           )}
         </Modal.Body>
       </Modal>
+
+      <Modal show={generationFailure?.show ?? false} centered scrollable backdrop="static" keyboard={false}
+        restoreFocus={false} aria-labelledby="generation-failure-title"
+        onHide={() => setGenerationFailure((current) => current ? { ...current, show: false } : null)}
+        onExited={() => {
+          restoreGenerateFocus.current = true;
+          setGenerationFailure(null);
+        }}>
+        <Modal.Header closeButton>
+          <Modal.Title as="h2" id="generation-failure-title" className="d-flex align-items-center gap-2">
+            <ExclamationTriangleFill className="text-warning flex-shrink-0" aria-hidden="true" />
+            No schedule generated
+          </Modal.Title>
+        </Modal.Header>
+        {generationFailure && <Modal.Body>
+          <p className={generationFailure.timeConflicts.length ? undefined : 'mb-0'}>{generationFailure.reason}</p>
+          {generationFailure.timeConflicts.length > 0 && <>
+            <h3 className="h6">Overlapping section times</h3>
+            <ul className="list-group">
+              {generationFailure.timeConflicts.map(({ days: sharedDays, first, second }) => (
+                <li className="list-group-item" key={JSON.stringify([sharedDays, first, second])}>
+                  <strong>{sharedDays.join(' / ')}</strong>
+                  {[first, second].map(({ code, crn, section, start, end }) => (
+                    <div key={crn} className="small">
+                      {code} · Section {section ?? crn} · {formatTime(start)}–{formatTime(end)}
+                    </div>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </>}
+        </Modal.Body>}
+      </Modal>
+
+      {genEdReview && genEdReviewCourse && (
+        <Modal show centered onHide={() => setGenEdReview(null)} aria-labelledby="gen-ed-preference-title">
+          <Modal.Header closeButton>
+            <Modal.Title id="gen-ed-preference-title">Prefer {genEdReviewCourse.code}?</Modal.Title>
+          </Modal.Header>
+          <Modal.Body>
+            <p className="alert alert-warning">
+              <ExclamationTriangleFill className="me-2" aria-hidden="true" />
+              Check the prerequisites and enrollment restrictions in STAR before registering for this course.
+            </p>
+            {!!genEdReviewRequirements?.length && <ul>
+              {genEdReviewRequirements.map((requirement) => <li key={requirement}>{requirement}</li>)}
+            </ul>}
+            <p className="mb-0">Add this course as a preference for your generated schedule?</p>
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="outline-secondary" onClick={() => setGenEdReview(null)}>Cancel</Button>
+            <Button variant="warning" onClick={confirmGenEdPreference}>Prefer anyway</Button>
+          </Modal.Footer>
+        </Modal>
+      )}
+
+      {retakeCourse && <Modal show centered onHide={() => setRetakeCourse(null)} aria-labelledby="retake-title">
+        <Modal.Header closeButton>
+          <Modal.Title id="retake-title">Retake {retakeCourse.code}?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          My Profile already lists this course as completed. Do you want to include it in your next generated schedule?
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="outline-secondary" onClick={() => setRetakeCourse(null)}>Cancel</Button>
+          <Button variant="success" onClick={confirmRetake}>Prefer retake</Button>
+        </Modal.Footer>
+      </Modal>}
+
+      {prerequisiteDialog && dialogCourse && <Modal show centered
+        onHide={closePrerequisites} aria-labelledby="prerequisite-title">
+        <Modal.Header closeButton>
+          <Modal.Title id="prerequisite-title">
+            {prerequisiteDialog.stage === 'override'
+              ? `Add ${dialogCourse.code} without confirmed prerequisites?`
+              : `${dialogCourse.code} prerequisites`}
+          </Modal.Title>
+        </Modal.Header>
+        {prerequisiteDialog.stage === 'override' ? <>
+          <Modal.Body>
+            Are you sure you want to prefer this course? STAR may prevent you from registering if you don’t meet its prerequisites.
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="outline-secondary"
+              onClick={() => setPrerequisiteDialog({ ...prerequisiteDialog, stage: 'prefer' })}>Review prerequisites</Button>
+            <Button variant="warning" onClick={confirmPreference}>Add anyway</Button>
+          </Modal.Footer>
+        </> : <>
+          <Modal.Body>
+            {prerequisiteDialog.stage === 'prefer' && !verifiedInProfile && (
+              canAddPreference
+                ? <p>Check STAR for any grade or placement requirements before registering.</p>
+                : <p className="alert alert-warning">Your prerequisites are still unverified.</p>
+            )}
+            {dialogCourse.prerequisites?.length ? <ul>
+              {dialogCourse.prerequisites.map((text) => <li key={text}>{text}</li>)}
+            </ul> : <p>Prerequisites are unavailable in this catalog snapshot.</p>}
+            <p>
+              Want to update your completed courses? Go to{' '}
+              <Link href="/profile" target="_blank" rel="noopener"
+                onClick={() => setProfileOpened(true)}>My Profile</Link>.
+            </p>
+            {profileOpened && prerequisiteDialog.stage === 'prefer' && (
+              <Button variant="link" className="p-0 mb-2" onClick={() => router.refresh()}>
+                Refresh completed courses
+              </Button>
+            )}
+            {prerequisiteDialog.stage === 'prefer' && <>
+              <p className="mb-1 fw-semibold">Recorded in My Profile</p>
+              <p>{dialogCourse.prerequisiteCourses?.filter(({ recorded }) => recorded)
+                .map(({ code, grade }) => `${code} (${grade ?? 'no grade recorded'})`).join(', ') || 'No listed prerequisite courses are recorded.'}</p>
+              {!verifiedInProfile && missingPrerequisites.length > 0 && <fieldset>
+                <legend className="fs-6 fw-semibold">Which prerequisites have you completed with the required grades?</legend>
+                {missingPrerequisites.map(({ code }) => (
+                  <label key={code} className="d-block">
+                    <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-2`} checked={claimedCodes.includes(code)}
+                      onChange={(event) => {
+                        const checked = event.target.checked;
+                        setClaimedCodes((current) => checked ? [...current, code] : current.filter((claim) => claim !== code));
+                      }} />
+                    {code}
+                  </label>
+                ))}
+                <p className="small mt-2 mb-0">Checked courses are added to My Profile when you save a schedule that uses them as prerequisites.</p>
+              </fieldset>}
+            </>}
+          </Modal.Body>
+          <Modal.Footer>
+            <Button variant="outline-secondary" onClick={closePrerequisites}>
+              {prerequisiteDialog.stage === 'prefer' ? 'Cancel' : 'Close'}
+            </Button>
+            {prerequisiteDialog.stage === 'prefer' && (
+              <Button variant={canAddPreference ? 'success' : 'warning'} onClick={confirmPreference}>
+                {canAddPreference ? 'Add' : 'Add with warning'}
+              </Button>
+            )}
+          </Modal.Footer>
+        </>}
+      </Modal>}
 
       {editing && <CoursePreferencesModal key={editing.code} code={editing.code} dataTerm={ICS_COURSE_TERM}
         weekdays={days} sections={eligible.find(({ code }) => code === editing.code)?.sections}

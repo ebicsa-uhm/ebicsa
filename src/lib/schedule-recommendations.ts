@@ -1,6 +1,6 @@
 import { allCourses } from '../data/courseCatalog';
-import { DEGREE_PATHWAYS, RELATED_COURSE_TITLES, type IcsCourse } from '../data/icsCourses';
-import { parseSection, planYears, type PlanYear } from './schedule-builder';
+import { courseStatus, DEGREE_PATHWAYS, RELATED_COURSE_TITLES, type IcsCourse } from '../data/icsCourses';
+import { parseSection, planYears, type PlanYear, type SchedulePlanYear } from './schedule-builder';
 import { sectionGenEdTags } from './schedule-gen-ed';
 import { getSamplePlan, samplePlanCourseYears } from './schedule-plan';
 
@@ -13,12 +13,18 @@ export type Recommendation = {
   reason: string;
   sections: IcsCourse[];
   limits: string[];
-  years: PlanYear[];
+  years: SchedulePlanYear[];
   category: 'ICS' | 'Requirements' | 'Gen Eds';
   available?: boolean;
   prerequisites?: string[];
   genEdTags?: string[];
-  openGenEdTags?: string[];
+  core?: boolean;
+  browseOnly?: boolean;
+  completed?: boolean;
+  retakeSections?: IcsCourse[];
+  sectionsToReview?: IcsCourse[];
+  prerequisiteCourses?: { code: string; recorded: boolean; grade: string | null }[];
+  prerequisiteCodesByCrn?: Record<string, string[]>;
 };
 
 const grades = ['D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+'];
@@ -90,16 +96,52 @@ function prerequisiteRule(code: string, text: string): Rule | null {
   return rule;
 }
 
+export function prerequisiteCourseCodes(code: string, text: string) {
+  const rule = prerequisiteRule(code, text);
+  return [...new Set(rule?.flat(2).map((entry) => entry.code) ?? [])];
+}
+
+export function confirmedPrerequisiteCodes(crns: string[], confirmations: unknown, catalog = allCourses) {
+  if (!Array.isArray(confirmations)) return null;
+  if (!confirmations.length) return [];
+
+  const scheduled = new Map(catalog.filter((row) => row.crn && crns.includes(row.crn)).map((row) => [row.crn, row]));
+  const scheduledCodes = new Set([...scheduled.values()].map(({ code }) => code));
+  const confirmed = new Set<string>();
+  for (const entry of confirmations) {
+    if (!entry || typeof entry.crn !== 'string' || !Array.isArray(entry.codes) || !entry.codes.length) return null;
+    const section = scheduled.get(entry.crn);
+    if (!section) return null;
+    const allowed = prerequisiteCourseCodes(section.code, section.prerequisites?.trim() ?? '');
+    for (const code of entry.codes) {
+      if (typeof code !== 'string' || !allowed.includes(code) || scheduledCodes.has(code)) return null;
+      confirmed.add(code);
+    }
+  }
+  return [...confirmed];
+}
+
 function hasCredit(grade: string | null | undefined) {
   return grade === null || (grade !== undefined && (grades.includes(grade) || ['P', 'CR', 'S', 'TR'].includes(grade)));
 }
 
-function qualifies(code: string, text: string, completed: Map<string, string | null>) {
+function qualifies(code: string, text: string, completed: Map<string, string | null>, confirmed?: Set<string>) {
   const rule = prerequisiteRule(code, text);
   return rule !== null && rule.every((group) => group.some((option) => option.every(({ code: required, minimum }) => {
+    if (confirmed?.has(required)) return true;
     const grade = completed.get(required);
     return minimum ? grades.indexOf(grade ?? '') >= grades.indexOf(minimum) : hasCredit(grade);
   })));
+}
+
+export function coversReviewedPrerequisites(course: Recommendation, claimedCodes: string[]) {
+  const reviewed = course.sectionsToReview ?? [];
+  const completed = new Map(course.prerequisiteCourses?.filter(({ recorded }) => recorded)
+    .map(({ code, grade }) => [code, grade]));
+  // Profile's checklist records completion without a grade. Accept it for an
+  // explicit preference while leaving automatic eligibility grade-verified.
+  const confirmed = new Set([...claimedCodes, ...[...completed].filter(([, grade]) => grade === null).map(([code]) => code)]);
+  return reviewed.length > 0 && reviewed.every((section) => qualifies(course.code, section.prerequisites ?? '', completed, confirmed));
 }
 
 const globalTags = ['FGA', 'FGB', 'FGC'];
@@ -158,9 +200,17 @@ const requirementTitles: Record<string, string> = {
   'ECE 367': 'Computer Data Structures and Algorithms',
 };
 
+export function getScheduleCourseProgress(completions: Completion[]) {
+  const grades = new Map(completions.map(({ courseCode, grade }) => [normalize(courseCode), grade?.trim().toUpperCase() ?? null]));
+  return {
+    grades,
+    completed: (code: string) => hasCredit(grades.get(code)),
+    verifiesPrerequisites: (code: string, text: string) => qualifies(code, text, grades),
+  };
+}
+
 export function getScheduleRecommendations(major: string | null, completions: Completion[], catalog = allCourses) {
-  const completion = new Map(completions.map(({ courseCode, grade }) => [normalize(courseCode), grade?.trim().toUpperCase() ?? null]));
-  const completed = (code: string) => hasCredit(completion.get(code));
+  const { grades: completion, completed } = getScheduleCourseProgress(completions);
   const pathway = DEGREE_PATHWAYS.find(({ key }) => key === major);
   const samplePlan = getSamplePlan(pathway?.key);
   const isBA = pathway?.key.startsWith('ba-');
@@ -168,7 +218,7 @@ export function getScheduleRecommendations(major: string | null, completions: Co
   const isSecurity = pathway?.key.endsWith('-sec');
   const freshman = ![...completion.values()].some(hasCredit);
   const yearPlan = isDataScience ? dataScienceYears : isSecurity ? securityYears : generalYears;
-  const courseYears = new Map<string, PlanYear[]>(planYears.flatMap((year) => yearPlan[year].map((code) => [code, [year]])));
+  const courseYears = new Map<string, SchedulePlanYear[]>(planYears.flatMap((year) => yearPlan[year].map((code) => [code, [year]])));
   if (isBA) {
     courseYears.set('ICS 222', [1]);
     courseYears.set('ICS 355', [2]);
@@ -186,7 +236,7 @@ export function getScheduleRecommendations(major: string | null, completions: Co
   const limits: Record<string, number> = {};
   function add(codes: string[], reason: string, limit?: string) {
     for (const code of codes) {
-      if (!completed(code)) items.set(code, { reason, limits: limit ? [limit] : [] });
+      items.set(code, { reason, limits: limit ? [limit] : [] });
     }
   }
   function slot(id: string, codes: string[], reason: string, count = 1) {
@@ -194,6 +244,8 @@ export function getScheduleRecommendations(major: string | null, completions: Co
     if (remaining > 0) {
       limits[id] = remaining;
       add(codes, reason, id);
+    } else {
+      add(codes.filter(completed), reason);
     }
   }
 
@@ -224,7 +276,8 @@ export function getScheduleRecommendations(major: string | null, completions: Co
   }
   // The sample plans show Calculus I and II as related courses. The BA
   // General Track lists calculus here as preparation for the ICS sequence.
-  if (!calcII.some(completed)) slot('calculus-i', calcI, 'Calculus I option');
+  if (calcII.some(completed)) add(calcI.filter(completed), 'Calculus I option');
+  else slot('calculus-i', calcI, 'Calculus I option');
   slot('calculus-ii', calcII, 'Calculus II option');
   if (limits['calculus-i'] && !completed('MATH 140X')) {
     add(['MATH 140X'], 'Prep for MATH 241 or MATH 215');
@@ -265,18 +318,25 @@ export function getScheduleRecommendations(major: string | null, completions: Co
       slot(`ics-option-${index}`, pair, 'Degree option');
       for (const code of pair) items.get(code)?.limits.push('ics-options');
     });
+    else add(optionPairs.flat().filter(completed), 'Degree option');
   }
 
-  if (!isBA && !isDataScience && !isSecurity) {
+  if ((!isBA || pathway?.key === 'ba-ics') && !isDataScience && !isSecurity) {
     const electives = [...new Set(catalog.map(({ code }) => code))]
       .filter((code) => /^ICS 4\d{2}[A-Z]?$/.test(code) && !courseYears.has(code));
-    slot('upper-division', electives, 'Upper-division elective', 4);
+    slot('upper-division', electives, 'Upper-division elective', isBA ? 1 : 4);
     for (const code of electives) courseYears.set(code, [4]);
   }
 
+  const graduateCourses = [...new Set(catalog.filter(({ code, crn }) => (
+    crn && code.startsWith('ICS ') && courseStatus(code) === 'Graduate'
+  )).map(({ code }) => code))];
+  add(graduateCourses, 'Graduate course');
+  for (const code of graduateCourses) courseYears.set(code, ['graduate']);
+
   const tagsByCourse = new Map<string, Set<string>>();
   for (const row of catalog) {
-    if (!row.crn || row.code === 'ENG 100') continue;
+    if (!row.crn) continue;
     const tags = sectionGenEdTags(row.attrCodes);
     if (!tags.length) continue;
     const known = tagsByCourse.get(row.code) ?? new Set<string>();
@@ -292,6 +352,16 @@ export function getScheduleRecommendations(major: string | null, completions: Co
 
   for (const [code, years] of samplePlanCourseYears(samplePlan)) courseYears.set(code, years);
 
+  const browseOnly = new Set<string>();
+  for (const year of planYears) {
+    for (const code of generalYears[year]) {
+      if (courseStatus(code) !== 'Core' || items.has(code)) continue;
+      browseOnly.add(code);
+      add([code], 'ICS core');
+      if (!courseYears.has(code)) courseYears.set(code, [year]);
+    }
+  }
+
   // Exclude the entire degree plan even if a requirement is in another year,
   // already filled by an alternative, or unavailable in this catalog term.
   const degreeCourses = new Set([
@@ -300,7 +370,7 @@ export function getScheduleRecommendations(major: string | null, completions: Co
   ]);
   const genEdOnly = new Set<string>();
   for (const [code, tags] of tagsByCourse) {
-    if (code.startsWith('ICS ') || degreeCourses.has(code) || items.has(code) || completed(code)) continue;
+    if (code.startsWith('ICS ') || degreeCourses.has(code) || items.has(code)) continue;
     const fg = globalTags.filter((tag) => tags.has(tag));
     add([code], fg.join(' / '));
     genEdOnly.add(code);
@@ -315,8 +385,8 @@ export function getScheduleRecommendations(major: string | null, completions: Co
 
   const listed = new Map<string, IcsCourse[]>();
   const available = new Set<string>();
-  const openTagsByCourse = new Map<string, Set<string>>();
   const offered = new Map<string, IcsCourse[]>();
+  const review = new Map<string, IcsCourse[]>();
   for (const row of catalog) {
     if (!items.has(row.code) || !courseYears.has(row.code)) continue;
     const rows = listed.get(row.code) ?? [];
@@ -327,24 +397,20 @@ export function getScheduleRecommendations(major: string | null, completions: Co
     if (!section || section.meetings.some(({ days }) => days.includes('Sat') || days.includes('Sun'))) continue;
     available.add(row.code);
     const tags = sectionGenEdTags(row.attrCodes);
-    if (tags.length) {
-      const openTags = openTagsByCourse.get(row.code) ?? new Set<string>();
-      for (const tag of tags) openTags.add(tag);
-      openTagsByCourse.set(row.code, openTags);
-    }
     const text = row.prerequisites?.trim() ?? '';
     const genEd = genEdOnly.has(row.code);
-    if (genEd && (!tags.length || enrollmentRestriction.test(row.notes ?? ''))) continue;
+    if (genEd && !tags.length) continue;
     const alreadyCoveredFg = tags.some((tag) => globalTags.includes(tag))
       && (!limits['global-foundations'] || tags.some((tag) => globalTags.includes(tag) && completedGlobal.has(tag)));
-    if (genEd && alreadyCoveredFg) continue;
+    const restricted = genEd && enrollmentRestriction.test(row.notes ?? '');
     const publishedIntro = genEd && !text && !tags.includes('HSL') && !tags.includes('FW')
       && (knownIntroGlobal.has(row.code) || (row.description && !enrollmentRestriction.test(row.description)));
-    if (!qualifies(row.code, text, completion) && !publishedIntro) continue;
-    const sections = offered.get(row.code) ?? [];
+    const verified = qualifies(row.code, text, completion) || publishedIntro;
+    const bucket = verified && !restricted && !(genEd && alreadyCoveredFg) ? offered : review;
+    const sections = bucket.get(row.code) ?? [];
     const { code, title, crn, section: number, credits, schedule, participation, attrCodes } = row;
-    sections.push({ code, title, crn, section: number, credits, schedule, participation, attrCodes: sectionGenEdTags(attrCodes) });
-    offered.set(row.code, sections);
+    sections.push({ code, title, crn, section: number, credits, schedule, participation, prerequisites: text, attrCodes: sectionGenEdTags(attrCodes) });
+    bucket.set(code, sections);
   }
 
   const recommendations: Recommendation[] = [...items].flatMap(([code, { reason, limits: courseLimits }]) => {
@@ -352,16 +418,27 @@ export function getScheduleRecommendations(major: string | null, completions: Co
     const years = courseYears.get(code);
     const category = categoryOf(code);
     const genEdTags = [...(tagsByCourse.get(code) ?? [])];
-    if (!years || (!sections.length && category === 'ICS' && !genEdTags.length)) return [];
+    if (!years) return [];
     const records = listed.get(code) ?? [];
     const title = sections[0]?.title ?? records[0]?.title ?? requirementTitles[code] ?? code;
     const prerequisites = [...new Set(records.flatMap(({ prerequisites: text }) => text ? [text] : []))];
-    return [{ code, title, category, reason, years, limits: courseLimits, sections, available: available.has(code), prerequisites,
-      genEdTags, openGenEdTags: [...(openTagsByCourse.get(code) ?? [])] }];
+    const sectionsToReview = review.get(code) ?? [];
+    const prerequisiteCodesByCrn = Object.fromEntries(records.flatMap((row) => row.crn
+      ? [[row.crn, prerequisiteCourseCodes(code, row.prerequisites?.trim() ?? '')]] : []));
+    const prerequisiteCourses = [...new Set(prerequisites.flatMap((text) => prerequisiteCourseCodes(code, text)))].map((required) => ({
+      code: required, recorded: completion.has(required), grade: completion.get(required) ?? null,
+    }));
+    const core = category === 'ICS' && (courseStatus(code) === 'Core' || reason === 'Core requirement' || reason === 'Programming requirement option');
+    const alreadyCompleted = completed(code);
+    return [{ code, title, category, reason, years, limits: alreadyCompleted ? [] : courseLimits,
+      sections: alreadyCompleted ? [] : sections, available: available.has(code), prerequisites, core, completed: alreadyCompleted,
+      retakeSections: alreadyCompleted ? sections : undefined, browseOnly: browseOnly.has(code),
+      sectionsToReview, prerequisiteCourses, prerequisiteCodesByCrn,
+      genEdTags }];
   });
-  const majorYears = recommendations.filter(({ category, sections }) => category !== 'Gen Eds' && sections.length).flatMap(({ years }) => years);
+  const majorYears = recommendations.filter(({ category, sections, browseOnly: onlyBrowse }) => category !== 'Gen Eds' && sections.length && !onlyBrowse).flatMap(({ years }) => years);
   const initialYear = freshman ? 1 : planYears.find((year) => majorYears.includes(year)) ?? 1;
   const planSource = isBA ? 'https://www.ics.hawaii.edu/academics/undergraduate-programs/ba/'
     : 'https://manoa.hawaii.edu/ovpae/programsheets/archives/2024-25/index.html';
-  return { name, freshman, initialYear, samplePlan, planSource, recommendations, limits };
+  return { name, freshman, initialYear, samplePlan, planSource, recommendations, limits, degreeCourses: [...degreeCourses] };
 }

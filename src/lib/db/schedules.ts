@@ -1,6 +1,8 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { CATALOG_TERM } from '@/data/courseCatalog';
+import { confirmedPrerequisiteCodes } from '@/lib/schedule-recommendations';
+import type { PrerequisiteConfirmation } from '@/lib/schedule-prerequisite-confirmations';
 import { completionSource, linkCompletionSource } from '@/lib/schedule-completion';
 import { currentScheduleMonth, ICS_COURSE_TERM, isPastScheduleTerm } from '@/lib/schedule-builder';
 
@@ -87,6 +89,18 @@ export function listSavedSchedules(email: string) {
 
 const publishedTermKey = ICS_COURSE_TERM.toLowerCase().replace(' ', '-');
 
+export function findSavedScheduleBySections(userId: number, crns: string[], db: Prisma.TransactionClient = prisma) {
+  return db.savedSchedule.findFirst({
+    where: {
+      userId,
+      plannedTerm: publishedTermKey,
+      sections: { every: { crn: { in: crns } } },
+      AND: crns.map((crn) => ({ sections: { some: { crn } } })),
+    },
+    select: { id: true, name: true, sections: { select: { course: { select: { code: true } } } } },
+  });
+}
+
 export async function suggestScheduleName(email: string, db: Prisma.TransactionClient = prisma) {
   const schedules = await db.savedSchedule.findMany({
     where: { user: { email }, plannedTerm: publishedTermKey },
@@ -101,7 +115,7 @@ export async function suggestScheduleName(email: string, db: Prisma.TransactionC
 
 export function createSavedSchedule(
   email: string,
-  input: { name: string; term: string; crns: string[] },
+  input: { name: string; term: string; crns: string[]; confirmations?: PrerequisiteConfirmation[] },
 ) {
   const customName = input.name === '' ? null : scheduleName(input.name);
   if (input.term !== ICS_COURSE_TERM) {
@@ -119,16 +133,13 @@ export function createSavedSchedule(
     throw new ScheduleError('Generate a new schedule and try saving again.');
   }
 
+  const completedPrerequisites = confirmedPrerequisiteCodes(crns, input.confirmations === undefined ? [] : input.confirmations);
+  if (completedPrerequisites === null) {
+    throw new ScheduleError('Review your prerequisite confirmations and try saving again.');
+  }
+
   return withOwnerLock(email, async (tx, userId) => {
-    const duplicate = await tx.savedSchedule.findFirst({
-      where: {
-        userId,
-        plannedTerm: publishedTermKey,
-        sections: { every: { crn: { in: crns } } },
-        AND: crns.map((crn) => ({ sections: { some: { crn } } })),
-      },
-      select: { id: true, name: true, sections: { select: { course: { select: { code: true } } } } },
-    });
+    const duplicate = await findSavedScheduleBySections(userId, crns, tx);
     if (duplicate) {
       const codes = duplicate.sections.map(({ course }) => course.code);
       const completed = await tx.completedCourse.findMany({
@@ -158,7 +169,7 @@ export function createSavedSchedule(
       data: { pos: { increment: 1 } },
     });
 
-    return tx.savedSchedule.create({
+    const saved = await tx.savedSchedule.create({
       data: {
         name: customName ?? await suggestScheduleName(email, tx),
         userId,
@@ -168,6 +179,13 @@ export function createSavedSchedule(
       },
       select: { id: true, name: true },
     });
+    if (completedPrerequisites.length) {
+      await tx.completedCourse.createMany({
+        data: completedPrerequisites.map((courseCode) => ({ userId, courseCode, source: 'manual' })),
+        skipDuplicates: true,
+      });
+    }
+    return saved;
   });
 }
 

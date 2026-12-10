@@ -99,3 +99,19 @@ export function samplePlanCourseYears(plan: SamplePlan) {
   }
   return yearsByCourse;
 }
+function academicYearEnd(term: string | null) {
+  const match = /^(fall|spring|summer)\s+(\d{4})$/i.exec(term?.trim() ?? '');
+  if (!match) return null;
+  const [, season, year] = match;
+  return Number(year) + (season.toLowerCase() === 'fall' ? 1 : 0);
+}
+
+export function planYearFromGraduation(expectedGrad: string | null, scheduleTerm: string): PlanYear | null {
+  const graduationYear = academicYearEnd(expectedGrad);
+  const scheduleYear = academicYearEnd(scheduleTerm);
+  if (graduationYear === null || scheduleYear === null) return null;
+
+  // Graduation falls in the final year of the four-year sample plan.
+  const yearsRemaining = Math.min(planYears.length - 1, Math.max(0, graduationYear - scheduleYear));
+  return planYears[planYears.length - 1 - yearsRemaining];
+}

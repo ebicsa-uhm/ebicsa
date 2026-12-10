@@ -16,6 +16,8 @@ const dayNames = {
 const resultLimit = 50;
 export const planYears = [1, 2, 3, 4] as const;
 export type PlanYear = (typeof planYears)[number];
+export const schedulePlanYears = [...planYears, 'graduate'] as const;
+export type SchedulePlanYear = (typeof schedulePlanYears)[number];
 // Derived from the published catalog's Banner term so saved schedules'
 // plannedTerm always matches the data (e.g. 202730 -> "Spring 2027").
 export const ICS_COURSE_TERM = termLabel(catalogTerm);
@@ -280,6 +282,9 @@ const choices = courses.map((code) => {
   };
 }
 
+type ConflictMeeting = Pick<Section, 'code' | 'crn' | 'section'> & Pick<Meeting, 'start' | 'end'>;
+type ScheduleTimeConflict = { days: string[]; first: ConflictMeeting; second: ConflictMeeting };
+
 export function generateRecommendedSchedules(
   recommendations: Recommendation[],
   required: string[],
@@ -313,10 +318,31 @@ export function generateRecommendedSchedules(
   let best = 0;
   let checked = 0;
   const limit = 30000;
+  const timeConflicts = new Map<string, ScheduleTimeConflict>();
+  const blockedRequirements = new Set<string>();
   const maximumRemaining = new Array<number>(candidates.length + 1).fill(0);
   for (let index = candidates.length - 1; index >= 0; index -= 1) {
     maximumRemaining[index] = maximumRemaining[index + 1]
       + Math.max(...candidates[index].matches.map((section) => Number(section.credits)));
+  }
+
+  function recordConflicts(section: Section) {
+    const toConflictMeeting = ({ code, crn, section: number }: Section, { start, end }: Meeting) => (
+      { code, crn, section: number, start, end }
+    );
+    for (const prior of picked) {
+      for (const earlier of prior.meetings) {
+        for (const later of section.meetings) {
+          if (!overlaps(earlier, later)) continue;
+          const days = earlier.days.filter((day) => later.days.includes(day));
+          const first = toConflictMeeting(prior, earlier);
+          const second = toConflictMeeting(section, later);
+          const key = JSON.stringify([days, first, second]);
+          if (timeConflicts.has(key)) continue;
+          timeConflicts.set(key, { days, first, second });
+        }
+      }
+    }
   }
 
   function visit(index: number, credits: number, changed: boolean) {
@@ -336,7 +362,10 @@ export function generateRecommendedSchedules(
     if (choice.groups.every((group) => (counts[group] ?? 0) < limits[group])) {
       for (const group of choice.groups) counts[group] = (counts[group] ?? 0) + 1;
       for (const section of choice.matches) {
-        if (section.meetings.some((meeting) => meetings.some((other) => overlaps(meeting, other)))) continue;
+        if (section.meetings.some((meeting) => meetings.some((other) => overlaps(meeting, other)))) {
+          if (choice.required && credits + Number(section.credits) <= target) recordConflicts(section);
+          continue;
+        }
         picked.push(section);
         meetings.push(...section.meetings);
         visit(index + 1, credits + Number(section.credits), true);
@@ -344,10 +373,24 @@ export function generateRecommendedSchedules(
         meetings.length -= section.meetings.length;
       }
       for (const group of choice.groups) counts[group] -= 1;
+    } else if (choice.required) {
+      blockedRequirements.add(choice.code);
     }
     if (!choice.required) visit(index + 1, credits, false);
   }
 
   if (unavailable.length === 0 && requiredMinimum <= target) visit(0, 0, false);
-  return { schedules: result, target, unavailable, requiredMinimum, searchLimited: checked >= limit };
+  const minimumAvailableCredits = !result.length && candidates.length
+    ? Math.min(...candidates.flatMap(({ matches }) => matches.map(({ credits }) => Number(credits))))
+    : null;
+  return {
+    schedules: result,
+    target,
+    unavailable,
+    requiredMinimum,
+    minimumAvailableCredits,
+    searchLimited: checked >= limit,
+    timeConflicts: result.length ? [] : [...timeConflicts.values()],
+    blockedRequirements: result.length ? [] : [...blockedRequirements],
+  };
 }

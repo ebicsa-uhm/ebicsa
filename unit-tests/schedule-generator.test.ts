@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { IcsCourse } from '../src/data/icsCourses';
 import { generateRecommendedSchedules } from '../src/lib/schedule-builder';
-import { getScheduleRecommendations, type Recommendation } from '../src/lib/schedule-recommendations';
+import { planYearFromGraduation } from '../src/lib/schedule-plan';
+import { confirmedPrerequisiteCodes, getScheduleRecommendations, type Recommendation } from '../src/lib/schedule-recommendations';
 
 function section(code: string, schedule = 'M 9:00 AM - 10:00 AM', prerequisites?: string): IcsCourse {
   return { code, title: code, crn: code, credits: '3', seatsOpen: 1, schedule, prerequisites };
@@ -10,6 +11,22 @@ function section(code: string, schedule = 'M 9:00 AM - 10:00 AM', prerequisites?
 const eligible = (plan: ReturnType<typeof getScheduleRecommendations>) => plan.recommendations.filter(({ sections }) => sections.length);
 const grades = (...codes: string[]) => codes.map((courseCode) => ({ courseCode, grade: 'B' }));
 const preferences = { days: ['Mon', 'Tue'], start: 8 * 60, end: 12 * 60, format: '' };
+
+describe('Generator default plan year', () => {
+  it('uses the academic year of the catalog term and expected graduation', () => {
+    expect(planYearFromGraduation('Spring 2030', 'Spring 2027')).toBe(1);
+    expect(planYearFromGraduation('Spring 2029', 'Spring 2027')).toBe(2);
+    expect(planYearFromGraduation('Fall 2027', 'Spring 2027')).toBe(3);
+    expect(planYearFromGraduation('Summer 2028', 'Fall 2027')).toBe(4);
+  });
+
+  it('bounds estimates to the sample plan and leaves missing dates to the existing fallback', () => {
+    expect(planYearFromGraduation('Spring 2035', 'Spring 2027')).toBe(1);
+    expect(planYearFromGraduation('Spring 2026', 'Spring 2027')).toBe(4);
+    expect(planYearFromGraduation(null, 'Spring 2027')).toBeNull();
+    expect(planYearFromGraduation('2030', 'Spring 2027')).toBeNull();
+  });
+});
 
 describe('Generator course eligibility', () => {
   it('requires a recorded minimum grade and omits completed, full, and unverified courses', () => {
@@ -21,6 +38,40 @@ describe('Generator course eligibility', () => {
     ];
     expect(eligible(getScheduleRecommendations(null, [{ courseCode: 'ICS111', grade: null }], catalog))).toEqual([]);
     expect(eligible(getScheduleRecommendations(null, [...grades('ICS 111', 'MATH 241')], catalog)).map(({ code }) => code)).toEqual(['ICS 211']);
+  });
+
+  it('keeps completed core and degree options available to browse without filling a new schedule', () => {
+    const catalog = [
+      section('ICS 111', undefined, 'Recommended: computer experience'),
+      section('MATH 307', undefined, 'MATH 241'),
+      section('MATH 372', undefined, 'MATH 241'),
+    ];
+    const plan = getScheduleRecommendations(null, grades('ICS 111', 'MATH 241', 'MATH 307'), catalog);
+    expect(plan.recommendations.find(({ code }) => code === 'ICS 111')).toMatchObject({
+      category: 'ICS', completed: true, sections: [], retakeSections: [expect.objectContaining({ code: 'ICS 111' })],
+    });
+    expect(plan.recommendations.find(({ code }) => code === 'MATH 307')).toMatchObject({
+      category: 'Requirements', years: [3], completed: true, sections: [], limits: [],
+      retakeSections: [expect.objectContaining({ code: 'MATH 307' })],
+    });
+    expect(plan.recommendations.some(({ code }) => code === 'MATH 372')).toBe(false);
+    expect(generateRecommendedSchedules(plan.recommendations, [], 6, plan.limits, preferences).schedules).toEqual([]);
+  });
+
+  it('keeps unverified core courses visible and limits confirmations to prerequisites for the saved section', () => {
+    const intro = { ...section('ICS 111', undefined, 'Recommended: computer experience'), crn: '50001' };
+    const course = { ...section('ICS 211', undefined, 'ICS 111 (C or better)'), crn: '50002' };
+    const catalog = [intro, course];
+    const plan = getScheduleRecommendations(null, [], catalog);
+    expect(plan.recommendations.find(({ code }) => code === 'ICS 211')).toMatchObject({
+      core: true, sections: [], sectionsToReview: [expect.objectContaining({ crn: '50002' })],
+      prerequisiteCourses: [{ code: 'ICS 111', recorded: false, grade: null }],
+    });
+    const claims = [{ crn: '50002', codes: ['ICS 111'] }];
+    expect(confirmedPrerequisiteCodes(['50002'], claims, catalog)).toEqual(['ICS 111']);
+    expect(confirmedPrerequisiteCodes(['50001'], claims, catalog)).toBeNull();
+    expect(confirmedPrerequisiteCodes(['50001', '50002'], claims, catalog)).toBeNull();
+    expect(confirmedPrerequisiteCodes(['50002'], [{ crn: '50002', codes: ['ICS 141'] }], catalog)).toBeNull();
   });
 
   it('requires one of the published math paths for ICS 311', () => {
@@ -65,7 +116,9 @@ describe('Generator course eligibility', () => {
     ];
     const courses = getScheduleRecommendations(null, grades('FIL 101'), catalog).recommendations;
     expect(courses.find(({ code }) => code === 'GEN 101')).toBeUndefined();
-    expect(courses.find(({ code }) => code === 'ENG 100')).toBeUndefined();
+    expect(courses.find(({ code }) => code === 'ENG 100')).toMatchObject({
+      genEdTags: ['FW'], sections: [], sectionsToReview: [{ crn: 'ENG 100', attrCodes: ['FW'] }],
+    });
     expect(courses.find(({ code }) => code === 'PHIL 131')).toMatchObject({ genEdTags: ['FGB'] });
     expect(courses.find(({ code }) => code === 'FIL 102')).toMatchObject({ genEdTags: ['HSL'], sections: [{ crn: 'FIL 102' }] });
     const focus = courses.find(({ code }) => code === 'ASAN 301');
@@ -134,7 +187,7 @@ describe('Generator course eligibility', () => {
       .toContainEqual(expect.objectContaining({ code: 'ICS 332', years: [3] }));
     expect(getScheduleRecommendations('bs-ms-cs-ds', completed, catalog).recommendations)
       .toContainEqual(expect.objectContaining({ code: 'ICS 435', years: [4] }));
-    expect(getScheduleRecommendations(null, grades('ICS 211', 'ICS 311'), catalog).recommendations)
+    expect(eligible(getScheduleRecommendations(null, grades('ICS 211', 'ICS 311'), catalog)))
       .not.toContainEqual(expect.objectContaining({ code: 'ICS 332' }));
   });
 });

@@ -4,11 +4,14 @@ import Link from 'next/link';
 import { Spinner } from 'react-bootstrap';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent, RefObject } from 'react';
+import { readPrerequisiteDraft, type PrerequisiteConfirmation, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import { getSuggestedScheduleName, saveSchedule } from '../my-schedules/actions';
 
-export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved, reveal = 'below' }: {
+export default function ScheduleSave({ term, crns, confirmations = [], prerequisiteDraft, disabled, buttonRef, onSaved, reveal = 'below' }: {
   term: string;
   crns: string[];
+  confirmations?: PrerequisiteConfirmation[];
+  prerequisiteDraft?: PrerequisiteDraft;
   disabled: boolean;
   buttonRef: RefObject<HTMLButtonElement | null>;
   onSaved: () => void;
@@ -55,8 +58,10 @@ export default function ScheduleSave({ term, crns, disabled, buttonRef, onSaved,
     setPending(true);
     setError('');
     try {
+      const inherited = prerequisiteDraft ? readPrerequisiteDraft(prerequisiteDraft) : [];
+      const selectedConfirmations = [...confirmations, ...inherited].filter((entry) => entry && crns.includes(entry.crn));
       const [saved] = await Promise.all([
-        saveSchedule(name.trim(), term, crns),
+        saveSchedule(name.trim(), term, crns, selectedConfirmations),
         new Promise<void>((resolve) => window.setTimeout(resolve, 750)),
       ]);
       if ('error' in saved) {
