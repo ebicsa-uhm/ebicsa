@@ -79,7 +79,7 @@ const CompletedCourses = ({ icsCourses, initialCompleted }: Props) => {
   // anything completed that isn't in the ICS list (MATH, ECE, ...) shows under "Other courses"
   const otherCourses = [...done].filter((code) => !icsCodes.has(code)).sort();
 
-return (
+  return (
     <div>
       {error && <div className={styles.error}>{error}</div>}
 

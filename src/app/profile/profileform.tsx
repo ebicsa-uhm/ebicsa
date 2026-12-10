@@ -8,36 +8,25 @@ import { updateMyProfile } from '@/lib/db/profile';
 type MajorOption = { key: string; label: string };
 type Props = {
   initialName: string;
-  initialMajor: string; // a pathway key like "ba-ics", or '' if none
+  initialMajor: string; // a pathway key like "ba-ics", or '' if none (page.tsx already checks it against the list)
   initialExpectedGrad: string;
   majors: MajorOption[];
   terms: string[];
 };
 
-const resolveMajorKey = (rawMajor: string, majors: MajorOption[]): string => {
-  const normalized = rawMajor.trim().toLowerCase();
-  if (!normalized) return '';
-  return (
-    majors.find(
-      (m) => m.key.toLowerCase() === normalized || m.label.toLowerCase() === normalized,
-    )?.key ?? ''
-  );
-};
-
 const ProfileForm = ({ initialName, initialMajor, initialExpectedGrad, majors, terms }: Props) => {
-  const resolvedMajor = resolveMajorKey(initialMajor, majors);
   const resolvedGrad = initialExpectedGrad.trim();
 
   // what's currently saved; updated after each successful save
   const [saved, setSaved] = useState({
     name: initialName,
-    major: resolvedMajor,
+    major: initialMajor,
     expectedGrad: resolvedGrad,
   });
 
   // what's currently in the boxes
   const [name, setName] = useState(initialName);
-  const [major, setMajor] = useState(resolvedMajor);
+  const [major, setMajor] = useState(initialMajor);
   const [expectedGrad, setExpectedGrad] = useState(resolvedGrad);
 
   const [saving, setSaving] = useState(false);
