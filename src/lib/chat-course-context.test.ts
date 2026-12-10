@@ -3,7 +3,7 @@
 // Uses Node's built-in test runner (node:test), so no new packages. No database or Gemini: every row below is made up here for the sake of testing
 import { test } from 'node:test';              // test('name', () => {...}) = one test case
 import assert from 'node:assert/strict';       // assert.equal / assert.match / ... throw (= the test fails) when a check is false
-import { buildCourseCards, buildPathwayContext, findPathway } from '@/lib/chat-course-context';
+import { buildCourseCards, buildCourseContext, buildPathwayContext, DATA_TERM, findPathway } from '@/lib/chat-course-context'; // Issue 57: + buildCourseContext and DATA_TERM for the term tests
 import type { PathwayCourse } from '@/lib/db/courses';
 
 // a fake pathway course row (same idea as getPathwayCourses returns). prereqText null = "we don't have the prerequisite text"
@@ -28,7 +28,7 @@ test('BA ICS: each course shows its status from the completed rows', () => {
   assert.match(text, /STUDENT'S DEGREE PATHWAY: B\.A\. ICS - General Track/);
   assert.match(text, /ICS 111 \[completed, grade A\]/);
   assert.match(text, /ICS 212 \[not completed\]/);
-  assert.match(text, /rule: One course in each pair: 312\/331/);  // the choice rule reaches Gemini
+  assert.match(text, /rule: Choose two of the four options/);    // the choice rule reaches Gemini (wording updated in icsCourses.ts on Dec 9)
   assert.doesNotMatch(text, /Scope:/);                           // only BAM pathways get this line
 });
 
@@ -69,4 +69,14 @@ test('cards drop made-up codes and duplicates, and keep at most 5', () => {
   const many = ['ICS 101', 'ICS 102', 'ICS 103', 'ICS 104', 'ICS 105', 'ICS 106'].map((code) => row(code, null));
   const cards = buildCourseCards(['ICS 999', 'ICS 101', 'ICS 101', 'ICS 102', 'ICS 103', 'ICS 104', 'ICS 105', 'ICS 106'], many, []);
   assert.deepEqual(cards.map((card) => card.code), ['ICS 101', 'ICS 102', 'ICS 103', 'ICS 104', 'ICS 105']);
+});
+
+// Issue 57: the chat must know which term its sections are for
+test('DATA_TERM is a real term label like "Spring 2027"', () => {
+  assert.match(DATA_TERM, /^(Spring|Fall) \d{4}$/); // ^ and $ = the WHOLE string must match, \d{4} = exactly 4 digits
+});
+
+test('COURSE DATA names the term, even when no course was found', () => {
+  const text = buildCourseContext([], []);                                // [] = no mentions and no courses: the "none" case
+  assert.match(text, new RegExp(`Section data term: ${DATA_TERM}\\.`));  // new RegExp(...) builds a regex from a string; \\. = a literal dot
 });

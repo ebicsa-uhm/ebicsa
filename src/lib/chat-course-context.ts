@@ -4,7 +4,8 @@ import type { CourseMention, CourseWithSections, PathwayCourse } from '@/lib/db/
 import { DEGREE_PATHWAYS } from '@/data/icsCourses';          // Issue 37: the static list of degree pathways (same one the Profile dropdown uses)
 import type { DegreePathway } from '@/data/icsCourses';       // `import type` = only the TypeScript type, nothing is loaded when the code runs
 import type { Course } from '@/components/chat/types';         // the card shape the chat widget draws
-
+import { CATALOG_TERM } from '@/data/courseCatalog'; // Issue 57: the Banner term code our sections are for, e.g. '202730' (the same code getCoursesByCodes filters by)
+import { termLabel } from '@/lib/catalog-term';       // Issue 57: turns a term code into a label, '202730' -> 'Spring 2027'
 
 
 // the type of ONE meeting, which we can get w/ CourseWithSections: ['sections'] = the sections array, [number] = one section, etc.
@@ -54,6 +55,13 @@ const describeCourse = (course: CourseWithSections): string => {
   return lines.join('\n');                                             // '\n' = newline, so each line is on its own row
 };
 
+// Issue 57: the term every section in COURSE DATA belongs to, e.g. "Spring 2027".
+// Built from the same code the DB query uses, so it updates by itself when the catalog moves to a new semester
+export const DATA_TERM = termLabel(CATALOG_TERM);
+
+// Issue 57: named term, so "Spring 2027" questions match our data and "Fall 2027" questions get an honest "we only have Spring 2027"
+const TERM_LINE = `Section data term: ${DATA_TERM}. Every section in COURSE DATA is for this term; there is no section data for any other term.`;
+
 // the full block we send to Gemini: every course we found, plus codes the student typed that are NOT in our DB
 export const buildCourseContext = (mentions: CourseMention[], courses: CourseWithSections[]): string => {
   const foundCodes = new Set(courses.map((course) => course.code)); // Set = fast "is this in here?" checks with .has()
@@ -66,10 +74,10 @@ export const buildCourseContext = (mentions: CourseMention[], courses: CourseWit
 
   if (courses.length === 0 && missing.length === 0) {
     // nothing found and nothing to report: tell Gemini so it asks which course they mean instead of guessing
-    return 'COURSE DATA: none. The student has not named a course we could find.';
+    return `COURSE DATA: none. The student has not named a course we could find.\n${TERM_LINE}`; // \n = new line; the term still matters with no course (e.g. "do you have Fall 2027 data?")
   }
 
-  const parts = ['COURSE DATA (from the UH course database):', ...courses.map(describeCourse)]; // ... spreads each course's text into the array
+  const parts = ['COURSE DATA (from the UH course database):', TERM_LINE, ...courses.map(describeCourse)]; // Issue 57: the term line goes before the courses, so Gemini knows which term every section is for
   if (missing.length > 0) {
     // naming the missing codes is what makes Gemini say "I don't have that information" instead of making something up
     parts.push(`NOT IN DATABASE (you have no information about these): ${missing.join(', ')}`);
