@@ -1,0 +1,41 @@
+/* Issue 38: styles for the "Import transcript PDF" box (its own file, so the Profile page's CSS isn't touched) */
+.box {
+  padding-bottom: 1rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.note {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.table {
+  margin: 0.75rem 0;
+}
+
+.imported {
+  color: #198754;
+}
+
+.error {
+  color: #dc3545;
+  margin-top: 0.75rem;
+}
+
+.saved {
+  color: #198754;
+  margin-top: 0.75rem;
+}

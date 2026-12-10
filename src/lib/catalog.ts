@@ -3,21 +3,27 @@ import {
   courseNumber,
   courseParticipation,
   courseStatus,
-  icsCourses,
+  pathwayCodeMatches,
 } from '../data/icsCourses';
+import { allCourses, CATALOG_TERM, CATALOG_SYNCED_AT } from '../data/courseCatalog';
 import type { IcsCourse } from '../data/icsCourses';
 import { parseMeetings } from './parse-meetings';
 import type { MeetingData } from './parse-meetings';
 
 /**
- * Normalized catalog derived from src/data/icsCourses.ts. This is the single
+ * Normalized catalog derived from src/data/courseCatalog.ts. This is the single
  * place that interprets the raw TS data — both the Prisma seed and the
  * JSON/CSV export (src/export-catalog.ts) consume buildCatalog() so the two
  * import paths can never drift apart.
  *
- * All cross-entity links use natural keys (course code, CRN, pathway key) so
- * the same artifacts can be loaded into any database without depending on
+ * All cross-entity links use natural keys (course code, CRN+term, pathway key)
+ * so the same artifacts can be loaded into any database without depending on
  * Prisma-generated ids.
+ *
+ * Field ownership follows Banner's model: description, title, credits, and
+ * prerequisites are COURSE-level (shared by every section); attributes,
+ * grade modes, notes, instructor, meetings, and seat counts are SECTION-level
+ * (they can differ per CRN).
  */
 
 export type CatalogCourse = {
@@ -38,16 +44,21 @@ export type CatalogCourse = {
 
 export type CatalogSection = {
   crn: string;
+  term: string;
   number: string;
   participation: string;
   instructor: string | null;
   closed: boolean;
   notes: string | null;
   rating: string | null;
+  /** Section-level Banner attributes (e.g. "WI, FQ") — may differ per CRN. */
+  attributes: string | null;
+  attrCodes: string[];
+  gradeMode: string | null;
   courseCode: string;
 };
 
-export type CatalogMeeting = MeetingData & { crn: string };
+export type CatalogMeeting = MeetingData & { crn: string; term: string };
 
 export type CatalogPathway = {
   key: string;
@@ -77,6 +88,8 @@ export type CatalogRequirementCourse = {
 };
 
 export type Catalog = {
+  term: string;
+  syncedAt: string | null;
   courses: CatalogCourse[];
   sections: CatalogSection[];
   meetings: CatalogMeeting[];
@@ -86,9 +99,16 @@ export type Catalog = {
   requirementCourses: CatalogRequirementCourse[];
 };
 
+/** A course-level field only survives when every entry agrees — otherwise it
+ *  belongs to the sections, not the course (e.g. attributes, grade modes). */
+function commonValue(entries: IcsCourse[], pick: (e: IcsCourse) => string | undefined) {
+  const values = new Set(entries.map(pick).filter((v): v is string => !!v));
+  return values.size === 1 ? [...values][0] : null;
+}
+
 function buildOfferings() {
   const byCode = new Map<string, IcsCourse[]>();
-  for (const entry of icsCourses) {
+  for (const entry of allCourses) {
     byCode.set(entry.code, [...(byCode.get(entry.code) ?? []), entry]);
   }
 
@@ -106,8 +126,8 @@ function buildOfferings() {
       title: first.title,
       credits: first.credits,
       description: first.description ?? null,
-      gradeMode: first.gradeMode ?? null,
-      attributes: first.attributes ?? null,
+      gradeMode: commonValue(entries, (e) => e.gradeMode),
+      attributes: commonValue(entries, (e) => e.attributes),
       // Catalog-only entries (no CRN) keep their notes on the course; offered
       // entries put notes on each section instead.
       notes: first.crn ? null : first.notes ?? null,
@@ -120,16 +140,24 @@ function buildOfferings() {
       if (!entry.crn) continue;
       sections.push({
         crn: entry.crn,
+        term: CATALOG_TERM,
         number: entry.section ?? '',
         participation: courseParticipation(entry),
         instructor: entry.faculty ?? null,
         closed: entry.closed ?? false,
         notes: entry.notes ?? null,
         rating: entry.rating ?? null,
+        attributes: entry.attributes ?? null,
+        attrCodes: entry.attrCodes ?? [],
+        gradeMode: entry.gradeMode ?? null,
         courseCode: code,
       });
       meetings.push(
-        ...parseMeetings(entry.schedule).map((meeting) => ({ ...meeting, crn: entry.crn! })),
+        ...parseMeetings(entry.schedule).map((meeting) => ({
+          ...meeting,
+          crn: entry.crn!,
+          term: CATALOG_TERM,
+        })),
       );
     }
   }
@@ -139,19 +167,23 @@ function buildOfferings() {
 
 /**
  * Pathways reference courses that aren't offered this term (e.g. ICS 235,
- * ICS 613) and therefore aren't in icsCourses. Each unique code becomes a
+ * ICS 613) and therefore aren't in the catalog. Each unique code becomes a
  * stub Course row so pathway -> course links always resolve; stubs have no
  * sections, which is exactly what "not offered this term" means.
  */
 function addStubCourses(courses: CatalogCourse[], codes: Set<string>) {
   const existing = new Set(courses.map((course) => course.code));
 
-  // Mirror pathwayCourseTitle() in courses/page.tsx: a suffix-less code like
-  // "ICS 691" borrows its title from a same-subject catalog entry ("ICS 691B").
+  // Mirror pathwayCodeMatches(): a suffix-less code like "ICS 691" borrows
+  // its title from a same-subject catalog entry ("ICS 691B"/"ICS 691E").
   const stubTitle = (code: string) => {
     const [subject] = code.split(' ');
     const num = courseNumber(code);
     return courses.find(
+      (course) =>
+        course.subject === subject &&
+        pathwayCodeMatches(code, course.code),
+    )?.title ?? courses.find(
       (course) => course.subject === subject && courseNumber(course.code) === num,
     )?.title ?? code;
   };
@@ -215,6 +247,8 @@ export function buildCatalog(): Catalog {
   addStubCourses(courses, referencedCodes);
 
   return {
+    term: CATALOG_TERM,
+    syncedAt: CATALOG_SYNCED_AT ?? null,
     courses,
     sections,
     meetings,

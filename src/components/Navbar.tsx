@@ -10,7 +10,7 @@ const NavBar: React.FC = () => {
   const pathName = usePathname();
   if (status === 'loading') return null;
   const currentUser = session?.user?.email;
-  const role = session?.user?.role;
+  // const role = session?.user?.role;
 
   const dropdownTitle = (label?: string | null) => (
     <>

@@ -19,7 +19,7 @@ test('can authenticate a specific user', async ({ getUserPage }) => {
 
   await customUserPage.getByRole('link', { name: 'Courses', exact: true }).click();
   await expect(
-    customUserPage.getByRole('heading', { name: 'Search ICS Courses' })
+    customUserPage.getByRole('heading', { name: 'Search Courses' })
   ).toBeVisible({ timeout: 5000 });
 
 });

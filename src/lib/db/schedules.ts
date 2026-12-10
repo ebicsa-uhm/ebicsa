@@ -1,6 +1,7 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { ICS_COURSE_TERM } from '@/lib/schedule-builder';
+import { CATALOG_TERM } from '@/data/courseCatalog';
 
 const scheduleDetails = {
   id: true,
@@ -22,6 +23,7 @@ const scheduleDetails = {
           endMin: true,
           location: true,
           online: true,
+          date: true,
         },
       },
     },
@@ -128,7 +130,7 @@ export function createSavedSchedule(
     if (duplicate) throw new DuplicateScheduleError(duplicate.id, duplicate.name);
 
     const sections = await tx.section.findMany({
-      where: { crn: { in: crns }, closed: false },
+      where: { crn: { in: crns }, term: CATALOG_TERM, active: true, closed: false },
       select: { id: true, courseId: true },
     });
     if (sections.length !== crns.length) {
