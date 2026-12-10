@@ -29,14 +29,17 @@ describe('Generator default plan year', () => {
 });
 
 describe('Generator course eligibility', () => {
-  it('requires a recorded minimum grade and omits completed, full, and unverified courses', () => {
+  it('accepts checklist completions for planning and still enforces recorded grades and open seats', () => {
     const catalog = [
       section('ICS 111', undefined, 'Recommended: computer experience'),
       section('ICS 211', undefined, 'ICS 111 (C or better)'),
       { ...section('ICS 141', undefined, 'MATH 241'), seatsOpen: 0 },
       section('ICS 314', undefined, 'See department'),
     ];
-    expect(eligible(getScheduleRecommendations(null, [{ courseCode: 'ICS111', grade: null }], catalog))).toEqual([]);
+    expect(eligible(getScheduleRecommendations(null, [{ courseCode: 'ICS111', grade: null }], catalog))
+      .map(({ code }) => code)).toEqual(['ICS 211']);
+    expect(eligible(getScheduleRecommendations(null, [{ courseCode: 'ICS 111', grade: 'C-' }], catalog))).toEqual([]);
+    expect(eligible(getScheduleRecommendations(null, [], catalog)).map(({ code }) => code)).toEqual(['ICS 111']);
     expect(eligible(getScheduleRecommendations(null, [...grades('ICS 111', 'MATH 241')], catalog)).map(({ code }) => code)).toEqual(['ICS 211']);
   });
 

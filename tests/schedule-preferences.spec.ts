@@ -7,13 +7,16 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
   test.slow();
   const email = `generator-${randomUUID()}@example.test`;
   const password = randomUUID();
-  const user = await prisma.user.create({ data: { email, password: await hash(password, 10), expectedGrad: 'Spring 2028' } });
+  const user = await prisma.user.create({ data: { email, password: await hash(password, 10), expectedGrad: 'Spring 2030' } });
   try {
     const page = await getUserPage(email, password);
     await page.goto('http://localhost:3000/schedule-builder');
     await page.waitForLoadState('networkidle');
     const year = page.getByLabel('Plan year');
-    await expect(year).toHaveValue('3');
+    const coursePreferences = page.locator('summary').filter({ hasText: 'Course preferences' });
+    const courseSearch = page.getByLabel('Find a suggested course');
+    await expect(courseSearch).toBeHidden();
+    await expect(year).toHaveValue('1');
     await year.selectOption('1');
     const firstYear = page.getByRole('region', { name: 'Year 1 sample plan' });
     await expect(firstYear).toHaveCount(0);
@@ -24,22 +27,33 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await expect(firstYear.getByRole('heading', { name: 'Spring' })).toBeVisible();
     await expect(firstYear.getByText('ICS 111', { exact: true })).toBeVisible();
     await expect(firstYear.getByText('ICS 211', { exact: true })).toBeVisible();
+    await coursePreferences.click();
     const suggestions = page.getByRole('list', { name: 'Suggested courses' });
     await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
-    await expect(suggestions.getByText('ICS 211', { exact: true })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Recommended', exact: true, pressed: true })).toBeVisible();
+    const course211 = suggestions.getByRole('listitem').filter({ hasText: 'ICS 211' });
+    await expect(course211.getByText(/Check prerequisites/)).toBeVisible();
+    await expect(course211.getByRole('button', { name: 'Prerequisites for ICS 211' })).toBeVisible();
     await expect(page.getByRole('checkbox', { name: /^(Sat|Sun)$/ })).toHaveCount(0);
     await year.selectOption('2');
     const secondYear = page.getByRole('region', { name: 'Year 2 sample plan' });
     await expect(secondYear.getByText('ICS 241', { exact: true })).toBeVisible();
     await secondYear.getByRole('button', { name: 'Close year plan' }).click();
     await expect(secondYear).toHaveCount(0);
-    await expect(suggestions).toHaveCount(0);
-    await expect(page.getByText('No eligible courses for this year.')).toBeVisible();
+    await expect(suggestions.getByText('ICS 241', { exact: true })).toBeVisible();
+    const emptyRecommendations = page.getByText(/No courses are ready to generate for this year/);
+    await expect(emptyRecommendations.getByRole('link', { name: 'My Profile' })).toHaveAttribute('href', '/profile');
+    await expect(page.getByText('Choose your preferences and press Generate Schedule to see your schedule.')).toBeVisible();
+    await expect(page.getByLabel('Target credits')).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Generate Schedule' })).toBeDisabled();
     await year.selectOption('1');
     await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Gen Eds', exact: true }).click();
     const preferred = page.getByRole('list', { name: 'Preferred courses' });
+    await expect(preferred).toHaveCount(0);
+    await suggestions.getByRole('button', { name: 'Prefer ICS 111', exact: true }).click();
+    await expect(coursePreferences).toContainText('1 preferred');
+    await page.getByRole('button', { name: 'Gen Eds', exact: true }).click();
     await expect(preferred.getByRole('listitem').filter({ hasText: 'ICS 111' })).toHaveCSS('background-color', 'rgb(231, 244, 235)');
     await page.getByLabel('Designation').selectOption('FGB');
     await page.getByRole('button', { name: 'Prefer ANTH 152', exact: true }).click();
@@ -77,10 +91,10 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     });
     await page.reload();
     await page.waitForLoadState('networkidle');
-    await expect(year).toHaveValue('3');
+    await expect(year).toHaveValue('1');
     await year.selectOption('1');
+    await coursePreferences.click();
     await expect(suggestions.getByText('ICS 111', { exact: true })).toHaveCount(0);
-    const courseSearch = page.getByLabel('Find a suggested course');
     await page.getByRole('button', { name: 'Requirements', exact: true }).click();
     await courseSearch.fill('MATH 307');
     const completedMath = suggestions.getByRole('listitem').filter({ hasText: 'MATH 307' });
@@ -104,7 +118,7 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await expect(page.getByRole('region', { name: 'Schedule preview' }).getByText(/^ICS 111 · Section/)).toBeVisible();
     await preferences.getByRole('button', { name: 'Remove preference for ICS 111' }).click();
 
-    await page.getByRole('button', { name: 'Eligible', exact: true }).click();
+    await page.getByRole('button', { name: 'Recommended', exact: true }).click();
     await courseSearch.fill('ICS211');
     await page.getByRole('button', { name: 'Prefer ICS 211', exact: true }).click();
     await page.getByRole('button', { name: 'Edit ICS 211 preferences' }).click();
@@ -206,6 +220,81 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
   }
 });
 
+test('a BA ICS junior can generate from checked courses without a transcript', async ({ getUserPage }) => {
+  const email = `junior-${randomUUID()}@example.test`;
+  const password = randomUUID();
+  const user = await prisma.user.create({
+    data: { email, password: await hash(password, 10), major: 'ba-ics', expectedGrad: 'Spring 2028' },
+  });
+  try {
+    await prisma.completedCourse.createMany({
+      data: ['ICS 212', 'ICS 311', 'ICS 314'].map((courseCode) => ({ userId: user.id, courseCode, source: 'manual' })),
+    });
+    const page = await getUserPage(email, password);
+    await page.goto('http://localhost:3000/schedule-builder');
+    await page.waitForLoadState('networkidle');
+    await expect(page.getByLabel('Plan year')).toHaveValue('3');
+    const checkCompletedPlan = async () => {
+      const year = page.getByLabel('Plan year');
+      await year.selectOption('2');
+      await page.getByRole('button', { name: 'View year plan' }).click();
+      const plan = page.getByRole('region', { name: 'Year 2 sample plan' });
+      await expect(plan.getByTitle('Completed in My Profile')).toHaveText(['ICS 212 (completed)', 'ICS 311 (completed)', 'ICS 314 (completed)']);
+      await expect(plan.getByText(/ECE 367/)).toBeVisible();
+      await plan.getByRole('button', { name: 'Close year plan' }).click();
+      await year.selectOption('3');
+    };
+    await checkCompletedPlan();
+    const header = page.locator('main > header');
+    await expect(header.getByText('We use your completed courses in My Profile to pick classes and sections that fit your preferences.')).toBeVisible();
+    await expect(page.getByLabel('Find a suggested course')).toBeHidden();
+    await page.getByLabel('Target credits').fill('3');
+    await page.getByRole('button', { name: 'Generate Schedule' }).click();
+    const preview = page.getByRole('region', { name: 'Schedule preview' });
+    await expect(preview.getByText('3 of 3 target credits')).toBeVisible();
+    const planYear = page.getByLabel('Plan year');
+    const generate = page.getByRole('button', { name: 'Generate Schedule' });
+    const generationControl = page.getByRole('group', { name: 'Schedule generation' });
+    const yearTooltip = generationControl.getByRole('tooltip');
+    for (const year of ['1', '2']) {
+      await planYear.selectOption(year);
+      await page.getByRole('button', { name: 'View year plan' }).click();
+      await expect(page.getByRole('region', { name: `Year ${year} sample plan` })).toBeVisible();
+      await page.getByRole('button', { name: 'Close year plan' }).click();
+      await expect(generate).toBeVisible();
+      await expect(generate).toBeDisabled();
+      await expect(preview.getByRole('heading', { name: 'Weekly calendar' })).toBeVisible();
+      await expect(preview.getByText('3 of 3 target credits')).toBeVisible();
+      await generationControl.hover();
+      await expect(yearTooltip).toContainText('Select Year 3 or later to generate a schedule.');
+    }
+    await generationControl.focus();
+    await page.getByRole('heading', { name: 'Schedule Builder' }).hover();
+    await expect(yearTooltip).toBeVisible();
+    await planYear.selectOption('4');
+    await expect(generationControl).toHaveCount(0);
+    await planYear.selectOption('3');
+    await expect(page.getByLabel('Target credits')).toHaveValue('3');
+    await expect(page.getByRole('button', { name: 'Generate Schedule' })).toBeEnabled();
+    await expect(preview.getByRole('button', { name: 'Edit in Manual Builder' })).toBeEnabled();
+    await page.locator('summary').filter({ hasText: 'Course preferences' }).click();
+    const suggestions = page.getByRole('list', { name: 'Suggested courses' });
+    const course312 = suggestions.getByRole('listitem').filter({ has: page.getByText('ICS 312', { exact: true }) });
+    await expect(course312.getByText(/Degree option · Uses Profile checklist · 1 open section/)).toBeVisible();
+    await expect(suggestions.getByRole('button', { name: 'Prefer ICS 313', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: 'ICS', exact: true }).click();
+    await course312.getByRole('button', { name: 'Prefer ICS 312', exact: true }).click();
+    await page.getByRole('button', { name: 'Generate Schedule' }).click();
+    await expect(preview.getByText(/^ICS 312 · Section/)).toBeVisible();
+    await preview.getByRole('button', { name: 'Edit in Manual Builder' }).click();
+    await expect(header.getByText('Browse the full catalog and choose the exact sections you want on your calendar.')).toBeVisible();
+    await checkCompletedPlan();
+    await expect(preview.getByText(/^ICS 312 · Section/)).toBeVisible();
+  } finally {
+    await prisma.user.delete({ where: { id: user.id } });
+  }
+});
+
 test('confirmed prerequisites survive both builders and are recorded only after saving', async ({ getUserPage }) => {
   test.slow();
   const email = `prerequisite-${randomUUID()}@example.test`;
@@ -216,6 +305,7 @@ test('confirmed prerequisites survive both builders and are recorded only after 
     await page.goto('http://localhost:3000/schedule-builder');
     await page.waitForLoadState('networkidle');
     const year = page.getByLabel('Plan year');
+    await page.locator('summary').filter({ hasText: 'Course preferences' }).click();
     await page.getByRole('button', { name: 'ICS', exact: true }).click();
     const search = page.getByLabel('Find a suggested course');
     await search.fill('ICS 414');

@@ -1,18 +1,19 @@
 'use client';
 
 import { useEffect, useId, useRef } from 'react';
-import { InfoCircle } from 'react-bootstrap-icons';
+import { CheckLg, InfoCircle } from 'react-bootstrap-icons';
 import { schedulePlanYears, type SchedulePlanYear } from '@/lib/schedule-builder';
-import type { SamplePlan } from '@/lib/schedule-plan';
+import { samplePlanCourseCode, type SamplePlan } from '@/lib/schedule-plan';
 import { schedulePlanYearLabel } from './schedule-presentation';
 import styles from './manual/manual-builder.module.css';
 import builderStyles from './schedule-builder.module.css';
 
 export default function PlanYearPicker({
-  year, samplePlan, planSource, open, disabled, onYearChange, onOpenChange,
+  year, samplePlan, planSource, completedPlanCourses, open, disabled, onYearChange, onOpenChange,
 }: {
   year: SchedulePlanYear;
   samplePlan: SamplePlan;
+  completedPlanCourses: string[];
   planSource: string;
   open: boolean;
   disabled?: boolean;
@@ -24,6 +25,7 @@ export default function PlanYearPicker({
   const trigger = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const sample = year === 'graduate' ? null : samplePlan[year];
+  const completed = new Set(completedPlanCourses);
 
   useEffect(() => {
     if (open) closeButton.current?.focus({ preventScroll: true });
@@ -69,7 +71,15 @@ export default function PlanYearPicker({
           {(['fall', 'spring'] as const).map((semester) => (
             <div key={semester}>
               <h4>{semester === 'fall' ? 'Fall' : 'Spring'}</h4>
-              <ul>{sample[semester].map((course) => <li key={course}>{course}</li>)}</ul>
+              <ul>
+                {sample[semester].map((line) => <li key={line}>
+                  {line.split(samplePlanCourseCode).map((part, index) => completed.has(part) ? (
+                    <span key={index} className={builderStyles.completedPlanCourse} title="Completed in My Profile">
+                      <CheckLg aria-hidden="true" /> {part}<span className="visually-hidden"> (completed)</span>
+                    </span>
+                  ) : part)}
+                </li>)}
+              </ul>
             </div>
           ))}
         </div> : <p>Use the ICS tab to browse graduate courses published for this term. Check STAR for standing and consent requirements.</p>}

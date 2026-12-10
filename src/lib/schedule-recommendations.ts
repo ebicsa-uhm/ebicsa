@@ -130,7 +130,7 @@ function qualifies(code: string, text: string, completed: Map<string, string | n
   return rule !== null && rule.every((group) => group.some((option) => option.every(({ code: required, minimum }) => {
     if (confirmed?.has(required)) return true;
     const grade = completed.get(required);
-    return minimum ? grades.indexOf(grade ?? '') >= grades.indexOf(minimum) : hasCredit(grade);
+    return minimum ? grade === null || grades.indexOf(grade ?? '') >= grades.indexOf(minimum) : hasCredit(grade);
   })));
 }
 
@@ -138,9 +138,7 @@ export function coversReviewedPrerequisites(course: Recommendation, claimedCodes
   const reviewed = course.sectionsToReview ?? [];
   const completed = new Map(course.prerequisiteCourses?.filter(({ recorded }) => recorded)
     .map(({ code, grade }) => [code, grade]));
-  // Profile's checklist records completion without a grade. Accept it for an
-  // explicit preference while leaving automatic eligibility grade-verified.
-  const confirmed = new Set([...claimedCodes, ...[...completed].filter(([, grade]) => grade === null).map(([code]) => code)]);
+  const confirmed = new Set(claimedCodes);
   return reviewed.length > 0 && reviewed.every((section) => qualifies(course.code, section.prerequisites ?? '', completed, confirmed));
 }
 

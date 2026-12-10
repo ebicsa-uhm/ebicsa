@@ -2,9 +2,9 @@ import { allCourses } from '@/data/courseCatalog';
 import { getCurrentUserId } from '@/lib/db/current-user';
 import { findSavedScheduleBySections } from '@/lib/db/schedules';
 import { prisma } from '@/lib/prisma';
-import { getScheduleRecommendations } from '@/lib/schedule-recommendations';
+import { getScheduleCourseProgress, getScheduleRecommendations } from '@/lib/schedule-recommendations';
 import { ICS_COURSE_TERM, parseSection } from '@/lib/schedule-builder';
-import { planYearFromGraduation } from '@/lib/schedule-plan';
+import { planYearFromGraduation, samplePlanCourseYears } from '@/lib/schedule-plan';
 import { readScheduleDraft, type ScheduleDraftParams } from './schedule-draft';
 import ScheduleGenerator from './schedule-generator';
 
@@ -34,8 +34,12 @@ export default async function ScheduleBuilderPage({ searchParams }: { searchPara
   ]);
 
   const profile = getScheduleRecommendations(student?.major ?? null, completed);
-  const initialYear = planYearFromGraduation(student?.expectedGrad ?? null, ICS_COURSE_TERM) ?? profile.initialYear;
-  return <ScheduleGenerator key={key} profile={{ ...profile, initialYear }} ownerId={userId} draftYear={planYear}
+  const progress = getScheduleCourseProgress(completed);
+  const completedPlanCourses = [...samplePlanCourseYears(profile.samplePlan).keys()].filter(progress.completed);
+  const graduationYear = planYearFromGraduation(student?.expectedGrad ?? null, ICS_COURSE_TERM);
+  const initialYear = graduationYear ?? profile.initialYear;
+  return <ScheduleGenerator key={key} profile={{ ...profile, initialYear }} graduationYear={graduationYear}
+    ownerId={userId} draftYear={planYear} completedPlanCourses={completedPlanCourses}
     initialSections={initialSections} initiallySaved={Boolean(saved)} draftNotice={draftNotice}
     prerequisiteDraft={prerequisiteDraft} />;
 }

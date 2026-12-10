@@ -9,7 +9,7 @@ import { CheckCircleFill, ExclamationTriangleFill, InfoCircle, Search, StarFill 
 import { courseNumber, courseParticipation, courseStatus, type IcsCourse } from '@/data/icsCourses';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import { genEdDesignations } from '@/lib/schedule-gen-ed';
-import { generateRecommendedSchedules, ICS_COURSE_TERM, type CoursePreferences, type SchedulePlanYear } from '@/lib/schedule-builder';
+import { generateRecommendedSchedules, ICS_COURSE_TERM, type CoursePreferences, type PlanYear, type SchedulePlanYear } from '@/lib/schedule-builder';
 import { storePrerequisiteDraft, type PrerequisiteConfirmation, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import { coversReviewedPrerequisites, type getScheduleRecommendations, type Recommendation } from '@/lib/schedule-recommendations';
 import CoursePreferencesModal from './course-preferences';
@@ -22,7 +22,8 @@ import styles from './manual/manual-builder.module.css';
 import builderStyles from './schedule-builder.module.css';
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-const groups = ['Eligible', 'ICS', 'Requirements', 'Gen Eds'] as const;
+const recommendedGroup = 'Recommended';
+const groups = [recommendedGroup, 'ICS', 'Requirements', 'Gen Eds'] as const;
 const badgeColors = { Core: 'success', Undergraduate: 'primary', Graduate: 'info', Noncredit: 'secondary' };
 type Result = ReturnType<typeof generateRecommendedSchedules>;
 type GeneratedResult = Result & { year: SchedulePlanYear; confirmations: PrerequisiteConfirmation[] };
@@ -101,7 +102,7 @@ function WeeklyCalendar({ sections }: { sections: Sections }) {
 }
 
 export default function ScheduleGenerator({
-  profile, ownerId, initialSections, initiallySaved, prerequisiteDraft, draftNotice, draftYear,
+  profile, ownerId, initialSections, initiallySaved, prerequisiteDraft, draftNotice, draftYear, graduationYear, completedPlanCourses = [],
 }: {
   profile: ReturnType<typeof getScheduleRecommendations> | null;
   ownerId?: number;
@@ -110,20 +111,21 @@ export default function ScheduleGenerator({
   prerequisiteDraft?: PrerequisiteDraft;
   draftNotice?: string;
   draftYear?: SchedulePlanYear;
+  graduationYear?: PlanYear | null;
+  completedPlanCourses?: string[];
 }) {
   const router = useRouter();
-  const [group, setGroup] = useState<(typeof groups)[number]>(draftYear === 'graduate' ? 'ICS' : 'Eligible');
+  const [group, setGroup] = useState<(typeof groups)[number]>(draftYear === 'graduate' ? 'ICS' : recommendedGroup);
   const [chosenYear, setChosenYear] = useState<SchedulePlanYear | null>(draftYear ?? null);
-  const planYear = chosenYear ?? profile?.initialYear ?? 1;
+  const currentYear = profile?.initialYear ?? 1;
+  const planYear = chosenYear ?? currentYear;
+  const isEarlierYear = planYear !== 'graduate' && planYear < currentYear;
   const [showPlan, setShowPlan] = useState(false);
   const [query, setQuery] = useState('');
   const [target, setTarget] = useState('14');
   const [designation, setDesignation] = useState('');
   const [genEdReview, setGenEdReview] = useState<{ code: string; designation: string } | null>(null);
   const [preferredDesignations, setPreferredDesignations] = useState<Record<string, string | undefined>>({});
-  const [hasStarterPreference, setHasStarterPreference] = useState(() => (
-    Boolean(profile?.freshman && profile.recommendations.some(({ code, sections }) => code === 'ICS 111' && sections.length))
-  ));
   const [chosenCourses, setChosenCourses] = useState<string[]>([]);
   const [retakes, setRetakes] = useState<string[]>([]);
   const [retakeCourse, setRetakeCourse] = useState<Recommendation | null>(null);
@@ -148,7 +150,7 @@ export default function ScheduleGenerator({
   const isGenerating = generation !== null;
   const catalog = profile?.recommendations ?? [];
   const completedCodes = new Set(catalog.filter(({ completed }) => completed).map(({ code }) => code));
-  const preferred = (hasStarterPreference && planYear === 1 ? ['ICS 111', ...chosenCourses] : chosenCourses)
+  const preferred = chosenCourses
     .filter((code) => !completedCodes.has(code) || retakes.includes(code));
   const dialogCourse = prerequisiteDialog && (
     catalog.find(({ code }) => code === prerequisiteDialog.course.code) ?? prerequisiteDialog.course
@@ -164,7 +166,10 @@ export default function ScheduleGenerator({
     .flatMap(({ prerequisites }) => prerequisites ? [prerequisites] : []))];
   const showIcsCourse = (course: Recommendation) => {
     const graduate = courseStatus(course.code) === 'Graduate';
-    return planYear === 'graduate' ? graduate : !graduate && (course.core || (planYear === 4 && courseNumber(course.code) >= 400));
+    const number = courseNumber(course.code);
+    return planYear === 'graduate' ? graduate : !graduate && (
+      course.core || (number < 400 && !course.browseOnly && course.years.includes(planYear)) || (planYear === 4 && number >= 400)
+    );
   };
   const inPlan = (course: Recommendation) => course.category === 'ICS' ? showIcsCourse(course) : planYear !== 'graduate';
   const confirmedCourses = new Set(catalog.flatMap((course) => inPlan(course) ? approved[course.code] ?? [] : []));
@@ -203,12 +208,18 @@ export default function ScheduleGenerator({
   const key = JSON.stringify(currentSections.map(({ crn }) => crn).sort());
   const credits = sections.reduce((total, section) => total + Number(section.credits), 0);
   const warning = useScheduleLeaveWarning(currentSections.length > 0 && !savedOptions.has(key));
+  const recommendations = catalog.flatMap((course) => {
+    if (course.browseOnly || course.completed || !course.years.includes(planYear)) return [];
+    const schedulable = eligibleByCode.get(course.code);
+    if (schedulable && !approved[course.code]) return [schedulable];
+    return course.category === 'ICS' && showIcsCourse(course) ? [course] : [];
+  });
   const subjects = group === 'Gen Eds' ? genEdCatalog.filter(({ genEdTags }) => (
     designation ? genEdTags?.includes(designation) : genEdTags?.length
   )) : group === 'Requirements' ? catalog.filter(({ category }) => category === 'Requirements')
-    : group === 'ICS' ? catalog.filter((course) => course.category === 'ICS' && showIcsCourse(course)) : eligible;
+    : group === 'ICS' ? catalog.filter((course) => course.category === 'ICS' && showIcsCourse(course)) : recommendations;
   const recommendedForYear = ({ browseOnly, years }: Recommendation) => planYear !== 'graduate' && !browseOnly && years.includes(planYear);
-  const visibleGroups = planYear === 'graduate' ? groups.filter((label) => label === 'ICS' || label === 'Eligible') : groups;
+  const visibleGroups = planYear === 'graduate' ? groups.filter((label) => label === 'ICS' || label === recommendedGroup) : groups;
   const matches = subjects.filter(({ code, title }) => {
     const search = query.trim().toLowerCase();
     return code.toLowerCase().replaceAll(' ', '').includes(search.replaceAll(' ', '')) || title.toLowerCase().includes(search);
@@ -251,7 +262,6 @@ export default function ScheduleGenerator({
 
   function toggle(code: string, tag?: string) {
     const selected = preferred.includes(code);
-    if (code === 'ICS 111') setHasStarterPreference(false);
     setChosenCourses((current) => {
       const otherCourses = current.filter((item) => item !== code);
       return selected ? otherCourses : [...otherCourses, code];
@@ -307,7 +317,6 @@ export default function ScheduleGenerator({
       setPreferredDesignations((current) => ({
         ...current, ...Object.fromEntries(selectedClaims.map((claim) => [claim, undefined])), [code]: undefined,
       }));
-      if (code === 'ICS 111' || selectedClaims.includes('ICS 111')) setHasStarterPreference(false);
       setChosenCourses((current) => [...current.filter((item) => item !== code && !selectedClaims.includes(item)), code]);
     } else {
       setPrerequisiteDialog({ ...prerequisiteDialog, stage: 'override' });
@@ -342,7 +351,7 @@ export default function ScheduleGenerator({
 
   async function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!profile || isGenerating || !eligible.length) return;
+    if (!profile || isEarlierYear || isGenerating || !eligible.length) return;
     const preferences = readPreferences(new FormData(event.currentTarget));
     const goal = Number(target);
     if (!Number.isInteger(goal) || goal < 1 || goal > 20) {
@@ -403,7 +412,10 @@ export default function ScheduleGenerator({
       <header className={styles.header}>
         <span><Link href="/">Home</Link> / Schedule Builder</span>
         <div className={styles.planHeader}>
-          <h1>Schedule Builder</h1>
+          <div>
+            <h1>Schedule Builder</h1>
+            <p className={styles.headerDescription}>We use your completed courses in My Profile to pick classes and sections that fit your preferences.</p>
+          </div>
           {!result && <button type="button" className="btn btn-outline-success" disabled={isGenerating}
             onClick={editInManualBuilder}>Manual Builder</button>}
         </div>
@@ -412,187 +424,225 @@ export default function ScheduleGenerator({
       <div className={styles.workspace}>
         <section className={`${styles.panel} ${styles.picker}`} aria-label="Generator preferences">
           <div className={styles.summary}>
-            <h2>Suggested courses</h2>
+            <h2>Build it for me</h2>
             <p>{ICS_COURSE_TERM}{profile && ` · ${profile.name}`}</p>
           </div>
-          {!profile ? <p><Link href="/auth/signin">Sign in</Link> for course suggestions.</p> : (
+          {!profile ? <p><Link href="/auth/signin">Sign in</Link> to generate a schedule.</p> : (
             <>
-              <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
-                open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
-                  setChosenYear(year);
-                  if (year === 'graduate') setGroup('ICS');
-                  setQuery('');
-                  setMessage('');
-                }} />
-              <div className={`${styles.controls} ${builderStyles.courseGroups}`} role="group" aria-label="Course group">
-                {visibleGroups.map((label) => <button key={label} type="button" data-group={label} aria-pressed={group === label}
-                  onClick={() => setGroup(label)}>{label}</button>)}
-              </div>
-              <div className={styles.searchField}>
-                <Search aria-hidden="true" />
-                <input type="search" className="form-control" aria-label="Find a suggested course"
-                  placeholder="Search courses" value={query} onChange={(event) => setQuery(event.target.value)} />
-              </div>
-              {group === 'Gen Eds' && <label className={builderStyles.designationPicker}>Designation
-                <select className="form-select" value={designation} onChange={(event) => setDesignation(event.target.value)}>
-                  <option value="">All designations</option>
-                  {genEdDesignations.filter((code) => genEdCatalog.some(({ genEdTags }) => genEdTags?.includes(code))).map((code) => (
-                    <option key={code} value={code}>{code} · {ATTRIBUTE_LABELS[code]}</option>
-                  ))}
-                </select>
-                <span className="small text-muted" aria-live="polite">{matches.length} courses · Designations vary by section</span>
-              </label>}
-              {group === 'Requirements' && <p className={builderStyles.requirementNotice}>
-                EBICSA only sees courses recorded in your <Link href="/profile">Profile</Link>. Check STAR for transfer credit, placement, and prerequisites.
-              </p>}
-              {matches.length > 0 ? <ul className={`${styles.results} ${builderStyles.suggestions}`} aria-label="Suggested courses" tabIndex={0}>
-                {matches.map((course) => {
-                  const { code, title, reason, category, sections: courseSections, available, prerequisites,
-                    genEdTags, sectionsToReview, completed, retakeSections } = course;
-                  const selected = preferred.includes(code);
-                  const browsingGenEd = group === 'Gen Eds';
-                  const cardGroup = browsingGenEd ? 'Gen Eds' : category;
-                  const tags = browsingGenEd || category === 'Gen Eds' ? genEdTags ?? [] : [];
-                  const canPrefer = browsingGenEd
-                    ? courseSections.some((section) => hasDesignation(section, designation)) : courseSections.length > 0;
-                  const badges = <CourseBadges code={code} category={cardGroup} tags={tags} />;
-                  if (category !== 'Gen Eds') {
-                    const needsReview = !canPrefer && Boolean(sectionsToReview?.length);
-                    const canRetake = completed && Boolean(retakeSections?.length || sectionsToReview?.length);
-                    const actionName = selected ? 'Remove preference for' : completed ? 'Retake' : 'Prefer';
-                    return <li key={code}>
-                      <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
-                        <div><strong>{code}</strong> · {title}{badges}</div>
-                        {completed && <small className="d-block fw-semibold">Completed in My Profile</small>}
-                        {recommendedForYear(course) && <span className={builderStyles.recommendedBadge}>
-                          <StarFill aria-hidden="true" /> Recommended for Year {planYear}
-                        </span>}
-                        {group === 'Requirements' && <small className="d-block">{reason}</small>}
-                        <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
-                          {(prerequisites?.length || !canPrefer) ? <button type="button"
-                            aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
-                            <InfoCircle aria-hidden="true" /> Prerequisites
-                          </button> : null}
-                          {(canPrefer || needsReview || canRetake || selected) && <button type="button" aria-pressed={selected}
-                            disabled={isGenerating || (!selected && confirmedCourses.has(code))}
-                            aria-label={`${actionName} ${code}`}
-                            onClick={() => {
-                              if (selected) toggle(code);
-                              else if (completed) setRetakeCourse(course);
-                              else if (needsReview) showPrerequisites(course, true);
-                              else toggle(code);
-                            }}>
-                            {selected ? 'Preferred' : actionName}
-                          </button>}
-                          {!available && <small>No open weekday sections</small>}
-                        </div>
-                      </div>
-                    </li>;
-                  }
-                  if (!canPrefer && !selected) {
-                    const selectedDesignation = browsingGenEd ? designation : '';
-                    const canReview = !completed && sectionsToReview?.some((section) => hasDesignation(section, selectedDesignation));
-                    return <li key={code}>
-                      <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
-                        <div><strong>{code}</strong> · {title}{badges}</div>
-                        {completed ? <small className="d-block fw-semibold">Completed in My Profile</small> : (
-                          <span className={builderStyles.requirementWarning}>
-                            {canReview && <ExclamationTriangleFill aria-hidden="true" />}
-                            {canReview ? 'Check prerequisites' : 'No open weekday sections'}
-                          </span>
-                        )}
-                        <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
-                          {!!prerequisites?.length && <button type="button" aria-label={`Prerequisites for ${code}`}
-                            onClick={() => showPrerequisites(course)}>
-                            <InfoCircle aria-hidden="true" /> Prerequisites
-                          </button>}
-                          {canReview && <button type="button" aria-label={`Prefer ${code}`}
-                            disabled={isGenerating || confirmedCourses.has(code)}
-                            onClick={() => setGenEdReview({ code, designation: selectedDesignation })}>Prefer</button>}
-                        </div>
-                      </div>
-                    </li>;
-                  }
-                  return <li key={code}>
-                    <button type="button" data-group={cardGroup} aria-pressed={selected} disabled={isGenerating} onClick={() => toggle(code, browsingGenEd ? designation : undefined)}
-                      aria-label={`${selected ? 'Remove preference for' : 'Prefer'} ${code}`}>
-                      <strong>{code}</strong> · {title}
-                      {badges}
-                      {group === 'Requirements' && <small className="d-block">{reason}</small>}
-                    </button>
-                  </li>;
-                })}
-              </ul> : <p role="status" className={styles.catalogNote}>{query.trim() ? 'No matching courses.'
-                : group === 'Requirements' ? 'No remaining requirements listed for this year.'
-                  : group === 'Gen Eds' ? 'No courses with this designation.' : 'No eligible courses for this year.'}</p>}
+              <form ref={form} onSubmit={generate} className={builderStyles.generatorForm}>
+                <fieldset disabled={isGenerating} className={builderStyles.generatorForm}>
+                  <div className={styles.filters}>
+                    <label>Target credits
+                      <input className="form-control" type="number" min={1} max={20} required value={target}
+                        onChange={(event) => { setTarget(event.target.value); setMessage(''); }} />
+                    </label>
+                    <label>Class format
+                      <select className="form-select" name="format">
+                        <option value="">Any format</option>
+                        <option value="In-Person">In person</option>
+                        <option>Online</option>
+                        <option>Hybrid</option>
+                        <option>Online Async</option>
+                      </select>
+                    </label>
+                  </div>
+                  <fieldset>
+                    <legend className="fs-6 fw-semibold mb-1">Available days</legend>
+                    <div className="d-flex flex-wrap gap-2">
+                      {days.map((day) => <label key={day} className="small">
+                        <input type="checkbox" name="days" value={day} defaultChecked
+                          className={`${builderStyles.scheduleCheckbox} me-1`} />{day}
+                      </label>)}
+                    </div>
+                  </fieldset>
+                  <fieldset>
+                    <legend className="fs-6 fw-semibold mb-1">Weekly time window</legend>
+                    <div className={builderStyles.timeWindow}>
+                      <input aria-label="Start time" className="form-control" type="time" name="start" required defaultValue="08:00" />
+                      <span>to</span>
+                      <input aria-label="End time" className="form-control" type="time" name="end" required defaultValue="21:00" />
+                    </div>
+                  </fieldset>
+                </fieldset>
+                <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
+                  completedPlanCourses={completedPlanCourses} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
+                    setChosenYear(year);
+                    if (year === 'graduate') setGroup('ICS');
+                    setQuery('');
+                    setMessage('');
+                  }} />
+                {planYear !== 'graduate' && <p className={styles.catalogNote}>
+                  Suggestions come from Year {planYear} of your degree’s sample plan.
+                  {graduationYear === planYear && ' This year is based on your expected graduation.'}
+                  {graduationYear && graduationYear !== planYear && ` Your expected graduation puts you in Year ${graduationYear}.`}
+                  {!graduationYear && <> Set your expected graduation in <Link href="/profile">My Profile</Link> for a starting year.</>}
+                </p>}
+                {Number(target) > 20 && <p role="alert" className="small text-danger">You need a credit overload approval to take more than 20 credits.</p>}
+                <div className={builderStyles.generateAction} tabIndex={isEarlierYear ? 0 : undefined}
+                  role={isEarlierYear ? 'group' : undefined} aria-label={isEarlierYear ? 'Schedule generation' : undefined}
+                  aria-describedby={isEarlierYear ? 'earlier-year-generation' : undefined}>
+                  <Button type="submit" ref={generateButton} className={builderStyles.generateButton} variant="success"
+                    disabled={isEarlierYear || isGenerating || !eligible.length}>Generate Schedule</Button>
+                  {isEarlierYear && <span id="earlier-year-generation" role="tooltip" className={builderStyles.generateTooltip}>
+                    Your current plan year is Year {currentYear}. Select Year {currentYear} or later to generate a schedule.
+                  </span>}
+                </div>
+                {!isEarlierYear && !eligible.length && <p role="status" className={styles.catalogNote}>
+                  No courses are ready to generate for this year. Update your completed courses in <Link href="/profile">My Profile</Link>
+                  {' '}or choose a course under Course preferences.
+                </p>}
+                {message && <p role="alert" className="small text-danger">{message}</p>}
+              </form>
+              <details className={builderStyles.coursePreferences}>
+                <summary>
+                  Course preferences
+                  <span>{activePreferred.length > 0 ? `${activePreferred.length} preferred` : 'Optional'}</span>
+                </summary>
+                <div className={builderStyles.coursePreferenceContent}>
+                  <p className={styles.catalogNote}>Prefer a course to include it in every generated schedule.</p>
+                  {activePreferred.length > 0 && <div>
+                    <h3 className="h6 mb-1" id="preferred-courses-title">Preferred courses</h3>
+                    <ul className={`${builderStyles.preferredCourses} list-unstyled mb-0`} aria-labelledby="preferred-courses-title">
+                      {activePreferred.map(({ code, category, sections: courseSections }) => {
+                        const designation = preferredDesignations[code];
+                        const group = designation !== undefined ? 'Gen Eds' : category;
+                        const tags = designation ? [designation] : group === 'Gen Eds'
+                          ? [...new Set(courseSections.flatMap(({ attrCodes }) => attrCodes ?? []))] : [];
+                        return (
+                          <li className={`${styles.section} ${builderStyles.preferredCourse}`} data-group={group} key={code}>
+                            <div>
+                              <strong>{code}</strong>
+                              <CourseBadges code={code} category={group} tags={tags} />
+                            </div>
+                            <div className={styles.controls}>
+                              <button type="button" className={styles.changeAction} aria-label={`Edit ${code} preferences`}
+                                disabled={isGenerating} onClick={() => editPreferences(code)}>Preferences</button>
+                              <button type="button" className={styles.removeAction} aria-label={`Remove preference for ${code}`}
+                                disabled={isGenerating} onClick={() => toggle(code)}>Remove</button>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>}
+                  <div className={`${styles.controls} ${builderStyles.courseGroups}`} role="group" aria-label="Course group">
+                    {visibleGroups.map((label) => <button key={label} type="button" data-group={label} aria-pressed={group === label}
+                      onClick={() => setGroup(label)}>{label}</button>)}
+                  </div>
+                  <div className={styles.searchField}>
+                    <Search aria-hidden="true" />
+                    <input type="search" className="form-control" aria-label="Find a suggested course"
+                      placeholder="Search courses" value={query} onChange={(event) => setQuery(event.target.value)} />
+                  </div>
+                  {group === 'Gen Eds' && <label className={builderStyles.designationPicker}>Designation
+                    <select className="form-select" value={designation} onChange={(event) => setDesignation(event.target.value)}>
+                      <option value="">All designations</option>
+                      {genEdDesignations.filter((code) => genEdCatalog.some(({ genEdTags }) => genEdTags?.includes(code))).map((code) => (
+                        <option key={code} value={code}>{code} · {ATTRIBUTE_LABELS[code]}</option>
+                      ))}
+                    </select>
+                    <span className="small text-muted" aria-live="polite">{matches.length} courses · Designations vary by section</span>
+                  </label>}
+                  {group === 'Requirements' && <p className={builderStyles.requirementNotice}>
+                    EBICSA only sees courses recorded in your <Link href="/profile">Profile</Link>. Check STAR for transfer credit, placement, and prerequisites.
+                  </p>}
+                  {matches.length > 0 ? <ul className={`${styles.results} ${builderStyles.suggestions}`} aria-label="Suggested courses" tabIndex={0}>
+                    {matches.map((course) => {
+                      const { code, title, reason, category, sections: courseSections, available, prerequisites,
+                        genEdTags, sectionsToReview, completed, retakeSections } = course;
+                      const selected = preferred.includes(code);
+                      const browsingGenEd = group === 'Gen Eds';
+                      const recommendationDetails = group === recommendedGroup && (
+                        <small className="d-block">
+                          {[reason, courseSections.length > 0 && (course.prerequisiteCourses?.some(({ recorded, grade }) => recorded && grade === null)
+                            ? 'Uses Profile checklist' : 'Prerequisites met'),
+                          courseSections.length > 0 ? `${courseSections.length} open ${courseSections.length === 1 ? 'section' : 'sections'}`
+                            : sectionsToReview?.length ? 'Check prerequisites' : 'No open weekday sections'].filter(Boolean).join(' · ')}
+                        </small>
+                      );
+                      const cardGroup = browsingGenEd ? 'Gen Eds' : category;
+                      const tags = browsingGenEd || category === 'Gen Eds' ? genEdTags ?? [] : [];
+                      const canPrefer = browsingGenEd
+                        ? courseSections.some((section) => hasDesignation(section, designation)) : courseSections.length > 0;
+                      const badges = <CourseBadges code={code} category={cardGroup} tags={tags} />;
+                      if (category !== 'Gen Eds') {
+                        const needsReview = !canPrefer && Boolean(sectionsToReview?.length);
+                        const canRetake = completed && Boolean(retakeSections?.length || sectionsToReview?.length);
+                        const actionName = selected ? 'Remove preference for' : completed ? 'Retake' : 'Prefer';
+                        return <li key={code}>
+                          <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
+                            <div><strong>{code}</strong> · {title}{badges}</div>
+                            {completed && <small className="d-block fw-semibold">Completed in My Profile</small>}
+                            {recommendedForYear(course) && <span className={builderStyles.recommendedBadge}>
+                              <StarFill aria-hidden="true" /> Recommended for Year {planYear}
+                            </span>}
+                            {recommendationDetails}
+                            {group === 'Requirements' && <small className="d-block">{reason}</small>}
+                            <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
+                              {(prerequisites?.length || !canPrefer) ? <button type="button"
+                                aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
+                                <InfoCircle aria-hidden="true" /> Prerequisites
+                              </button> : null}
+                              {(canPrefer || needsReview || canRetake || selected) && <button type="button" aria-pressed={selected}
+                                disabled={isGenerating || (!selected && confirmedCourses.has(code))}
+                                aria-label={`${actionName} ${code}`}
+                                onClick={() => {
+                                  if (selected) toggle(code);
+                                  else if (completed) setRetakeCourse(course);
+                                  else if (needsReview) showPrerequisites(course, true);
+                                  else toggle(code);
+                                }}>
+                                {selected ? 'Preferred' : actionName}
+                              </button>}
+                              {!available && group !== recommendedGroup && <small>No open weekday sections</small>}
+                            </div>
+                          </div>
+                        </li>;
+                      }
+                      if (!canPrefer && !selected) {
+                        const selectedDesignation = browsingGenEd ? designation : '';
+                        const canReview = !completed && sectionsToReview?.some((section) => hasDesignation(section, selectedDesignation));
+                        return <li key={code}>
+                          <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
+                            <div><strong>{code}</strong> · {title}{badges}</div>
+                            {completed ? <small className="d-block fw-semibold">Completed in My Profile</small> : (
+                              <span className={builderStyles.requirementWarning}>
+                                {canReview && <ExclamationTriangleFill aria-hidden="true" />}
+                                {canReview ? 'Check prerequisites' : 'No open weekday sections'}
+                              </span>
+                            )}
+                            <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
+                              {!!prerequisites?.length && <button type="button" aria-label={`Prerequisites for ${code}`}
+                                onClick={() => showPrerequisites(course)}>
+                                <InfoCircle aria-hidden="true" /> Prerequisites
+                              </button>}
+                              {canReview && <button type="button" aria-label={`Prefer ${code}`}
+                                disabled={isGenerating || confirmedCourses.has(code)}
+                                onClick={() => setGenEdReview({ code, designation: selectedDesignation })}>Prefer</button>}
+                            </div>
+                          </div>
+                        </li>;
+                      }
+                      return <li key={code}>
+                        <button type="button" data-group={cardGroup} aria-pressed={selected} disabled={isGenerating} onClick={() => toggle(code, browsingGenEd ? designation : undefined)}
+                          aria-label={`${selected ? 'Remove preference for' : 'Prefer'} ${code}`}>
+                          <strong>{code}</strong> · {title}
+                          {badges}
+                          {recommendationDetails}
+                        </button>
+                      </li>;
+                    })}
+                  </ul> : <p role="status" className={styles.catalogNote}>
+                    {query.trim() ? 'No matching courses.'
+                      : group === 'Requirements' ? 'No remaining requirements listed for this year.'
+                        : group === 'Gen Eds' ? 'No courses with this designation.'
+                          : group === 'ICS' ? 'No ICS courses listed for this plan.'
+                            : 'No recommended courses for this plan.'}
+                  </p>}
+                </div>
+              </details>
             </>
           )}
-
-          <form ref={form} onSubmit={generate} className={builderStyles.generatorForm}>
-            <fieldset disabled={!eligible.length || isGenerating} className={builderStyles.generatorForm}>
-              {activePreferred.length > 0 && <div>
-                <h3 className="h6 mb-1" id="preferred-courses-title">Preferred courses</h3>
-                <ul className={`${builderStyles.preferredCourses} list-unstyled mb-0`} aria-labelledby="preferred-courses-title">
-                  {activePreferred.map(({ code, category, sections: courseSections }) => {
-                    const designation = preferredDesignations[code];
-                    const group = designation !== undefined ? 'Gen Eds' : category;
-                    const tags = designation ? [designation] : group === 'Gen Eds'
-                      ? [...new Set(courseSections.flatMap(({ attrCodes }) => attrCodes ?? []))] : [];
-                    return (
-                      <li className={`${styles.section} ${builderStyles.preferredCourse}`} data-group={group} key={code}>
-                        <div>
-                          <strong>{code}</strong>
-                          <CourseBadges code={code} category={group} tags={tags} />
-                        </div>
-                        <div className={styles.controls}>
-                          <button type="button" className={styles.changeAction} aria-label={`Edit ${code} preferences`}
-                            onClick={() => editPreferences(code)}>Preferences</button>
-                          <button type="button" className={styles.removeAction} aria-label={`Remove preference for ${code}`}
-                            onClick={() => toggle(code)}>Remove</button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>}
-
-              <div className={styles.filters}>
-                <label>Target credits
-                  <input className="form-control" type="number" min={1} max={20} required value={target}
-                    onChange={(event) => { setTarget(event.target.value); setMessage(''); }} />
-                </label>
-                <label>Class format
-                  <select className="form-select" name="format">
-                    <option value="">Any format</option>
-                    <option value="In-Person">In person</option>
-                    <option>Online</option>
-                    <option>Hybrid</option>
-                    <option>Online Async</option>
-                  </select>
-                </label>
-              </div>
-              <fieldset>
-                <legend className="fs-6 fw-semibold mb-1">Available days</legend>
-                <div className="d-flex flex-wrap gap-2">
-                  {days.map((day) => <label key={day} className="small">
-                    <input type="checkbox" name="days" value={day} defaultChecked
-                      className={`${builderStyles.scheduleCheckbox} me-1`} />{day}
-                  </label>)}
-                </div>
-              </fieldset>
-              <fieldset>
-                <legend className="fs-6 fw-semibold mb-1">Weekly time window</legend>
-                <div className={builderStyles.timeWindow}>
-                  <input aria-label="Start time" className="form-control" type="time" name="start" required defaultValue="08:00" />
-                  <span>to</span>
-                  <input aria-label="End time" className="form-control" type="time" name="end" required defaultValue="21:00" />
-                </div>
-              </fieldset>
-              {Number(target) > 20 && <p role="alert" className="small text-danger">You need a credit overload approval to take more than 20 credits.</p>}
-              <Button type="submit" ref={generateButton} className={builderStyles.generateButton} variant="success">Generate Schedule</Button>
-            </fieldset>
-            {message && <p role="alert" className="small text-danger">{message}</p>}
-          </form>
         </section>
 
         <section className={styles.panel} aria-label="Schedule preview">
@@ -620,6 +670,9 @@ export default function ScheduleGenerator({
             </div>
           </div>
           {!result && draftNotice && <p className="alert alert-warning" role="alert">{draftNotice}</p>}
+          {!sections.length && !isGenerating && <p className={styles.catalogNote}>
+            Choose your preferences and press Generate Schedule to see your schedule.
+          </p>}
           <WeeklyCalendar sections={sections} />
           {visibleResult && visibleResult.schedules.length > 1 && <div className={styles.controls} aria-label="Schedule options">
             <button type="button" disabled={option === 0 || isGenerating} onClick={() => setOption(option - 1)}>‹ Previous</button>

@@ -124,10 +124,49 @@ form.header {
   font-size: 0.875rem;
 }
 
+.generateAction {
+  position: relative;
+  display: grid;
+}
+
 .generatorForm .generateButton {
   background: var(--builder-green);
   border-color: var(--builder-green);
   border-radius: 0.5rem;
+}
+
+.generateAction[aria-describedby] { cursor: not-allowed; }
+
+.generateAction[aria-describedby] .generateButton:disabled {
+  background: #6c757d;
+  border-color: #6c757d;
+  opacity: 1;
+}
+
+.coursePreferences {
+  border: 1px solid var(--builder-line);
+  border-radius: 0.5rem;
+}
+
+.coursePreferences summary {
+  padding: 0.65rem 0.75rem;
+  color: var(--builder-green);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.coursePreferences summary span {
+  float: inline-end;
+  margin-inline-start: 0.5rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.coursePreferenceContent {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0.75rem 0.75rem;
 }
 
 .preferredCourses {
@@ -264,6 +303,12 @@ form.header {
   background: #f1f6f2;
 }
 
+.completedPlanCourse {
+  color: var(--builder-green);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .semesters ul {
   margin: 0;
   padding-inline-start: 1rem;
@@ -290,7 +335,7 @@ form.header {
   display: inline-flex;
 }
 
-.manualTooltip {
+.manualTooltip, .generateTooltip {
   display: none;
   position: absolute;
   z-index: 3;
@@ -306,6 +351,10 @@ form.header {
   text-align: start;
 }
 
+.generateTooltip { width: min(17rem, 100%); }
+
+.generateAction:hover .generateTooltip,
+.generateAction:focus-within .generateTooltip,
 .manualInfo:hover .manualTooltip,
 .manualAction:focus-visible .manualTooltip {
   display: block;

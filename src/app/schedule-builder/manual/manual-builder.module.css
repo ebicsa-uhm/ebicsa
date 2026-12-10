@@ -32,6 +32,8 @@
 
 .header a { color: var(--builder-green); }
 
+.headerDescription { margin: 0.35rem 0 0; }
+
 /* Match Bootstrap's active nav color on the Manual Builder route. */
 :global(body):has(.manualPage) :global(.navbar-nav .nav-link[href='/schedule-builder']) {
   color: var(--bs-navbar-active-color);

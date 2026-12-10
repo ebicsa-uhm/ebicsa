@@ -5,7 +5,7 @@ import { parseMeetings } from '@/lib/parse-meetings';
 import { prisma } from '@/lib/prisma';
 import { sectionGenEdTags } from '@/lib/schedule-gen-ed';
 import { getScheduleCourseProgress, getScheduleRecommendations, prerequisiteCourseCodes } from '@/lib/schedule-recommendations';
-import { planYearFromGraduation } from '@/lib/schedule-plan';
+import { planYearFromGraduation, samplePlanCourseYears } from '@/lib/schedule-plan';
 import { ICS_COURSE_TERM } from '@/lib/schedule-builder';
 import { findSavedScheduleBySections } from '@/lib/db/schedules';
 import { readScheduleDraft, type ScheduleDraftParams } from '../schedule-draft';
@@ -24,6 +24,7 @@ export default async function ManualBuilderPage({ searchParams }: {
   const plan = getScheduleRecommendations(student?.major ?? null, completed);
   const initialYear = planYear ?? planYearFromGraduation(student?.expectedGrad ?? null, ICS_COURSE_TERM) ?? plan.initialYear;
   const progress = getScheduleCourseProgress(completed);
+  const completedPlanCourses = [...samplePlanCourseYears(plan.samplePlan).keys()].filter(progress.completed);
   const degreeCatalog = student?.major?.startsWith('ba-') ? plan.planSource
     : 'https://catalog.manoa.hawaii.edu/preview_program.php?catoid=4&poid=1682&print';
   const degreeCourses = new Set(plan.degreeCourses);
@@ -91,5 +92,5 @@ export default async function ManualBuilderPage({ searchParams }: {
   const draftKey = JSON.stringify([crns, draftNotice, token, planYear]);
   return <ManualBuilder key={draftKey} term={ICS_COURSE_TERM} courses={sortedCourses} degreeCatalog={degreeCatalog}
     planName={plan.name} initialYear={initialYear} samplePlan={plan.samplePlan} planSource={plan.planSource}
-    initialSelection={selected} initiallySaved={initiallySaved} draftNotice={draftNotice} prerequisiteDraft={prerequisiteDraft} />;
+    completedPlanCourses={completedPlanCourses} initialSelection={selected} initiallySaved={initiallySaved} draftNotice={draftNotice} prerequisiteDraft={prerequisiteDraft} />;
 }

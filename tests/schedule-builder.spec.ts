@@ -10,6 +10,7 @@ class ScheduleBuilder {
   async generate(code: string, credits: number) {
     await this.page.goto('http://localhost:3000/schedule-builder');
     await this.page.waitForLoadState('networkidle');
+    await this.page.locator('summary').filter({ hasText: 'Course preferences' }).click();
     await this.page.getByRole('button', { name: `Prefer ${code}`, exact: true }).click();
     await this.page.getByLabel('Target credits').fill(String(credits));
     await this.page.getByRole('button', { name: 'Generate Schedule' }).click();
@@ -67,6 +68,13 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(page).toHaveURL(/\/my-schedules\?schedule=\d+/);
     await page.reload();
     await expect(page.getByRole('heading', { name: 'MWF classes', level: 2 })).toBeVisible();
+    const currentSchedule = await prisma.savedSchedule.findFirstOrThrow({
+      where: { userId: user.id, name: 'MWF classes' }, select: { sections: { select: { crn: true } } },
+    });
+    await page.getByRole('link', { name: 'Edit in Manual Builder' }).click();
+    await expect(page).toHaveURL(/\/schedule-builder\/manual\?/);
+    expect(new URL(page.url()).searchParams.getAll('crn')).toEqual(currentSchedule.sections.map(({ crn }) => crn));
+    await expect(page.getByText('Save your changes as a new schedule when you’re ready.')).toBeVisible();
 
     // A blank retry suggests number 2, but the duplicate message must use the stored custom name.
     await builder.generate('ICS 141', 3);
@@ -117,6 +125,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     ]);
 
     await page.goto('http://localhost:3000/schedule-builder');
+    await page.locator('summary').filter({ hasText: 'Course preferences' }).click();
     await expect(page.getByRole('button', { name: 'Prefer ICS 141', exact: true })).toHaveCount(0);
     await page.goto('http://localhost:3000/my-schedules');
     await expect(page.getByRole('heading', { name: 'Saved schedules' })).toBeVisible();

@@ -132,7 +132,7 @@ function Calendar({ selected, color }: { selected: Selection[]; color: (code: st
 }
 
 export default function ManualBuilder({
-  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource,
+  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource, completedPlanCourses,
   initialSelection, initiallySaved, draftNotice, prerequisiteDraft,
 }: {
   term: string;
@@ -140,6 +140,7 @@ export default function ManualBuilder({
   planName: string;
   initialYear: SchedulePlanYear;
   samplePlan: SamplePlan;
+  completedPlanCourses: string[];
   planSource: string;
   courses: ManualCourse[];
   initialSelection: Selection[];
@@ -297,9 +298,12 @@ export default function ManualBuilder({
     <main className={`${styles.page} ${styles.manualPage}`}>
       <header className={styles.header}>
         <div className={styles.planHeader}>
-          <div className={styles.manualHeading}>
-            <h1>Schedule Builder</h1>
-            <span className={styles.manualBadge}>Manual</span>
+          <div>
+            <div className={styles.manualHeading}>
+              <h1>Schedule Builder</h1>
+              <span className={styles.manualBadge}>Manual</span>
+            </div>
+            <p className={styles.headerDescription}>Browse the full catalog and choose the exact sections you want on your calendar.</p>
           </div>
           <button type="button" className="btn btn-outline-success"
             onClick={() => router.push(scheduleDraftHref('generator', crns, prerequisiteDraft?.token, planYear))}>
@@ -311,10 +315,11 @@ export default function ManualBuilder({
       <div className={styles.workspace}>
         <section className={`${styles.panel} ${styles.picker}`} aria-label="Course picker">
           <div className={styles.summary}>
-            <h2>Browse courses</h2>
+            <h2>Pick my own sections</h2>
             <p>{term} · {planName}</p>
           </div>
-          <PlanYearPicker year={planYear} samplePlan={samplePlan} planSource={planSource} open={showPlan}
+          <PlanYearPicker year={planYear} samplePlan={samplePlan} planSource={planSource}
+            completedPlanCourses={completedPlanCourses} open={showPlan}
             onYearChange={(year) => {
               setChosenYear(year);
               setActive(null);
@@ -481,6 +486,7 @@ export default function ManualBuilder({
             )}
           </div>
           {draftNotice && <p className="alert alert-warning" role="alert">{draftNotice}</p>}
+          {initiallySaved && <p className={styles.catalogNote}>Save your changes as a new schedule when you’re ready.</p>}
           <Calendar selected={selected} color={color} />
           <h2>Selected sections</h2>
           {!selected.length && <p className="small text-muted">No sections yet.</p>}

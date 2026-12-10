@@ -2,6 +2,7 @@ import { planYears, type PlanYear } from './schedule-builder';
 
 type YearPlan = { fall: string[]; spring: string[] };
 export type SamplePlan = Record<PlanYear, YearPlan>;
+export const samplePlanCourseCode = /(\b[A-Z]{2,5} \d{3}[A-Z]?\b(?!\+))/g;
 
 const calculusI = 'MATH 215, MATH 241, or MATH 251A';
 const calculusII = 'MATH 242 or MATH 252A';
@@ -94,7 +95,7 @@ export function samplePlanCourseYears(plan: SamplePlan) {
   const yearsByCourse = new Map<string, PlanYear[]>();
   for (const year of planYears) {
     const { fall, spring } = plan[year];
-    const codes = new Set([...fall, ...spring].flatMap((line) => line.match(/\b[A-Z]{2,5} \d{3}[A-Z]?\b(?!\+)/g) ?? []));
+    const codes = new Set([...fall, ...spring].flatMap((line) => line.match(samplePlanCourseCode) ?? []));
     for (const code of codes) yearsByCourse.set(code, [...(yearsByCourse.get(code) ?? []), year]);
   }
   return yearsByCourse;

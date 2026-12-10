@@ -8,7 +8,8 @@ import { CheckCircleFill, XCircleFill } from 'react-bootstrap-icons';
 import type { CSSProperties } from 'react';
 import type { SavedSchedule, ScheduleChange } from '@/lib/db/schedules';
 import { completionSource } from '@/lib/schedule-completion';
-import { isPastScheduleTerm } from '@/lib/schedule-builder';
+import { ICS_COURSE_TERM, isPastScheduleTerm } from '@/lib/schedule-builder';
+import { scheduleDraftHref } from '../schedule-builder/schedule-draft';
 import { changeSchedule } from './actions';
 import styles from './my-schedules.module.css';
 
@@ -755,7 +756,15 @@ async function confirmDelete() {
             </section>
 
             <section className={styles.card}>
-              <h2>{selected?.name ?? 'Schedule preview'}</h2>
+              <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <h2>{selected?.name ?? 'Schedule preview'}</h2>
+                {selected?.plannedTerm === ICS_COURSE_TERM.toLowerCase().replace(' ', '-') && selected.sections.length > 0 && (
+                  <Link className="btn btn-outline-success btn-sm"
+                    href={scheduleDraftHref('manual', selected.sections.map(({ crn }) => crn))}>
+                    Edit in Manual Builder
+                  </Link>
+                )}
+              </div>
 
               {selected && (
                 <p className={styles.meta}>
