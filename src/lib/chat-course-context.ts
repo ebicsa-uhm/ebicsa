@@ -7,6 +7,7 @@ import type { Course } from '@/components/chat/types';         // the card shape
 import { CATALOG_TERM } from '@/data/courseCatalog'; // Issue 57: the Banner term code our sections are for, e.g. '202730' (the same code getCoursesByCodes filters by)
 import { termLabel } from '@/lib/catalog-term';       // Issue 57: turns a term code into a label, '202730' -> 'Spring 2027'
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels'; // Issue 57: gen-ed code -> full name, e.g. 'WI' -> 'Focus: Writing Intensive'
+import { BS_REQUIREMENTS, GENERAL_REQUIREMENTS } from '@/data/graduationRequirements'; // Issue 57: campus-wide + B.S. graduation rules as text
 
 // the type of ONE meeting, which we can get w/ CourseWithSections: ['sections'] = the sections array, [number] = one section, etc.
 type MeetingRow = CourseWithSections['sections'][number]['meetings'][number];
@@ -181,14 +182,34 @@ export const buildPathwayContext = (
     lines.push(`Courses: ${pathway.courses.join(', ')}`);                 // fallback for a pathway without groups
   }
 
-  // this list is only what EBICSA knows, so tell Gemini not to treat it as the full degree audit
-  lines.push('This pathway list does not cover every graduation requirement (general education, other non-ICS courses, total credits, minimum grades).');
+  // Issue 57: general education, language and credit rules now live in GRADUATION REQUIREMENTS, so point there instead of saying "not covered"
+  lines.push('This pathway list covers only the major courses. Campus-wide and college requirements (credits, GPA, general education, language) are in GRADUATION REQUIREMENTS.');
 
   lines.push('Pathway course prerequisites (from the UH course database):', ...courses.map(describePathwayCourse));
   const found = new Set(courses.map((course) => course.code));            // Set = fast "is this in here?" checks
   const missing = pathway.courses.filter((code) => !found.has(code));      // pathway codes our Course table doesn't have
   if (missing.length > 0) lines.push(`No prerequisite data for: ${missing.join(', ')}`); // so Gemini doesn't make prerequisites up for them
 
+  return lines.join('\n');
+};
+
+// Issue 57: the GRADUATION REQUIREMENTS block for Gemini: the campus-wide rules, plus the B.S. science/math rules when they apply.
+// no pathway = we don't know if they're B.A. or B.S., so show the B.S. rules but label them "B.S. degrees only"
+export const buildGraduationContext = (pathway: DegreePathway | undefined): string => {
+  const lines = [
+    'GRADUATION REQUIREMENTS (UH Mānoa, on top of the major courses; you cannot see which ones the student has met):',
+    ...GENERAL_REQUIREMENTS.map((rule) => `- ${rule}`),   // ... spreads the rules into this array, each starting with "- "
+  ];
+  const bsRules = BS_REQUIREMENTS.map((rule) => `- ${rule}`);
+
+  if (!pathway) {
+    lines.push('B.S. degrees only (the student has not set a major, so you do not know if these apply):', ...bsRules);
+  } else if (pathway.key.startsWith('bs')) {             // our B.S. keys all start with 'bs' ('bs-ms-cs', 'bs-ms-cs-ds', 'bs-ms-cs-sec')
+    lines.push("B.S. requirements (this student's pathway is a B.S.):", ...bsRules);
+  } else {
+    // saying it out loud stops Gemini from guessing a B.A. student needs chemistry
+    lines.push("This student's pathway is a B.A., so the B.S. chemistry and physics requirements do not apply.");
+  }
   return lines.join('\n');
 };
 

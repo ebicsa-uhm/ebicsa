@@ -4,7 +4,7 @@ import { GoogleGenAI } from '@google/genai'
 import type { AssistantReply, Message } from '@/components/chat/types'
 import { MAX_HISTORY_MESSAGES, MAX_USER_CHARS } from '@/components/chat/limits'
 import { extractCourseMentions, getCoursesByCodes, getPathwayCourses } from '@/lib/db/courses'; // Step 1: find codes in the question + load them from the DB (+ Issue 37: the pathway's courses)
-import { buildCourseContext, buildCompletedContext, buildPathwayContext, buildCourseCards, findPathway } from '@/lib/chat-course-context'; // course data + completed courses + degree pathway → text for Gemini
+import { buildCourseContext, buildCompletedContext, buildPathwayContext, buildCourseCards, buildGraduationContext, findPathway } from '@/lib/chat-course-context'; // course data + completed courses + degree pathway + graduation rules → text for Gemini
 import { getMyProfile } from '@/lib/db/profile';                                     // Issue 37: the signed-in student's saved major (a pathway key like 'ba-ics')
 import { getMyCompletedCourses } from '@/lib/db/completed-courses';                  // Issue 29: the signed-in student's completed courses
 import { getCurrentUserId } from '@/lib/db/current-user'; // Issue 29 helper: the signed-in user's id, or null
@@ -76,6 +76,10 @@ const SYS_INSTRUCTIONS = [
   'If STUDENT\'S DEGREE PATHWAY has a Scope line, call the result progress through the tracked pathway, not progress through the degree.',
   'Never say the student is ready to graduate or has finished their degree, even if nothing is left on the pathway, because the pathway does not cover every requirement. Suggest confirming their degree progress with an ICS advisor through STAR.',
   'If STUDENT\'S DEGREE PATHWAY says it is not set and the student asks about their degree, what they have left, or what to take next, tell them to choose their major on their Profile page (account menu at the top right, then Profile).',
+  // Issue 57: the graduation block is for EXPLAINING; we store course codes, not gen-ed credit, so Gemini must not audit it
+  'Use GRADUATION REQUIREMENTS to explain campus-wide and college requirements (credits, GPA, Foundations, Diversification, Focus such as WI, ETH, OC and HAP, and HSL) and how many of each are needed. You cannot see which of these the student has met: never say one is met or how many they have left, and point them to STAR for their degree audit.',
+  'A "gen ed:" tag on a section in COURSE DATA means that section counts toward that requirement. Tags belong to sections, not whole courses, so name which sections have the tag. If no section of a course in COURSE DATA has the tag, say this term\'s sections do not list it.',
+  'If the student asks why the Schedule Builder suggests a gen-ed course (for example one tagged HSL or WI), explain that it fills one of the GRADUATION REQUIREMENTS.',
 ].join('\n'); // join turns the array into one string with a newline between rules
 
 const MAX_SUGGESTIONS = 3; // at most 3 chips under a reply, so the chat doesn't get cluttered
@@ -211,13 +215,14 @@ export async function POST(request: Request) {
     const pathway = findPathway(profile.major);                            // the matching DEGREE_PATHWAYS entry, or undefined
     const pathwayCourses = await getPathwayCourses(pathway?.courses ?? []); // ?. + ?? = "no pathway -> empty list", which skips the DB query
     const pathwayContext = buildPathwayContext(pathway, pathwayCourses, completed); // + completed: so each pathway course shows its status
+    const graduationContext = buildGraduationContext(pathway);            // Issue 57: gen eds, HSL, credits; B.S. pathways also get the science/math rules
 
     const steps = recent.slice(firstUser).map((m) => m.role === 'user' ? { type: 'user_input' as const, content: [{ type: 'text' as const, text: m.text }] } 
       : { type: 'model_output' as const, content: [{ type: 'text' as const, text: m.text }] },
     );
     const interaction = await ai.interactions.create({ // the REAL API call
       model: MODEL,
-      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${pathwayContext}\n\n${courseContext}`, // rules + who this student is + their degree pathway + this question's course data
+      system_instruction: `${SYS_INSTRUCTIONS}\n\n${completedContext}\n\n${pathwayContext}\n\n${graduationContext}\n\n${courseContext}`, // rules + who this student is + their degree pathway + graduation rules + this question's course data
       input: steps, // the whole conversation, so follow ups related to chat history make sense
       store: false, // we send the whole conversation each time, so Google doesn't need to store it
       response_format: { type: 'text', mime_type: 'application/json', schema: REPLY_SCHEMA }, // "answer as JSON matching REPLY_SCHEMA", not free text that gemini will generate

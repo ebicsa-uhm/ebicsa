@@ -3,7 +3,7 @@
 // Uses Node's built-in test runner (node:test), so no new packages. No database or Gemini: every row below is made up here for the sake of testing
 import { test } from 'node:test';              // test('name', () => {...}) = one test case
 import assert from 'node:assert/strict';       // assert.equal / assert.match / ... throw (= the test fails) when a check is false
-import { buildCourseCards, buildCourseContext, buildPathwayContext, DATA_TERM, describeGenEd, findPathway } from '@/lib/chat-course-context'; // Issue 57: + buildCourseContext and DATA_TERM for the term tests
+import { buildCourseCards, buildCourseContext, buildGraduationContext, buildPathwayContext, DATA_TERM, describeGenEd, findPathway } from '@/lib/chat-course-context'; // Issue 57: + buildCourseContext and DATA_TERM for the term tests
 import type { PathwayCourse } from '@/lib/db/courses';
 import { extractCourseMentions } from '@/lib/db/courses'; // Issue 57: tests for the reply-code lookup (no DB query runs; this only reads text)
 
@@ -111,4 +111,21 @@ test('unknown codes, no tags and broken JSON add nothing', () => {
   assert.equal(describeGenEd('["NI"]'), '');   // not a gen-ed code we know
   assert.equal(describeGenEd(null), '');        // section has no tags
   assert.equal(describeGenEd('not json'), '');  // bad data doesn't crash
+});
+
+// Issue 57: graduation requirements, with the B.S. science rules only where they apply
+test('B.S. pathway gets the gen-ed rules and the B.S. science sequence', () => {
+  const text = buildGraduationContext(findPathway('bs-ms-cs'));
+  assert.match(text, /5 Writing Intensive \(WI\)/);
+  assert.match(text, /CHEM 161/);
+});
+
+test('B.A. pathway gets the gen-ed rules but not the B.S. science sequence', () => {
+  const text = buildGraduationContext(findPathway('ba-ics'));
+  assert.match(text, /202 level/);           // HSL applies to B.A. too
+  assert.doesNotMatch(text, /CHEM 161/);     // chemistry does not
+});
+
+test('no major: the B.S. rules are shown but labeled B.S. only', () => {
+  assert.match(buildGraduationContext(undefined), /B\.S\. degrees only/);
 });
