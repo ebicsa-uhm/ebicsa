@@ -9,10 +9,12 @@ const days = [
 export type CalendarMeeting = { code: string; days: string | string[]; startMin: number; endMin: number };
 
 // The weekly grid shared by Manual Builder and My Schedules. `range` (minutes) lets two calendars line up side by side.
-export default function ScheduleCalendar({ meetings, color, range }: {
+export default function ScheduleCalendar({ meetings, color, range, emphasis }: {
   meetings: CalendarMeeting[];
   color: (code: string) => CSSProperties | undefined;
   range?: { start: number; end: number };
+  // Compare schedules: dim or spotlight a course's blocks.
+  emphasis?: (code: string) => 'dim' | 'focus' | 'leaving' | undefined;
 }) {
   const has = (meeting: CalendarMeeting, day: string) => [...meeting.days].includes(day);
   const visibleDays = days.filter(([day], index) => index < 5 || meetings.some((meeting) => has(meeting, day)));
@@ -33,8 +35,10 @@ export default function ScheduleCalendar({ meetings, color, range }: {
           <div key={day}>
             <div className={styles.day}>{name}</div>
             <div className={styles.dayBody} style={{ '--hours': hours.length } as CSSProperties}>
-              {meetings.filter((meeting) => has(meeting, day)).map((meeting) => (
-                <div key={`${meeting.code}-${meeting.startMin}-${meeting.endMin}`} className={styles.block}
+              {/* A section can list the same meeting twice (e.g. a TBA room); identical blocks would stack exactly, so draw one. */}
+              {meetings.filter((meeting, index) => has(meeting, day) && index === meetings.findIndex((other) => has(other, day)
+                && other.code === meeting.code && other.startMin === meeting.startMin && other.endMin === meeting.endMin)).map((meeting) => (
+                <div key={`${meeting.code}-${meeting.startMin}-${meeting.endMin}`} className={styles.block} data-emphasis={emphasis?.(meeting.code)}
                   style={{ ...color(meeting.code), top: `${(meeting.startMin - start * 60) / duration * 100}%`, height: `${(meeting.endMin - meeting.startMin) / duration * 100}%` }}
                   aria-label={`${meeting.code}, ${name}, ${timeLabel(meeting.startMin)} to ${timeLabel(meeting.endMin)}`}>
                   <strong>{meeting.code}</strong>

@@ -390,7 +390,8 @@ test('confirmed prerequisites survive both builders and are recorded only after 
     await expect(prisma.completedCourse.count({ where: { userId: user.id } })).resolves.toBe(0);
     await page.getByRole('button', { name: 'Back to Generator' }).click();
     await expect(page).toHaveURL(/\/schedule-builder\?/);
-    await expect(page.getByText('From Manual Builder · 4 credits')).toBeVisible();
+    await expect(page.getByText('From Manual Builder', { exact: true })).toBeVisible();
+    await expect(page.getByText('4 credits', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Save Schedule' }).click();
     await page.getByRole('button', { name: 'Confirm Save' }).click();
     await expect(page.getByText('Saved successfully!')).toBeVisible();

@@ -606,7 +606,14 @@ fieldset.noticePanel { margin: 0; }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (prefers-reduced-motion: reduce) { .sectionItem { animation: none; } }
+/* Removing a class: the row fades and slides away before it is dropped (see removeSelection). */
+.sectionItem[data-leaving] { animation: hideRow 180ms ease-in forwards; pointer-events: none; }
+
+@keyframes hideRow {
+  to { opacity: 0; transform: translateX(0.75rem); }
+}
+
+@media (prefers-reduced-motion: reduce) { .sectionItem, .sectionItem[data-leaving] { animation: none; } }
 
 .sectionRow {
   display: grid;
@@ -794,3 +801,22 @@ fieldset.noticePanel { margin: 0; }
   .popup:global(.modal.fade) :global(.modal-dialog),
   .noticeModal:global(.modal.fade) :global(.modal-dialog) { transform: none; transition: none; }
 }
+
+/* One look for empty, warning and error messages on Schedule Builder and My Schedules. */
+.stateNote {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.stateNote[data-kind='empty'] {
+  padding: 1rem;
+  border: 1px dashed #c3d0c6;
+  background: #f6f9f6;
+  color: #4f5851;
+  text-align: center;
+}
+.stateNote[data-kind='warn'] { border-inline-start: 4px solid #b7791f; background: #fdf4e3; color: #5c4100; }
+.stateNote[data-kind='error'] { border-inline-start: 4px solid #9b1c1c; background: #f8e6e6; color: #7d1616; }
+.stateNote a { color: inherit; font-weight: 600; }

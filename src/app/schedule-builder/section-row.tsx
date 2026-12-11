@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import builderStyles from './schedule-builder.module.css';
 
 // One compact selected-section row. Clicking it opens a details panel to its left (shared by both builders).
-export default function SectionRow({ code, title, heading, time, credits, color, open, onToggle, actions, children }: {
+export default function SectionRow({ code, title, heading, time, credits, color, open, onToggle, actions, leaving, children }: {
   code: string;
   title: string;
   heading: string;
@@ -12,10 +12,11 @@ export default function SectionRow({ code, title, heading, time, credits, color,
   open: boolean;
   onToggle: () => void;
   actions?: ReactNode;
+  leaving?: boolean; // plays the fade-out before the row is removed
   children: ReactNode;
 }) {
   return (
-    <li className={builderStyles.sectionItem} style={color}>
+    <li className={builderStyles.sectionItem} style={color} data-leaving={leaving || undefined}>
       <button type="button" className={builderStyles.sectionRow} aria-expanded={open} onClick={onToggle}>
         <span className={builderStyles.sectionDot} aria-hidden="true" />
         <span className={builderStyles.sectionMain}><strong>{code}</strong> · {title}</span>

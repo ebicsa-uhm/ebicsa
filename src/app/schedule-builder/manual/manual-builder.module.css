@@ -268,6 +268,7 @@
 .section small { display: block; }
 .times { font-size: 0.875rem; }
 .conflict { color: #922f1e; font-weight: 600; }
+.conflict[data-clash] { color: #c0262d; }
 
 .calendarScroll { overflow-x: auto; }
 
@@ -344,16 +345,23 @@
   font-size: 0.9rem;
 }
 
-/* Plays when moving between the Generator and Manual Builder (each is its own page). */
+/* On page load the title stays put and each panel's blocks fade in one after another, top to bottom. */
 @keyframes revealPage {
   from { opacity: 0; transform: translateY(0.6rem); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* `backwards` (not `both`) so no transform lingers and traps the fixed-position drawer. */
-.page > :not(.header) { animation: revealPage 480ms cubic-bezier(0.2, 0, 0, 1) 100ms backwards; }
+.page:not([data-slide]) > :not(.header, .workspace),
+.page:not([data-slide]) .panel > :not(.sectionDrawer) { animation: revealPage 600ms cubic-bezier(0.2, 0, 0, 1) var(--reveal-delay, 120ms) backwards; }
+.panel > :nth-child(2) { --reveal-delay: 220ms; }
+.panel > :nth-child(3) { --reveal-delay: 320ms; }
+.panel > :nth-child(4) { --reveal-delay: 420ms; }
+.panel > :nth-child(5) { --reveal-delay: 520ms; }
+.panel > :nth-child(6) { --reveal-delay: 620ms; }
+.panel > :nth-child(n+7) { --reveal-delay: 720ms; }
 
-@media (prefers-reduced-motion: reduce) { .page > :not(.header) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .page > :not(.header), .page .panel > :not(.sectionDrawer) { animation: none; } }
 
 .summaryMeta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.6rem; }
 .creditsBadge {
@@ -365,3 +373,21 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* Generator <-> Manual Builder: the next page slides in from the side (see builder-slide.ts). */
+:global(html[data-builder-slide='forward']) .page:not([data-slide]) { animation: slideInRight 380ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+:global(html[data-builder-slide='back']) .page:not([data-slide]) { animation: slideInLeft 380ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+:global(html[data-builder-slide]) .page > :not(.header),
+:global(html[data-builder-slide]) .page .panel > :not(.sectionDrawer) { animation: none; }
+
+@keyframes slideInRight { from { opacity: 0; transform: translateX(60%); } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-60%); } }
+
+/* Compare schedules emphasis (see the `emphasis` prop of ScheduleCalendar). Blocks otherwise look exactly as in the builders. */
+.block { transition: opacity 150ms, filter 150ms, box-shadow 150ms; }
+.block[data-emphasis='dim'] { opacity: 0.45; filter: grayscale(1); }
+.block[data-emphasis='leaving'] { animation: hideBlock 180ms ease-in forwards; }
+@keyframes hideBlock { to { opacity: 0; transform: scale(0.96); } }
+.block[data-emphasis='focus'] { z-index: 1; box-shadow: 0 0 0 2px #183c31, 0 4px 10px rgb(6 75 56 / 25%); }
+
+@media (prefers-reduced-motion: reduce) { .block { transition: none; } }
