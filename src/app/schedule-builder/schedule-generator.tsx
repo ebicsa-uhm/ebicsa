@@ -58,7 +58,7 @@ function DepartmentGroups({ courses, mixed, action }: { courses: NoticeCourse[];
     </Fragment>
   ))}</>;
 }
-type GenerationFailure = Pick<Result, 'timeConflicts'> & { reason: string };
+type GenerationFailure = Pick<Result, 'timeConflicts'> & { reason: string; problems?: { code: string; reason: string; fix: string }[] };
 type Generation = {
   show: boolean;
   barFilled: boolean;
@@ -504,6 +504,36 @@ export default function ScheduleGenerator({
     setEditing({ code, preferences: byCourse[code] ?? readPreferences(new FormData(form.current)) });
   }
 
+  // Why a preferred course can't be scheduled, and what the student can do about it.
+  function explainMissing(code: string) {
+    const course = catalog.find((item) => item.code === code);
+    const problem = (reason: string, fix: string) => ({ code, reason, fix });
+    if (!course) return problem('isn’t in this plan’s course list.', 'Remove it from your preferences.');
+    const reasonFor = (item: Recommendation): [string, string] | null => {
+      const approver = Object.entries(approved).find(([other, claims]) => other !== item.code && claims?.includes(item.code))?.[0];
+      if (confirmedCourses.has(item.code)) {
+        return [`is counted as completed because you confirmed it as a prerequisite${approver ? ` for ${approver}` : ''}.`,
+          `Remove the preference for ${approver ?? 'that course'}, or remove ${item.code} from your preferences.`];
+      }
+      if (!inPlan(item)) return [`isn’t part of the ${schedulePlanYearLabel(planYear)} plan.`, 'Switch the plan year, or remove it from your preferences.'];
+      if (!item.available) return [`has no open sections in ${ICS_COURSE_TERM}.`, 'Remove it from your preferences, or look for it in a later term on STAR.'];
+      if (!approved[item.code] && !item.sections.length && item.sectionsToReview?.length) {
+        return ['needs its prerequisites reviewed first.', 'Open its Prerequisites, confirm the ones you’ve completed, then prefer it again. You can also add completed courses in My Profile.'];
+      }
+      return null;
+    };
+    const own = reasonFor(course);
+    if (own) return problem(...own);
+    const partnerCode = labLecture(code) ?? `${code}L`;
+    const partner = catalog.find((item) => item.code === partnerCode);
+    if (partner && !partner.completed && !candidateCodes.has(partnerCode)) {
+      const kind = labLecture(code) ? 'lecture' : 'lab';
+      const [why, fix] = reasonFor(partner) ?? ['has no open section you can schedule.', 'Remove this preference.'];
+      return problem(`must be taken with its ${kind} ${partnerCode}, which ${why}`, fix.replace(/\bit\b/, partnerCode));
+    }
+    return problem('has no open section you can schedule.', 'Remove it from your preferences.');
+  }
+
   function submitGenerate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!profile || isEarlierYear || isGenerating || !eligible.length) return;
@@ -533,9 +563,10 @@ export default function ScheduleGenerator({
       await new Promise<void>((resolve) => window.setTimeout(resolve, 200));
       // A preferred course that dropped out of the eligible list (no open section, or no lab to go with it) must not vanish silently.
       const missing = preferred.filter((code) => !eligibleByCode.has(code) || !hasPartner(code));
+      const problems = missing.map(explainMissing);
       const next = missing.length ? null : generateRecommendedSchedules(eligible, activePreferred.map(({ code }) => code), goal, profile.limits, { ...preferences, byCourse });
       if (!next) {
-        failure = { reason: `${missing.join(', ')} can’t be scheduled: no open section fits, or its lab or lecture has no open section. Labs are always taken with their lecture.`, timeConflicts: [] };
+        failure = { reason: `${missing.length === 1 ? 'One preferred course' : `${missing.length} preferred courses`} can’t be scheduled. Fix ${missing.length === 1 ? 'it' : 'them'} below and generate again.`, problems, timeConflicts: [] };
       } else if (!next.schedules.length) {
         let reason = 'No combination fit your preferences. Try widening your time window or changing your preferred courses.';
         if (next.unavailable.length) {
@@ -1043,6 +1074,17 @@ export default function ScheduleGenerator({
           <p className={builderStyles.noticeCallout} data-kind="warn" role="alert">
             <ExclamationTriangleFill className="me-2" aria-hidden="true" />{generationFailure.reason}
           </p>
+          {!!generationFailure.problems?.length && <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} aria-labelledby="failure-problems">
+            <h3 className={builderStyles.noticePanelTitle} id="failure-problems">What to fix</h3>
+            <ul className={builderStyles.noticeList}>
+              {generationFailure.problems.map(({ code, reason, fix }) => (
+                <li className={builderStyles.noticeItem} key={code}>
+                  <span><span className={builderStyles.noticeCode}>{code}</span> {reason}</span>
+                  <span className="d-block small">{fix}</span>
+                </li>
+              ))}
+            </ul>
+          </section>}
           {generationFailure.timeConflicts.length > 0 && <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} aria-labelledby="failure-conflicts">
             <h3 className={builderStyles.noticePanelTitle} id="failure-conflicts">Overlapping section times</h3>
             <ul className={builderStyles.noticeList}>
