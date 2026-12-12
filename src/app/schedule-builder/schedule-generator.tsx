@@ -161,6 +161,8 @@ export default function ScheduleGenerator({
   const [showPlan, setShowPlan] = useState(false);
   const [query, setQuery] = useState('');
   const [availableOnly, setAvailableOnly] = useState(false);
+  const [ignorePrerequisites, setIgnorePrerequisites] = useState(false);
+  const [confirmIgnore, setConfirmIgnore] = useState(false);
   const [target, setTarget] = useState('14');
   const [designation, setDesignation] = useState('');
   const [genEdReview, setGenEdReview] = useState<{ code: string; designation: string } | null>(null);
@@ -225,7 +227,11 @@ export default function ScheduleGenerator({
   };
   const inPlan = (course: Recommendation) => course.category === 'ICS' ? showIcsCourse(course) : planYear !== 'graduate';
   const confirmedCourses = new Set(catalog.flatMap((course) => inPlan(course) ? approved[course.code] ?? [] : []));
-  const candidates = catalog.flatMap((course) => {
+  // Ignoring prerequisites treats every course's unverified sections as schedulable. Gen Eds are left alone:
+  // their review sections are mostly enrollment restrictions, not prerequisites.
+  const usable = ignorePrerequisites ? catalog.map((course) => course.category === 'Gen Eds' || course.completed || !course.sectionsToReview?.length
+    ? course : { ...course, sections: [...course.sections, ...course.sectionsToReview] }) : catalog;
+  const candidates = usable.flatMap((course) => {
     if (confirmedCourses.has(course.code) || !inPlan(course)) return [];
     if (course.completed) {
       if (!retakes.includes(course.code) || !preferred.includes(course.code)) return [];
@@ -460,10 +466,16 @@ export default function ScheduleGenerator({
     setEditing({ code, preferences: byCourse[code] ?? readPreferences(new FormData(form.current)) });
   }
 
-  async function generate(event: FormEvent<HTMLFormElement>) {
+  function submitGenerate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!profile || isEarlierYear || isGenerating || !eligible.length) return;
-    const preferences = readPreferences(new FormData(event.currentTarget));
+    if (ignorePrerequisites) setConfirmIgnore(true);
+    else void generate(event.currentTarget);
+  }
+
+  async function generate(formElement: HTMLFormElement) {
+    if (!profile) return;
+    const preferences = readPreferences(new FormData(formElement));
     const goal = Number(target);
     if (!Number.isInteger(goal) || goal < 1 || goal > 20) {
       setMessage('Choose a target between 1 and 20 credits. You need a credit overload approval to take more than 20.');
@@ -566,7 +578,7 @@ export default function ScheduleGenerator({
           </div>
           {!profile ? <p><Link href="/auth/signin">Sign in</Link> to generate a schedule.</p> : (
             <>
-              <form ref={form} onSubmit={generate} className={builderStyles.generatorForm}
+              <form ref={form} onSubmit={submitGenerate} className={builderStyles.generatorForm}
                 onChange={(event) => setPreferenceSummary(summarizePreferences(new FormData(event.currentTarget)))}>
                 <fieldset disabled={isGenerating} className={builderStyles.generatorForm}>
                   <div className={styles.filters}>
@@ -617,6 +629,11 @@ export default function ScheduleGenerator({
                   </fieldset>
                 </fieldset>
                 </details>
+                <div className="form-check">
+                  <input id="ignore-prerequisites" type="checkbox" className="form-check-input" checked={ignorePrerequisites}
+                    disabled={isGenerating} onChange={(event) => setIgnorePrerequisites(event.target.checked)} />
+                  <label htmlFor="ignore-prerequisites" className="form-check-label">Ignore prerequisites <span className="text-muted small">(include courses I haven’t qualified for)</span></label>
+                </div>
                 {planYear !== 'graduate' && !graduationYear && <p className={styles.catalogNote}>
                   Set your expected graduation in <Link href="/profile">My Profile</Link> for a starting year.
                 </p>}
@@ -1051,6 +1068,23 @@ export default function ScheduleGenerator({
         </Modal.Footer>
       </Modal>}
 
+      {confirmIgnore && <Modal show centered className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
+        onHide={() => setConfirmIgnore(false)} aria-labelledby="ignore-prerequisites-title">
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <Modal.Title as="h2" id="ignore-prerequisites-title" className={builderStyles.noticeTitle}>Generate without checking prerequisites?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className={builderStyles.noticeBody}>
+          Are you sure? The Generator will include courses whose prerequisites aren’t recorded in My Profile, and STAR may
+          block you from registering for them. Check each course’s prerequisites before you enroll.
+        </Modal.Body>
+        <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
+          <Button variant="outline-secondary" onClick={() => setConfirmIgnore(false)}>Cancel</Button>
+          <Button variant="warning" onClick={() => {
+            setConfirmIgnore(false);
+            if (form.current) void generate(form.current);
+          }}>Generate anyway</Button>
+        </Modal.Footer>
+      </Modal>}
       {prerequisiteDialog && dialogCourse && <Modal show centered scrollable className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
         dialogClassName={builderStyles.noticeWide} onHide={closePrerequisites} aria-labelledby="prerequisite-title">
         <Modal.Header closeButton className={builderStyles.noticeHeader}>
