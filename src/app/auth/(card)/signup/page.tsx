@@ -48,7 +48,7 @@ const SignUp = () => {
     // After creating, sign in and send them to onboarding
     await signIn('credentials', {
       callbackUrl: '/onboarding',
-      email: data.email,
+      email: data.email.trim().toLowerCase(),
       password: data.password,
     });
   };

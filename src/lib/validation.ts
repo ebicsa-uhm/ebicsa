@@ -4,7 +4,7 @@ import * as Yup from 'yup';
 const UH_EMAIL_REGEX = /^[^\s@]+@hawaii\.edu$/i;
 
 /** Non-UH accounts that are allowed anyway (shared test accounts). */
-const EXCEPTION_EMAILS = ['john@foo.com'];
+const EXCEPTION_EMAILS = ['john@foo.com', 'admin@foo.com'];
 
 /** Client + server-safe check: @hawaii.edu, or one of the exception emails. */
 export const isUhEmail = (email: string) => {

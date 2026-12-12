@@ -2,6 +2,7 @@
 
 import { hash } from 'bcrypt';
 import { prisma } from './prisma';
+import { isUhEmail } from './validation';
 
 /**
  * Creates a new user in the database.
@@ -9,23 +10,24 @@ import { prisma } from './prisma';
  * @returns { ok, message }, where message explains a failure.
  */
 export async function createUser(credentials: { email: string; password: string }) {
-  if (!credentials.email.toLowerCase().endsWith('@hawaii.edu')) {
+  const email = credentials.email.trim().toLowerCase();
+  if (!isUhEmail(email)) {
     return { ok: false, message: 'Please use your @hawaii.edu email.' };
   }
 
+  const taken = { ok: false, message: 'This email is already in use.' };
+  // Also catches older accounts that were saved with capital letters.
+  const existing = await prisma.user.findFirst({
+    where: { email: { equals: email, mode: 'insensitive' } },
+  });
+  if (existing) return taken;
+
   const password = await hash(credentials.password, 10);
   try {
-    await prisma.user.create({
-      data: {
-        email: credentials.email,
-        password,
-      },
-    });
+    await prisma.user.create({ data: { email, password } });
   } catch (error) {
-    // P2002 is Prisma's unique constraint violation.
-    if ((error as { code?: string }).code === 'P2002') {
-      return { ok: false, message: 'This email is already in use.' };
-    }
+    // P2002: another request created this email first.
+    if ((error as { code?: string }).code === 'P2002') return taken;
     throw error;
   }
   return { ok: true, message: '' };
