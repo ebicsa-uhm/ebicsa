@@ -444,7 +444,7 @@ export default function ManualBuilder({
                       )}
                     </span>
                   </div>
-                  {item.completed && <small className="d-block fw-semibold">Completed in My Profile</small>}
+                  {item.completed && <small className="d-block fw-semibold">Already completed</small>}
                   {recommendedForYear(item) && <span className={builderStyles.recommendedBadge}>
                     <StarFill aria-hidden="true" /> Recommended for Year {planYear}
                   </span>}
@@ -551,6 +551,10 @@ export default function ManualBuilder({
             {reviewedSection?.prerequisite?.verified === false && <p className={builderStyles.noticeCallout} data-kind="warn" role="alert">
               <ExclamationTriangleFill className="me-2" aria-hidden="true" />
               My Profile doesn’t verify the prerequisites for this section. Check STAR before registering.
+            </p>}
+            {[...recordedPrerequisites].some(([, grade]) => grade === null) && <p className={builderStyles.noticeCallout} data-kind="warn">
+              {[...recordedPrerequisites].filter(([, grade]) => grade === null).map(([code]) => code).join(', ')} {[...recordedPrerequisites].filter(([, grade]) => grade === null).length === 1 ? 'is' : 'are'} checked in My Profile with no grade.
+              Confirm you earned the minimum grade listed below before registering.
             </p>}
             <section className={`${builderStyles.noticePanel} ${builderStyles.noticePlain}`} data-kind="used" aria-labelledby="manual-prerequisite-list">
               <h3 className={builderStyles.noticePanelTitle} id="manual-prerequisite-list">Prerequisites</h3>

@@ -26,19 +26,32 @@ const KNOWN_SUBJECTS = new Set(['ICS', 'ECE', 'MATH', 'CINE', 'DATA', 'PHYS', 'L
 // \d{3} plus the \b's means exactly 3 digits, so "2026" and CRNs like "52928" don't match
 const COURSE_CODE_PATTERN = /\b([A-Za-z]{2,4})\s?-?(\d{3}[A-Za-z]?)\b|\b(\d{3}[A-Za-z]?)\b/g;
 
-// finds course mentions in text, e.g. "can i take 311 or MATH 241?" -> [{ code: 'ICS 311', guessed: true }, { code: 'MATH 241', guessed: false }]
-export const extractCourseMentions = (text: string): CourseMention[] => {
-  const mentions = [...text.matchAll(COURSE_CODE_PATTERN)].map(([, word, numberAfterWord, bareNumber]): CourseMention => {
-    const number = (numberAfterWord ?? bareNumber).toUpperCase(); // only ONE side of the | matched, so one of these is undefined; ?? picks the other
-    const typed = word ?? '';                       // the word exactly as the student typed it ('' when it was a bare number)
-    const subject = typed.toUpperCase();
-    // a real subject = one we know ("math 241"), OR typed in ALL CAPS ("HIST 151"). typed === subject is only true when it was already uppercase
-    const isSubject = KNOWN_SUBJECTS.has(subject) || (typed !== '' && typed === subject);
-    if (isSubject) {
-      return { code: `${subject} ${number}`, guessed: false };  // the student named a subject: "MATH 241", "HIST 151"
-    }
-    return { code: `ICS ${number}`, guessed: true };  // bare number, or an everyday word like "take": assume ICS
-  });
+// turns ONE regex match into a mention, e.g. "math 241" -> { code: 'MATH 241', guessed: false }, "314" -> { code: 'ICS 314', guessed: true }
+// RegExpMatchArray = the type of one match from matchAll: [whole match, group 1, group 2, group 3]
+const toMention = ([, word, numberAfterWord, bareNumber]: RegExpMatchArray): CourseMention => { // the leading comma skips item 0 (the whole match)
+  const number = (numberAfterWord ?? bareNumber).toUpperCase(); // only ONE side of the | matched, so one of these is undefined; ?? picks the other
+  const typed = word ?? '';                       // the word exactly as typed ('' when it was a bare number)
+  const subject = typed.toUpperCase();
+  // a real subject = one we know ("math 241"), OR typed in ALL CAPS ("HIST 151"). typed === subject is only true when it was already uppercase
+  const isSubject = KNOWN_SUBJECTS.has(subject) || (typed !== '' && typed === subject);
+  if (isSubject) {
+    return { code: `${subject} ${number}`, guessed: false };  // a subject was named: "MATH 241", "HIST 151"
+  }
+  return { code: `ICS ${number}`, guessed: true };  // bare number, or an everyday word like "take": assume ICS
+};
+
+// Issue 57: true only for a full code with a subject we KNOW, e.g. "ICS 313" or "MATH 307".
+// Used for the chat's replies, where "313", "3 credits" or a room like "POST 318A" must NOT count as courses
+const isKnownFullCode = (mention: CourseMention): boolean =>
+  !mention.guessed && KNOWN_SUBJECTS.has(mention.code.split(' ')[0]); // split(' ')[0] = the subject part: 'MATH 307' -> 'MATH'
+
+// finds course mentions in the student's text, then (Issue 57) full codes in the chat's latest reply.
+// e.g. ("any sections?", "Try ICS 313") -> [{ code: 'ICS 313', guessed: false }]
+// replyText = '' is a default value: callers that pass only one argument still work
+export const extractCourseMentions = (text: string, replyText = ''): CourseMention[] => {
+  const fromStudent = [...text.matchAll(COURSE_CODE_PATTERN)].map(toMention);           // everything the student typed, bare numbers included
+  const fromReply = [...replyText.matchAll(COURSE_CODE_PATTERN)].map(toMention).filter(isKnownFullCode); // only "ICS 313"-style codes from the reply
+  const mentions = [...fromStudent, ...fromReply];                                       // student's codes FIRST, so they win the 5-course cap below
 
   // a Map keyed by code keeps only the FIRST mention of each code (the text is newest-first, so the newest one is prioritized)
   const unique = new Map<string, CourseMention>();

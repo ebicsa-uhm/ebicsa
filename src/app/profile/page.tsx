@@ -47,8 +47,7 @@ const ProfilePage = async () => {
     name: profileData?.name ?? '',
     major: profileData?.major ?? '',
     expectedGrad: profileData?.expectedGrad ?? '',
-    // TODO: replace with profileData?.profilePicture ?? '' once the schema field is merged
-    profilePicture: '',
+    profilePicture: profileData?.profilePicture ?? '',
   };
 
   const initialMajor = MAJOR_OPTIONS.find((m) => m.key === profile.major)?.key ?? '';
@@ -56,8 +55,6 @@ const ProfilePage = async () => {
   // keep a saved term that's already in the past selectable
   const terms = buildTermOptions();
   if (profile.expectedGrad && !terms.includes(profile.expectedGrad)) terms.unshift(profile.expectedGrad);
-
-  const initialCompleted = completedRows.map((c) => c.courseCode);
 
   return (
     <main className={styles.page}>
@@ -87,9 +84,9 @@ const ProfilePage = async () => {
           <p className="subText1">Check off completed ICS courses or add prerequisite courses by code.</p>
           <TranscriptImport />
           <CompletedCourses
-            key={completedRows.map((row) => row.courseCode).join(',')} // Issue 38: when a transcript save adds courses, this changes, so the checklist rebuilds ticked
+            key={completedRows.map((row) => `${row.courseCode}:${row.grade ?? ''}:${row.term ?? ''}`).join(',')}
             icsCourses={icsCourses}
-            initialCompleted={initialCompleted}
+            initialCompleted={completedRows}
           />
         </Card>
 
@@ -101,6 +98,14 @@ const ProfilePage = async () => {
           </Button>
         </Card>
       </Container>
+
+      <Card className={`${styles.card} ${styles.dangerCard}`}>
+        <h2 className={`${styles.sectionTitle} ${styles.dangerTitle}`}>DANGER ZONE</h2>
+        <p className="subText1"><strong>PERMANENTLY DELETE</strong> your profile and <strong>ALL</strong> of its data.</p>
+        <Button href="/delete-profile" variant="danger">
+          Delete profile
+        </Button>
+      </Card>
     </main>
   );
 };

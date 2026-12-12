@@ -13,7 +13,8 @@ export type TranscriptPreview = { imported: TranscriptRow[]; skipped: SkippedRow
 const MAX_ROWS = 200; // far more than any real transcript; stops a weird PDF from producing thousands of rows
 
 // grades that mean "completed" (from the issue: A+ to D-, and CR = credit)
-const PASSING_GRADES = new Set(['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'CR']);
+export const GRADE_OPTIONS: readonly string[] = ['A+', 'A', 'A-', 'B+', 'B', 'B-', 'C+', 'C', 'C-', 'D+', 'D', 'D-', 'CR'];
+const PASSING_GRADES = new Set(GRADE_OPTIONS);
 // grades that mean "NOT completed", with the reason shown in the preview. Record<string, string> = an object with string keys and string values
 const NOT_COMPLETED: Record<string, string> = {
   F: 'Not passed (F)',
