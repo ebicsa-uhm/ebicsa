@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef, useState, Fragment, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, Fragment, type ReactNode } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import { Badge, Button, Modal } from 'react-bootstrap';
 import { CheckCircleFill, ExclamationTriangleFill, InfoCircle, Search, StarFill } from 'react-bootstrap-icons';
@@ -193,6 +193,7 @@ export default function ScheduleGenerator({
     ? [JSON.stringify(initialSections.map(({ crn }) => crn).sort())] : []));
   const [profileOpened, setProfileOpened] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  const flyFrom = useRef<{ code: string; rect: DOMRect } | null>(null);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   // Saved preferences are only restored when coming back from the Manual Builder with a schedule, not on a fresh visit.
   const cameWithSchedule = useRef(initialSections.length > 0);
@@ -343,6 +344,22 @@ export default function ScheduleGenerator({
     return completionOrder || Number(recommendedForYear(b)) - Number(recommendedForYear(a));
   });
 
+  // Slide the new Preferred entry in from the card that was pressed.
+  useLayoutEffect(() => {
+    const from = flyFrom.current;
+    flyFrom.current = null;
+    const entry = from && document.querySelector<HTMLElement>(`[data-preferred="${CSS.escape(from.code)}"]`);
+    if (!from || !entry || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const to = entry.getBoundingClientRect();
+    entry.style.position = 'relative';
+    entry.style.zIndex = '5';
+    const slide = entry.animate([
+      { transform: `translate(${from.rect.left - to.left}px, ${from.rect.top - to.top}px)`, opacity: 0.5 },
+      { transform: 'none', opacity: 1 },
+    ], { duration: 450, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+    slide.onfinish = () => { entry.style.position = ''; entry.style.zIndex = ''; };
+  }, [chosenCourses]);
+
   /* eslint-disable react-hooks/set-state-in-effect -- sessionStorage is only readable after hydration */
   useEffect(() => {
     const saved = readPreferredDraft();
@@ -395,8 +412,15 @@ export default function ScheduleGenerator({
     };
   }, [profileOpened, router]);
 
+  // Remembers where a course card sits so its new Preferred entry can slide in from there.
+  function rememberCard(code: string) {
+    const card = document.querySelector(`[data-suggestion="${CSS.escape(code)}"]`);
+    if (card) flyFrom.current = { code, rect: card.getBoundingClientRect() };
+  }
+
   function toggle(code: string, tag?: string) {
     const selected = preferred.includes(code);
+    if (!selected) rememberCard(code);
     if (!selected && overCreditCap(code)) {
       setMessage(creditCapMessage);
       return;
@@ -461,6 +485,7 @@ export default function ScheduleGenerator({
       setPreferredDesignations((current) => ({
         ...current, ...Object.fromEntries(selectedClaims.map((claim) => [claim, undefined])), [code]: undefined,
       }));
+      rememberCard(code);
       setChosenCourses((current) => [...current.filter((item) => item !== code && !selectedClaims.includes(item)), code]);
     } else {
       setPrerequisiteDialog({ ...prerequisiteDialog, stage: 'override' });
@@ -745,7 +770,7 @@ export default function ScheduleGenerator({
                         const tags = designation ? [designation] : group === 'Gen Eds'
                           ? [...new Set(courseSections.flatMap(({ attrCodes }) => attrCodes ?? []))] : [];
                         return (
-                          <li className={`${styles.section} ${builderStyles.preferredCourse}`} data-group={group} key={code}>
+                          <li className={`${styles.section} ${builderStyles.preferredCourse}`} data-group={group} data-preferred={code} key={code}>
                             <div>
                               <strong>{code}</strong>
                               <CourseBadges code={code} category={group} tags={tags} />
@@ -813,7 +838,7 @@ export default function ScheduleGenerator({
                         const needsReview = !canPrefer && Boolean(sectionsToReview?.length);
                         const canRetake = completed && Boolean(retakeSections?.length || sectionsToReview?.length);
                         const actionName = selected ? 'Remove preference for' : completed ? 'Retake' : 'Prefer';
-                        return <li key={code}>
+                        return <li key={code} data-suggestion={code}>
                           <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
                             <div><strong>{code}</strong> · {title}{badges}</div>
                             {completed && <small className="d-block fw-semibold">Already completed</small>}
@@ -846,7 +871,7 @@ export default function ScheduleGenerator({
                       if (!canPrefer && !selected) {
                         const selectedDesignation = browsingGenEd ? designation : '';
                         const canReview = !completed && sectionsToReview?.some((section) => hasDesignation(section, selectedDesignation));
-                        return <li key={code}>
+                        return <li key={code} data-suggestion={code}>
                           <div className={builderStyles.degreeCourseCard} data-group={cardGroup} data-completed={completed}>
                             <div><strong>{code}</strong> · {title}{badges}</div>
                             {completed ? <small className="d-block fw-semibold">Already completed</small> : (
@@ -867,7 +892,7 @@ export default function ScheduleGenerator({
                           </div>
                         </li>;
                       }
-                      return <li key={code}>
+                      return <li key={code} data-suggestion={code}>
                         <button type="button" data-group={cardGroup} aria-pressed={selected} disabled={isGenerating || (!selected && overCreditCap(code))}
                           title={!selected && overCreditCap(code) ? creditCapMessage : undefined} onClick={() => toggle(code, browsingGenEd ? designation : undefined)}
                           aria-label={`${selected ? 'Remove preference for' : 'Prefer'} ${code}`}>
