@@ -39,15 +39,8 @@ test('deleting an account removes saved schedules and signs the user out', async
 
   // delete the account
   await page.goto(`${BASE_URL}/delete-profile`);
-  const deleteButton = page.getByRole('button', { name: 'Delete my account' });
-  // Typed before the page finishes hydrating, the password never reaches the form state, so retry until the button enables.
-  await expect(async () => {
-    // Clear first: React ignores a fill that leaves the field's value unchanged.
-    await page.getByLabel('Enter your password to confirm').fill('');
-    await page.getByLabel('Enter your password to confirm').fill(password);
-    await expect(deleteButton).toBeEnabled({ timeout: 1000 });
-  }).toPass();
-  await deleteButton.click();
+  await page.getByLabel('Enter your password to confirm').fill(password);
+  await page.getByRole('button', { name: 'Delete my account' }).click();
 
   // success page is shown
   await expect(page).toHaveURL(/\/delete-profile-success$/);
