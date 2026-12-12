@@ -133,6 +133,7 @@ export default function ManualBuilder({
   const [subject, setSubject] = useState('');
   const [format, setFormat] = useState('');
   const [seatStatus, setSeatStatus] = useState('');
+  const [availableOnly, setAvailableOnly] = useState(false);
   const [crnQuery, setCrnQuery] = useState('');
   const [designation, setDesignation] = useState('');
   const [changing, setChanging] = useState<string | null>(null);
@@ -182,10 +183,12 @@ export default function ManualBuilder({
     const sections = item.sections.filter((section) => (
       (!format || section.format === format)
       && (!seatStatus || section.status === seatStatus)
+      // Open or no seat data; Closed, Full and Waitlist sections can't be enrolled in directly.
+      && (!availableOnly || section.status === 'Open' || section.status === 'Unknown')
       && (!crnQuery || section.crn.startsWith(crnQuery))
       && (group !== 'Gen Eds' || (designation ? section.attributes.includes(designation) : section.attributes.length > 0))
     ));
-    const browseUnavailable = !format && !seatStatus && !crnQuery;
+    const browseUnavailable = !format && !seatStatus && !crnQuery && !availableOnly;
     return sections.length || browseUnavailable ? [{ ...item, sections }] : [];
   }).sort((a, b) => (
     Number(a.completed) - Number(b.completed) || Number(recommendedForYear(b)) - Number(recommendedForYear(a))
@@ -362,7 +365,7 @@ export default function ManualBuilder({
           <details className={builderStyles.preferenceDetails}>
             <summary>
               <span>Filters</span>
-              <small>{[format || 'Any format', seatStatus || 'Any status', group !== 'ICS' && subject, group !== 'ICS' && crnQuery && `CRN ${crnQuery}`,
+              <small>{[format || 'Any format', seatStatus || 'Any status', availableOnly && 'Available only', group !== 'ICS' && subject, group !== 'ICS' && crnQuery && `CRN ${crnQuery}`,
                 group === 'Gen Eds' && designation].filter(Boolean).join(' · ')}</small>
             </summary>
             <div className={styles.filters}>
@@ -380,6 +383,11 @@ export default function ManualBuilder({
                   <option value="">Any status</option>
                   {seatStatuses.map((status) => <option key={status}>{status}</option>)}
                 </select>
+              </div>
+              <div className="form-check">
+                <input id="manual-available-only" type="checkbox" className="form-check-input" checked={availableOnly}
+                  onChange={(event) => setAvailableOnly(event.target.checked)} />
+                <label htmlFor="manual-available-only" className="form-check-label">Available only (hide closed, full and waitlist sections)</label>
               </div>
             </div>
             {group !== 'ICS' && (

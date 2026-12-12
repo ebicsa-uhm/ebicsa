@@ -160,6 +160,7 @@ export default function ScheduleGenerator({
   const isEarlierYear = planYear !== 'graduate' && planYear < currentYear;
   const [showPlan, setShowPlan] = useState(false);
   const [query, setQuery] = useState('');
+  const [availableOnly, setAvailableOnly] = useState(false);
   const [target, setTarget] = useState('14');
   const [designation, setDesignation] = useState('');
   const [genEdReview, setGenEdReview] = useState<{ code: string; designation: string } | null>(null);
@@ -298,7 +299,7 @@ export default function ScheduleGenerator({
   const matches = subjects.filter(({ code, title }) => {
     const search = query.trim().toLowerCase();
     return code.toLowerCase().replaceAll(' ', '').includes(search.replaceAll(' ', '')) || title.toLowerCase().includes(search);
-  }).sort((a, b) => {
+  }).filter(({ sections: open, completed, retakeSections }) => !availableOnly || open.length > 0 || Boolean(completed && retakeSections?.length)).sort((a, b) => {
     if (group !== 'ICS' && group !== 'Requirements') return 0;
     const completionOrder = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
     return completionOrder || Number(recommendedForYear(b)) - Number(recommendedForYear(a));
@@ -675,6 +676,11 @@ export default function ScheduleGenerator({
                     <Search aria-hidden="true" />
                     <input type="search" className="form-control" aria-label="Find a suggested course"
                       placeholder="Search courses" value={query} onChange={(event) => setQuery(event.target.value)} />
+                  </div>
+                  <div className="form-check">
+                    <input id="generator-available-only" type="checkbox" className="form-check-input" checked={availableOnly}
+                      onChange={(event) => setAvailableOnly(event.target.checked)} />
+                    <label htmlFor="generator-available-only" className="form-check-label">Available only <span className="text-muted small">(hide courses with no open sections)</span></label>
                   </div>
                   {group === 'Gen Eds' && <label className={builderStyles.designationPicker}>Designation
                     <select className="form-select" value={designation} onChange={(event) => setDesignation(event.target.value)}>
