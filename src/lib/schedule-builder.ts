@@ -163,6 +163,47 @@ function overlaps(a: Meeting, b: Meeting) {
     && a.days.some((day) => b.days.includes(day));
 }
 
+const RESULT_LIMIT = 8;
+// Collect a wider pool of equally good (credits) schedules so ranking can choose among them,
+// instead of returning the first few the search happened to reach.
+const POOL_LIMIT = 150;
+
+// Lower is better: fewer campus days, shorter gaps between classes, and fewer very early or late classes.
+export function scheduleQuality(sections: { meetings: Meeting[] }[]) {
+  const byDay = new Map<string, Meeting[]>();
+  for (const { meetings } of sections) {
+    for (const meeting of meetings) {
+      for (const day of meeting.days) byDay.set(day, [...(byDay.get(day) ?? []), meeting]);
+    }
+  }
+  let penalty = 0;
+  for (const dayMeetings of byDay.values()) {
+    dayMeetings.sort((a, b) => a.start - b.start);
+    penalty += 2; // each campus day
+    for (let index = 1; index < dayMeetings.length; index += 1) {
+      penalty += Math.max(0, dayMeetings[index].start - dayMeetings[index - 1].end) / 60 * 1.5;
+    }
+    if (dayMeetings[0].start < 9 * 60) penalty += 1;
+    if (Math.max(...dayMeetings.map(({ end }) => end)) > 18 * 60) penalty += 1;
+  }
+  return penalty;
+}
+
+// Best-ranked first, but skip near-duplicates (differing by one section) while distinct options remain.
+function rankSchedules(pool: Section[][]) {
+  const ranked = pool.map((schedule) => ({ schedule, penalty: scheduleQuality(schedule) }))
+    .sort((a, b) => a.penalty - b.penalty).map(({ schedule }) => schedule);
+  const distinct = (a: Section[], b: Section[]) => a.filter(({ crn }) => !b.some((other) => other.crn === crn)).length >= 2;
+  const picked: Section[][] = [];
+  for (const schedule of ranked) {
+    if (picked.length < RESULT_LIMIT && picked.every((other) => distinct(schedule, other))) picked.push(schedule);
+  }
+  for (const schedule of ranked) {
+    if (picked.length < RESULT_LIMIT && !picked.includes(schedule)) picked.push(schedule);
+  }
+  return picked;
+}
+
 export type CoursePreferences = {
   days?: string[];
   format?: string;
@@ -247,7 +288,7 @@ export function generateRecommendedSchedules(
 
   // Schedules rank by sample-plan credits first, then by total credits.
   function visit(index: number, credits: number, plan: number, changed: boolean) {
-    if (checked >= limit || (best === target && result.length >= 8)) return;
+    if (checked >= limit || (best === target && result.length >= POOL_LIMIT)) return;
     checked += 1;
     if (credits > target || plan + planRemaining[index] < bestPlan) return;
     if (plan + planRemaining[index] === bestPlan && credits + maximumRemaining[index] < best) return;
@@ -257,7 +298,7 @@ export function generateRecommendedSchedules(
         best = credits;
         result.length = 0;
       }
-      if (result.length < 8) result.push([...picked]);
+      if (result.length < POOL_LIMIT) result.push([...picked]);
     }
     if (index === candidates.length || credits === target) return;
 
@@ -287,7 +328,7 @@ export function generateRecommendedSchedules(
     ? Math.min(...candidates.flatMap(({ matches }) => matches.map(({ credits }) => Number(credits))))
     : null;
   return {
-    schedules: result,
+    schedules: rankSchedules(result),
     target,
     unavailable,
     requiredMinimum,

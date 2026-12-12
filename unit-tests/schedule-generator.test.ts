@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { IcsCourse } from '../src/data/icsCourses';
-import { generateRecommendedSchedules } from '../src/lib/schedule-builder';
+import { generateRecommendedSchedules, parseSection, scheduleQuality } from '../src/lib/schedule-builder';
 import { planYearFromGraduation } from '../src/lib/schedule-plan';
 import { confirmedPrerequisiteCodes, getScheduleRecommendations, type Recommendation } from '../src/lib/schedule-recommendations';
 
@@ -251,4 +251,32 @@ describe('Generator sample-plan priority', () => {
     const plan = getScheduleRecommendations(null, grades('ICS 111', 'MATH 241'), [section('ICS 111'), section('MATH 307', undefined, 'MATH 241')]);
     expect(eligible(plan).map(({ code }) => code)).not.toContain('ICS 111');
   });
+});
+
+describe('Generator schedule ranking', () => {
+  const course = (code: string, schedules: string[]) => (
+    { code, title: code, reason: '', category: 'ICS', years: [1], limits: [],
+      sections: schedules.map((time, index) => ({ ...section(code, time), crn: `${code}-${index}` })) } satisfies Recommendation
+  );
+  const wide = { ...preferences, days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], start: 7 * 60, end: 21 * 60 };
+
+  it('puts the compact schedule first even when the spread-out one is found first', () => {
+    const list = [
+      course('A', ['M 8:00 AM - 9:00 AM', 'T 1:00 PM - 2:00 PM']),
+      course('B', ['W 4:00 PM - 5:00 PM', 'T 2:00 PM - 3:00 PM']),
+    ];
+    const { schedules } = generateRecommendedSchedules(list, [], 6, {}, wide);
+    expect(schedules[0].map(({ crn }) => crn).sort()).toEqual(['A-1', 'B-1']);
+  });
+
+  it('prefers fewer gaps and fewer campus days over early starts', () => {
+    expect(scheduleQuality(parseAll(['M 9:00 AM - 10:00 AM', 'M 10:00 AM - 11:00 AM'])))
+      .toBeLessThan(scheduleQuality(parseAll(['M 9:00 AM - 10:00 AM', 'M 2:00 PM - 3:00 PM'])));
+    expect(scheduleQuality(parseAll(['M 10:00 AM - 11:00 AM', 'M 11:00 AM - 12:00 PM'])))
+      .toBeLessThan(scheduleQuality(parseAll(['M 10:00 AM - 11:00 AM', 'T 11:00 AM - 12:00 PM'])));
+  });
+
+  function parseAll(times: string[]) {
+    return times.map((time, index) => parseSection({ ...section(`X${index}`, time), crn: `X${index}` })!);
+  }
 });
