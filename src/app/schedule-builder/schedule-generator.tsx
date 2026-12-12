@@ -19,6 +19,7 @@ import { formatScheduleTime as formatTime, scheduleCourseColor as colorAt, sched
 import PlanYearPicker from './plan-year-picker';
 import ScheduleSave from './schedule-save';
 import { useScheduleLeaveWarning } from './use-schedule-leave-warning';
+import { prefetchBuilder, slideToBuilder, useRevealOnce } from './builder-slide';
 import styles from './manual/manual-builder.module.css';
 import builderStyles from './schedule-builder.module.css';
 
@@ -151,6 +152,7 @@ export default function ScheduleGenerator({
   completedPlanCourses?: string[];
 }) {
   const router = useRouter();
+  useRevealOnce();
   const [group, setGroup] = useState<(typeof groups)[number]>(draftYear === 'graduate' ? 'ICS' : recommendedGroup);
   const [chosenYear, setChosenYear] = useState<SchedulePlanYear | null>(draftYear ?? null);
   const currentYear = profile?.initialYear ?? 1;
@@ -428,6 +430,11 @@ export default function ScheduleGenerator({
     window.setTimeout(() => setHighlightManual(false), 1800);
   }
 
+  function prefetchManualBuilder() {
+    if (visibleResult?.confirmations.length && ownerId !== undefined) return; // a fresh token is made on click, so the URL is not known yet
+    prefetchBuilder(router, scheduleDraftHref('manual', crns, activeDraft?.token, planYear));
+  }
+
   function editInManualBuilder() {
     let token = activeDraft?.token;
     if (visibleResult?.confirmations.length && ownerId !== undefined) {
@@ -439,7 +446,7 @@ export default function ScheduleGenerator({
         return;
       }
     }
-    router.push(scheduleDraftHref('manual', crns, token, planYear));
+    slideToBuilder(router, scheduleDraftHref('manual', crns, token, planYear), 'forward');
   }
 
   function readPreferences(values: FormData): Required<CoursePreferences> {
@@ -527,6 +534,7 @@ export default function ScheduleGenerator({
             <h1>Schedule Builder</h1>
           </div>
           {!currentSections.length && <button type="button" className="btn btn-outline-success" disabled={isGenerating}
+            onPointerEnter={prefetchManualBuilder} onFocus={prefetchManualBuilder}
             onClick={editInManualBuilder}>Manual Builder</button>}
         </div>
       </header>
@@ -611,7 +619,7 @@ export default function ScheduleGenerator({
                 {planYear !== 'graduate' && !graduationYear && <p className={styles.catalogNote}>
                   Set your expected graduation in <Link href="/profile">My Profile</Link> for a starting year.
                 </p>}
-                {Number(target) > 20 && <p role="alert" className="small text-danger">You need a credit overload approval to take more than 20 credits.</p>}
+                {Number(target) > 20 && <p role="alert" className={builderStyles.stateNote} data-kind="error">You need a credit overload approval to take more than 20 credits.</p>}
                 <div className={builderStyles.generateAction} tabIndex={isEarlierYear ? 0 : undefined}
                   role={isEarlierYear ? 'group' : undefined} aria-label={isEarlierYear ? 'Schedule generation' : undefined}
                   aria-describedby={isEarlierYear ? 'earlier-year-generation' : undefined}>
@@ -621,11 +629,11 @@ export default function ScheduleGenerator({
                     Your current plan year is Year {currentYear}. Select Year {currentYear} or later to generate a schedule.
                   </span>}
                 </div>
-                {!isEarlierYear && !eligible.length && <p role="status" className={styles.catalogNote}>
+                {!isEarlierYear && !eligible.length && <p role="status" className={builderStyles.stateNote} data-kind="empty">
                   No courses are ready to generate for this year. Update your completed courses in <Link href="/profile">My Profile</Link>
                   {' '}or choose a course under Course preferences.
                 </p>}
-                {message && <p role="alert" className="small text-danger">{message}</p>}
+                {message && <p role="alert" className={builderStyles.stateNote} data-kind="error">{message}</p>}
               </form>
               <details className={builderStyles.coursePreferences}>
                 <summary>
@@ -766,7 +774,7 @@ export default function ScheduleGenerator({
                         </button>
                       </li>;
                     })}
-                  </ul> : <p role="status" className={styles.catalogNote}>
+                  </ul> : <p role="status" className={builderStyles.stateNote} data-kind="empty">
                     {query.trim() ? 'No matching courses.'
                       : group === 'Requirements' ? 'No remaining requirements listed for this year.'
                         : group === 'Gen Eds' ? 'No courses with this designation.'
@@ -783,12 +791,19 @@ export default function ScheduleGenerator({
           <div className={styles.planHeader}>
             <div className={styles.summary}>
               <h2>Weekly calendar</h2>
-              {visibleResult && <p aria-live="polite"><span>{schedulePlanYearLabel(visibleResult.year)} · </span><span>{credits} of {visibleResult.target} target credits</span></p>}
-              {!visibleResult && sections.length > 0 && <p aria-live="polite">From Manual Builder · {credits} credits</p>}
+              {visibleResult && <div className={styles.summaryMeta}>
+                <p>{schedulePlanYearLabel(visibleResult.year)}</p>
+                <span className={styles.creditsBadge} aria-live="polite">{credits} of {visibleResult.target} target credits</span>
+              </div>}
+              {!visibleResult && sections.length > 0 && <div className={styles.summaryMeta}>
+                <p>From Manual Builder</p>
+                <span className={styles.creditsBadge} aria-live="polite">{credits} credits</span>
+              </div>}
             </div>
             <div className={`${styles.saveArea} ${builderStyles.scheduleActions}`}>
               {sections.length > 0 && <button type="button" ref={manualButton} data-highlight={highlightManual}
                 className={`btn btn-outline-success ${builderStyles.manualAction}`}
+                onPointerEnter={prefetchManualBuilder} onFocus={prefetchManualBuilder}
                 onClick={editInManualBuilder} aria-label="Edit in Manual Builder" aria-describedby="manual-builder-info">
                 <span>Edit in Manual Builder</span>
                 <span className={builderStyles.manualInfo}>
@@ -804,8 +819,8 @@ export default function ScheduleGenerator({
                 onSaved={() => setSavedOptions((current) => new Set(current).add(key))} />
             </div>
           </div>
-          {!result && draftNotice && <p className="alert alert-warning" role="alert">{draftNotice}</p>}
-          {!sections.length && !isGenerating && <p className={styles.catalogNote}>
+          {!result && draftNotice && <p className={builderStyles.stateNote} data-kind="warn" role="alert">{draftNotice}</p>}
+          {!sections.length && !isGenerating && <p className={builderStyles.stateNote} data-kind="empty">
             Choose your preferences and press Generate Schedule to see your schedule.
           </p>}
           <WeeklyCalendar sections={sections} />
@@ -1131,17 +1146,21 @@ export default function ScheduleGenerator({
         }} />}
 
       <Modal show={warning.show} onHide={warning.stay} centered aria-labelledby="leave-builder-title"
+        className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
         onExited={() => {
           if (saveWhenClosed.current) {
             saveWhenClosed.current = false;
             saveButton.current?.click();
           }
         }}>
-        <Modal.Header closeButton><Modal.Title id="leave-builder-title">Leave without saving?</Modal.Title></Modal.Header>
-        <Modal.Body>Leaving the Builder clears your generated options. You’ll need to generate them again when you return.</Modal.Body>
-        <Modal.Footer>
-          <Button variant="outline-secondary" onClick={warning.leave}>Leave Builder</Button>
-          <Button variant="success" onClick={() => { saveWhenClosed.current = true; warning.stay(); }}>Stay and save</Button>
+        <Modal.Header closeButton className={builderStyles.noticeHeader}>
+          <Modal.Title as="h2" id="leave-builder-title" className={builderStyles.noticeTitle}>Leave without saving?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body className={builderStyles.noticeBody}>Leaving the Builder clears your generated options. You’ll need to generate them again when you return.</Modal.Body>
+        <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
+          <button type="button" className="btn btn-outline-secondary" onClick={warning.leave}>Leave Builder</button>
+          <button type="button" className={`btn ${builderStyles.noticeButton}`}
+            onClick={() => { saveWhenClosed.current = true; warning.stay(); }}>Stay and save</button>
         </Modal.Footer>
       </Modal>
     </main>

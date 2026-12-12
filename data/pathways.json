@@ -18,6 +18,30 @@
     "description": "The B.A. ICS Creative Computational Media track blends the ICS core with electives in computer graphics, games, and digital content creation."
   },
   {
+    "key": "bs-cs",
+    "label": "B.S. CS - General Track",
+    "note": null,
+    "description": "In-depth CS foundation for software careers or graduate school. Requires the ICS 496 Capstone Project. 57 credits, 18 courses."
+  },
+  {
+    "key": "bs-cs-ds",
+    "label": "B.S. CS - Data Science",
+    "note": null,
+    "description": "CS foundation focused on data modeling, visualization, statistics, and machine learning. 57 credits, 18 courses."
+  },
+  {
+    "key": "bs-cs-sec",
+    "label": "B.S. CS - Security Science",
+    "note": null,
+    "description": "CS foundation focused on cyber security — technical capabilities and conceptual background for the field. 54 credits, 17 courses."
+  },
+  {
+    "key": "bs-cs-ccm",
+    "label": "B.S. CS - Creative Computational Media",
+    "note": null,
+    "description": "CS with a Creative Computational Media concentration, in collaboration with the Academy for Creative Media. 62 credits."
+  },
+  {
     "key": "bs-ms-cs",
     "label": "B.S. & M.S. in Computer Science",
     "note": null,
@@ -34,5 +58,11 @@
     "label": "B.S. CS/Security Science + M.S. CS",
     "note": null,
     "description": "Double-count pathway for the CS/Security Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses."
+  },
+  {
+    "key": "bs-ms-cs-ccm",
+    "label": "B.S. CS/CCM + M.S. CS",
+    "note": null,
+    "description": "Double-count pathway for the CS/Creative Computational Media B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses."
   }
 ]

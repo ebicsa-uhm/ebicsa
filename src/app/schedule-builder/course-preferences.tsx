@@ -69,7 +69,7 @@ export default function CoursePreferencesModal({
 }
 
   return (
-    <Modal show onHide={onClose} centered aria-labelledby="course-preferences-title">
+    <Modal show onHide={onClose} centered aria-labelledby="course-preferences-title" className={styles.popup}>
       <Modal.Header closeButton>
         <Modal.Title id="course-preferences-title">Edit {code} preferences</Modal.Title>
       </Modal.Header>

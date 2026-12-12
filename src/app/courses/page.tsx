@@ -267,7 +267,12 @@ const FilterDropdown = ({
       className="rounded-pill w-100 d-flex justify-content-between align-items-center"
       aria-label={ariaLabel}
     >
-      {options.find((o) => o.value === value)?.label ?? value}
+      <span
+        className={styles['filter-toggle-label']}
+        title={options.find((o) => o.value === value)?.label ?? value}
+      >
+        {options.find((o) => o.value === value)?.label ?? value}
+      </span>
     </Dropdown.Toggle>
     <Dropdown.Menu className={`${styles['filter-menu']} w-100`}>
       {options.map((o) => (

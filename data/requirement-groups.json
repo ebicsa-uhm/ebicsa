@@ -10,7 +10,7 @@
     "pathwayKey": "ba-ics",
     "order": 1,
     "title": "Required Options",
-    "hint": "Choose one course from two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451 — plus ICS 222 and ICS 355",
+    "hint": "Choose two of the four options — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451, or both ICS 222 and 355",
     "text": null
   },
   {
@@ -58,7 +58,7 @@
   {
     "pathwayKey": "ba-ics-ccm",
     "order": 1,
-    "title": "Electives",
+    "title": "Electives (pick 4)",
     "hint": null,
     "text": null
   },
@@ -70,6 +70,104 @@
     "text": null
   },
   {
+    "pathwayKey": "bs-cs",
+    "order": 0,
+    "title": "Core Courses",
+    "hint": "ICS 212 or ICS 215",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "order": 1,
+    "title": "Required Options",
+    "hint": "One course in two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "order": 2,
+    "title": "Electives (400+)",
+    "hint": "At least four ICS or other approved courses at the 400 level or above",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs",
+    "order": 3,
+    "title": "Related Courses",
+    "hint": "Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "order": 0,
+    "title": "Core Courses",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "order": 1,
+    "title": "Electives (pick 3)",
+    "hint": "Three approved 400+ electives — non-ICS data-modeling courses may count (e.g. ECON 425/427, MATH 407/471/472)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-ds",
+    "order": 2,
+    "title": "Related Courses",
+    "hint": "MATH 301, MATH 307 or 311, and MATH 372",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "order": 0,
+    "title": "Core Courses",
+    "hint": "ICS 212 or ICS 215",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "order": 1,
+    "title": "Required Options",
+    "hint": "ICS 351 or 451 — and one of ICS 312, 331, or 332",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "order": 2,
+    "title": "Electives (pick 4)",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-sec",
+    "order": 3,
+    "title": "Related Courses",
+    "hint": "Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "order": 0,
+    "title": "Core Courses",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "order": 1,
+    "title": "Electives (pick 2)",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-cs-ccm",
+    "order": 2,
+    "title": "Related Courses",
+    "hint": "MATH 301, MATH 307 or 311, and MATH 372",
+    "text": null
+  },
+  {
     "pathwayKey": "bs-ms-cs",
     "order": 0,
     "title": "Shared Core",
@@ -122,7 +220,7 @@
     "pathwayKey": "bs-ms-cs-ds",
     "order": 3,
     "title": "Related Courses",
-    "hint": "MATH 301, MATH 372, and MATH 307 or 311",
+    "hint": "MATH 301, MATH 307 or 311, and MATH 372",
     "text": null
   },
   {
@@ -136,7 +234,7 @@
     "pathwayKey": "bs-ms-cs-sec",
     "order": 1,
     "title": "Undergraduate Pick (1)",
-    "hint": "BAM double-count choices per UH: ICS 423, 426, 455, or 495",
+    "hint": null,
     "text": null
   },
   {
@@ -151,6 +249,34 @@
     "order": 3,
     "title": "Related Courses",
     "hint": "Either MATH 307 (Linear Algebra) or MATH 372 (Probability & Statistics)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "order": 0,
+    "title": "Shared Core",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "order": 1,
+    "title": "Undergraduate Pick (1)",
+    "hint": null,
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "order": 2,
+    "title": "Graduate Picks (up to 2)",
+    "hint": "BAM students also take ICS 690 (1 cr)",
+    "text": null
+  },
+  {
+    "pathwayKey": "bs-ms-cs-ccm",
+    "order": 3,
+    "title": "Related Courses",
+    "hint": "MATH 301, MATH 307 or 311, and MATH 372",
     "text": null
   }
 ]

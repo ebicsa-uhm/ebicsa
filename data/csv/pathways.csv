@@ -2,6 +2,11 @@ key,label,note,description
 ba-ics,B.A. ICS - General Track,,The B.A. ICS General Track combines the ICS core sequence with an approved concentration in a second field. Students submit a short degree proposal describing their plan of study.
 ba-ics-sec,B.A. ICS - Security Science,,"The B.A. ICS Security Science track layers security and trust coursework on top of the ICS core, preparing students for security-focused careers or graduate study."
 ba-ics-ccm,B.A. ICS - Creative Computational Media,,"The B.A. ICS Creative Computational Media track blends the ICS core with electives in computer graphics, games, and digital content creation."
+bs-cs,B.S. CS - General Track,,"In-depth CS foundation for software careers or graduate school. Requires the ICS 496 Capstone Project. 57 credits, 18 courses."
+bs-cs-ds,B.S. CS - Data Science,,"CS foundation focused on data modeling, visualization, statistics, and machine learning. 57 credits, 18 courses."
+bs-cs-sec,B.S. CS - Security Science,,"CS foundation focused on cyber security — technical capabilities and conceptual background for the field. 54 credits, 17 courses."
+bs-cs-ccm,B.S. CS - Creative Computational Media,,"CS with a Creative Computational Media concentration, in collaboration with the Academy for Creative Media. 62 credits."
 bs-ms-cs,B.S. & M.S. in Computer Science,,Double-count pathway: approved courses count toward both the B.S. and M.S. in Computer Science. Minimum grade of B (not B-) is required in all double-counted courses.
 bs-ms-cs-ds,B.S. CS/Data Science + M.S. CS,,Double-count pathway for the CS/Data Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.
 bs-ms-cs-sec,B.S. CS/Security Science + M.S. CS,,Double-count pathway for the CS/Security Science B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.
+bs-ms-cs-ccm,B.S. CS/CCM + M.S. CS,,Double-count pathway for the CS/Creative Computational Media B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.

@@ -20,6 +20,7 @@ import { formatScheduleTime as timeLabel, scheduleCourseColor } from '../schedul
 import ScheduleCalendar from '../schedule-calendar';
 import ScheduleSave from '../schedule-save';
 import { useScheduleLeaveWarning } from '../use-schedule-leave-warning';
+import { prefetchBuilder, slideToBuilder, useRevealOnce } from '../builder-slide';
 import builderStyles from '../schedule-builder.module.css';
 import styles from './manual-builder.module.css';
 
@@ -96,10 +97,10 @@ function SectionTimes({ section }: { section: Section }) {
   ) : <small>Meeting time TBA</small>;
 }
 
-function Calendar({ selected, color }: { selected: Selection[]; color: (code: string) => CSSProperties | undefined }) {
+function Calendar({ selected, color, leaving }: { selected: Selection[]; color: (code: string) => CSSProperties | undefined; leaving: string | null }) {
   const meetings = selected.flatMap(({ code, section }) => section.meetings.filter(isTimed)
     .filter(({ date }) => !date).map(({ days, startMin, endMin }) => ({ code, days, startMin, endMin })));
-  return <ScheduleCalendar meetings={meetings} color={color} />;
+  return <ScheduleCalendar meetings={meetings} color={color} emphasis={(code) => code === leaving ? 'leaving' : undefined} />;
 }
 
 export default function ManualBuilder({
@@ -120,6 +121,7 @@ export default function ManualBuilder({
   prerequisiteDraft?: PrerequisiteDraft;
 }) {
   const router = useRouter();
+  useRevealOnce();
   const [chosenYear, setChosenYear] = useState<SchedulePlanYear | null>(null);
   const planYear = chosenYear ?? initialYear;
   const [showPlan, setShowPlan] = useState(false);
@@ -134,6 +136,7 @@ export default function ManualBuilder({
   const [crnQuery, setCrnQuery] = useState('');
   const [designation, setDesignation] = useState('');
   const [changing, setChanging] = useState<string | null>(null);
+  const [leaving, setLeaving] = useState<string | null>(null);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [selected, setSelected] = useState<Selection[]>(initialSelection);
@@ -149,7 +152,8 @@ export default function ManualBuilder({
     ? credits.reduce((total, value) => total + Number(value), 0)
     : null;
 
-  const crns = selected.map(({ section }) => section.crn);
+  // A class fading out is already gone, so leaving mid-fade doesn't carry it along.
+  const crns = selected.filter(({ code }) => code !== leaving).map(({ section }) => section.crn);
   const key = [...crns].sort().join(',');
   const leave = useScheduleLeaveWarning(crns.length > 0 && !saved.has(key));
   const visibleGroups = planYear === 'graduate' ? groups.filter((label) => label === 'ICS' || label === 'All Courses') : groups;
@@ -219,6 +223,17 @@ export default function ManualBuilder({
     return index === undefined ? undefined : scheduleCourseColor(index);
   }
 
+  // Fade the row and its calendar blocks out, then drop the course.
+  function removeSelection(code: string) {
+    const remove = () => {
+      setSelected((previous) => previous.filter((item) => item.code !== code));
+      setLeaving(null);
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return remove();
+    setLeaving(code);
+    setTimeout(remove, 180);
+  }
+
   function closePrerequisites() {
     setPrerequisiteDialog(null);
     setProfileOpened(false);
@@ -246,7 +261,7 @@ export default function ManualBuilder({
             {section.attributes.length > 0 && <small>{section.attributes.join(' · ')}</small>}
             <SectionTimes section={section} />
             {section.prerequisite?.verified === false && <small className={styles.conflict}>Check prerequisites</small>}
-            {conflict && <small className={styles.conflict}>Conflicts with {conflict}</small>}
+            {conflict && <small className={styles.conflict} data-clash="true">Conflicts with {conflict}</small>}
           </div>
           <button type="button" className={`btn btn-sm ${builderStyles.noticeButton}`} disabled={isCurrent || Boolean(conflict)}
             onClick={() => {
@@ -277,9 +292,11 @@ export default function ManualBuilder({
             </div>
           </div>
           <button type="button" className="btn btn-outline-success"
+            onPointerEnter={() => prefetchBuilder(router, scheduleDraftHref('generator', crns, prerequisiteDraft?.token, planYear))}
+            onFocus={() => prefetchBuilder(router, scheduleDraftHref('generator', crns, prerequisiteDraft?.token, planYear))}
             onClick={() => {
               addPreferredCodes(selected.map(({ code }) => code));
-              router.push(scheduleDraftHref('generator', crns, prerequisiteDraft?.token, planYear));
+              slideToBuilder(router, scheduleDraftHref('generator', crns, prerequisiteDraft?.token, planYear), 'back');
             }}>
             Back to Generator
           </button>
@@ -436,7 +453,7 @@ export default function ManualBuilder({
                 </div>
               </li>;
             })}
-          </ul> : <p role="status" className={styles.catalogNote}>No matching courses.</p>}
+          </ul> : <p role="status" className={builderStyles.stateNote} data-kind="empty">No matching courses.</p>}
           {course && (
             <aside key={course.code} className={styles.sectionDrawer} aria-labelledby="manual-sections-title"
               onKeyDown={(event) => {
@@ -453,7 +470,7 @@ export default function ManualBuilder({
                   onClick={closeSections}>Close</button>
               </div>
               <div className={styles.sections}>
-                {course.sections.length ? sectionOptions(course) : <p className="small">No selectable sections for {term}.</p>}
+                {course.sections.length ? sectionOptions(course) : <p className={builderStyles.stateNote} data-kind="empty">No selectable sections for {term}.</p>}
               </div>
             </aside>
           )}
@@ -463,10 +480,10 @@ export default function ManualBuilder({
           <div className={styles.planHeader}>
             <div className={styles.summary}>
               <h2>Weekly calendar</h2>
-              <p aria-live="polite">
-                {term} · {selected.length} {selected.length === 1 ? 'section' : 'sections'} selected
-                {totalCredits !== null && ` · ${totalCredits} ${totalCredits === 1 ? 'credit' : 'credits'}`}
-              </p>
+              <div className={styles.summaryMeta}>
+                <p>{term} · {selected.length} {selected.length === 1 ? 'section' : 'sections'} selected</p>
+                {totalCredits !== null && <span className={styles.creditsBadge} aria-live="polite">{totalCredits} {totalCredits === 1 ? 'credit' : 'credits'}</span>}
+              </div>
             </div>
             <div className={styles.saveArea}>
               <ScheduleSave key={key} term={term} crns={crns} disabled={!crns.length} buttonRef={saveButton} reveal="beside" prerequisiteDraft={prerequisiteDraft}
@@ -475,7 +492,7 @@ export default function ManualBuilder({
           </div>
           <div aria-live="polite" style={{ display: 'contents' }}>
             {totalCredits !== null && totalCredits > 19 && (
-              <p className="alert alert-warning">
+              <p className={builderStyles.stateNote} data-kind="warn">
                 <strong>Credit overload approval required.</strong>{' '}
                 UH Mānoa undergraduates need approval from their college advising office to register for more than 19 credits in one semester.{' '}
                 <a href="https://manoa.hawaii.edu/natsci/sasc/students/forms.php" target="_blank" rel="noreferrer">
@@ -484,14 +501,14 @@ export default function ManualBuilder({
               </p>
             )}
           </div>
-          {draftNotice && <p className="alert alert-warning" role="alert">{draftNotice}</p>}
+          {draftNotice && <p className={builderStyles.stateNote} data-kind="warn" role="alert">{draftNotice}</p>}
           {initiallySaved && <p className={styles.catalogNote}>Save your changes as a new schedule when you’re ready.</p>}
-          <Calendar selected={selected} color={color} />
+          <Calendar selected={selected} color={color} leaving={leaving} />
           {selected.length > 0 && <>
             <h2>Selected sections</h2>
             <ul className={builderStyles.sectionRows}>
               {selected.map(({ code, section }) => (
-                <SectionRow key={code} code={code} title={courses.find((item) => item.code === code)?.title ?? code}
+                <SectionRow key={`${code}-${section.crn}`} code={code} leaving={leaving === code} title={courses.find((item) => item.code === code)?.title ?? code}
                   heading={`${code} · Section ${section.number}`} credits={section.credits} color={color(code)}
                   time={section.meetings[0] ? meetingLabel(section.meetings[0]).replace(' · ', ' ') : 'TBA'}
                   open={openSection === code} onToggle={() => setOpenSection(openSection === code ? null : code)}
@@ -500,7 +517,7 @@ export default function ManualBuilder({
                       <ArrowLeftRight aria-hidden="true" />
                     </button>
                     <button type="button" className={builderStyles.iconAction} data-danger="true" aria-label={`Remove ${code}`} title="Remove"
-                      onClick={() => setSelected((previous) => previous.filter((item) => item.code !== code))}>
+                      disabled={leaving === code} onClick={() => removeSelection(code)}>
                       <XLg aria-hidden="true" />
                     </button>
                   </>}>
