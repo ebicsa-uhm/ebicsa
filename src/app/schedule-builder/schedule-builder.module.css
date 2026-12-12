@@ -820,3 +820,23 @@ fieldset.noticePanel { margin: 0; }
 .stateNote[data-kind='warn'] { border-inline-start: 4px solid #b7791f; background: #fdf4e3; color: #5c4100; }
 .stateNote[data-kind='error'] { border-inline-start: 4px solid #9b1c1c; background: #f8e6e6; color: #7d1616; }
 .stateNote a { color: inherit; font-weight: 600; }
+
+.requirementHover { position: relative; }
+.requirementTrigger {
+  border-bottom: 1px dotted currentColor;
+  cursor: help;
+}
+.requirementTip {
+  display: none;
+  margin-block: 0.25rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #212529;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: normal;
+}
+.requirementHover:hover .requirementTip,
+.requirementTrigger:focus-visible + .requirementTip { display: block; }
+.requirementList { margin: 0.65rem 0 0; padding: 0; list-style: none; font-size: 0.8rem; }

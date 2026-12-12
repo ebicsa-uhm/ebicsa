@@ -9,6 +9,7 @@ import { CheckCircleFill, ExclamationTriangleFill, InfoCircle, Search, StarFill 
 import { courseNumber, courseParticipation, courseStatus, type IcsCourse } from '@/data/icsCourses';
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import { genEdDesignations } from '@/lib/schedule-gen-ed';
+import type { RequirementProgress } from '@/lib/multi-course-requirements';
 import { generateRecommendedSchedules, ICS_COURSE_TERM, type CoursePreferences, type PlanYear, type SchedulePlanYear } from '@/lib/schedule-builder';
 import { storePrerequisiteDraft, type PrerequisiteConfirmation, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import { coversReviewedPrerequisites, type getScheduleRecommendations, type Recommendation } from '@/lib/schedule-recommendations';
@@ -139,7 +140,7 @@ function WeeklyCalendar({ sections }: { sections: Sections }) {
 }
 
 export default function ScheduleGenerator({
-  profile, ownerId, initialSections, initiallySaved, prerequisiteDraft, draftNotice, draftYear, graduationYear, completedPlanCourses = [],
+  profile, ownerId, initialSections, initiallySaved, prerequisiteDraft, draftNotice, draftYear, graduationYear, completedPlanCourses = [], requirements,
 }: {
   profile: ReturnType<typeof getScheduleRecommendations> | null;
   ownerId?: number;
@@ -150,6 +151,7 @@ export default function ScheduleGenerator({
   draftYear?: SchedulePlanYear;
   graduationYear?: PlanYear | null;
   completedPlanCourses?: string[];
+  requirements?: RequirementProgress[];
 }) {
   const router = useRouter();
   useRevealOnce();
@@ -587,7 +589,7 @@ export default function ScheduleGenerator({
                         onChange={(event) => { setTarget(event.target.value); setMessage(''); }} />
                     </label>
                     <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
-                  completedPlanCourses={completedPlanCourses} inProgressPlanCourses={sections.map(({ code }) => code)} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
+                  completedPlanCourses={completedPlanCourses} requirements={requirements} inProgressPlanCourses={sections.map(({ code }) => code)} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
                     setChosenYear(year);
                     if (year === 'graduate') setGroup('ICS');
                     setQuery('');

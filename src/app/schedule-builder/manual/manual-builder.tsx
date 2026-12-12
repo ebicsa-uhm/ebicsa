@@ -11,6 +11,7 @@ import { genEdDesignations } from '@/lib/schedule-gen-ed';
 import type { CourseStatus } from '@/data/icsCourses';
 import type { SchedulePlanYear } from '@/lib/schedule-builder';
 import type { SamplePlan } from '@/lib/schedule-plan';
+import type { RequirementProgress } from '@/lib/multi-course-requirements';
 import { readPrerequisiteDraft, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import type { MeetingData } from '@/lib/parse-meetings';
 import PlanYearPicker from '../plan-year-picker';
@@ -104,7 +105,7 @@ function Calendar({ selected, color, leaving }: { selected: Selection[]; color: 
 }
 
 export default function ManualBuilder({
-  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource, completedPlanCourses,
+  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource, completedPlanCourses, requirements,
   initialSelection, initiallySaved, draftNotice, prerequisiteDraft,
 }: {
   term: string;
@@ -113,6 +114,7 @@ export default function ManualBuilder({
   initialYear: SchedulePlanYear;
   samplePlan: SamplePlan;
   completedPlanCourses: string[];
+  requirements: RequirementProgress[];
   planSource: string;
   courses: ManualCourse[];
   initialSelection: Selection[];
@@ -326,7 +328,7 @@ export default function ManualBuilder({
             <p>{term} · {planName}</p>
           </div>
           <PlanYearPicker year={planYear} samplePlan={samplePlan} planSource={planSource}
-            completedPlanCourses={completedPlanCourses} inProgressPlanCourses={selected.map(({ code }) => code)} open={showPlan}
+            completedPlanCourses={completedPlanCourses} requirements={requirements} inProgressPlanCourses={selected.map(({ code }) => code)} open={showPlan}
             onYearChange={(year) => {
               setChosenYear(year);
               setActive(null);
