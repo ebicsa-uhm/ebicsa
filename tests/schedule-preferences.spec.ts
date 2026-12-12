@@ -51,11 +51,12 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await secondYear.getByRole('button', { name: 'Close year plan' }).click();
     await expect(secondYear).toHaveCount(0);
     await expect(suggestions.getByText('ICS 241', { exact: true })).toBeVisible();
-    const emptyRecommendations = page.getByText(/No courses are ready to generate for this year/);
-    await expect(emptyRecommendations.getByRole('link', { name: 'My Profile' })).toHaveAttribute('href', '/profile');
+    // Year 1 courses that aren't completed are filled in later years too, so Year 2 can still generate.
+    await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
+    await expect(page.getByText(/No courses are ready to generate for this year/)).toHaveCount(0);
     await expect(page.getByText('Choose your preferences and press Generate Schedule to see your schedule.')).toBeVisible();
     await expect(page.getByLabel('Target credits')).toBeEnabled();
-    await expect(page.getByRole('button', { name: 'Generate Schedule' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Generate Schedule' })).toBeEnabled();
     await year.selectOption('1');
     await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
 
@@ -262,7 +263,11 @@ test('a BA ICS junior can generate from checked courses without a transcript', a
     await expect(page.getByLabel('Plan year')).toHaveValue('3');
     const checkCompletedPlan = async () => {
       const year = page.getByLabel('Plan year');
-      await year.selectOption('2');
+      // A choice made before the page finishes hydrating is reset, so retry until it sticks.
+      await expect(async () => {
+        await year.selectOption('2');
+        await expect(year).toHaveValue('2', { timeout: 1000 });
+      }).toPass();
       await page.getByRole('button', { name: 'View year plan' }).click();
       const plan = page.getByRole('region', { name: 'Year 2 sample plan' });
       await expect(plan.getByTitle('Completed in My Profile')).toHaveText(['ICS 212 (completed)', 'ICS 311 (completed)', 'ICS 314 (completed)']);
