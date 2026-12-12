@@ -230,13 +230,16 @@ export default function ScheduleGenerator({
     );
   };
   const inPlan = (course: Recommendation) => course.category === 'ICS' ? showIcsCourse(course) : planYear !== 'graduate';
-  const confirmedCourses = new Set(catalog.flatMap((course) => inPlan(course) ? approved[course.code] ?? [] : []));
+  // Preferred courses stay in play whatever plan year is showing; only the browsing lists follow the year.
+  const inScope = (course: Recommendation) => inPlan(course) || preferred.includes(course.code)
+    || preferred.includes(labLecture(course.code) ?? `${course.code}L`);
+  const confirmedCourses = new Set(catalog.flatMap((course) => inScope(course) ? approved[course.code] ?? [] : []));
   // Ignoring prerequisites treats every course's unverified sections as schedulable. Gen Eds are left alone:
   // their review sections are mostly enrollment restrictions, not prerequisites.
   const usable = ignorePrerequisites ? catalog.map((course) => course.category === 'Gen Eds' || course.completed || !course.sectionsToReview?.length
     ? course : { ...course, sections: [...course.sections, ...course.sectionsToReview] }) : catalog;
   const candidates = usable.flatMap((course) => {
-    if (confirmedCourses.has(course.code) || !inPlan(course)) return [];
+    if (confirmedCourses.has(course.code) || !inScope(course)) return [];
     if (course.completed) {
       if (!retakes.includes(course.code) || !preferred.includes(course.code)) return [];
       const sections = approved[course.code] ? course.sectionsToReview : course.retakeSections;
@@ -820,7 +823,7 @@ export default function ScheduleGenerator({
                             {recommendationDetails}
                             {group === 'Requirements' && <small className="d-block">{reason}</small>}
                             <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
-                              <button type="button" aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
+                              <button type="button" className={builderStyles.preferButton} aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
                                 <InfoCircle aria-hidden="true" /> Prerequisites
                               </button>
                               {(canPrefer || needsReview || canRetake || selected) && <button type="button" className={builderStyles.preferButton} aria-pressed={selected}
@@ -853,7 +856,7 @@ export default function ScheduleGenerator({
                               </span>
                             )}
                             <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
-                              {!!prerequisites?.length && <button type="button" aria-label={`Prerequisites for ${code}`}
+                              {!!prerequisites?.length && <button type="button" className={builderStyles.preferButton} aria-label={`Prerequisites for ${code}`}
                                 onClick={() => showPrerequisites(course)}>
                                 <InfoCircle aria-hidden="true" /> Prerequisites
                               </button>}
