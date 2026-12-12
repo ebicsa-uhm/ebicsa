@@ -38,8 +38,11 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     const suggestions = page.getByRole('list', { name: 'Suggested courses' });
     await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Recommended', exact: true, pressed: true })).toBeVisible();
+    // Recommended only lists courses the Profile verifies; unverified ICS courses are on the ICS tab.
+    await expect(page.getByText('Only shows classes you’re eligible to take')).toBeVisible();
+    await expect(suggestions.getByText('ICS 211', { exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'ICS', exact: true }).click();
     const course211 = suggestions.getByRole('listitem').filter({ hasText: 'ICS 211' });
-    await expect(course211.getByText(/Check prerequisites/)).toBeVisible();
     await expect(course211.getByRole('button', { name: 'Prerequisites for ICS 211' })).toBeVisible();
     await expect(page.getByRole('checkbox', { name: /^(Sat|Sun)$/ })).toHaveCount(0);
     await year.selectOption('2');

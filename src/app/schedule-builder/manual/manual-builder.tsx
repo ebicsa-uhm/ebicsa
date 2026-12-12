@@ -386,12 +386,12 @@ export default function ManualBuilder({
                   {seatStatuses.map((status) => <option key={status}>{status}</option>)}
                 </select>
               </div>
-              <div className="form-check">
-                <input id="manual-available-only" type="checkbox" className="form-check-input" checked={availableOnly}
-                  onChange={(event) => setAvailableOnly(event.target.checked)} />
-                <label htmlFor="manual-available-only" className="form-check-label">Available only (hide closed, full and waitlist sections)</label>
-              </div>
             </div>
+            <label className="d-block mt-2 text-nowrap" style={{ fontSize: '0.8rem' }}>
+              <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-1`} checked={availableOnly}
+                onChange={(event) => setAvailableOnly(event.target.checked)} />
+              Available only (hide closed, full and waitlist sections)
+            </label>
             {group !== 'ICS' && (
               <div className={styles.filters}>
                 <div>
@@ -570,7 +570,9 @@ export default function ManualBuilder({
               <h3 className={builderStyles.noticePanelTitle} id="manual-prerequisite-list">Prerequisites</h3>
               {prerequisiteTexts.length ? <ul className={builderStyles.noticeList}>
                 {prerequisiteTexts.map((text) => <li className={builderStyles.noticeItem} key={text}>{text}</li>)}
-              </ul> : !reviewedSection && <p className="mb-0">Prerequisites are unavailable in this catalog snapshot.</p>}
+              </ul> : !reviewedSection && <p className="mb-0">{reviewedCourse?.sections.length
+                ? 'No prerequisites are listed for this course.'
+                : `${reviewedCourse?.code} isn’t offered in ${term}, so its prerequisites aren’t in this term’s catalog data. Check the UH Mānoa catalog.`}</p>}
               <p className={builderStyles.noticeSub}>{recordedPrerequisites.size > 0
                 ? `Recorded in My Profile: ${[...recordedPrerequisites].map(([code, grade]) => `${code} (${grade ?? 'no grade recorded'})`).join(', ')}`
                 : 'No listed prerequisite courses are recorded.'}</p>

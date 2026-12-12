@@ -26,6 +26,7 @@ import builderStyles from './schedule-builder.module.css';
 
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 const recommendedGroup = 'Recommended';
+const MAX_CREDITS = 20;
 const groups = [recommendedGroup, 'ICS', 'Requirements', 'Gen Eds'] as const;
 const badgeColors = { Core: 'success', Undergraduate: 'primary', Graduate: 'info', Noncredit: 'secondary' };
 type Result = ReturnType<typeof generateRecommendedSchedules>;
@@ -283,6 +284,16 @@ export default function ScheduleGenerator({
     const course = eligibleByCode.get(code);
     return course ? [course] : [];
   });
+  // Preferred courses always end up in the schedule, so together they can't pass the 20-credit limit.
+  const creditsOf = (code: string) => {
+    const course = catalog.find((item) => item.code === code);
+    const options = [...(course?.sections ?? []), ...(course?.retakeSections ?? []), ...(course?.sectionsToReview ?? [])]
+      .map(({ credits: value }) => Number(value)).filter((value) => value > 0);
+    return options.length ? Math.min(...options) : 0;
+  };
+  const preferredCredits = preferred.reduce((total, code) => total + creditsOf(code), 0);
+  const overCreditCap = (code: string) => !preferred.includes(code) && preferredCredits + creditsOf(code) > MAX_CREDITS;
+  const creditCapMessage = `Preferred courses can’t add up to more than ${MAX_CREDITS} credits, the most you can take without an overload approval.`;
   const visibleResult = isGenerating ? null : result;
   const currentSections = result?.schedules[option] ?? initialSections;
   const activeDraft = result ? undefined : prerequisiteDraft;
@@ -295,8 +306,8 @@ export default function ScheduleGenerator({
   const recommendations = catalog.flatMap((course) => {
     if (course.browseOnly || course.completed || !course.years.includes(planYear)) return [];
     const schedulable = eligibleByCode.get(course.code);
-    if (schedulable && !approved[course.code]) return [schedulable];
-    return course.category === 'ICS' && showIcsCourse(course) ? [course] : [];
+    // Recommended lists only courses whose prerequisites My Profile verifies; the ICS tab shows the rest.
+    return schedulable && !approved[course.code] ? [schedulable] : [];
   });
   const subjects = group === 'Gen Eds' ? genEdCatalog.filter(({ genEdTags }) => (
     designation ? genEdTags?.includes(designation) : genEdTags?.length
@@ -367,6 +378,10 @@ export default function ScheduleGenerator({
 
   function toggle(code: string, tag?: string) {
     const selected = preferred.includes(code);
+    if (!selected && overCreditCap(code)) {
+      setMessage(creditCapMessage);
+      return;
+    }
     setChosenCourses((current) => {
       const otherCourses = current.filter((item) => item !== code);
       return selected ? otherCourses : [...otherCourses, code];
@@ -411,6 +426,11 @@ export default function ScheduleGenerator({
   function confirmPreference() {
     if (!prerequisiteDialog || !dialogCourse) return;
     const { code } = dialogCourse;
+    if (overCreditCap(code)) {
+      setMessage(creditCapMessage);
+      closePrerequisites();
+      return;
+    }
     if (verifiedInProfile) {
       if (dialogCourse.completed) setRetakes((current) => [...current, code]);
       toggle(code);
@@ -629,11 +649,11 @@ export default function ScheduleGenerator({
                       <input aria-label="End time" className="form-control" type="time" name="end" required defaultValue="21:00" />
                     </div>
                   </fieldset>
-                  <div className="form-check">
-                    <input id="ignore-prerequisites" type="checkbox" className="form-check-input" checked={ignorePrerequisites}
+                  <label className="text-nowrap" style={{ fontSize: "0.8rem" }}>
+                    <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-1`} checked={ignorePrerequisites}
                       onChange={(event) => setIgnorePrerequisites(event.target.checked)} />
-                    <label htmlFor="ignore-prerequisites" className="form-check-label">Ignore prerequisites <span className="text-muted small">(include courses I haven’t qualified for)</span></label>
-                  </div>
+                    Ignore prerequisites (include courses I haven’t qualified for)
+                  </label>
                 </fieldset>
                 </details>
                 {planYear !== 'graduate' && !graduationYear && <p className={styles.catalogNote}>
@@ -663,7 +683,7 @@ export default function ScheduleGenerator({
                 <div className={builderStyles.coursePreferenceContent}>
                   <p className={styles.catalogNote}>Prefer a course to include it in every generated schedule.</p>
                   {activePreferred.length > 0 && <div>
-                    <h3 className="h6 mb-1" id="preferred-courses-title">Preferred courses</h3>
+                    <h3 className="h6 mb-1" id="preferred-courses-title">Preferred courses <small className="text-muted fw-normal">({preferredCredits} of {MAX_CREDITS} credits)</small></h3>
                     <ul className={`${builderStyles.preferredCourses} list-unstyled mb-0`} aria-labelledby="preferred-courses-title">
                       {activePreferred.map(({ code, category, sections: courseSections }) => {
                         const designation = preferredDesignations[code];
@@ -708,11 +728,14 @@ export default function ScheduleGenerator({
                   {group === 'Requirements' && <p className={builderStyles.requirementNotice}>
                     EBICSA only sees courses recorded in your <Link href="/profile">Profile</Link>. Check STAR for transfer credit, placement, and prerequisites.
                   </p>}
-                  <div className="form-check">
-                    <input id="generator-available-only" type="checkbox" className="form-check-input" checked={availableOnly}
+                  <label className="small">
+                    <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-1`} checked={availableOnly}
                       onChange={(event) => setAvailableOnly(event.target.checked)} />
-                    <label htmlFor="generator-available-only" className="form-check-label small">Available only</label>
-                  </div>
+                    Available only
+                  </label>
+                  {group === recommendedGroup && <p className="small text-muted mb-0">
+                    Only shows classes you’re eligible to take, based on your Profile.
+                  </p>}
                   {matches.length > 0 ? <ul className={`${styles.results} ${builderStyles.suggestions}`} aria-label="Suggested courses" tabIndex={0}>
                     {matches.map((course) => {
                       const { code, title, reason, category, sections: courseSections, available, prerequisites,
@@ -746,12 +769,12 @@ export default function ScheduleGenerator({
                             {recommendationDetails}
                             {group === 'Requirements' && <small className="d-block">{reason}</small>}
                             <div className={`${styles.controls} ${builderStyles.degreeCourseActions}`}>
-                              {(prerequisites?.length || !canPrefer) ? <button type="button"
-                                aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
+                              <button type="button" aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
                                 <InfoCircle aria-hidden="true" /> Prerequisites
-                              </button> : null}
+                              </button>
                               {(canPrefer || needsReview || canRetake || selected) && <button type="button" aria-pressed={selected}
-                                disabled={isGenerating || (!selected && confirmedCourses.has(code))}
+                                disabled={isGenerating || (!selected && (confirmedCourses.has(code) || overCreditCap(code)))}
+                                title={!selected && overCreditCap(code) ? creditCapMessage : undefined}
                                 aria-label={`${actionName} ${code}`}
                                 onClick={() => {
                                   if (selected) toggle(code);
@@ -791,7 +814,8 @@ export default function ScheduleGenerator({
                         </li>;
                       }
                       return <li key={code}>
-                        <button type="button" data-group={cardGroup} aria-pressed={selected} disabled={isGenerating} onClick={() => toggle(code, browsingGenEd ? designation : undefined)}
+                        <button type="button" data-group={cardGroup} aria-pressed={selected} disabled={isGenerating || (!selected && overCreditCap(code))}
+                          title={!selected && overCreditCap(code) ? creditCapMessage : undefined} onClick={() => toggle(code, browsingGenEd ? designation : undefined)}
                           aria-label={`${selected ? 'Remove preference for' : 'Prefer'} ${code}`}>
                           <strong>{code}</strong> · {title}
                           {badges}
@@ -1130,7 +1154,9 @@ export default function ScheduleGenerator({
                 <h3 className={builderStyles.noticePanelTitle} id="prerequisite-list">Prerequisites</h3>
                 {dialogCourse.prerequisites?.length ? <ul className={builderStyles.noticeList}>
                   {dialogCourse.prerequisites.map((text) => <li className={builderStyles.noticeItem} key={text}>{text}</li>)}
-                </ul> : <p className="mb-0">Prerequisites are unavailable in this catalog snapshot.</p>}
+                </ul> : <p className="mb-0">{dialogCourse.sections.length || dialogCourse.sectionsToReview?.length || dialogCourse.retakeSections?.length
+                  ? 'No prerequisites are listed for this course.'
+                  : `${dialogCourse.code} isn’t offered in ${ICS_COURSE_TERM}, so its prerequisites aren’t in this term’s catalog data. Check the UH Mānoa catalog.`}</p>}
                 {(() => {
                   const recorded = dialogCourse.prerequisiteCourses?.filter(({ recorded: isRecorded }) => isRecorded) ?? [];
                   return <p className={builderStyles.noticeSub}>{recorded.length
