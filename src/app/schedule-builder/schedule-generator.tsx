@@ -347,7 +347,7 @@ export default function ScheduleGenerator({
     return completionOrder || Number(recommendedForYear(b)) - Number(recommendedForYear(a));
   });
 
-  // Slide the new Preferred entry in from the card that was pressed.
+  // Slide a new Preferred entry in from the left; a returning course slides back to its card.
   useLayoutEffect(() => {
     const back = flyBack.current;
     const card = back && document.querySelector<HTMLElement>(`[data-suggestion="${CSS.escape(back.code)}"]`);
@@ -363,14 +363,11 @@ export default function ScheduleGenerator({
     flyFrom.current = null;
     const entry = from && document.querySelector<HTMLElement>(`[data-preferred="${CSS.escape(from.code)}"]`);
     if (!from || !entry || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const to = entry.getBoundingClientRect();
-    entry.style.position = 'relative';
-    entry.style.zIndex = '5';
-    const slide = entry.animate([
-      { transform: `translate(${from.rect.left - to.left}px, ${from.rect.top - to.top}px)`, opacity: 0.5 },
+    // Mirrors the removal, which slides out to the right.
+    entry.animate([
+      { transform: 'translateX(-1.5rem)', opacity: 0 },
       { transform: 'none', opacity: 1 },
-    ], { duration: 450, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
-    slide.onfinish = () => { entry.style.position = ''; entry.style.zIndex = ''; };
+    ], { duration: 300, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
   }, [chosenCourses]);
 
   /* eslint-disable react-hooks/set-state-in-effect -- sessionStorage is only readable after hydration */
