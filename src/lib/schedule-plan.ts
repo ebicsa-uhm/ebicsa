@@ -119,7 +119,7 @@ export function planYearFromGraduation(expectedGrad: string | null, scheduleTerm
 
 // Plan lines that name a designation, e.g. "Social Sciences (DS)" or "Hawaiian or Second Language 201".
 const lineDesignations = (line: string) => {
-  const tags = /\(([A-Z]{2,3}(?:\/[A-Z]{2,3})*)\)$/.exec(line)?.[1].split('/');
+  const tags = /(?:\(|\s)([A-Z]{2,3}(?:\/[A-Z]{2,3})*)\)?$/.exec(line)?.[1].split('/');
   return tags?.flatMap((tag) => tag === 'FG' ? ['FGA', 'FGB', 'FGC'] : [tag]);
 };
 
@@ -144,7 +144,8 @@ export function completedPlanLines(plan: SamplePlan, designations: Record<string
           return;
         }
         const tags = lineDesignations(line);
-        const course = tags?.flatMap((tag) => designations[tag] ?? []).find((code) => !used.has(code));
+        const minLevel = /^300-level/.test(line) ? 300 : 0;
+        const course = tags?.flatMap((tag) => designations[tag] ?? []).find((code) => !used.has(code) && courseLevel(code) >= minLevel);
         if (course) {
           used.add(course);
           covered.set(`${year}:${semester}:${index}`, course);
