@@ -792,7 +792,7 @@ export default function ScheduleGenerator({
                               <button type="button" aria-label={`Prerequisites for ${code}`} onClick={() => showPrerequisites(course)}>
                                 <InfoCircle aria-hidden="true" /> Prerequisites
                               </button>
-                              {(canPrefer || needsReview || canRetake || selected) && <button type="button" aria-pressed={selected}
+                              {(canPrefer || needsReview || canRetake || selected) && <button type="button" className={builderStyles.preferButton} aria-pressed={selected}
                                 disabled={isGenerating || (!selected && (confirmedCourses.has(code) || overCreditCap(code)))}
                                 title={!selected && overCreditCap(code) ? creditCapMessage : undefined}
                                 aria-label={`${actionName} ${code}`}
@@ -826,7 +826,7 @@ export default function ScheduleGenerator({
                                 onClick={() => showPrerequisites(course)}>
                                 <InfoCircle aria-hidden="true" /> Prerequisites
                               </button>}
-                              {canReview && <button type="button" aria-label={`Prefer ${code}`}
+                              {canReview && <button type="button" className={builderStyles.preferButton} aria-label={`Prefer ${code}`}
                                 disabled={isGenerating || confirmedCourses.has(code)}
                                 onClick={() => setGenEdReview({ code, designation: selectedDesignation })}>Prefer</button>}
                             </div>

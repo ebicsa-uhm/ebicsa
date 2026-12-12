@@ -845,3 +845,19 @@ fieldset.noticePanel { margin: 0; }
   color: var(--builder-green);
   font-weight: 700;
 }
+
+/* The Generator's Prefer button: solid so it reads as a button on the light course card. */
+.degreeCourseCard .degreeCourseActions button.preferButton {
+  background: #064b38;
+  border-color: #064b38;
+  color: #fff;
+}
+
+.degreeCourseCard .degreeCourseActions button.preferButton[aria-pressed='true'] {
+  background: #fff;
+  color: #064b38;
+}
+
+.degreeCourseCard .degreeCourseActions button.preferButton:disabled {
+  opacity: 0.55;
+}

@@ -717,6 +717,7 @@ async function confirmDelete() {
                         className={styles.bookmark}
                         data-pop={(poppedId === schedule.id && schedule.bookmarked) || undefined}
                         disabled={isUpdating}
+                        onAnimationEnd={() => setPoppedId(null)}
                         onClick={() => {
                           setPoppedId(schedule.id);
                           saveChanges(schedule.id, { type: 'bookmark', bookmarked: !schedule.bookmarked });
