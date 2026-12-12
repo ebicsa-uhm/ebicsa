@@ -338,7 +338,8 @@ export default function ScheduleGenerator({
     const search = query.trim().toLowerCase();
     return code.toLowerCase().replaceAll(' ', '').includes(search.replaceAll(' ', '')) || title.toLowerCase().includes(search);
   // Available means some section has open seats, whether or not My Profile verifies its prerequisites.
-  }).filter(({ available }) => !availableOnly || available).sort((a, b) => {
+  // A preferred course lives in the Preferred list, so it leaves the search results until it's removed.
+  }).filter(({ code, available }) => !preferred.includes(code) && (!availableOnly || available)).sort((a, b) => {
     if (group !== 'ICS' && group !== 'Requirements') return 0;
     const completionOrder = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
     return completionOrder || Number(recommendedForYear(b)) - Number(recommendedForYear(a));
