@@ -12,6 +12,7 @@ import { genEdDesignations } from '@/lib/schedule-gen-ed';
 import type { RequirementProgress } from '@/lib/multi-course-requirements';
 import { generateRecommendedSchedules, labLecture, ICS_COURSE_TERM, type CoursePreferences, type PlanYear, type SchedulePlanYear } from '@/lib/schedule-builder';
 import { storePrerequisiteDraft, type PrerequisiteConfirmation, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
+import { neededDesignations } from '@/lib/schedule-plan';
 import { coversReviewedPrerequisites, type getScheduleRecommendations, type Recommendation } from '@/lib/schedule-recommendations';
 import CoursePreferencesModal from './course-preferences';
 import SectionRow from './section-row';
@@ -241,6 +242,10 @@ export default function ScheduleGenerator({
   // their review sections are mostly enrollment restrictions, not prerequisites.
   const usable = ignorePrerequisites ? catalog.map((course) => course.category === 'Gen Eds' || course.completed || !course.sectionsToReview?.length
     ? course : { ...course, sections: [...course.sections, ...course.sectionsToReview] }) : catalog;
+  const wi = requirements?.find(({ key }) => key === 'WI');
+  const neededTags = planYear === 'graduate' || !profile ? new Map<string, number>()
+    : neededDesignations(profile.samplePlan, planYear, designations ?? {}, !!wi && wi.counted.length < wi.needed);
+  const courseLevel = (code: string) => Number(/\d{3}/.exec(code)?.[0] ?? 0);
   const candidates = usable.flatMap((course) => {
     if (confirmedCourses.has(course.code) || !inScope(course)) return [];
     if (course.completed) {
@@ -264,9 +269,12 @@ export default function ScheduleGenerator({
       const sections = approved[partner] || approved[course.code] ? [...course.sections, ...(course.sectionsToReview ?? [])] : course.sections;
       return sections.length ? [{ ...course, sections }] : [];
     }
+    // A Gen Ed is only added when the sample plan still asks for its designation (e.g. DB is skipped once completed).
+    const fillsNeed = course.limits.some((limit) => limit.startsWith('filler-') && neededTags.get(limit.slice(7)) !== undefined
+      && courseLevel(course.code) >= neededTags.get(limit.slice(7))!);
     const automatic = !course.browseOnly && (course.category !== 'Gen Eds'
       || (planYear === 1 && course.limits.includes('global-foundations'))
-      || course.limits.some((limit) => limit.startsWith('filler-')));
+      || fillsNeed);
     return course.years.includes(planYear) && automatic && course.sections.length ? [course] : [];
   });
   // Gen Ed fillers only round out a schedule; without a plan course or preference there is nothing to build around.

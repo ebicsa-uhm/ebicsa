@@ -875,3 +875,7 @@ fieldset.noticePanel { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .preferredCourses .preferredCourse[data-leaving] { animation: none; }
 }
+
+/* Multi-course requirement tallies: green when met, yellow while partly done. */
+.requirementList li[data-progress='done'] { color: #064b38; font-weight: 700; }
+.requirementList li[data-progress='partial'] { color: #8a6400; font-weight: 700; }

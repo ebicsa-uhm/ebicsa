@@ -145,7 +145,7 @@ export function coversReviewedPrerequisites(course: Recommendation, claimedCodes
 const isLab = (code: string) => /\d{3}[A-Z]?L$/.test(code);
 const globalTags = ['FGA', 'FGB', 'FGC'];
 // Gen Eds the sample plans list beside the major courses; the Generator fits them around those.
-const fillerTags = ['HSL', 'DS', 'DB', 'WI'];
+const fillerTags = ['HSL', 'DS', 'DB', 'WI', 'DA', 'DH', 'DL'];
 // These introductory courses have published open enrollment even when a
 // catalog row has no description attached.
 const knownIntroGlobal = new Set(['ANTH 151', 'OCN 105', 'ANTH 152', 'GEO 102', 'POLS 150', 'GEO 151', 'REL 150']);
