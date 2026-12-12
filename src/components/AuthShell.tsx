@@ -65,7 +65,6 @@ const AuthShell = ({ children }: { children: React.ReactNode }) => {
                   </Link>
                 </div>
 
-                {/* page content (template.tsx animates this part) */}
                 {children}
               </div>
             </Col>

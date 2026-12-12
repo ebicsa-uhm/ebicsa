@@ -33,13 +33,18 @@ const SignUp = () => {
   const {
     register,
     handleSubmit,
+    setError,
     formState: { errors, isSubmitting },
   } = useForm<SignUpForm>({
     resolver: yupResolver(validationSchema),
   });
 
   const onSubmit = async (data: SignUpForm) => {
-    await createUser(data);
+    const result = await createUser({ email: data.email, password: data.password });
+    if (!result.ok) {
+      setError('email', { message: result.message });
+      return;
+    }
     // After creating, sign in and send them to onboarding
     await signIn('credentials', {
       callbackUrl: '/onboarding',

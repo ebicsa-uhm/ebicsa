@@ -8,7 +8,6 @@ import * as Yup from 'yup';
 import Link from 'next/link';
 import { Button, Form } from 'react-bootstrap';
 import PasswordInput from '@/components/PasswordInput';
-import { uhEmailSchema } from '@/lib/validation';
 
 type SignInForm = {
   email: string;
@@ -16,7 +15,7 @@ type SignInForm = {
 };
 
 const validationSchema = Yup.object().shape({
-  email: uhEmailSchema,
+  email: Yup.string().required('Email is required').email('Enter a valid email'),
   password: Yup.string().required('Password is required'),
 });
 

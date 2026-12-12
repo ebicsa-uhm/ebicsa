@@ -6,16 +6,29 @@ import { prisma } from './prisma';
 /**
  * Creates a new user in the database.
  * @param credentials, an object with the following properties: email, password.
+ * @returns { ok, message }, where message explains a failure.
  */
 export async function createUser(credentials: { email: string; password: string }) {
-  // console.log(`createUser data: ${JSON.stringify(credentials, null, 2)}`);
+  if (!credentials.email.toLowerCase().endsWith('@hawaii.edu')) {
+    return { ok: false, message: 'Please use your @hawaii.edu email.' };
+  }
+
   const password = await hash(credentials.password, 10);
-  await prisma.user.create({
-    data: {
-      email: credentials.email,
-      password,
-    },
-  });
+  try {
+    await prisma.user.create({
+      data: {
+        email: credentials.email,
+        password,
+      },
+    });
+  } catch (error) {
+    // P2002 is Prisma's unique constraint violation.
+    if ((error as { code?: string }).code === 'P2002') {
+      return { ok: false, message: 'This email is already in use.' };
+    }
+    throw error;
+  }
+  return { ok: true, message: '' };
 }
 
 /**
@@ -23,7 +36,6 @@ export async function createUser(credentials: { email: string; password: string 
  * @param credentials, an object with the following properties: email, password.
  */
 export async function changePassword(credentials: { email: string; password: string }) {
-  // console.log(`changePassword data: ${JSON.stringify(credentials, null, 2)}`);
   const password = await hash(credentials.password, 10);
   await prisma.user.update({
     where: { email: credentials.email },
