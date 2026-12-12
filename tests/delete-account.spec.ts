@@ -18,7 +18,7 @@ test.afterAll(async () => {
 
 test('deleting an account removes saved schedules and signs the user out', async ({ page }, testInfo) => {
   // unique per browser, so chromium/firefox/webkit running in parallel never collide on User.email @unique
-  const email = `delete-test-${testInfo.project.name}-${Date.now()}@example.com`;
+  const email = `delete-test-${testInfo.project.name}-${Date.now()}@hawaii.edu`;
 
   // create a test user who owns a saved schedule
   const user = await prisma.user.create({

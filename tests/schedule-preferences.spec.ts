@@ -12,7 +12,7 @@ async function dismissSkippedNotice(page: Page) {
 
 test('the Generator uses Profile progress, target credits, and a preferred course time window', async ({ getUserPage }) => {
   test.slow();
-  const email = `generator-${randomUUID()}@example.test`;
+  const email = `generator-${randomUUID()}@hawaii.edu`;
   const password = randomUUID();
   const user = await prisma.user.create({ data: { email, password: await hash(password, 10), expectedGrad: 'Spring 2030' } });
   try {
@@ -242,7 +242,7 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
 });
 
 test('a BA ICS junior can generate from checked courses without a transcript', async ({ getUserPage }) => {
-  const email = `junior-${randomUUID()}@example.test`;
+  const email = `junior-${randomUUID()}@hawaii.edu`;
   const password = randomUUID();
   const user = await prisma.user.create({
     data: { email, password: await hash(password, 10), major: 'ba-ics', expectedGrad: 'Spring 2028' },
@@ -322,7 +322,7 @@ test('a BA ICS junior can generate from checked courses without a transcript', a
 
 test('confirmed prerequisites survive both builders and are recorded only after saving', async ({ getUserPage }) => {
   test.slow();
-  const email = `prerequisite-${randomUUID()}@example.test`;
+  const email = `prerequisite-${randomUUID()}@hawaii.edu`;
   const password = randomUUID();
   const user = await prisma.user.create({ data: { email, password: await hash(password, 10) } });
   try {
