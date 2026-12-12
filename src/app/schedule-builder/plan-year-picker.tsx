@@ -83,7 +83,7 @@ export default function PlanYearPicker({
                 {sample[semester].map((line, lineIndex) => {
                   const coveredBy = coveredLines.get(`${year}:${semester}:${lineIndex}`);
                   const text = coveredBy ? (
-                    <span className={builderStyles.completedPlanCourse} title={`Completed: ${coveredBy}`}>
+                    <span className={builderStyles.coveredPlanLine} title={`Completed: ${coveredBy}`}>
                       <CheckLg aria-hidden="true" /> {line}<span className="visually-hidden"> (completed with {coveredBy})</span>
                     </span>
                   ) : line;

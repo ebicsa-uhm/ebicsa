@@ -252,6 +252,12 @@ export default function ScheduleGenerator({
       const sections = approved[course.code] ? course.sectionsToReview ?? [] : course.sections;
       return sections.length ? [{ ...course, sections }] : [];
     }
+    // A preferred course's lab (or lecture) comes with it, whatever its plan year.
+    const partner = labLecture(course.code) ?? `${course.code}L`;
+    if (preferred.includes(partner)) {
+      const sections = approved[partner] || approved[course.code] ? [...course.sections, ...(course.sectionsToReview ?? [])] : course.sections;
+      return sections.length ? [{ ...course, sections }] : [];
+    }
     const automatic = !course.browseOnly && (course.category !== 'Gen Eds'
       || (planYear === 1 && course.limits.includes('global-foundations'))
       || course.limits.some((limit) => limit.startsWith('filler-')));
@@ -524,8 +530,12 @@ export default function ScheduleGenerator({
     let notice: GenerationNotice | null = null;
     try {
       await new Promise<void>((resolve) => window.setTimeout(resolve, 200));
-      const next = generateRecommendedSchedules(eligible, activePreferred.map(({ code }) => code), goal, profile.limits, { ...preferences, byCourse });
-      if (!next.schedules.length) {
+      // A preferred course that dropped out of the eligible list (no open section, or no lab to go with it) must not vanish silently.
+      const missing = preferred.filter((code) => !eligibleByCode.has(code) || !hasPartner(code));
+      const next = missing.length ? null : generateRecommendedSchedules(eligible, activePreferred.map(({ code }) => code), goal, profile.limits, { ...preferences, byCourse });
+      if (!next) {
+        failure = { reason: `${missing.join(', ')} can’t be scheduled: no open section fits, or its lab or lecture has no open section. Labs are always taken with their lecture.`, timeConflicts: [] };
+      } else if (!next.schedules.length) {
         let reason = 'No combination fit your preferences. Try widening your time window or changing your preferred courses.';
         if (next.unavailable.length) {
           reason = `${next.unavailable.join(', ')} had no sections that matched your days, time window, and class format.`;

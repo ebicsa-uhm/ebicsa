@@ -840,3 +840,8 @@ fieldset.noticePanel { margin: 0; }
 .requirementHover:hover .requirementTip,
 .requirementTrigger:focus-visible + .requirementTip { display: block; }
 .requirementList { margin: 0.65rem 0 0; padding: 0; list-style: none; font-size: 0.8rem; }
+
+.coveredPlanLine {
+  color: var(--builder-green);
+  font-weight: 700;
+}
