@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Badge, Button, Modal, Spinner } from 'react-bootstrap';
 import { courseNumber, courseStatus, type CourseStatus } from '@/data/icsCourses';
 import { useEffect, useRef, useState, useTransition } from 'react';
@@ -13,6 +14,8 @@ import { scheduleDraftHref } from '../schedule-builder/schedule-draft';
 import { useRevealOnce } from '../schedule-builder/builder-slide';
 import ScheduleCalendar from '../schedule-builder/schedule-calendar';
 import { scheduleCourseColor } from '../schedule-builder/schedule-presentation';
+import { GRADE_OPTIONS } from '@/lib/transcript';
+import { setMyCourseGrade } from '@/lib/db/completed-courses';
 import { changeSchedule } from './actions';
 import { getScheduleStats } from './compare-stats';
 import styles from './my-schedules.module.css';
@@ -350,9 +353,12 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError, 
   initialSelectedId?: number;
   loadError?: string;
 }) {
+  const router = useRouter();
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [historyView, setHistoryView] = useState<boolean | null>(null);
   const [completedName, setCompletedName] = useState<string | null>(null);
+  // Grade entry after "Mark complete": codes is the schedule's courses, grades is what's picked so far.
+  const [gradeEntry, setGradeEntry] = useState<{ codes: string[]; grades: Record<string, string>; open: boolean; saving: boolean; error: string } | null>(null);
   const [termFilter, setTermFilter] = useState('');
   const [bookmarkedOnly, setBookmarkedOnly] = useState(false);
   const [mode, setMode] = useState<ViewMode>('browse');
@@ -435,8 +441,13 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError, 
         if (result.error) {
           setError(result.error);
         } else if (change.type === 'completeCourses') {
-          const name = schedules.find((item) => item.id === id)?.name;
-          if (name) setCompletedName(name);
+          const done = schedules.find((item) => item.id === id);
+          if (done) {
+            const codes = [...new Set(done.sections.map(({ course }) => course.code))];
+            const known = new Map(completedCourses.map(({ courseCode, grade }) => [courseCode, grade ?? '']));
+            setGradeEntry({ codes, grades: Object.fromEntries(codes.map((code) => [code, known.get(code) ?? ''])), open: false, saving: false, error: '' });
+            setCompletedName(done.name);
+          }
           // Preserve the current view even when the direct-linked schedule moves into history.
           setHistoryView(pastOnly);
           if (!pastOnly && selected?.id === id) {
@@ -451,6 +462,25 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError, 
         setError('Could not update your saved schedules. Try again.');
       }
     });
+  }
+
+  function closeCompleted() {
+    setCompletedName(null);
+    setGradeEntry(null);
+  }
+
+  async function saveGrades() {
+    if (!gradeEntry) return;
+    setGradeEntry({ ...gradeEntry, saving: true, error: '' });
+    // Only courses that got a grade are written; setMyCourseGrade is the same action My Profile uses.
+    const results = await Promise.all(Object.entries(gradeEntry.grades).filter(([, grade]) => grade)
+      .map(([code, grade]) => setMyCourseGrade(code, grade).catch(() => ({ ok: false as const, error: '' }))));
+    if (results.some((result) => !result.ok)) {
+      setGradeEntry({ ...gradeEntry, saving: false, error: 'Some grades could not be saved. Try again, or add them from My Profile.' });
+      return;
+    }
+    router.refresh();
+    closeCompleted();
   }
 
   function renameSchedule() {
@@ -818,16 +848,48 @@ async function confirmDelete() {
         </>
       )}
       {completedName && (
-        <Modal show centered onHide={() => setCompletedName(null)} aria-labelledby="completion-success-title" className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}>
+        <Modal show centered onHide={closeCompleted} aria-labelledby="completion-success-title" className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}>
           <Modal.Header closeButton className={builderStyles.noticeHeader}>
             <Modal.Title as="h2" id="completion-success-title" className={builderStyles.noticeTitle}>Courses marked complete</Modal.Title>
           </Modal.Header>
-          <Modal.Body className={`text-center ${builderStyles.noticeBody}`} role="status">
-            <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
-            <p className="mb-0">The courses from <strong>{completedName}</strong> are on your <Link href="/profile">completed-course checklist</Link>. The schedule is in Past schedules.</p>
+          <Modal.Body className={`${gradeEntry?.open ? '' : 'text-center '}${builderStyles.noticeBody}`} role="status">
+            {gradeEntry?.open ? (
+              <>
+                <p>Pick a grade for each course. Leave a course as "No grade" to skip it. Grades are saved to <Link href="/profile">My Profile</Link>.</p>
+                <ul className="list-unstyled mb-0">
+                  {gradeEntry.codes.map((code) => (
+                    <li key={code} className="d-flex align-items-center justify-content-between gap-3 mb-2">
+                      <label htmlFor={`grade-${code}`} className="fw-semibold">{code}</label>
+                      <select id={`grade-${code}`} className="form-select w-auto" value={gradeEntry.grades[code]} disabled={gradeEntry.saving}
+                        onChange={(event) => setGradeEntry({ ...gradeEntry, grades: { ...gradeEntry.grades, [code]: event.target.value } })}>
+                        <option value="">No grade</option>
+                        {GRADE_OPTIONS.map((grade) => <option key={grade} value={grade}>{grade}</option>)}
+                      </select>
+                    </li>
+                  ))}
+                </ul>
+                {gradeEntry.error && <p className="text-danger mt-2 mb-0" role="alert">{gradeEntry.error}</p>}
+              </>
+            ) : (
+              <>
+                <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
+                <p className={gradeEntry ? undefined : 'mb-0'}>The courses from <strong>{completedName}</strong> are on your <Link href="/profile">completed-course checklist</Link>. The schedule is in Past schedules.</p>
+                {gradeEntry && <p className="mb-0">Would you like to enter grades for these courses now?</p>}
+              </>
+            )}
           </Modal.Body>
           <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
-            <Button variant="success" onClick={() => setCompletedName(null)}>Done</Button>
+            {gradeEntry?.open ? (
+              <>
+                <Button variant="outline-secondary" disabled={gradeEntry.saving} onClick={closeCompleted}>Skip</Button>
+                <Button variant="success" disabled={gradeEntry.saving} onClick={saveGrades}>Save grades</Button>
+              </>
+            ) : gradeEntry ? (
+              <>
+                <Button variant="outline-secondary" onClick={closeCompleted}>Not now</Button>
+                <Button variant="success" onClick={() => setGradeEntry({ ...gradeEntry, open: true })}>Enter grades</Button>
+              </>
+            ) : <Button variant="success" onClick={closeCompleted}>Done</Button>}
           </Modal.Footer>
         </Modal>
       )}
