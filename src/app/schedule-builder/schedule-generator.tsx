@@ -165,6 +165,7 @@ export default function ScheduleGenerator({
   const [showPlan, setShowPlan] = useState(false);
   const [query, setQuery] = useState('');
   const [availableOnly, setAvailableOnly] = useState(false);
+  const [leavingPreferred, setLeavingPreferred] = useState<string | null>(null);
   const [ignorePrerequisites, setIgnorePrerequisites] = useState(false);
   const [confirmIgnore, setConfirmIgnore] = useState(false);
   const [target, setTarget] = useState('14');
@@ -194,6 +195,7 @@ export default function ScheduleGenerator({
   const [profileOpened, setProfileOpened] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const flyFrom = useRef<{ code: string; rect: DOMRect } | null>(null);
+  const flyBack = useRef<{ code: string; rect: DOMRect } | null>(null);
   const [preferencesLoaded, setPreferencesLoaded] = useState(false);
   // Saved preferences are only restored when coming back from the Manual Builder with a schedule, not on a fresh visit.
   const cameWithSchedule = useRef(initialSections.length > 0);
@@ -347,6 +349,16 @@ export default function ScheduleGenerator({
 
   // Slide the new Preferred entry in from the card that was pressed.
   useLayoutEffect(() => {
+    const back = flyBack.current;
+    const card = back && document.querySelector<HTMLElement>(`[data-suggestion="${CSS.escape(back.code)}"]`);
+    flyBack.current = null;
+    if (back && card) {
+      const rect = card.getBoundingClientRect();
+      card.animate([
+        { transform: `translate(${back.rect.left - rect.left}px, ${back.rect.top - rect.top}px)`, opacity: 0.4 },
+        { transform: 'none', opacity: 1 },
+      ], { duration: 450, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+    }
     const from = flyFrom.current;
     flyFrom.current = null;
     const entry = from && document.querySelector<HTMLElement>(`[data-preferred="${CSS.escape(from.code)}"]`);
@@ -417,6 +429,21 @@ export default function ScheduleGenerator({
   function rememberCard(code: string) {
     const card = document.querySelector(`[data-suggestion="${CSS.escape(code)}"]`);
     if (card) flyFrom.current = { code, rect: card.getBoundingClientRect() };
+  }
+
+  // Slides the entry out, then drops the preference; the course reappears in the search results from where it was.
+  function removePreferred(code: string) {
+    const entry = document.querySelector(`[data-preferred="${CSS.escape(code)}"]`);
+    if (!entry || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      toggle(code);
+      return;
+    }
+    flyBack.current = { code, rect: entry.getBoundingClientRect() };
+    setLeavingPreferred(code);
+    window.setTimeout(() => {
+      setLeavingPreferred(null);
+      toggle(code);
+    }, 220);
   }
 
   function toggle(code: string, tag?: string) {
@@ -771,7 +798,7 @@ export default function ScheduleGenerator({
                         const tags = designation ? [designation] : group === 'Gen Eds'
                           ? [...new Set(courseSections.flatMap(({ attrCodes }) => attrCodes ?? []))] : [];
                         return (
-                          <li className={`${styles.section} ${builderStyles.preferredCourse}`} data-group={group} data-preferred={code} key={code}>
+                          <li className={`${styles.section} ${builderStyles.preferredCourse}`} data-group={group} data-preferred={code} data-leaving={leavingPreferred === code || undefined} key={code}>
                             <div>
                               <strong>{code}</strong>
                               <CourseBadges code={code} category={group} tags={tags} />
@@ -780,7 +807,7 @@ export default function ScheduleGenerator({
                               <button type="button" className={styles.changeAction} aria-label={`Edit ${code} preferences`}
                                 disabled={isGenerating} onClick={() => editPreferences(code)}>Preferences</button>
                               <button type="button" className={styles.removeAction} aria-label={`Remove preference for ${code}`}
-                                disabled={isGenerating} onClick={() => toggle(code)}>Remove</button>
+                                disabled={isGenerating || leavingPreferred === code} onClick={() => removePreferred(code)}>Remove</button>
                             </div>
                           </li>
                         );
