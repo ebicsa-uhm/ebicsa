@@ -242,9 +242,11 @@ export default function ScheduleGenerator({
   // their review sections are mostly enrollment restrictions, not prerequisites.
   const usable = ignorePrerequisites ? catalog.map((course) => course.category === 'Gen Eds' || course.completed || !course.sectionsToReview?.length
     ? course : { ...course, sections: [...course.sections, ...course.sectionsToReview] }) : catalog;
+  // Only the semester being scheduled counts; the plan's other semester is a different term.
+  const termSemester = /fall/i.test(ICS_COURSE_TERM) ? 'fall' as const : /spring/i.test(ICS_COURSE_TERM) ? 'spring' as const : undefined;
   const wi = requirements?.find(({ key }) => key === 'WI');
   const neededTags = planYear === 'graduate' || !profile ? new Map<string, number>()
-    : neededDesignations(profile.samplePlan, planYear, designations ?? {}, !!wi && wi.counted.length < wi.needed);
+    : neededDesignations(profile.samplePlan, planYear, designations ?? {}, !!wi && wi.counted.length < wi.needed, termSemester);
   const courseLevel = (code: string) => Number(/\d{3}/.exec(code)?.[0] ?? 0);
   const candidates = usable.flatMap((course) => {
     if (confirmedCourses.has(course.code) || !inScope(course)) return [];
@@ -327,6 +329,24 @@ export default function ScheduleGenerator({
   const currentSections = result?.schedules[option] ?? initialSections;
   const activeDraft = result ? undefined : prerequisiteDraft;
   const sections = isGenerating ? [] : currentSections;
+  // Plain-language reason a section is in the schedule on screen (the "Why was this chosen?" button).
+  function whyChosen({ code, attrCodes = [] }: { code: string; attrCodes?: string[] }) {
+    const partner = labLecture(code) ?? `${code}L`;
+    if (preferred.includes(code)) return `You preferred ${code}, so every schedule includes it.`;
+    if (preferred.includes(partner)) return `${code} is taken together with ${partner}, which you preferred. Labs and lectures always go together.`;
+    const course = catalog.find((item) => item.code === code);
+    const year = planYear === 'graduate' ? 'graduate' : `Year ${planYear}`;
+    if (course?.category === 'ICS') return `${code} is an ICS course on your ${year} sample plan.`;
+    if (course && course.category !== 'Gen Eds') return `${code} is on your ${year} sample plan and you haven’t completed it.`;
+    const fills = attrCodes.filter((tag) => neededTags.has(tag) && courseLevel(code) >= neededTags.get(tag)!);
+    if (fills.length) {
+      const named = fills.map((tag) => ATTRIBUTE_LABELS[tag] ?? tag);
+      const arts = fills.some((tag) => ['DA', 'DH', 'DL'].includes(tag)) && neededTags.get(fills.find((tag) => ['DA', 'DH', 'DL'].includes(tag))!) === 300;
+      return `Your ${year} sample plan still needs ${arts ? 'a 300-level or higher ' : ''}${named.join(' / ')}, and you haven’t completed one. ${code} fills it.`;
+    }
+    if (planYear === 1 && course?.limits.includes('global-foundations')) return `${code} counts toward the two Global & Multicultural Foundations groups you still need.`;
+    return `${code} was added to help reach your ${target}-credit target.`;
+  }
   const scheduledDesignations: Record<string, string[]> = {};
   for (const { code, attrCodes } of sections) {
     for (const tag of new Set(attrCodes?.map((attr) => attr === 'W' ? 'WI' : attr))) {
@@ -1011,6 +1031,14 @@ export default function ScheduleGenerator({
             </h2>
             <ul className={builderStyles.sectionRows}>
               {sections.map((section, index) => <SectionRow key={section.crn} code={section.code} title={section.title}
+                actions={<span className={`${builderStyles.manualInfo} ${builderStyles.manualHint}`}>
+                  <button type="button" className={builderStyles.manualHintButton} aria-label={`Why was ${section.code} chosen?`} aria-describedby={`why-${section.crn}`}>
+                    <InfoCircle size={16} aria-hidden="true" />
+                  </button>
+                  <span id={`why-${section.crn}`} role="tooltip" className={builderStyles.manualTooltip}>
+                    <strong className="d-block">Why was this chosen?</strong>{whyChosen(section)}
+                  </span>
+                </span>}
                 heading={`${section.code} · Section ${section.section ?? section.crn}`} credits={section.credits} color={colorAt(index)}
                 time={section.schedule?.split(' + ')[0].split(',')[0]} open={openSection === section.crn}
                 onToggle={() => setOpenSection(openSection === section.crn ? null : section.crn)}>

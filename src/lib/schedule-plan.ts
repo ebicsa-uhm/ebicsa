@@ -160,11 +160,11 @@ export function completedPlanLines(plan: SamplePlan, designations: Record<string
  * Designations the sample plan still asks for in a year, after the courses already completed. Gen Eds outside this
  * list aren't needed. Value is the lowest course level that counts (300 for "300-level or higher" lines).
  */
-export function neededDesignations(plan: SamplePlan, year: PlanYear, designations: Record<string, string[]>, wiRemaining = false) {
+export function neededDesignations(plan: SamplePlan, year: PlanYear, designations: Record<string, string[]>, wiRemaining = false, onlySemester?: 'fall' | 'spring') {
   const covered = completedPlanLines(plan, designations);
   const needed = new Map<string, number>();
   const need = (tag: string, level: number) => needed.set(tag, Math.min(needed.get(tag) ?? level, level));
-  for (const semester of ['fall', 'spring'] as const) {
+  for (const semester of onlySemester ? [onlySemester] : ['fall', 'spring'] as const) {
     plan[year][semester].forEach((line, index) => {
       if (covered.has(`${year}:${semester}:${index}`)) return;
       const level = /^300-level/.test(line) ? 300 : 0;
