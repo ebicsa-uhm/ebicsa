@@ -1801,6 +1801,28 @@ export const RELATED_COURSE_TITLES: Record<string, string> = {
   'MATH 311': 'Introduction to Linear Algebra',
   'MATH 372': 'Elem Probability & Statistics',
   'ECE 406': 'Introduction to Computer and Network Security',
+  'ICS 110D': 'Introduction to Computer Programming Through Animations',
+  'ICS 215': 'Introduction to Scripting',
+  'ICS 222': 'Basic Concepts of Computer Science',
+  'ICS 235': 'Machine Learning Methods',
+  'ICS 331': 'Logic Design and Microprocessors',
+  'ICS 351': 'Network Design and Management',
+  'ICS 361': 'Introduction to Artificial Intelligence Programming',
+  'ICS 369': 'Computational Media Systems',
+  'ICS 422': 'Network Science Methodology',
+  'ICS 423': 'Data Security and Cryptography I',
+  'ICS 428': 'Digital Forensics',
+  'ICS 438': 'Big Data Analytics',
+  'ICS 451': 'Data Networks',
+  'ICS 455': 'Security and Trust II: Information Assurance',
+  'ICS 475': 'Introduction to Bioinformatics Sequences and Genomes Analysis',
+  'ICS 481': 'Introduction to Computer Graphics',
+  'ICS 482': 'Topics in Computer Graphics',
+  'ICS 483': 'Computer Vision',
+  'ICS 484': 'Data Visualization',
+  'ICS 486': 'Virtual and Augmented Reality',
+  'ICS 489': 'Software Techniques for Computer Visual Effects',
+  'ICS 495': 'Special Topics in Security',
 };
 
 export interface DegreePathway {
@@ -1857,6 +1879,14 @@ const BA_CORE_COURSES = [
   'ICS 321',
   'ICS 332',
 ];
+
+/** B.S. requirement wording shared across the four BS tracks. */
+const BS_400E_HINT =
+  'At least four ICS or other approved courses at the 400 level or above';
+const ICS_212_OR_215 = 'ICS 212 or ICS 215';
+const DS_ELECTIVES_HINT =
+  'Three approved 400+ electives — non-ICS data-modeling courses may count ' +
+  '(e.g. ECON 425/427, MATH 407/471/472)';
 
 /**
  * Degree pathways. Undergraduate group = pick one course;
@@ -2041,6 +2071,131 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
     ],
   },
   {
+    key: 'bs-cs',
+    label: 'B.S. CS - General Track',
+    courses: [
+      'ICS 111', 'ICS 141', 'ICS 211', 'ICS 212', 'ICS 215', 'ICS 241',
+      'ICS 311', 'ICS 312', 'ICS 313', 'ICS 314', 'ICS 321', 'ICS 331',
+      'ICS 332', 'ICS 351', 'ICS 355', 'ICS 361', 'ICS 451', 'ICS 496',
+      'MATH 307', 'MATH 372',
+    ],
+    description:
+      'In-depth CS foundation for software careers or graduate school. Requires the ICS 496 Capstone Project. 57 credits, 18 courses.',
+    requirements: [
+      {
+        title: 'Core Courses',
+        courses: ['ICS 111', 'ICS 141', 'ICS 211', 'ICS 212', 'ICS 241',
+          'ICS 311', 'ICS 314', 'ICS 321', 'ICS 332', 'ICS 355', 'ICS 496'],
+        hint: ICS_212_OR_215,
+      },
+      {
+        title: 'Required Options',
+        courses: ['ICS 312', 'ICS 331', 'ICS 313', 'ICS 361', 'ICS 351', 'ICS 451'],
+        hint: 'One course in two of the three pairs — ICS 312 or 331, ICS 313 or 361, ICS 351 or 451',
+      },
+      { title: 'Electives (400+)', hint: BS_400E_HINT },
+      {
+        title: 'Related Courses',
+        courses: ['MATH 307', 'MATH 372'],
+        hint: MATH_307_OR_372_HINT,
+      },
+    ],
+  },
+  {
+    key: 'bs-cs-ds',
+    label: 'B.S. CS - Data Science',
+    courses: [
+      'ICS 111', 'ICS 211', 'ICS 212', 'ICS 235', 'ICS 311', 'ICS 314',
+      'ICS 321', 'ICS 355', 'ICS 422', 'ICS 434', 'ICS 435', 'ICS 438',
+      'ICS 475', 'ICS 483', 'ICS 484', 'ICS 496',
+      ...DS_MATH_CODES,
+    ],
+    description:
+      'CS foundation focused on data modeling, visualization, statistics, and machine learning. 57 credits, 18 courses.',
+    requirements: [
+      {
+        title: 'Core Courses',
+        courses: ['ICS 111', 'ICS 211', 'ICS 212', 'ICS 235', 'ICS 311',
+          'ICS 314', 'ICS 321', 'ICS 355', 'ICS 434', 'ICS 435', 'ICS 438', 'ICS 484'],
+      },
+      {
+        title: 'Electives (pick 3)',
+        courses: ['ICS 422', 'ICS 475', 'ICS 483', 'ICS 496'],
+        hint: DS_ELECTIVES_HINT,
+      },
+      {
+        title: 'Related Courses',
+        courses: DS_MATH_CODES,
+        hint: DS_MATH_HINT,
+      },
+    ],
+  },
+  {
+    key: 'bs-cs-sec',
+    label: 'B.S. CS - Security Science',
+    courses: [
+      'ICS 111', 'ICS 141', 'ICS 211', 'ICS 212', 'ICS 215', 'ICS 222',
+      'ICS 241', 'ICS 311', 'ICS 312', 'ICS 314', 'ICS 321', 'ICS 331',
+      'ICS 332', 'ICS 351', 'ICS 355', 'ICS 423', 'ICS 425', 'ICS 426',
+      'ICS 428', 'ICS 451', 'ICS 455', 'ICS 495', 'ECE 406',
+      'MATH 307', 'MATH 372',
+    ],
+    description:
+      'CS foundation focused on cyber security — technical capabilities and conceptual background for the field. 54 credits, 17 courses.',
+    requirements: [
+      {
+        title: 'Core Courses',
+        courses: ['ICS 111', 'ICS 141', 'ICS 211', 'ICS 212', 'ICS 241',
+          'ICS 311', 'ICS 314', 'ICS 321', 'ICS 222', 'ICS 355'],
+        hint: ICS_212_OR_215,
+      },
+      {
+        title: 'Required Options',
+        courses: ['ICS 351', 'ICS 451', 'ICS 312', 'ICS 331', 'ICS 332'],
+        hint: 'ICS 351 or 451 — and one of ICS 312, 331, or 332',
+      },
+      {
+        title: 'Electives (pick 4)',
+        courses: ['ICS 423', 'ICS 425', 'ICS 426', 'ICS 428', 'ICS 455', 'ICS 495', 'ECE 406'],
+      },
+      {
+        title: 'Related Courses',
+        courses: ['MATH 307', 'MATH 372'],
+        hint: MATH_307_OR_372_HINT,
+      },
+    ],
+  },
+  {
+    key: 'bs-cs-ccm',
+    label: 'B.S. CS - Creative Computational Media',
+    courses: [
+      'ICS 110D', 'ICS 111', 'ICS 211', 'ICS 212', 'ICS 235', 'ICS 311',
+      'ICS 314', 'ICS 321', 'ICS 355', 'ICS 369', 'ICS 464', 'ICS 481',
+      'ICS 482', 'ICS 484', 'ICS 485', 'ICS 486', 'ICS 487', 'ICS 488',
+      'ICS 489', 'ICS 496',
+      ...DS_MATH_CODES,
+    ],
+    description:
+      'CS with a Creative Computational Media concentration, in collaboration with the Academy for Creative Media. 62 credits.',
+    requirements: [
+      {
+        title: 'Core Courses',
+        courses: ['ICS 110D', 'ICS 111', 'ICS 211', 'ICS 212', 'ICS 235',
+          'ICS 311', 'ICS 314', 'ICS 321', 'ICS 355', 'ICS 369', 'ICS 481',
+          'ICS 487', 'ICS 488', 'ICS 496'],
+      },
+      {
+        title: 'Electives (pick 2)',
+        courses: ['ICS 464', 'ICS 482', 'ICS 484', 'ICS 485', 'ICS 486', 'ICS 489'],
+      },
+      {
+        title: 'Related Courses',
+        courses: DS_MATH_CODES,
+        hint: DS_MATH_HINT,
+      },
+    ],
+  },
+  {
     key: 'bs-ms-cs',
     label: 'B.S. & M.S. in Computer Science',
     courses: [
@@ -2147,6 +2302,41 @@ export const DEGREE_PATHWAYS: DegreePathway[] = [
         title: 'Related Courses',
         courses: ['MATH 307', 'MATH 372'],
         hint: MATH_307_OR_372_HINT,
+      },
+    ],
+  },
+  {
+    key: 'bs-ms-cs-ccm',
+    label: 'B.S. CS/CCM + M.S. CS',
+    courses: [
+      ...SHARED_PATHWAY_COURSES,
+      'ICS 487',
+      'ICS 488',
+      'ICS 621',
+      'ICS 664',
+      'ICS 681',
+      'ICS 684',
+      'ICS 685',
+      'ICS 691',
+      ...DS_MATH_CODES,
+    ],
+    description:
+      'Double-count pathway for the CS/Creative Computational Media B.S.: approved courses count toward both degrees. Minimum grade of B (not B-) is required in all double-counted courses.',
+    requirements: [
+      { title: 'Shared Core', courses: SHARED_PATHWAY_COURSES },
+      {
+        title: 'Undergraduate Pick (1)',
+        courses: ['ICS 487', 'ICS 488'],
+      },
+      {
+        title: 'Graduate Picks (up to 2)',
+        courses: ['ICS 621', 'ICS 664', 'ICS 681', 'ICS 684', 'ICS 685', 'ICS 691'],
+        hint: BAM_690_HINT,
+      },
+      {
+        title: 'Related Courses',
+        courses: DS_MATH_CODES,
+        hint: DS_MATH_HINT,
       },
     ],
   },
