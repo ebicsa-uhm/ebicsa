@@ -123,7 +123,8 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(page.getByRole('button', { name: /^MWF classes\b/ })).toHaveCount(0);
     await page.getByLabel('Past schedules only').uncheck();
     await expect(page.getByRole('button', { name: /^MWF classes\b/ })).toBeVisible();
-    await page.goto('http://localhost:3000/profile');
+    // Firefox aborts a goto that lands while the page is still navigating, so retry it.
+    await expect(async () => { await page.goto('http://localhost:3000/profile'); }).toPass();
     await page.getByRole('button', { name: '100-Level' }).click(); // completed courses sit in a collapsed accordion
     await expect(page.getByRole('checkbox', { name: /^ICS 111 ·/ })).toBeChecked();
     await expect(page.getByRole('checkbox', { name: /^ICS 141 ·/ })).toBeChecked();
