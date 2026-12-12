@@ -10,10 +10,14 @@ import type { SavedSchedule, ScheduleChange } from '@/lib/db/schedules';
 import { completionSource } from '@/lib/schedule-completion';
 import { ICS_COURSE_TERM, isPastScheduleTerm } from '@/lib/schedule-builder';
 import { scheduleDraftHref } from '../schedule-builder/schedule-draft';
+import { useRevealOnce } from '../schedule-builder/builder-slide';
 import ScheduleCalendar from '../schedule-builder/schedule-calendar';
 import { scheduleCourseColor } from '../schedule-builder/schedule-presentation';
 import { changeSchedule } from './actions';
+import { getScheduleStats } from './compare-stats';
 import styles from './my-schedules.module.css';
+import builderStyles from '../schedule-builder/schedule-builder.module.css';
+import builderPageStyles from '../schedule-builder/manual/manual-builder.module.css';
 
 const days = [
   { code: 'M', label: 'Mon' },
@@ -112,33 +116,46 @@ function CourseBadges({ code }: { code: string }) {
   const level = courseNumber(code) >= 500 ? 'Graduate' : 'Undergraduate';
 
   return (
-    <span className="d-flex flex-wrap gap-1 mt-1 mb-1">
+    <span className="d-flex flex-wrap gap-1 mb-2">
       <Badge bg={statusBadge[status]}>{status}</Badge>
       {status === 'Core' && <Badge bg={statusBadge[level]}>{level}</Badge>}
     </span>
   );
 }
 
-function ClassDetails({ sections, colors }: {
+// One block per class that fills its table cell, colored like the calendar; clicking it reveals the details.
+function ClassDetails({ sections, colors, openKey, onToggle }: {
   sections: Section[];
   colors: CourseColors;
+  openKey: string | null;
+  onToggle: (key: string) => void;
 }) {
   return (
-    <ul className={styles.courseList}>
-      {sections.map(({ course, crn, number, meetings }) => (
-        <li key={crn} style={colors(course.code)}>
-          <b>{course.code}</b> · {course.title}
-          <CourseBadges code={course.code} />
-          <div>
-            {number ? `Section-${number} · ` : ''}
-            CRN: {crn} · {course.credits} credits
-          </div>
-          {meetings.map((meeting) => (
-            <div key={meeting.id}>{formatMeeting(meeting)}</div>
-          ))}
-          {meetings.length === 0 && <div>Meeting time to be announced</div>}
-        </li>
-      ))}
+    <ul className={styles.courseBlocks}>
+      {sections.map(({ course, crn, number, meetings }) => {
+        const first = meetings.find((meeting) => meeting.startMin !== null);
+        const open = openKey === crn;
+        return (
+          <li key={crn} style={colors(course.code)}>
+            <button type="button" className={styles.courseBlock} aria-expanded={open} onClick={() => onToggle(crn)}>
+              <span className={styles.courseTitle}>{course.title}</span>
+              <small>
+                {first?.startMin != null ? `${[...first.days].join('')} ${formatTime(first.startMin)}` : 'TBA'} · {course.credits} cr
+              </small>
+            </button>
+            {open && <div className={styles.courseMore}>
+              <CourseBadges code={course.code} />
+              <dl className={builderStyles.sectionFacts}>
+                {number && <><dt>Section</dt><dd>{number}</dd></>}
+                <dt>CRN</dt><dd>{crn}</dd>
+                <dt>Meets</dt><dd>{meetings.length
+                  ? meetings.map((meeting) => <div key={meeting.id}>{formatMeeting(meeting)}</div>)
+                  : 'Meeting time to be announced'}</dd>
+              </dl>
+            </div>}
+          </li>
+        );
+      })}
     </ul>
   );
 }
@@ -157,6 +174,29 @@ function ClassRows({ sections, colors }: { sections: Section[]; colors: CourseCo
   );
 }
 
+function formatDuration(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return [hours && `${hours} hr`, rest && `${rest} min`].filter(Boolean).join(' ') || 'None';
+}
+
+function CompareStats({ schedule }: { schedule: SavedSchedule }) {
+  const stats = getScheduleStats(schedule);
+  const items = [
+    ['Days on campus', String(stats.campusDays)],
+    ['Class time', `${Math.round(stats.weeklyMinutes / 6) / 10} hrs/week`],
+    ['Earliest start', stats.firstStart === null ? 'None' : formatTime(stats.firstStart)],
+    ['Latest end', stats.lastEnd === null ? 'None' : formatTime(stats.lastEnd)],
+    ['Longest gap', formatDuration(stats.longestGap)],
+    ['Format', `${stats.inPerson} in person · ${stats.online} online`],
+  ];
+  return (
+    <dl className={styles.compareStats}>
+      {items.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+  );
+}
+
 function Comparison({ pair, colors, onExit }: {
   pair: [SavedSchedule, SavedSchedule];
   colors: CourseColors;
@@ -165,38 +205,54 @@ function Comparison({ pair, colors, onExit }: {
   const blocks = pair.map((schedule) => getMeetings(schedule));
   const range = getCalendarRange(blocks.flat());
   const [differencesOnly, setDifferencesOnly] = useState(false);
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [pinned, setPinned] = useState<string | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
-const courseCodes = [...new Set(
-  pair.flatMap((schedule) => schedule.sections.map(({ course }) => course.code)),
-)].sort();
+  const courseCodes = [...new Set(
+    pair.flatMap((schedule) => schedule.sections.map(({ course }) => course.code)),
+  )].sort();
 
-const rows = courseCodes.map((code) => {
-  const left = pair[0].sections.filter(({ course }) => course.code === code);
-  const right = pair[1].sections.filter(({ course }) => course.code === code);
+  const rows = courseCodes.map((code) => {
+    const left = pair[0].sections.filter(({ course }) => course.code === code);
+    const right = pair[1].sections.filter(({ course }) => course.code === code);
 
-  const rightCrns = new Set(right.map((section) => section.crn));
-  const sameSections = left.length === right.length
-    && left.every((section) => rightCrns.has(section.crn));
+    const rightCrns = new Set(right.map((section) => section.crn));
+    const sameSections = left.length === right.length
+      && left.every((section) => rightCrns.has(section.crn));
 
-  let difference = '';
-  if (left.length === 0) {
-    difference = 'Only in right schedule';
-  } else if (right.length === 0) {
-    difference = 'Only in left schedule';
-  } else if (!sameSections) {
-    difference = 'Different section';
-  }
+    let difference = '';
+    let side: 'left' | 'right' | undefined;
+    if (left.length === 0) {
+      difference = 'Only in right schedule';
+      side = 'right';
+    } else if (right.length === 0) {
+      difference = 'Only in left schedule';
+      side = 'left';
+    } else if (!sameSections) {
+      difference = 'Different section';
+    }
 
-  return { code, left, right, difference };
-});
+    return { code, left, right, difference, side };
+  });
 
-const visibleRows = differencesOnly ? rows.filter((row) => row.difference) : rows;
+  const different = new Set(rows.filter((row) => row.difference).map((row) => row.code));
+  const focused = hovered ?? pinned;
+  // A picked course is spotlit; shared courses fade when showing differences only.
+  const emphasis = (code: string) => {
+    if (focused) return code === focused ? 'focus' : 'dim';
+    return differencesOnly && !different.has(code) ? 'dim' : undefined;
+  };
+  const visibleRows = differencesOnly ? rows.filter((row) => row.difference) : rows;
 
   return (
     <section className={styles.card} aria-label="Schedule comparison">
       <div className={styles.compareHeader}>
-        <h2>Compare schedules</h2>
-        <button type="button" className="btn btn-outline-secondary" onClick={onExit}>
+        <div>
+          <h2>Compare schedules</h2>
+          <p className={styles.compareNote}>Pick a course below to spot it on both calendars, or show differences only to fade the courses they share.</p>
+        </div>
+        <button type="button" className="btn btn-outline-success" onClick={onExit}>
           Leave comparison
         </button>
       </div>
@@ -209,81 +265,76 @@ const visibleRows = differencesOnly ? rows.filter((row) => row.difference) : row
       >
         <div className={styles.compareContent}>
           <div className={styles.pair}>
-            {pair.map((schedule) => (
-              <h3 key={schedule.id}>{scheduleLabel(schedule)}</h3>
-            ))}
             {pair.map((schedule, index) => (
-              <ScheduleCalendar
-                key={`calendar-${schedule.id}`}
-                meetings={blocks[index]}
-                range={range}
-                color={colors}
-              />
+              <section key={schedule.id} className={styles.comparePanel} data-side={index ? 'right' : 'left'} aria-label={schedule.name}>
+                <span className={styles.sideTag} data-side={index ? 'right' : 'left'}>{index ? 'Right schedule' : 'Left schedule'}</span>
+                <h3>{schedule.name}</h3>
+                <div className={`${styles.meta} ${builderPageStyles.summaryMeta}`}>
+                  <p className="m-0">{formatTerm(schedule.plannedTerm)} · {schedule.sections.length} {schedule.sections.length === 1 ? 'course' : 'courses'}</p>
+                  <span className={builderPageStyles.creditsBadge}>{getScheduleSummary(schedule)}</span>
+                </div>
+                <CompareStats schedule={schedule} />
+                <ScheduleCalendar meetings={blocks[index]} range={range} color={colors} emphasis={emphasis} />
+              </section>
             ))}
           </div>
 
-          <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 my-3">
-            <h3 className="m-0">Comparison summary</h3>
-
+          <div className={styles.compareTableHead}>
+            <h3 className="m-0">Course by course</h3>
             <div className="form-check form-switch mb-0">
-                <input
+              <input
                 id="differences-only"
                 className={`form-check-input ${styles.differenceSwitch}`}
                 type="checkbox"
                 role="switch"
                 checked={differencesOnly}
                 onChange={(event) => setDifferencesOnly(event.target.checked)}
-                />
-                <label className="form-check-label" htmlFor="differences-only">
+              />
+              <label className="form-check-label" htmlFor="differences-only">
                 Show differences only
-                </label>
+              </label>
             </div>
-            </div>
+          </div>
           <table className={styles.summary}>
             <thead>
               <tr>
                 <th scope="col">Course</th>
-                {pair.map((schedule) => (
-                  <th key={schedule.id} scope="col">{scheduleLabel(schedule)}</th>
+                {pair.map((schedule, index) => (
+                  <th key={schedule.id} scope="col" data-side={index ? 'right' : 'left'}>{scheduleLabel(schedule)}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <th scope="row">Total credits</th>
-                {pair.map((schedule) => (
-                  <td key={schedule.id}>{getScheduleSummary(schedule)}</td>
-                ))}
-              </tr>
+              {visibleRows.map(({ code, left, right, difference, side }) => (
+                <tr key={code} data-focus={focused === code || undefined}
+                  onMouseEnter={() => setHovered(code)} onMouseLeave={() => setHovered(null)}>
+                  <th scope="row">
+                    <button type="button" className={styles.courseSpot} aria-pressed={pinned === code}
+                      title="Show on both calendars"
+                      onClick={() => setPinned(pinned === code ? null : code)}>
+                      {code}
+                    </button>
+                    {difference && <span className={styles.differenceTag} data-side={side}>{difference}</span>}
+                  </th>
 
-              {visibleRows.map(({ code, left, right, difference }) => (
-            <tr key={code}>
-                <th scope="row">
-                {code}
-                {difference && (
-                    <span className="d-block small fw-normal text-secondary mt-1">
-                    {difference}
-                    </span>
-                )}
-                </th>
+                  {[left, right].map((sections, index) => (
+                    <td key={pair[index].id}>
+                      {sections.length > 0
+                        ? <ClassDetails sections={sections} colors={colors} openKey={openKey}
+                          onToggle={(key) => setOpenKey(openKey === key ? null : key)} />
+                        : <span className="text-secondary">Not in this schedule</span>}
+                    </td>
+                  ))}
+                </tr>
+              ))}
 
-                {[left, right].map((sections, index) => (
-                <td key={pair[index].id}>
-                    {sections.length > 0
-                    ? <ClassDetails sections={sections} colors={colors} />
-                    : 'Not in this schedule'}
-                </td>
-                ))}
-            </tr>
-            ))}
-
-            {differencesOnly && visibleRows.length === 0 && (
-            <tr>
-                <td colSpan={3} className="text-center text-muted py-3">
-                Both schedules contain the same sections.
-                </td>
-            </tr>
-            )}
+              {differencesOnly && visibleRows.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="text-center text-muted py-3">
+                    Both schedules contain the same sections.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
@@ -310,6 +361,10 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError, 
   const [error, setError] = useState('');
   const [completion, setCompletion] = useState<SavedSchedule | null>(null);
   const [dragId, setDragId] = useState<number | null>(null);
+  const [poppedId, setPoppedId] = useState<number | null>(null);
+  useRevealOnce();
+  const stopDragGhost = useRef<(() => void) | null>(null);
+  useEffect(() => () => stopDragGhost.current?.(), []);
   const [drop, setDrop] = useState<{ id: number; side: 'before' | 'after' } | null>(null);
   const [deleteDialog, setDeleteDialog] = useState<DeleteDialog | null>(null);
   const [isUpdating, startUpdate] = useTransition();
@@ -357,17 +412,19 @@ export default function ScheduleList({ schedules, initialSelectedId, loadError, 
     return scheduleCourseColor(courseCodes.indexOf(code));
   }
 
+  // Past schedules only compare with past ones, and current with current.
+  const comparable = schedules.filter((schedule) => belongsInHistory(schedule) === pastOnly);
   const left = schedules.find((schedule) => schedule.id === pairIds[0]);
   const right = schedules.find((schedule) => schedule.id === pairIds[1]);
 
   function beginComparison() {
-    const first = selected ?? schedules[0];
-    const second = schedules.find((schedule) => schedule.id !== first?.id);
+    const first = selected ?? comparable[0];
+    const second = comparable.find((schedule) => schedule.id !== first?.id);
 
     if (!first || !second) return;
 
     setPairIds([first.id, second.id]);
-    setMode(schedules.length === 2 ? 'compare' : 'choose');
+    setMode(comparable.length === 2 ? 'compare' : 'choose');
   }
 
   function saveChanges(id: number, change: ScheduleChange) {
@@ -454,27 +511,33 @@ async function confirmDelete() {
       ) : mode === 'choose' ? (
         <section className={styles.card}>
           <h2>Which schedules do you want to compare?</h2>
+          <p className={styles.compareNote}>{pastOnly ? 'Past schedules are compared with other past schedules.' : 'Current schedules are compared with other current schedules.'}</p>
 
-          <div className={styles.picker}>
-            {pairIds.map((id, index) => (
-              <label key={index === 0 ? 'left' : 'right'}>
-                {index === 0 ? 'Left schedule' : 'Right schedule'}
-                <select
-                  className="form-select"
-                  value={id}
-                  onChange={(event) => {
-                    const value = Number(event.target.value);
-                    setPairIds(index === 0 ? [value, pairIds[1]] : [pairIds[0], value]);
-                  }}
-                >
-                  {schedules.map((schedule) => (
-                    <option key={schedule.id} value={schedule.id}>
-                      {scheduleLabel(schedule)}
-                    </option>
+          {/* Two lists side by side; a schedule picked on one side is grayed out on the other. */}
+          <div className={styles.chooser}>
+            {pairIds.map((id, index) => {
+              const side = index === 0 ? 'left' : 'right';
+              const otherId = pairIds[index === 0 ? 1 : 0];
+              return (
+                <fieldset key={side} className={styles.chooseSide} data-side={side}>
+                  <legend>{index === 0 ? 'Left schedule' : 'Right schedule'}</legend>
+                  {comparable.map((schedule) => (
+                    <label key={schedule.id} className={styles.chooseItem}>
+                      <input type="radio" name={`compare-${side}`} className="visually-hidden" checked={schedule.id === id}
+                        disabled={schedule.id === otherId}
+                        onChange={() => setPairIds(index === 0 ? [schedule.id, otherId] : [otherId, schedule.id])} />
+                      <strong>{schedule.name}</strong>
+                      <small>{formatTerm(schedule.plannedTerm)} · {getScheduleSummary(schedule)}</small>
+                      <span className={styles.chooseCourses}>
+                        {schedule.sections.map(({ course, crn }) => (
+                          <span key={crn} style={colors(course.code)}>{course.code}</span>
+                        ))}
+                      </span>
+                    </label>
                   ))}
-                </select>
-              </label>
-            ))}
+                </fieldset>
+              );
+            })}
           </div>
 
           {left && right && left.id === right.id && <p>Choose two different schedules.</p>}
@@ -503,8 +566,8 @@ async function confirmDelete() {
             <section className={styles.card}>
               <div className={styles.cardHead}>
                 <h2>{pastOnly ? 'Past schedules' : 'Saved schedules'}</h2>
-                <button type="button" className={styles.compareButton} disabled={schedules.length < 2} onClick={beginComparison}
-                  aria-label="Compare schedules" title={schedules.length < 2 ? 'Save at least two schedules to compare them.' : undefined}>
+                <button type="button" className={styles.compareButton} disabled={comparable.length < 2} onClick={beginComparison}
+                  aria-label="Compare schedules" title={comparable.length < 2 ? `You need at least two ${pastOnly ? 'past' : 'current'} schedules to compare.` : undefined}>
                   Compare
                 </button>
               </div>
@@ -524,10 +587,10 @@ async function confirmDelete() {
                   Past schedules only
                 </label>
               </div>
-              {(loadError || error) && <p role="alert">{loadError || error}</p>}
+              {(loadError || error) && <p role="alert" className={builderStyles.stateNote} data-kind="error">{loadError || error}</p>}
 
               {!loadError && visibleSchedules.length === 0 && (
-                <p>
+                <p className={builderStyles.stateNote} data-kind="empty">
                   {schedules.length === 0
                     ? 'You currently have no schedules made. Click Build Schedule to create one!'
                     : pastOnly ? 'No past or completed schedules match these filters.' : 'No saved schedules match these filters.'}
@@ -561,6 +624,7 @@ async function confirmDelete() {
                           const side = event.clientY < bounds.top + bounds.height / 2 ? 'before' : 'after';
                           saveChanges(dragId, { type: 'move', targetId: schedule.id, side });
                         }
+                        stopDragGhost.current?.();
                         setDragId(null);
                         setDrop(null);
                       }}
@@ -574,8 +638,15 @@ async function confirmDelete() {
                         onDragStart={(event) => {
                           event.dataTransfer.setData('text/plain', String(schedule.id));
                           event.dataTransfer.effectAllowed = 'move';
-                          // Capture an opaque card so the name and semester travel with the pointer.
+                          // The browser's own drag image is faded, so hide it and move a solid copy of the row with the pointer.
+                          // Must be attached to the page, or Chrome ignores it and shows the faded default image.
+                          const blank = document.createElement('div');
+                          blank.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0.01;pointer-events:none';
+                          document.body.append(blank);
+                          event.dataTransfer.setDragImage(blank, 0, 0);
+                          setTimeout(() => blank.remove(), 0);
                           const preview = document.createElement('div');
+                          preview.style.width = `${event.currentTarget.closest('li')?.offsetWidth ?? 0}px`;
                           preview.className = styles.dragPreview;
                           preview.setAttribute('aria-hidden', 'true');
                           const title = document.createElement('strong');
@@ -584,11 +655,15 @@ async function confirmDelete() {
                           semester.textContent = formatTerm(schedule.plannedTerm);
                           preview.append(title, semester);
                           document.body.append(preview);
-                          event.dataTransfer.setDragImage(preview, 18, 16);
-                          requestAnimationFrame(() => preview.remove());
+                          const follow = (moved: DragEvent) => {
+                            if (moved.clientX || moved.clientY) preview.style.transform = `translate(${moved.clientX + 12}px, ${moved.clientY + 12}px)`;
+                          };
+                          follow(event.nativeEvent);
+                          document.addEventListener('dragover', follow);
+                          stopDragGhost.current = () => { document.removeEventListener('dragover', follow); preview.remove(); };
                           setDragId(schedule.id);
                         }}
-                        onDragEnd={() => { setDragId(null); setDrop(null); }}
+                        onDragEnd={() => { stopDragGhost.current?.(); setDragId(null); setDrop(null); }}
                         onKeyDown={(event) => {
                           if (!event.altKey || isUpdating || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
                           event.preventDefault();
@@ -609,11 +684,13 @@ async function confirmDelete() {
                         type="button"
                         aria-label={`Bookmark ${schedule.name}`}
                         aria-pressed={schedule.bookmarked}
+                        className={styles.bookmark}
+                        data-pop={(poppedId === schedule.id && schedule.bookmarked) || undefined}
                         disabled={isUpdating}
-                        onClick={() => saveChanges(
-                          schedule.id,
-                          { type: 'bookmark', bookmarked: !schedule.bookmarked },
-                        )}
+                        onClick={() => {
+                          setPoppedId(schedule.id);
+                          saveChanges(schedule.id, { type: 'bookmark', bookmarked: !schedule.bookmarked });
+                        }}
                       >
                         <svg width="17" height="20" viewBox="0 0 18 22" aria-hidden="true">
                           <path
@@ -718,10 +795,12 @@ async function confirmDelete() {
                 )}
               </div>
 
+              <div key={selected?.id ?? 'none'} className={styles.previewSwap}>
               {selected && (
-                <p className={styles.meta}>
-                  {formatTerm(selected.plannedTerm)} · {selected.sections.length} {selected.sections.length === 1 ? 'course' : 'courses'} · {getScheduleSummary(selected)}
-                </p>
+                <div className={`${styles.meta} ${builderPageStyles.summaryMeta}`}>
+                  <p className="m-0">{formatTerm(selected.plannedTerm)} · {selected.sections.length} {selected.sections.length === 1 ? 'course' : 'courses'}</p>
+                  <span className={builderPageStyles.creditsBadge}>{getScheduleSummary(selected)}</span>
+                </div>
               )}
 
               <ScheduleCalendar meetings={meetings} color={colors} />
@@ -729,7 +808,8 @@ async function confirmDelete() {
               <h3>Classes in this schedule</h3>
               {selected?.sections.length
                 ? <ClassRows sections={selected.sections} colors={colors} />
-                : <p>No classes to display.</p>}
+                : <p className={builderStyles.stateNote} data-kind="empty">No classes to display.</p>}
+              </div>
 
             </section>
           </div>
@@ -738,30 +818,30 @@ async function confirmDelete() {
         </>
       )}
       {completedName && (
-        <Modal show centered onHide={() => setCompletedName(null)} aria-labelledby="completion-success-title">
-          <Modal.Header closeButton>
-            <Modal.Title id="completion-success-title">Courses marked complete</Modal.Title>
+        <Modal show centered onHide={() => setCompletedName(null)} aria-labelledby="completion-success-title" className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}>
+          <Modal.Header closeButton className={builderStyles.noticeHeader}>
+            <Modal.Title as="h2" id="completion-success-title" className={builderStyles.noticeTitle}>Courses marked complete</Modal.Title>
           </Modal.Header>
-          <Modal.Body className="text-center" role="status">
+          <Modal.Body className={`text-center ${builderStyles.noticeBody}`} role="status">
             <CheckCircleFill size={48} className="text-success mb-3" aria-hidden="true" />
             <p className="mb-0">The courses from <strong>{completedName}</strong> are on your <Link href="/profile">completed-course checklist</Link>. The schedule is in Past schedules.</p>
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <Button variant="success" onClick={() => setCompletedName(null)}>Done</Button>
           </Modal.Footer>
         </Modal>
       )}
       {completion && (
-        <Modal show centered onHide={() => setCompletion(null)} aria-labelledby="complete-courses-title">
-          <Modal.Header closeButton>
-            <Modal.Title id="complete-courses-title">Mark courses complete?</Modal.Title>
+        <Modal show centered onHide={() => setCompletion(null)} aria-labelledby="complete-courses-title" className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}>
+          <Modal.Header closeButton className={builderStyles.noticeHeader}>
+            <Modal.Title as="h2" id="complete-courses-title" className={builderStyles.noticeTitle}>Mark courses complete?</Modal.Title>
           </Modal.Header>
-          <Modal.Body>
+          <Modal.Body className={builderStyles.noticeBody}>
             Add the courses from <strong>{completion.name}</strong> to your Profile checklist?
             <p className="my-2">{completion.sections.map(({ course }) => course.code).join(', ')}</p>
             Existing grades and completed-course records will be kept.
           </Modal.Body>
-          <Modal.Footer>
+          <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
             <Button variant="outline-secondary" onClick={() => setCompletion(null)}>Cancel</Button>
             <Button variant="success" disabled={isUpdating} onClick={() => {
               saveChanges(completion.id, { type: 'completeCourses' });
@@ -775,24 +855,25 @@ async function confirmDelete() {
     show
     centered
     aria-labelledby="delete-schedule-title"
+    className={`${builderStyles.noticeModal} ${builderStyles.noticeCompact}`}
     backdrop={deleteDialog.stage === 'deleting' ? 'static' : true}
     keyboard={deleteDialog.stage !== 'deleting'}
     onHide={() => {
       if (deleteDialog.stage !== 'deleting') setDeleteDialog(null);
     }}
   >
-    <Modal.Header closeButton={deleteDialog.stage !== 'deleting'}>
-      <Modal.Title id="delete-schedule-title">
+    <Modal.Header closeButton={deleteDialog.stage !== 'deleting'} className={builderStyles.noticeHeader}>
+      <Modal.Title as="h2" id="delete-schedule-title" className={builderStyles.noticeTitle}>
         {{
           confirm: 'Delete this schedule?',
           deleting: 'Deleting schedule…',
-          success: 'Schedule succesfully deleted!',
+          success: 'Schedule successfully deleted!',
           error: 'Deletion issue',
         }[deleteDialog.stage]}
       </Modal.Title>
     </Modal.Header>
 
-    <Modal.Body>
+    <Modal.Body className={builderStyles.noticeBody}>
       {deleteDialog.stage === 'confirm' && (
         <>
           <p className={deleteDialog.inHistory || deleteDialog.completedCodes.length ? undefined : 'mb-0'}>
@@ -835,7 +916,7 @@ async function confirmDelete() {
     </Modal.Body>
 
     {deleteDialog.stage !== 'deleting' && (
-      <Modal.Footer>
+      <Modal.Footer className={`${builderStyles.noticeFooter} ${builderStyles.noticeActions}`}>
         {deleteDialog.stage === 'confirm' ? (
           <>
             <Button

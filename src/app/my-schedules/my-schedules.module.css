@@ -95,7 +95,7 @@
 
 .classRows li {
   display: grid;
-  grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(4.5rem, auto) minmax(0, 1fr) minmax(0, 1.5fr);
   align-items: center;
   gap: 0.25rem 0.9rem;
   padding: 0.5rem 0.8rem;
@@ -106,10 +106,11 @@
   font-size: 0.875rem;
 }
 
-.classRows small { color: #4f5851; font-size: 0.8125rem; }
+.classRows small { color: #4f5851; font-size: 0.8125rem; text-align: end; overflow-wrap: anywhere; }
 
 @media (max-width: 700px) {
   .classRows li { grid-template-columns: 1fr; }
+  .classRows small { text-align: start; }
 }
 
 .panels {
@@ -130,7 +131,9 @@
 
 .card h2 {
   margin: 0 0 0.4rem;
-  font-size: 1.35rem;
+  color: #183c31; /* same heading style as the Schedule Builder panels */
+  font-size: 1.2rem;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -144,8 +147,7 @@
   color: #555;
 }
 
-.savedList,
-.courseList {
+.savedList {
   list-style: none;
   padding: 0;
 }
@@ -174,6 +176,7 @@
   left: 0;
   z-index: 1100;
   pointer-events: none;
+  opacity: 1;
   display: grid;
   gap: 0.15rem;
   max-width: min(22rem, 85vw);
@@ -193,6 +196,9 @@
   outline: 2px dashed var(--green);
   outline-offset: -2px;
   border-radius: 0.35rem;
+  background: #e7f4eb;
+  opacity: 1;
+  box-shadow: 0 4px 12px rgb(6 75 56 / 22%);
 }
 
 .savedList li[data-drop="before"] {
@@ -273,25 +279,49 @@
   color: #a22323;
 }
 
-.courseList {
+/* Compare table: one calendar-colored block per class, filling its cell. */
+.summary td { height: 1px; } /* lets the blocks stretch to the full row height */
+.courseBlocks { display: flex; flex-direction: column; gap: 0.4rem; height: 100%; margin: 0; padding: 0; list-style: none; }
+.courseBlocks > li {
   display: grid;
-  gap: 0.6rem;
-  margin: 0;
-  font-size: 0.875rem;
-}
-
-.courseList li {
-  padding: 0.65rem 0.8rem;
+  flex: 1;
+  border-left: 4px solid var(--course-edge);
   border-radius: 0.45rem;
   background: var(--course-fill);
-  border-left: 4px solid var(--course-edge);
   color: #17231e;
   overflow-wrap: anywhere;
 }
+.courseBlock {
+  display: grid;
+  align-content: start;
+  gap: 0.1rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+}
+.courseBlock:focus-visible { outline: 2px solid #183c31; outline-offset: -2px; border-radius: 0.45rem; }
+.courseBlock .courseTitle { font-size: 0.875rem; font-weight: 600; }
+.courseBlock small { color: #33413a; font-size: 0.78rem; }
+.courseMore { padding: 0 0.7rem 0.6rem; animation: revealCourseMore 180ms cubic-bezier(0.2, 0, 0, 1) both; }
+.courseMore :global(.badge) { font-size: 0.65rem; font-weight: 600; }
+@keyframes revealCourseMore { from { opacity: 0; transform: translateY(-0.25rem); } }
+@media (prefers-reduced-motion: reduce) { .courseMore { animation: none; } }
+
+/* Left/right schedule colors, used on the panels, table headers and "Only in …" tags. */
+.page { --left-side: #1d5d90; --left-soft: #e1edf8; --right-side: #9a3f6b; --right-soft: #f8e3ee; }
+.comparePanel[data-side='left'] { border-top: 4px solid var(--left-side); }
+.comparePanel[data-side='right'] { border-top: 4px solid var(--right-side); }
+.sideTag { width: fit-content; padding: 0.05rem 0.55rem; border-radius: 2rem; font-size: 0.75rem; font-weight: 700; }
+.sideTag[data-side='left'], .differenceTag[data-side='left'] { background: var(--left-soft); color: var(--left-side); }
+.sideTag[data-side='right'], .differenceTag[data-side='right'] { background: var(--right-soft); color: var(--right-side); }
+.summary thead th[data-side='left'] { box-shadow: inset 0 4px var(--left-side); }
+.summary thead th[data-side='right'] { box-shadow: inset 0 4px var(--right-side); }
 
 .compareFooter,
-.compareHeader,
-.picker {
+.compareHeader {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -305,18 +335,6 @@
 
 .compareHeader {
   justify-content: space-between;
-}
-
-.picker {
-  margin: 1rem 0;
-}
-
-.picker label {
-  flex: 1 1 16rem;
-}
-
-.picker select {
-  margin-top: 0.35rem;
 }
 
 .compareScroll {
@@ -339,20 +357,28 @@
 
 .summary {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: #fff;
 }
 
 .summary th,
 .summary td {
-  border: 1px solid var(--line);
-  padding: 0.5rem;
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 0.75rem;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
 
-.summary thead {
-  background: #e8e5df;
+.summary thead th {
+  border-top: 0;
+  background: var(--builder-header);
+  color: #183c31;
+  font-size: 0.875rem;
 }
 
 .summary th:first-child {
@@ -375,3 +401,159 @@
   border-color: var(--green);
   box-shadow: 0 0 0 0.2rem rgb(6 75 56 / 20%);
 }
+/* Title bar stays put; each card's blocks fade in one after another, top to bottom (same motion as the Schedule Builder pages).
+   `backwards` so no transform lingers once it finishes. */
+@keyframes revealPage {
+  from { opacity: 0; transform: translateY(0.6rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.page:not([data-slide]) > :not(.titleBar, .panels),
+.page:not([data-slide]) .card > :not(.previewSwap) { animation: revealPage 600ms cubic-bezier(0.2, 0, 0, 1) var(--reveal-delay, 120ms) backwards; }
+.card > :nth-child(2) { --reveal-delay: 220ms; }
+.card > :nth-child(3) { --reveal-delay: 320ms; }
+.card > :nth-child(4) { --reveal-delay: 420ms; }
+.card > :nth-child(5) { --reveal-delay: 520ms; }
+.card > :nth-child(6) { --reveal-delay: 620ms; }
+.card > :nth-child(n+7) { --reveal-delay: 720ms; }
+
+@media (prefers-reduced-motion: reduce) { .page > :not(.titleBar), .card > :not(.previewSwap) { animation: none; } }
+
+/* Selecting a different schedule remounts this wrapper, so the calendar and class list fade in. */
+.previewSwap { animation: swapPreview 260ms cubic-bezier(0.2, 0, 0, 1) backwards; }
+
+@keyframes swapPreview {
+  from { opacity: 0; transform: translateY(0.35rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) { .previewSwap { animation: none; } }
+
+/* On first open, the preview's credits line, calendar and class list stagger in like the Schedule Builder calendar. */
+.page:not([data-slide]) .previewSwap > * { animation: revealPage 600ms cubic-bezier(0.2, 0, 0, 1) var(--reveal-delay, 220ms) backwards; }
+.previewSwap > :nth-child(2) { --reveal-delay: 320ms; }
+.previewSwap > :nth-child(3) { --reveal-delay: 420ms; }
+.previewSwap > :nth-child(n+4) { --reveal-delay: 520ms; }
+
+@media (prefers-reduced-motion: reduce) { .page .previewSwap > * { animation: none; } }
+
+/* Bookmark: lift on hover, press in on click, and pop when a schedule gets bookmarked. */
+.bookmark svg { transition: transform 150ms ease-out; }
+.bookmark:hover:not(:disabled) svg { transform: scale(1.12); }
+.bookmark:active:not(:disabled) svg { transform: scale(0.88); }
+.bookmark[data-pop] svg { animation: bookmarkPop 320ms cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+
+@keyframes bookmarkPop {
+  0% { transform: scale(0.8); }
+  60% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookmark svg { transition: none; animation: none; }
+  .bookmark[data-pop] svg { animation: none; }
+}
+
+/* Compare schedules, styled like the Schedule Builder panels. */
+.compareHeader { align-items: flex-start; margin-bottom: 1rem; }
+.compareNote { margin: 0; color: #4f5851; font-size: 0.875rem; }
+.pair { gap: 1rem; align-items: start; }
+.comparePanel {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 2px 5px rgb(30 45 38 / 5%);
+}
+.comparePanel { --hour-height: 2.9rem; } /* same block height as Schedule Builder */
+.comparePanel h3 { margin: 0; color: #183c31; font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+.comparePanel .meta { margin: 0; }
+
+.compareStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+}
+.compareStats div { padding: 0.45rem 0.6rem; border-radius: 0.5rem; background: #f0f6f1; }
+.compareStats dt { color: #4f5851; font-size: 0.75rem; font-weight: 600; }
+.compareStats dd { margin: 0; color: #183c31; font-size: 0.9rem; font-weight: 700; }
+
+.compareTableHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0.6rem;
+}
+.compareTableHead h3 { color: #183c31; font-size: 1.05rem; font-weight: 700; }
+
+.courseSpot {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #183c31;
+  font-weight: 700;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+}
+.courseSpot[aria-pressed='true'] { text-decoration-style: solid; }
+.differenceTag {
+  display: block;
+  width: fit-content;
+  margin-top: 0.35rem;
+  padding: 0.05rem 0.5rem;
+  border-radius: 2rem;
+  background: #fbefd5;
+  color: #6b4a00;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.summary tbody tr { transition: background-color 150ms; }
+.summary tbody tr[data-focus] { background: #e7f4eb; }
+
+@media (prefers-reduced-motion: reduce) { .summary tbody tr { transition: none; } }
+
+
+/* Compare chooser: two side-by-side lists of schedules. */
+.chooser { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.chooseSide { display: grid; gap: 0.45rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.chooseSide legend { margin-bottom: 0.4rem; font-size: 0.95rem; font-weight: 700; }
+.chooseSide[data-side='left'] { --side: var(--left-side); --side-soft: var(--left-soft); }
+.chooseSide[data-side='right'] { --side: var(--right-side); --side-soft: var(--right-soft); }
+.chooseSide legend { color: var(--side); }
+.chooseItem {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid transparent;
+  border-radius: 0.5rem;
+  background: #fff;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms, opacity 150ms;
+}
+.chooseItem:hover { border-color: var(--side); }
+.chooseItem:has(input:checked) { border-color: var(--side); background: var(--side-soft); }
+.chooseItem:has(input:focus-visible) { outline: 2px solid var(--side); outline-offset: 2px; }
+.chooseItem:has(input:disabled) { opacity: 0.45; filter: grayscale(1); cursor: not-allowed; }
+.chooseItem:has(input:disabled):hover { border-color: var(--line); }
+.chooseItem strong { color: #183c31; font-size: 0.95rem; overflow-wrap: anywhere; }
+.chooseItem small { color: #4f5851; font-size: 0.8rem; }
+.chooseCourses { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.3rem; }
+.chooseCourses span {
+  padding: 0.05rem 0.45rem;
+  border-left: 3px solid var(--course-edge);
+  border-radius: 0.3rem;
+  background: var(--course-fill);
+  color: #17231e;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) { .chooser { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .chooseItem { transition: none; } }
