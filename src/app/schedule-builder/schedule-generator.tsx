@@ -230,9 +230,12 @@ export default function ScheduleGenerator({
     const graduate = courseStatus(course.code) === 'Graduate';
     const number = courseNumber(course.code);
     return planYear === 'graduate' ? graduate : !graduate && (
-      course.core || (number < 400 && !course.browseOnly && course.years.includes(planYear)) || (planYear === 4 && number >= 400)
+      course.core || (number < 400 && !course.browseOnly && yearsFit(course.years)) || (planYear === 4 && number >= 400)
     );
   };
+  // The selected year plus any earlier year: sample-plan courses from past semesters you haven't completed get filled in too.
+  const yearsFit = (years: SchedulePlanYear[]) => planYear === 'graduate' ? years.includes(planYear)
+    : years.some((year) => typeof year === 'number' && year <= planYear);
   const inPlan = (course: Recommendation) => course.category === 'ICS' ? showIcsCourse(course) : planYear !== 'graduate';
   // Preferred courses stay in play whatever plan year is showing; only the browsing lists follow the year.
   const inScope = (course: Recommendation) => inPlan(course) || preferred.includes(course.code)
@@ -277,7 +280,7 @@ export default function ScheduleGenerator({
     const automatic = !course.browseOnly && (course.category !== 'Gen Eds'
       || (planYear === 1 && course.limits.includes('global-foundations'))
       || fillsNeed);
-    return course.years.includes(planYear) && automatic && course.sections.length ? [course] : [];
+    return yearsFit(course.years) && automatic && course.sections.length ? [course] : [];
   });
   // Gen Ed fillers only round out a schedule; without a plan course or preference there is nothing to build around.
   const hasBase = candidates.some((course) => course.category !== 'Gen Eds' || preferred.includes(course.code)
@@ -298,7 +301,7 @@ export default function ScheduleGenerator({
     const sharedGroups = (course: Recommendation) => course.limits.filter((group) => group !== 'ics-options' && group !== 'global-foundations');
     const filledGroups = new Set(catalog.filter(({ code }) => usedCodes.has(code)).flatMap(sharedGroups));
     return catalog.flatMap((course) => {
-      if (course.category === 'Gen Eds' || course.browseOnly || course.completed || !course.years.includes(planYear)
+      if (course.category === 'Gen Eds' || course.browseOnly || course.completed || !yearsFit(course.years)
         || usedCodes.has(course.code) || sharedGroups(course).some((group) => filledGroups.has(group))) return [];
       const missing = course.prerequisiteCourses?.filter(({ recorded }) => !recorded).map(({ code }) => code) ?? [];
       let reason = 'It didn’t fit with your other classes, time window or credit target.';
@@ -336,13 +339,15 @@ export default function ScheduleGenerator({
     if (preferred.includes(partner)) return `${code} is taken together with ${partner}, which you preferred. Labs and lectures always go together.`;
     const course = catalog.find((item) => item.code === code);
     const year = planYear === 'graduate' ? 'graduate' : `Year ${planYear}`;
+    const behind = typeof planYear === 'number' && course && !course.years.includes(planYear) ? course.years.find((y) => typeof y === 'number' && y < planYear) : undefined;
+    if (behind && course?.category !== 'Gen Eds') return `${code} was on your Year ${behind} sample plan and isn’t completed yet, so it’s filled in now.`;
     if (course?.category === 'ICS') return `${code} is an ICS course on your ${year} sample plan.`;
     if (course && course.category !== 'Gen Eds') return `${code} is on your ${year} sample plan and you haven’t completed it.`;
     const fills = attrCodes.filter((tag) => neededTags.has(tag) && courseLevel(code) >= neededTags.get(tag)!);
     if (fills.length) {
       const named = fills.map((tag) => ATTRIBUTE_LABELS[tag] ?? tag);
       const arts = fills.some((tag) => ['DA', 'DH', 'DL'].includes(tag)) && neededTags.get(fills.find((tag) => ['DA', 'DH', 'DL'].includes(tag))!) === 300;
-      return `Your ${year} sample plan still needs ${arts ? 'a 300-level or higher ' : ''}${named.join(' / ')}, and you haven’t completed one. ${code} fills it.`;
+      return `Your sample plan (through ${year}) still needs ${arts ? 'a 300-level or higher ' : ''}${named.join(' / ')}, and you haven’t completed one. ${code} fills it.`;
     }
     if (planYear === 1 && course?.limits.includes('global-foundations')) return `${code} counts toward the two Global & Multicultural Foundations groups you still need.`;
     return `${code} was added to help reach your ${target}-credit target.`;
@@ -359,7 +364,7 @@ export default function ScheduleGenerator({
   const credits = sections.reduce((total, section) => total + Number(section.credits), 0);
   const warning = useScheduleLeaveWarning(currentSections.length > 0 && !savedOptions.has(key));
   const recommendations = catalog.flatMap((course) => {
-    if (course.browseOnly || course.completed || !course.years.includes(planYear)) return [];
+    if (course.browseOnly || course.completed || !yearsFit(course.years)) return [];
     const schedulable = eligibleByCode.get(course.code);
     // Recommended lists only courses whose prerequisites My Profile verifies; the ICS tab shows the rest.
     return schedulable && !approved[course.code] ? [schedulable] : [];
@@ -368,7 +373,7 @@ export default function ScheduleGenerator({
     designation ? genEdTags?.includes(designation) : genEdTags?.length
   )) : group === 'Requirements' ? catalog.filter(({ category }) => category === 'Requirements')
     : group === 'ICS' ? catalog.filter((course) => course.category === 'ICS' && showIcsCourse(course)) : recommendations;
-  const recommendedForYear = ({ browseOnly, years }: Recommendation) => planYear !== 'graduate' && !browseOnly && years.includes(planYear);
+  const recommendedForYear = ({ browseOnly, years }: Recommendation) => planYear !== 'graduate' && !browseOnly && yearsFit(years);
   const visibleGroups = planYear === 'graduate' ? groups.filter((label) => label === 'ICS' || label === recommendedGroup) : groups;
   const matches = subjects.filter(({ code, title }) => {
     const search = query.trim().toLowerCase();

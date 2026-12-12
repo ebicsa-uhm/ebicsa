@@ -160,13 +160,15 @@ export function completedPlanLines(plan: SamplePlan, designations: Record<string
  * Designations the sample plan still asks for in a year, after the courses already completed. Gen Eds outside this
  * list aren't needed. Value is the lowest course level that counts (300 for "300-level or higher" lines).
  */
-export function neededDesignations(plan: SamplePlan, year: PlanYear, designations: Record<string, string[]>, wiRemaining = false, onlySemester?: 'fall' | 'spring') {
+export function neededDesignations(plan: SamplePlan, year: PlanYear, designations: Record<string, string[]>, wiRemaining = false, throughSemester?: 'fall' | 'spring') {
   const covered = completedPlanLines(plan, designations);
   const needed = new Map<string, number>();
   const need = (tag: string, level: number) => needed.set(tag, Math.min(needed.get(tag) ?? level, level));
-  for (const semester of onlySemester ? [onlySemester] : ['fall', 'spring'] as const) {
-    plan[year][semester].forEach((line, index) => {
-      if (covered.has(`${year}:${semester}:${index}`)) return;
+  // Every line up to the term being scheduled: earlier years and semesters that weren't fulfilled count as catch-up.
+  for (const lineYear of planYears.filter((planYear) => planYear <= year)) for (const semester of ['fall', 'spring'] as const) {
+    if (lineYear === year && throughSemester === 'fall' && semester === 'spring') continue;
+    plan[lineYear][semester].forEach((line, index) => {
+      if (covered.has(`${lineYear}:${semester}:${index}`)) return;
       const level = /^300-level/.test(line) ? 300 : 0;
       if (/^Hawaiian or Second Language/.test(line)) need('HSL', 0);
       else if (/DA\/DH\/DL/.test(line)) for (const tag of ['DA', 'DH', 'DL']) need(tag, level);
