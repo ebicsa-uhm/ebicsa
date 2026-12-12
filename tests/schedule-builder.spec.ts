@@ -107,7 +107,17 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
       await confirmation.getByRole('button', { name: 'Mark courses complete' }).click();
       const success = page.getByRole('dialog', { name: 'Courses marked complete' });
       await expect(success.getByRole('status')).toContainText('Past semester');
-      await success.getByRole('button', { name: 'Done' }).click();
+      if (attempt === 0) {
+        await success.getByRole('button', { name: 'Not now' }).click();
+      } else {
+        // The second pass changes a grade; ICS 111 starts at its saved grade and ICS 141 stays ungraded.
+        await success.getByRole('button', { name: 'Enter grades' }).click();
+        await expect(success.getByLabel('ICS 111')).toHaveValue('A');
+        await expect(success.getByLabel('ICS 141')).toHaveValue('');
+        await success.getByLabel('ICS 111').selectOption('A-');
+        await success.getByRole('button', { name: 'Save grades' }).click();
+        await expect(success).toBeHidden();
+      }
     }
     // Completing one schedule must not archive a different save that shares its courses.
     await expect(page.getByRole('button', { name: /^MWF classes\b/ })).toHaveCount(0);
@@ -122,7 +132,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
       where: { userId: user.id }, orderBy: { courseCode: 'asc' },
       select: { courseCode: true, grade: true, term: true, source: true },
     })).toEqual([
-      { courseCode: 'ICS 111', grade: 'A', term: 'fall-2020', source: `transcript|schedules=${past.id}` },
+      { courseCode: 'ICS 111', grade: 'A-', term: 'fall-2020', source: `transcript|schedules=${past.id}` },
       { courseCode: 'ICS 141', grade: null, term: 'fall-2020', source: `schedule:${past.id}` },
       { courseCode: 'MATH 241', grade: 'A', term: null, source: 'manual' },
     ]);
@@ -149,7 +159,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await expect(prisma.completedCourse.findUnique({
       where: { userId_courseCode: { userId: user.id, courseCode: 'ICS 111' } },
       select: { grade: true, term: true, source: true },
-    })).resolves.toEqual({ grade: 'A', term: 'fall-2020', source: 'transcript' });
+    })).resolves.toEqual({ grade: 'A-', term: 'fall-2020', source: 'transcript' });
 
     await page.goto('http://localhost:3000/my-schedules');
     await page.getByRole('button', { name: /^MWF classes\b/ }).click();
@@ -157,7 +167,7 @@ test('numbered defaults, duplicate sections, and custom names survive a reload',
     await page.getByRole('button', { name: 'Mark courses complete' }).click();
     await page.getByRole('dialog', { name: 'Mark courses complete?' })
       .getByRole('button', { name: 'Mark courses complete' }).click();
-    await page.getByRole('dialog', { name: 'Courses marked complete' }).getByRole('button', { name: 'Done' }).click();
+    await page.getByRole('dialog', { name: 'Courses marked complete' }).getByRole('button', { name: 'Not now' }).click();
     await expect(page.getByLabel('Past schedules only')).not.toBeChecked();
     await expect(page.getByRole('heading', { name: 'Spring 2027 Schedule 1' })).toBeVisible();
   } finally {
