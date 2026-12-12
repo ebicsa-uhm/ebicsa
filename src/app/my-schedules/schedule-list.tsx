@@ -855,7 +855,7 @@ async function confirmDelete() {
           <Modal.Body className={`${gradeEntry?.open ? '' : 'text-center '}${builderStyles.noticeBody}`} role="status">
             {gradeEntry?.open ? (
               <>
-                <p>Pick a grade for each course. Leave a course as "No grade" to skip it. Grades are saved to <Link href="/profile">My Profile</Link>.</p>
+                <p>Pick a grade for each course. Leave a course as &ldquo;No grade&rdquo; to skip it. Grades are saved to <Link href="/profile">My Profile</Link>.</p>
                 <ul className="list-unstyled mb-0">
                   {gradeEntry.codes.map((code) => (
                     <li key={code} className="d-flex align-items-center justify-content-between gap-3 mb-2">
