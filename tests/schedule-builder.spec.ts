@@ -37,7 +37,7 @@ class ScheduleBuilder {
 test('numbered defaults, duplicate sections, and custom names survive a reload', async ({ getUserPage }) => {
   test.slow();
   // Each browser gets a fresh account so numbering starts at 1 on every run.
-  const email = `builder-${randomUUID()}@example.test`;
+  const email = `builder-${randomUUID()}@hawaii.edu`;
   const password = randomUUID();
   const user = await prisma.user.create({ data: { email, password: await hash(password, 10) } });
   try {
