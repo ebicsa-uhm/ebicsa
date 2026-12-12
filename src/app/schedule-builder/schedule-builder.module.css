@@ -876,6 +876,10 @@ fieldset.noticePanel { margin: 0; }
   .preferredCourses .preferredCourse[data-leaving] { animation: none; }
 }
 
-/* Multi-course requirement tallies: green when met, yellow while partly done. */
+/* Multi-course requirement tallies: green with a check once met, yellow with a clock when this schedule adds to them. */
 .requirementList li[data-progress='done'] { color: #064b38; font-weight: 700; }
-.requirementList li[data-progress='partial'] { color: #8a6400; font-weight: 700; }
+.requirementList li[data-progress='scheduled'] { color: #8a6400; font-weight: 700; }
+.requirementList li[data-progress='scheduled'] svg { color: #f2b705; }
+
+.scheduledPlanLine { color: #8a6400; font-weight: 700; }
+.scheduledPlanLine svg { color: #f2b705; }

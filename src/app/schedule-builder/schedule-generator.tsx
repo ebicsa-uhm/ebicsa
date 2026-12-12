@@ -327,6 +327,12 @@ export default function ScheduleGenerator({
   const currentSections = result?.schedules[option] ?? initialSections;
   const activeDraft = result ? undefined : prerequisiteDraft;
   const sections = isGenerating ? [] : currentSections;
+  const scheduledDesignations: Record<string, string[]> = {};
+  for (const { code, attrCodes } of sections) {
+    for (const tag of new Set(attrCodes?.map((attr) => attr === 'W' ? 'WI' : attr))) {
+      scheduledDesignations[tag] = [...new Set([...(scheduledDesignations[tag] ?? []), code])];
+    }
+  }
   const crns = sections.map(({ crn }) => crn);
   const confirmations = visibleResult?.confirmations.filter(({ crn }) => crns.includes(crn)) ?? [];
   const key = JSON.stringify(currentSections.map(({ crn }) => crn).sort());
@@ -721,7 +727,7 @@ export default function ScheduleGenerator({
                         onChange={(event) => { setTarget(event.target.value); setMessage(''); }} />
                     </label>
                     <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
-                  completedPlanCourses={completedPlanCourses} requirements={requirements} designations={designations} inProgressPlanCourses={sections.map(({ code }) => code)} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
+                  completedPlanCourses={completedPlanCourses} requirements={requirements} designations={designations} inProgressPlanCourses={sections.map(({ code }) => code)} scheduledDesignations={scheduledDesignations} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
                     setChosenYear(year);
                     if (year === 'graduate') setGroup('ICS');
                     setQuery('');
