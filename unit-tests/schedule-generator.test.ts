@@ -280,3 +280,52 @@ describe('Generator schedule ranking', () => {
     return times.map((time, index) => parseSection({ ...section(`X${index}`, time), crn: `X${index}` })!);
   }
 });
+
+describe('Generator labs, priorities and prerequisite order', () => {
+  const rec = (code: string, category: Recommendation['category'], schedule: string, extra: Partial<Recommendation> = {}) => (
+    { code, title: code, reason: '', category, years: [2], limits: [], sections: [{ ...section(code, schedule), credits: code.endsWith('L') ? '1' : '3' }], ...extra } satisfies Recommendation
+  );
+  const wide = { days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], start: 7 * 60, end: 21 * 60, format: '' };
+  const codesOf = (list: Recommendation[], required: string[], target: number, limits = {}) =>
+    generateRecommendedSchedules(list, required, target, limits, wide).schedules.map((option) => option.map(({ code }) => code).sort());
+
+  it('always schedules a lecture with its lab, and never either alone', () => {
+    const list = [rec('PHYS 151', 'Requirements', 'MW 9:00 AM - 10:00 AM'), rec('PHYS 151L', 'Requirements', 'T 9:00 AM - 11:00 AM')];
+    expect(codesOf(list, [], 4)).toEqual([['PHYS 151', 'PHYS 151L']]);
+    expect(codesOf(list, ['PHYS 151L'], 4)).toEqual([['PHYS 151', 'PHYS 151L']]);
+    // The only lab time overlaps the lecture, so neither can be scheduled.
+    const clash = [rec('PHYS 151', 'Requirements', 'MW 9:00 AM - 10:00 AM'), rec('PHYS 151L', 'Requirements', 'M 9:30 AM - 11:00 AM')];
+    expect(codesOf(clash, [], 4)).toEqual([]);
+  });
+
+  it('counts a lecture and lab pair once against its requirement limits', () => {
+    const list = [
+      rec('PHYS 151', 'Requirements', 'MW 9:00 AM - 10:00 AM', { limits: ['physics-i'] }),
+      rec('PHYS 170', 'Requirements', 'MW 11:00 AM - 12:00 PM', { limits: ['physics-i'] }),
+      rec('PHYS 151L', 'Requirements', 'T 9:00 AM - 11:00 AM', { limits: ['physics-i-lab'] }),
+      rec('PHYS 170L', 'Requirements', 'T 1:00 PM - 3:00 PM', { limits: ['physics-i-lab'] }),
+    ];
+    const options = codesOf(list, [], 8, { 'physics-i': 1, 'physics-i-lab': 1 });
+    expect(options.every((option) => option.length === 2 && option[0].slice(0, 8) === option[1].slice(0, 8))).toBe(true);
+  });
+
+  it('fills the schedule with preferred courses first, then ICS, then other requirements', () => {
+    const list = [
+      rec('MATH 307', 'Requirements', 'MW 9:00 AM - 10:00 AM'),
+      rec('ICS 321', 'ICS', 'MW 9:00 AM - 10:00 AM'),
+      rec('ICS 355', 'ICS', 'TR 9:00 AM - 10:00 AM'),
+    ];
+    expect(codesOf(list, [], 3)[0]).toEqual(['ICS 321']);
+    expect(codesOf(list, ['MATH 307'], 6)[0]).toEqual(['ICS 355', 'MATH 307']);
+  });
+
+  it('does not put a course in the same schedule as one of its own prerequisites', () => {
+    const list = [
+      rec('PHYS 151', 'Requirements', 'MW 9:00 AM - 10:00 AM'),
+      rec('PHYS 152', 'Requirements', 'MW 11:00 AM - 12:00 PM', { prerequisiteCourses: [{ code: 'PHYS 151', recorded: false, grade: null }] }),
+    ];
+    const options = codesOf(list, [], 6);
+    expect(options).not.toContainEqual(['PHYS 151', 'PHYS 152']);
+    expect(options).toContainEqual(['PHYS 151']);
+  });
+});

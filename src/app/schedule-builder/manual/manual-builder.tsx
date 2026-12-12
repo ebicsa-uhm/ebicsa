@@ -105,7 +105,7 @@ function Calendar({ selected, color, leaving }: { selected: Selection[]; color: 
 }
 
 export default function ManualBuilder({
-  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource, completedPlanCourses, requirements,
+  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource, completedPlanCourses, requirements, completedDesignations,
   initialSelection, initiallySaved, draftNotice, prerequisiteDraft,
 }: {
   term: string;
@@ -115,6 +115,7 @@ export default function ManualBuilder({
   samplePlan: SamplePlan;
   completedPlanCourses: string[];
   requirements: RequirementProgress[];
+  completedDesignations: Record<string, string[]>;
   planSource: string;
   courses: ManualCourse[];
   initialSelection: Selection[];
@@ -328,7 +329,7 @@ export default function ManualBuilder({
             <p>{term} · {planName}</p>
           </div>
           <PlanYearPicker year={planYear} samplePlan={samplePlan} planSource={planSource}
-            completedPlanCourses={completedPlanCourses} requirements={requirements} inProgressPlanCourses={selected.map(({ code }) => code)} open={showPlan}
+            completedPlanCourses={completedPlanCourses} requirements={requirements} designations={completedDesignations} inProgressPlanCourses={selected.map(({ code }) => code)} open={showPlan}
             onYearChange={(year) => {
               setChosenYear(year);
               setActive(null);

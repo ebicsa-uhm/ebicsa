@@ -116,3 +116,41 @@ export function planYearFromGraduation(expectedGrad: string | null, scheduleTerm
   const yearsRemaining = Math.min(planYears.length - 1, Math.max(0, graduationYear - scheduleYear));
   return planYears[planYears.length - 1 - yearsRemaining];
 }
+
+// Plan lines that name a designation, e.g. "Social Sciences (DS)" or "Hawaiian or Second Language 201".
+const lineDesignations = (line: string) => {
+  const tags = /\(([A-Z]{2,3}(?:\/[A-Z]{2,3})*)\)$/.exec(line)?.[1].split('/');
+  return tags?.flatMap((tag) => tag === 'FG' ? ['FGA', 'FGB', 'FGC'] : [tag]);
+};
+
+const courseLevel = (code: string) => Number(/\d{3}/.exec(code)?.[0]);
+
+/**
+ * Which sample-plan lines the student's completed courses already cover, keyed "year:semester:index" to the
+ * course that covers it. `designations` maps a designation (WI, FGA, HSL...) to completed courses carrying it.
+ * A completed course covers one designation line (a Foundations course can't also count elsewhere), in plan order.
+ * A language course also covers the lower language levels (201 covers 101 and 102).
+ */
+export function completedPlanLines(plan: SamplePlan, designations: Record<string, string[]>) {
+  const covered = new Map<string, string>();
+  const used = new Set<string>();
+  for (const year of planYears) {
+    for (const semester of ['fall', 'spring'] as const) {
+      plan[year][semester].forEach((line, index) => {
+        const language = /^Hawaiian or Second Language (\d{3})$/.exec(line);
+        if (language) {
+          const course = designations.HSL?.find((code) => courseLevel(code) >= Number(language[1]));
+          if (course) covered.set(`${year}:${semester}:${index}`, course);
+          return;
+        }
+        const tags = lineDesignations(line);
+        const course = tags?.flatMap((tag) => designations[tag] ?? []).find((code) => !used.has(code));
+        if (course) {
+          used.add(course);
+          covered.set(`${year}:${semester}:${index}`, course);
+        }
+      });
+    }
+  }
+  return covered;
+}

@@ -44,3 +44,20 @@ export function multiCourseRequirementProgress(
     { key: 'FG', label: 'Global & Multicultural (FG)', needed: 2, counted: fg, unknown },
   ];
 }
+
+/** Designation (WI, FGA, HSL, DS...) -> completed courses that carry it, from the current term's catalog attributes. */
+export function completedDesignations(
+  completions: { courseCode: string; grade: string | null }[],
+  catalog: IcsCourse[] = allCourses,
+) {
+  const progress = getScheduleCourseProgress(completions);
+  const byCourse = new Map<string, Set<string>>();
+  for (const row of catalog) {
+    for (const tag of sectionGenEdTags(row.attrCodes)) byCourse.set(row.code, (byCourse.get(row.code) ?? new Set()).add(tag));
+  }
+  const result: Record<string, string[]> = {};
+  for (const code of [...progress.grades.keys()].filter((item) => progress.completed(item)).sort()) {
+    for (const tag of byCourse.get(code) ?? []) (result[tag] ??= []).push(code);
+  }
+  return result;
+}

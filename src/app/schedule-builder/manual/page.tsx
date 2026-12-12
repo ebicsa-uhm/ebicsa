@@ -8,7 +8,7 @@ import { planYearFromGraduation, samplePlanCourseYears } from '@/lib/schedule-pl
 import { ICS_COURSE_TERM } from '@/lib/schedule-builder';
 import { findSavedScheduleBySections, getScheduleProfile } from '@/lib/db/schedules';
 import { readScheduleDraft, type ScheduleDraftParams } from '../schedule-draft';
-import { multiCourseRequirementProgress } from '@/lib/multi-course-requirements';
+import { completedDesignations, multiCourseRequirementProgress } from '@/lib/multi-course-requirements';
 import ManualBuilder from './manual-builder';
 import type { ManualCourse, Selection } from './manual-builder';
 
@@ -90,5 +90,5 @@ export default async function ManualBuilderPage({ searchParams }: {
   const draftKey = JSON.stringify([crns, draftNotice, token, planYear]);
   return <ManualBuilder key={draftKey} term={ICS_COURSE_TERM} courses={sortedCourses} degreeCatalog={degreeCatalog}
     planName={plan.name} initialYear={initialYear} samplePlan={plan.samplePlan} planSource={plan.planSource}
-    completedPlanCourses={completedPlanCourses} requirements={multiCourseRequirementProgress(completed)} initialSelection={selected} initiallySaved={initiallySaved} draftNotice={draftNotice} prerequisiteDraft={prerequisiteDraft} />;
+    completedPlanCourses={completedPlanCourses} requirements={multiCourseRequirementProgress(completed)} completedDesignations={completedDesignations(completed)} initialSelection={selected} initiallySaved={initiallySaved} draftNotice={draftNotice} prerequisiteDraft={prerequisiteDraft} />;
 }

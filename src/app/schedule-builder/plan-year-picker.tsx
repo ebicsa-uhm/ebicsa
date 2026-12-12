@@ -5,19 +5,20 @@ import { CheckLg, ClockFill, InfoCircle } from 'react-bootstrap-icons';
 import type { RequirementProgress } from '@/lib/multi-course-requirements';
 import RequirementHover from './requirement-hover';
 import { schedulePlanYears, type SchedulePlanYear } from '@/lib/schedule-builder';
-import { samplePlanCourseCode, type SamplePlan } from '@/lib/schedule-plan';
+import { completedPlanLines, samplePlanCourseCode, type SamplePlan } from '@/lib/schedule-plan';
 import { schedulePlanYearLabel } from './schedule-presentation';
 import styles from './manual/manual-builder.module.css';
 import builderStyles from './schedule-builder.module.css';
 
 export default function PlanYearPicker({
-  year, samplePlan, planSource, completedPlanCourses, inProgressPlanCourses = [], requirements = [], open, disabled, onYearChange, onOpenChange,
+  year, samplePlan, planSource, completedPlanCourses, inProgressPlanCourses = [], requirements = [], designations = {}, open, disabled, onYearChange, onOpenChange,
 }: {
   year: SchedulePlanYear;
   samplePlan: SamplePlan;
   completedPlanCourses: string[];
   inProgressPlanCourses?: string[];
   requirements?: RequirementProgress[];
+  designations?: Record<string, string[]>;
   planSource: string;
   open: boolean;
   disabled?: boolean;
@@ -32,6 +33,7 @@ export default function PlanYearPicker({
   const completed = new Set(completedPlanCourses);
   const inProgress = new Set(inProgressPlanCourses);
   const fg = requirements.find(({ key }) => key === 'FG');
+  const coveredLines = completedPlanLines(samplePlan, designations);
 
   useEffect(() => {
     if (open) closeButton.current?.focus({ preventScroll: true });
@@ -78,8 +80,15 @@ export default function PlanYearPicker({
             <div key={semester}>
               <h4>{semester === 'fall' ? 'Fall' : 'Spring'}</h4>
               <ul>
-                {sample[semester].map((line) => <li key={line}>
-                  {line.includes('(FG)') && fg ? <RequirementHover requirement={fg} id={`${panel}-${semester}-fg`}>{line}</RequirementHover> : line.split(samplePlanCourseCode).map((part, index) => completed.has(part) ? (
+                {sample[semester].map((line, lineIndex) => {
+                  const coveredBy = coveredLines.get(`${year}:${semester}:${lineIndex}`);
+                  const text = coveredBy ? (
+                    <span className={builderStyles.completedPlanCourse} title={`Completed: ${coveredBy}`}>
+                      <CheckLg aria-hidden="true" /> {line}<span className="visually-hidden"> (completed with {coveredBy})</span>
+                    </span>
+                  ) : line;
+                  return <li key={line}>
+                  {line.includes('(FG)') && fg ? <RequirementHover requirement={fg} id={`${panel}-${semester}-fg`}>{text}</RequirementHover> : coveredBy ? text : line.split(samplePlanCourseCode).map((part, index) => completed.has(part) ? (
                     <span key={index} className={builderStyles.completedPlanCourse} title="Completed in My Profile">
                       <CheckLg aria-hidden="true" /> {part}<span className="visually-hidden"> (completed)</span>
                     </span>
@@ -88,7 +97,8 @@ export default function PlanYearPicker({
                       <ClockFill aria-hidden="true" /> {part}<span className="visually-hidden"> (in your schedule)</span>
                     </span>
                   ) : part)}
-                </li>)}
+                </li>;
+                })}
               </ul>
             </div>
           ))}
@@ -96,7 +106,7 @@ export default function PlanYearPicker({
         {sample && requirements.length > 0 && <ul className={builderStyles.requirementList} aria-label="Requirements that take several courses">
           {requirements.map((requirement) => <li key={requirement.key}>
             <RequirementHover requirement={requirement} id={`${panel}-${requirement.key}`}>
-              {requirement.label} × {requirement.needed}
+              {requirement.label} {requirement.counted.length}/{requirement.needed}{requirement.unknown.length > 0 && '*'}
             </RequirementHover>
           </li>)}
         </ul>}

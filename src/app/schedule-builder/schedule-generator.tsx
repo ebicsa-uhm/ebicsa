@@ -10,7 +10,7 @@ import { courseNumber, courseParticipation, courseStatus, type IcsCourse } from 
 import { ATTRIBUTE_LABELS } from '@/data/attributeLabels';
 import { genEdDesignations } from '@/lib/schedule-gen-ed';
 import type { RequirementProgress } from '@/lib/multi-course-requirements';
-import { generateRecommendedSchedules, ICS_COURSE_TERM, type CoursePreferences, type PlanYear, type SchedulePlanYear } from '@/lib/schedule-builder';
+import { generateRecommendedSchedules, labLecture, ICS_COURSE_TERM, type CoursePreferences, type PlanYear, type SchedulePlanYear } from '@/lib/schedule-builder';
 import { storePrerequisiteDraft, type PrerequisiteConfirmation, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import { coversReviewedPrerequisites, type getScheduleRecommendations, type Recommendation } from '@/lib/schedule-recommendations';
 import CoursePreferencesModal from './course-preferences';
@@ -141,7 +141,7 @@ function WeeklyCalendar({ sections }: { sections: Sections }) {
 }
 
 export default function ScheduleGenerator({
-  profile, ownerId, initialSections, initiallySaved, prerequisiteDraft, draftNotice, draftYear, graduationYear, completedPlanCourses = [], requirements,
+  profile, ownerId, initialSections, initiallySaved, prerequisiteDraft, draftNotice, draftYear, graduationYear, completedPlanCourses = [], requirements, designations,
 }: {
   profile: ReturnType<typeof getScheduleRecommendations> | null;
   ownerId?: number;
@@ -153,6 +153,7 @@ export default function ScheduleGenerator({
   graduationYear?: PlanYear | null;
   completedPlanCourses?: string[];
   requirements?: RequirementProgress[];
+  designations?: Record<string, string[]>;
 }) {
   const router = useRouter();
   useRevealOnce();
@@ -257,8 +258,16 @@ export default function ScheduleGenerator({
     return course.years.includes(planYear) && automatic && course.sections.length ? [course] : [];
   });
   // Gen Ed fillers only round out a schedule; without a plan course or preference there is nothing to build around.
-  const eligible = candidates.some((course) => course.category !== 'Gen Eds' || preferred.includes(course.code)
-    || (planYear === 1 && course.limits.includes('global-foundations'))) ? candidates : [];
+  const hasBase = candidates.some((course) => course.category !== 'Gen Eds' || preferred.includes(course.code)
+    || (planYear === 1 && course.limits.includes('global-foundations')));
+  // A lab is always taken with its lecture, so neither is offered without the other (unless the lecture is done).
+  const candidateCodes = new Set(candidates.map(({ code }) => code));
+  const hasPartner = (code: string) => {
+    const partner = labLecture(code) ?? `${code}L`;
+    const listed = catalog.find((course) => course.code === partner);
+    return !listed || listed.completed || candidateCodes.has(partner);
+  };
+  const eligible = hasBase ? candidates.filter(({ code }) => hasPartner(code)) : [];
   const eligibleByCode = new Map(eligible.map((course) => [course.code, course]));
   // Year plan courses the schedule left out, and why, for the post-generation summary.
   function skippedPlanCourses(used: Sections) {
@@ -609,7 +618,7 @@ export default function ScheduleGenerator({
                         onChange={(event) => { setTarget(event.target.value); setMessage(''); }} />
                     </label>
                     <PlanYearPicker year={planYear} samplePlan={profile.samplePlan} planSource={profile.planSource}
-                  completedPlanCourses={completedPlanCourses} requirements={requirements} inProgressPlanCourses={sections.map(({ code }) => code)} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
+                  completedPlanCourses={completedPlanCourses} requirements={requirements} designations={designations} inProgressPlanCourses={sections.map(({ code }) => code)} open={showPlan} disabled={isGenerating} onOpenChange={setShowPlan} onYearChange={(year) => {
                     setChosenYear(year);
                     if (year === 'graduate') setGroup('ICS');
                     setQuery('');

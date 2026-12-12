@@ -163,6 +163,9 @@ function overlaps(a: Meeting, b: Meeting) {
     && a.days.some((day) => b.days.includes(day));
 }
 
+// PHYS 151L -> PHYS 151: the lecture a lab is taken with.
+export const labLecture = (code: string) => /^(.+\d{3}[A-Z]?)L$/.exec(code)?.[1];
+
 const RESULT_LIMIT = 8;
 // Collect a wider pool of equally good (credits) schedules so ranking can choose among them,
 // instead of returning the first few the search happened to reach.
@@ -229,7 +232,7 @@ export function generateRecommendedSchedules(
   limits: Record<string, number>,
   preferences: SchedulePreferences,
 ) {
-  const choices = recommendations.map(({ code, sections, limits: groups, category }, priority) => {
+  const perCourse = recommendations.map(({ code, sections, limits: groups, category, prerequisiteCourses }, priority) => {
     const override = preferences.byCourse?.[code];
     const days = override?.days ?? preferences.days;
     const start = override?.start ?? preferences.start;
@@ -240,17 +243,43 @@ export function generateRecommendedSchedules(
       && section.meetings.every((meeting) => meeting.start >= start && meeting.end <= end
         && meeting.days.every((day) => days.includes(day)))
     ));
-    // Sample-plan courses outrank Gen Ed fillers, which only fit around them.
-    return { code, groups, matches, priority, required: required.includes(code), plan: category !== 'Gen Eds' };
+    return { code, groups, matches, priority, category, prerequisites: (prerequisiteCourses ?? []).map(({ code: need }) => need) };
   });
-  const unavailable = required.filter((code) => !choices.some((choice) => choice.code === code && choice.matches.length));
-  const requiredMinimum = choices.filter((choice) => choice.required && choice.matches.length)
-    .reduce((sum, choice) => sum + Math.min(...choice.matches.map((section) => Number(section.credits))), 0);
-  const candidates = choices.filter((choice) => choice.matches.length)
-    .sort((a, b) => Number(b.required) - Number(a.required) || Number(b.plan) - Number(a.plan) || a.priority - b.priority);
-  const requiredCount = required.length;
+  // A lecture and its lab (PHYS 151 + PHYS 151L) are taken together, so they become one choice whose
+  // options are conflict-free lecture + lab section pairs.
+  const labs = new Map(perCourse.flatMap((course) => {
+    const lecture = labLecture(course.code);
+    return lecture && perCourse.some(({ code }) => code === lecture) ? [[lecture, course] as const] : [];
+  }));
+  const pairedLabs = new Set([...labs.values()].map(({ code }) => code));
+  const choices = perCourse.filter(({ code }) => !pairedLabs.has(code)).map((course) => {
+    const lab = labs.get(course.code);
+    const bundles: Section[][] = lab
+      ? course.matches.flatMap((lecture) => lab.matches
+        .filter((labSection) => !labSection.meetings.some((meeting) => lecture.meetings.some((other) => overlaps(meeting, other))))
+        .map((labSection) => [lecture, labSection]))
+      : course.matches.map((section) => [section]);
+    const codes = lab ? [course.code, lab.code] : [course.code];
+    return {
+      code: course.code, codes, bundles, priority: course.priority, category: course.category,
+      groups: lab ? [...new Set([...course.groups, ...lab.groups])] : course.groups,
+      prerequisites: (lab ? [...course.prerequisites, ...lab.prerequisites] : course.prerequisites).filter((need) => !codes.includes(need)),
+      required: codes.some((code) => required.includes(code)),
+    };
+  });
+  const bundleCredits = (bundle: Section[]) => bundle.reduce((sum, section) => sum + Number(section.credits), 0);
+  // Preferred courses come first, then ICS, then other requirements, then Gen Ed fillers (which only fit around the rest).
+  const weight = (category: Recommendation['category']) => category === 'ICS' ? 1e6 : category === 'Requirements' ? 1e3 : 0;
+  const prerequisitesOf = new Map(choices.flatMap((choice) => choice.codes.map((code) => [code, new Set(choice.prerequisites)] as const)));
+  const unavailable = required.filter((code) => !choices.some((choice) => choice.codes.includes(code) && choice.bundles.length));
+  const requiredMinimum = choices.filter((choice) => choice.required && choice.bundles.length)
+    .reduce((sum, choice) => sum + Math.min(...choice.bundles.map(bundleCredits)), 0);
+  const candidates = choices.filter((choice) => choice.bundles.length)
+    .sort((a, b) => Number(b.required) - Number(a.required) || weight(b.category) - weight(a.category) || a.priority - b.priority);
+  const requiredCount = candidates.filter((choice) => choice.required).length;
   const counts: Record<string, number> = {};
   const picked: Section[] = [];
+  const pickedCodes: string[] = [];
   const meetings: Meeting[] = [];
   const result: Section[][] = [];
   let best = 0;
@@ -259,13 +288,13 @@ export function generateRecommendedSchedules(
   const timeConflicts = new Map<string, ScheduleTimeConflict>();
   const blockedRequirements = new Set<string>();
   const maximumRemaining = new Array<number>(candidates.length + 1).fill(0);
-  const planRemaining = new Array<number>(candidates.length + 1).fill(0);
+  const valueRemaining = new Array<number>(candidates.length + 1).fill(0);
   for (let index = candidates.length - 1; index >= 0; index -= 1) {
-    const most = Math.max(...candidates[index].matches.map((section) => Number(section.credits)));
+    const most = Math.max(...candidates[index].bundles.map(bundleCredits));
     maximumRemaining[index] = maximumRemaining[index + 1] + most;
-    planRemaining[index] = planRemaining[index + 1] + (candidates[index].plan ? most : 0);
+    valueRemaining[index] = valueRemaining[index + 1] + most * weight(candidates[index].category);
   }
-  let bestPlan = 0;
+  let bestValue = 0;
 
   function recordConflicts(section: Section) {
     const toConflictMeeting = ({ code, crn, section: number }: Section, { start, end }: Meeting) => (
@@ -286,15 +315,15 @@ export function generateRecommendedSchedules(
     }
   }
 
-  // Schedules rank by sample-plan credits first, then by total credits.
-  function visit(index: number, credits: number, plan: number, changed: boolean) {
+  // Schedules rank by weighted credits first (ICS, then other requirements), then by total credits.
+  function visit(index: number, credits: number, value: number, changed: boolean) {
     if (checked >= limit || (best === target && result.length >= POOL_LIMIT)) return;
     checked += 1;
-    if (credits > target || plan + planRemaining[index] < bestPlan) return;
-    if (plan + planRemaining[index] === bestPlan && credits + maximumRemaining[index] < best) return;
-    if (changed && index >= requiredCount && credits > 0 && (plan > bestPlan || (plan === bestPlan && credits >= best))) {
-      if (plan > bestPlan || credits > best) {
-        bestPlan = plan;
+    if (credits > target || value + valueRemaining[index] < bestValue) return;
+    if (value + valueRemaining[index] === bestValue && credits + maximumRemaining[index] < best) return;
+    if (changed && index >= requiredCount && credits > 0 && (value > bestValue || (value === bestValue && credits >= best))) {
+      if (value > bestValue || credits > best) {
+        bestValue = value;
         best = credits;
         result.length = 0;
       }
@@ -303,29 +332,39 @@ export function generateRecommendedSchedules(
     if (index === candidates.length || credits === target) return;
 
     const choice = candidates[index];
-    if (choice.groups.every((group) => (counts[group] ?? 0) < limits[group])) {
+    // A course can't be scheduled alongside one of its own prerequisites (PHYS 151 with PHYS 152).
+    const needsPicked = choice.codes.some((code) => pickedCodes.some((other) => (
+      prerequisitesOf.get(code)?.has(other) || prerequisitesOf.get(other)?.has(code)
+    )));
+    if (needsPicked) {
+      if (choice.required) blockedRequirements.add(choice.code);
+    } else if (choice.groups.every((group) => (counts[group] ?? 0) < limits[group])) {
       for (const group of choice.groups) counts[group] = (counts[group] ?? 0) + 1;
-      for (const section of choice.matches) {
-        if (section.meetings.some((meeting) => meetings.some((other) => overlaps(meeting, other)))) {
-          if (choice.required && credits + Number(section.credits) <= target) recordConflicts(section);
+      for (const bundle of choice.bundles) {
+        const bundleMeetings = bundle.flatMap((section) => section.meetings);
+        const bundleCredit = bundleCredits(bundle);
+        if (bundleMeetings.some((meeting) => meetings.some((other) => overlaps(meeting, other)))) {
+          if (choice.required && credits + bundleCredit <= target) bundle.forEach(recordConflicts);
           continue;
         }
-        picked.push(section);
-        meetings.push(...section.meetings);
-        visit(index + 1, credits + Number(section.credits), plan + (choice.plan ? Number(section.credits) : 0), true);
-        picked.pop();
-        meetings.length -= section.meetings.length;
+        picked.push(...bundle);
+        pickedCodes.push(...choice.codes);
+        meetings.push(...bundleMeetings);
+        visit(index + 1, credits + bundleCredit, value + bundleCredit * weight(choice.category), true);
+        picked.length -= bundle.length;
+        pickedCodes.length -= choice.codes.length;
+        meetings.length -= bundleMeetings.length;
       }
       for (const group of choice.groups) counts[group] -= 1;
     } else if (choice.required) {
       blockedRequirements.add(choice.code);
     }
-    if (!choice.required) visit(index + 1, credits, plan, false);
+    if (!choice.required) visit(index + 1, credits, value, false);
   }
 
   if (unavailable.length === 0 && requiredMinimum <= target) visit(0, 0, 0, false);
   const minimumAvailableCredits = !result.length && candidates.length
-    ? Math.min(...candidates.flatMap(({ matches }) => matches.map(({ credits }) => Number(credits))))
+    ? Math.min(...candidates.flatMap(({ bundles }) => bundles.map(bundleCredits)))
     : null;
   return {
     schedules: rankSchedules(result),
