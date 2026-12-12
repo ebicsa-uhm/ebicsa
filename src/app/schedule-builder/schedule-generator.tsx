@@ -333,7 +333,8 @@ export default function ScheduleGenerator({
   const matches = subjects.filter(({ code, title }) => {
     const search = query.trim().toLowerCase();
     return code.toLowerCase().replaceAll(' ', '').includes(search.replaceAll(' ', '')) || title.toLowerCase().includes(search);
-  }).filter(({ sections: open, completed, retakeSections }) => !availableOnly || open.length > 0 || Boolean(completed && retakeSections?.length)).sort((a, b) => {
+  // Available means some section has open seats, whether or not My Profile verifies its prerequisites.
+  }).filter(({ available }) => !availableOnly || available).sort((a, b) => {
     if (group !== 'ICS' && group !== 'Requirements') return 0;
     const completionOrder = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
     return completionOrder || Number(recommendedForYear(b)) - Number(recommendedForYear(a));
@@ -750,7 +751,7 @@ export default function ScheduleGenerator({
                   <label className="small">
                     <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-1`} checked={availableOnly}
                       onChange={(event) => setAvailableOnly(event.target.checked)} />
-                    Available only
+                    Available only <span className="text-muted">(open seats)</span>
                   </label>
                   {group === recommendedGroup && <p className="small text-muted mb-0">
                     Only shows classes you’re eligible to take, based on your Profile.
