@@ -378,7 +378,9 @@ export function getScheduleRecommendations(major: string | null, completions: Co
     courseYears.set(code, [...planYears]);
     if (fg.length) items.get(code)?.limits.push('global-foundations', ...fg);
     // One filler per designation keeps Gen Eds from crowding out sample-plan courses.
-    for (const tag of fillerTags.filter((fillerTag) => tags.has(fillerTag))) {
+    // DA, DH and DL share one limit: the sample plan asks for a single Arts/Humanities/Literature course.
+    const fillers = new Set(fillerTags.filter((fillerTag) => tags.has(fillerTag)).map((tag) => ['DH', 'DL'].includes(tag) ? 'DA' : tag));
+    for (const tag of fillers) {
       limits[`filler-${tag}`] = 1;
       items.get(code)?.limits.push(`filler-${tag}`);
     }
