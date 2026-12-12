@@ -11,6 +11,7 @@ import { genEdDesignations } from '@/lib/schedule-gen-ed';
 import type { CourseStatus } from '@/data/icsCourses';
 import type { SchedulePlanYear } from '@/lib/schedule-builder';
 import type { SamplePlan } from '@/lib/schedule-plan';
+import type { RequirementProgress } from '@/lib/multi-course-requirements';
 import { readPrerequisiteDraft, type PrerequisiteDraft } from '@/lib/schedule-prerequisite-confirmations';
 import type { MeetingData } from '@/lib/parse-meetings';
 import PlanYearPicker from '../plan-year-picker';
@@ -104,7 +105,7 @@ function Calendar({ selected, color, leaving }: { selected: Selection[]; color: 
 }
 
 export default function ManualBuilder({
-  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource, completedPlanCourses,
+  term, courses, degreeCatalog, planName, initialYear, samplePlan, planSource, completedPlanCourses, requirements, completedDesignations,
   initialSelection, initiallySaved, draftNotice, prerequisiteDraft,
 }: {
   term: string;
@@ -113,6 +114,8 @@ export default function ManualBuilder({
   initialYear: SchedulePlanYear;
   samplePlan: SamplePlan;
   completedPlanCourses: string[];
+  requirements: RequirementProgress[];
+  completedDesignations: Record<string, string[]>;
   planSource: string;
   courses: ManualCourse[];
   initialSelection: Selection[];
@@ -133,6 +136,7 @@ export default function ManualBuilder({
   const [subject, setSubject] = useState('');
   const [format, setFormat] = useState('');
   const [seatStatus, setSeatStatus] = useState('');
+  const [availableOnly, setAvailableOnly] = useState(false);
   const [crnQuery, setCrnQuery] = useState('');
   const [designation, setDesignation] = useState('');
   const [changing, setChanging] = useState<string | null>(null);
@@ -182,10 +186,12 @@ export default function ManualBuilder({
     const sections = item.sections.filter((section) => (
       (!format || section.format === format)
       && (!seatStatus || section.status === seatStatus)
+      // Open or no seat data; Closed, Full and Waitlist sections can't be enrolled in directly.
+      && (!availableOnly || section.status === 'Open' || section.status === 'Unknown')
       && (!crnQuery || section.crn.startsWith(crnQuery))
       && (group !== 'Gen Eds' || (designation ? section.attributes.includes(designation) : section.attributes.length > 0))
     ));
-    const browseUnavailable = !format && !seatStatus && !crnQuery;
+    const browseUnavailable = !format && !seatStatus && !crnQuery && !availableOnly;
     return sections.length || browseUnavailable ? [{ ...item, sections }] : [];
   }).sort((a, b) => (
     Number(a.completed) - Number(b.completed) || Number(recommendedForYear(b)) - Number(recommendedForYear(a))
@@ -323,7 +329,7 @@ export default function ManualBuilder({
             <p>{term} · {planName}</p>
           </div>
           <PlanYearPicker year={planYear} samplePlan={samplePlan} planSource={planSource}
-            completedPlanCourses={completedPlanCourses} inProgressPlanCourses={selected.map(({ code }) => code)} open={showPlan}
+            completedPlanCourses={completedPlanCourses} requirements={requirements} designations={completedDesignations} inProgressPlanCourses={selected.map(({ code }) => code)} open={showPlan}
             onYearChange={(year) => {
               setChosenYear(year);
               setActive(null);
@@ -362,7 +368,7 @@ export default function ManualBuilder({
           <details className={builderStyles.preferenceDetails}>
             <summary>
               <span>Filters</span>
-              <small>{[format || 'Any format', seatStatus || 'Any status', group !== 'ICS' && subject, group !== 'ICS' && crnQuery && `CRN ${crnQuery}`,
+              <small>{[format || 'Any format', seatStatus || 'Any status', availableOnly && 'Available only', group !== 'ICS' && subject, group !== 'ICS' && crnQuery && `CRN ${crnQuery}`,
                 group === 'Gen Eds' && designation].filter(Boolean).join(' · ')}</small>
             </summary>
             <div className={styles.filters}>
@@ -382,6 +388,11 @@ export default function ManualBuilder({
                 </select>
               </div>
             </div>
+            <label className="d-block mt-2 text-nowrap" style={{ fontSize: '0.8rem' }}>
+              <input type="checkbox" className={`${builderStyles.scheduleCheckbox} me-1`} checked={availableOnly}
+                onChange={(event) => setAvailableOnly(event.target.checked)} />
+              Available only (hide closed, full and waitlist sections)
+            </label>
             {group !== 'ICS' && (
               <div className={styles.filters}>
                 <div>
@@ -560,7 +571,9 @@ export default function ManualBuilder({
               <h3 className={builderStyles.noticePanelTitle} id="manual-prerequisite-list">Prerequisites</h3>
               {prerequisiteTexts.length ? <ul className={builderStyles.noticeList}>
                 {prerequisiteTexts.map((text) => <li className={builderStyles.noticeItem} key={text}>{text}</li>)}
-              </ul> : !reviewedSection && <p className="mb-0">Prerequisites are unavailable in this catalog snapshot.</p>}
+              </ul> : !reviewedSection && <p className="mb-0">{reviewedCourse?.sections.length
+                ? 'No prerequisites are listed for this course.'
+                : `${reviewedCourse?.code} isn’t offered in ${term}, so its prerequisites aren’t in this term’s catalog data. Check the UH Mānoa catalog.`}</p>}
               <p className={builderStyles.noticeSub}>{recordedPrerequisites.size > 0
                 ? `Recorded in My Profile: ${[...recordedPrerequisites].map(([code, grade]) => `${code} (${grade ?? 'no grade recorded'})`).join(', ')}`
                 : 'No listed prerequisite courses are recorded.'}</p>

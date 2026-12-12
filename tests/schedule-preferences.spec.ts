@@ -38,8 +38,11 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     const suggestions = page.getByRole('list', { name: 'Suggested courses' });
     await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Recommended', exact: true, pressed: true })).toBeVisible();
+    // Recommended only lists courses the Profile verifies; unverified ICS courses are on the ICS tab.
+    await expect(page.getByText('Only shows classes you’re eligible to take')).toBeVisible();
+    await expect(suggestions.getByText('ICS 211', { exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'ICS', exact: true }).click();
     const course211 = suggestions.getByRole('listitem').filter({ hasText: 'ICS 211' });
-    await expect(course211.getByText(/Check prerequisites/)).toBeVisible();
     await expect(course211.getByRole('button', { name: 'Prerequisites for ICS 211' })).toBeVisible();
     await expect(page.getByRole('checkbox', { name: /^(Sat|Sun)$/ })).toHaveCount(0);
     await year.selectOption('2');
@@ -48,11 +51,12 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await secondYear.getByRole('button', { name: 'Close year plan' }).click();
     await expect(secondYear).toHaveCount(0);
     await expect(suggestions.getByText('ICS 241', { exact: true })).toBeVisible();
-    const emptyRecommendations = page.getByText(/No courses are ready to generate for this year/);
-    await expect(emptyRecommendations.getByRole('link', { name: 'My Profile' })).toHaveAttribute('href', '/profile');
+    // Year 1 courses that aren't completed are filled in later years too, so Year 2 can still generate.
+    await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
+    await expect(page.getByText(/No courses are ready to generate for this year/)).toHaveCount(0);
     await expect(page.getByText('Choose your preferences and press Generate Schedule to see your schedule.')).toBeVisible();
     await expect(page.getByLabel('Target credits')).toBeEnabled();
-    await expect(page.getByRole('button', { name: 'Generate Schedule' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Generate Schedule' })).toBeEnabled();
     await year.selectOption('1');
     await expect(suggestions.getByText('ICS 111', { exact: true })).toBeVisible();
 
@@ -125,6 +129,8 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await dismissSkippedNotice(page);
     await page.getByRole('region', { name: 'Schedule preview' }).getByRole('button', { name: /^ICS 111 / }).click();
     await expect(page.getByRole('dialog', { name: 'ICS 111 section details' }).getByText(/^ICS 111 · Section/)).toBeVisible();
+    // The details panel opens over the preferences list; close it so the next clicks aren't covered.
+    await page.getByRole('dialog', { name: 'ICS 111 section details' }).getByRole('button', { name: 'Close section details' }).click();
     await preferences.getByRole('button', { name: 'Remove preference for ICS 111' }).click();
 
     await page.getByRole('button', { name: 'Recommended', exact: true }).click();
@@ -257,7 +263,11 @@ test('a BA ICS junior can generate from checked courses without a transcript', a
     await expect(page.getByLabel('Plan year')).toHaveValue('3');
     const checkCompletedPlan = async () => {
       const year = page.getByLabel('Plan year');
-      await year.selectOption('2');
+      // A choice made before the page finishes hydrating is reset, so retry until it sticks.
+      await expect(async () => {
+        await year.selectOption('2');
+        await expect(year).toHaveValue('2', { timeout: 1000 });
+      }).toPass();
       await page.getByRole('button', { name: 'View year plan' }).click();
       const plan = page.getByRole('region', { name: 'Year 2 sample plan' });
       await expect(plan.getByTitle('Completed in My Profile')).toHaveText(['ICS 212 (completed)', 'ICS 311 (completed)', 'ICS 314 (completed)']);

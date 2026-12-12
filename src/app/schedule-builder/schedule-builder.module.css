@@ -820,3 +820,86 @@ fieldset.noticePanel { margin: 0; }
 .stateNote[data-kind='warn'] { border-inline-start: 4px solid #b7791f; background: #fdf4e3; color: #5c4100; }
 .stateNote[data-kind='error'] { border-inline-start: 4px solid #9b1c1c; background: #f8e6e6; color: #7d1616; }
 .stateNote a { color: inherit; font-weight: 600; }
+
+.requirementHover { position: relative; }
+.requirementTrigger {
+  border-bottom: 1px dotted currentColor;
+  cursor: help;
+}
+.requirementTip {
+  display: none;
+  margin-block: 0.25rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.35rem;
+  background: #212529;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: normal;
+}
+.requirementHover:hover .requirementTip,
+.requirementTrigger:focus-visible + .requirementTip { display: block; }
+.requirementList { margin: 0.65rem 0 0; padding: 0; list-style: none; font-size: 0.8rem; }
+
+.coveredPlanLine {
+  color: var(--builder-green);
+  font-weight: 700;
+}
+
+/* The Generator's Prefer button: light until preferred, then the solid dark green. */
+.degreeCourseCard .degreeCourseActions button.preferButton {
+  background: #fff;
+  border-color: #064b38;
+  color: #064b38;
+}
+
+.degreeCourseCard .degreeCourseActions button.preferButton[aria-pressed='true'] {
+  background: #064b38;
+  color: #fff;
+}
+
+.degreeCourseCard .degreeCourseActions button.preferButton:disabled {
+  opacity: 0.55;
+}
+
+/* A preferred course sliding out before it returns to the search results. */
+.preferredCourses .preferredCourse[data-leaving] {
+  animation: preferredOut 220ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes preferredOut {
+  to { opacity: 0; transform: translateX(1.25rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preferredCourses .preferredCourse[data-leaving] { animation: none; }
+}
+
+/* Multi-course requirement tallies: green with a check once met, yellow with a clock when this schedule adds to them. */
+.requirementList li[data-progress='done'] { color: #064b38; font-weight: 700; }
+.requirementList li[data-progress='scheduled'] { color: #8a6400; font-weight: 700; }
+.requirementList li[data-progress='scheduled'] svg { color: #f2b705; }
+
+.scheduledPlanLine { color: #8a6400; font-weight: 700; }
+.scheduledPlanLine svg { color: #f2b705; }
+
+/* "Why was this chosen?" tip: opens to the left of its button so it stays on screen. */
+.whyChosen { position: relative; display: inline-flex; }
+.whyChosenTip {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  width: min(16rem, calc(100vw - 2rem));
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.35rem;
+  background: #212529;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: start;
+}
+.whyChosen:hover .whyChosenTip,
+.whyChosen button:focus-visible + .whyChosenTip { display: block; }
