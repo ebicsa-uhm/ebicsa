@@ -264,11 +264,15 @@ body {
   }
 }
 
-/* ---------- signin page ---------- */
+/* ---------- signin / signup page ---------- */
+.signin-page {
+  background: #ffffff;
+}
+
 .signin-page .container {
   display: flex;
   justify-content: center;
-  background: #f4f3ee;
+  background: #ffffff;
   min-height: 100vh;
   padding: 3rem 0;
   align-items: center;
@@ -277,9 +281,11 @@ body {
 .signin-card {
   width: 100%;
   border-radius: 24px;
-  overflow: hidden; /* clips the image to the rounded corners */
+  overflow: hidden; /* clips the image + sliding panel to the rounded corners */
   min-height: 760px;
   max-width: 1100px;
+  background: #f4f6f5;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 16px 48px rgba(2, 71, 49, 0.12);
 }
 
 .signin-image {
@@ -294,41 +300,95 @@ body {
 .signin-image-text {
   color: white;
   padding: 2.5rem;
+  animation: heroFadeUp 0.55s ease-out both; /* replays when the tab changes */
 }
 
-/* right side */
+/* right side (same color as the card so there is no visible box) */
 .signin-form-side {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: white;
+  background: #f4f6f5;
 }
 
 .signin-form {
   width: 100%;
   max-width: 470px;
   padding: 2rem;
+  background: transparent;
 }
 
+/* ---- tab pill with a sliding indicator ---- */
 .signin-tabs {
-  display: inline-flex;
-  background: #efeee9;
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  background: #e4e9e6;
   border-radius: 999px;
   padding: 4px;
   margin-bottom: 2rem;
 }
 
-.signin-tab {
-  padding: 0.5rem 2rem;
+/* the white pill that actually moves */
+.signin-tab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  background: #fff;
   border-radius: 999px;
-  color: #024731;
-  font-weight: 600;
-  text-decoration: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.signin-tabs[data-mode='signup'] .signin-tab-indicator {
+  transform: translateX(100%);
+}
+
+.signin-tab {
+  position: relative;
+  z-index: 1; /* keeps the text above the sliding pill */
+  padding: 0.5rem 2rem;
+  text-align: center;
+  border-radius: 999px;
+  color: #6b7280;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.signin-tab:hover {
+  color: #024731;
+}
+
+/* active tab only changes text color; the white comes from the indicator */
 .signin-tab.active {
-  background: white;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  color: #024731;
+}
+
+.signin-tab:focus-visible {
+  outline: 2px solid #024731;
+  outline-offset: 2px;
+}
+
+/* ---- form panel entrance (template.tsx) ---- */
+@keyframes authSlideFromRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes authSlideFromLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.auth-panel.from-right {
+  animation: authSlideFromRight 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.auth-panel.from-left {
+  animation: authSlideFromLeft 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .signin-title {
@@ -339,7 +399,8 @@ body {
 .signin-form .form-control {
   padding: 0.65rem 1rem;
   border-radius: 14px;
-  border-color: #c9ccbf;
+  border-color: #ced4da;
+  background-color: #fff;
 }
 
 .signin-form .form-control:focus {
@@ -358,6 +419,70 @@ body {
 .signin-link {
   color: #024731;
   font-weight: 600;
+}
+
+/* ---- password show/hide (eye) ---- */
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 3rem;
+}
+
+/* Bootstrap's red "!" icon would sit under the eye button */
+.password-field .form-control.is-invalid {
+  background-image: none;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.55rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #024731;
+  background: #e3efe8;
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid #024731;
+  outline-offset: 2px;
+}
+
+/* the slash "draws" across the eye when the password is visible */
+.password-toggle .slash {
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+  transition: stroke-dashoffset 0.25s ease;
+}
+
+.password-toggle[aria-pressed='true'] .slash {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signin-image-text,
+  .auth-panel,
+  .signin-tab-indicator,
+  .password-toggle .slash {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ---------- Navbar login dropdown ---------- */
