@@ -1031,11 +1031,11 @@ export default function ScheduleGenerator({
             </h2>
             <ul className={builderStyles.sectionRows}>
               {sections.map((section, index) => <SectionRow key={section.crn} code={section.code} title={section.title}
-                actions={<span className={`${builderStyles.manualInfo} ${builderStyles.manualHint}`}>
+                actions={<span className={builderStyles.whyChosen}>
                   <button type="button" className={builderStyles.manualHintButton} aria-label={`Why was ${section.code} chosen?`} aria-describedby={`why-${section.crn}`}>
                     <InfoCircle size={16} aria-hidden="true" />
                   </button>
-                  <span id={`why-${section.crn}`} role="tooltip" className={builderStyles.manualTooltip}>
+                  <span id={`why-${section.crn}`} role="tooltip" className={builderStyles.whyChosenTip}>
                     <strong className="d-block">Why was this chosen?</strong>{whyChosen(section)}
                   </span>
                 </span>}

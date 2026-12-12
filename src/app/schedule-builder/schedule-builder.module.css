@@ -883,3 +883,23 @@ fieldset.noticePanel { margin: 0; }
 
 .scheduledPlanLine { color: #8a6400; font-weight: 700; }
 .scheduledPlanLine svg { color: #f2b705; }
+
+/* "Why was this chosen?" tip: opens to the left of its button so it stays on screen. */
+.whyChosen { position: relative; display: inline-flex; }
+.whyChosenTip {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  width: min(16rem, calc(100vw - 2rem));
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.35rem;
+  background: #212529;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-align: start;
+}
+.whyChosen:hover .whyChosenTip,
+.whyChosen button:focus-visible + .whyChosenTip { display: block; }
