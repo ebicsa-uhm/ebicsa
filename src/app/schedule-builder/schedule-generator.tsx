@@ -629,13 +629,13 @@ export default function ScheduleGenerator({
                       <input aria-label="End time" className="form-control" type="time" name="end" required defaultValue="21:00" />
                     </div>
                   </fieldset>
+                  <div className="form-check">
+                    <input id="ignore-prerequisites" type="checkbox" className="form-check-input" checked={ignorePrerequisites}
+                      onChange={(event) => setIgnorePrerequisites(event.target.checked)} />
+                    <label htmlFor="ignore-prerequisites" className="form-check-label">Ignore prerequisites <span className="text-muted small">(include courses I haven’t qualified for)</span></label>
+                  </div>
                 </fieldset>
                 </details>
-                <div className="form-check">
-                  <input id="ignore-prerequisites" type="checkbox" className="form-check-input" checked={ignorePrerequisites}
-                    disabled={isGenerating} onChange={(event) => setIgnorePrerequisites(event.target.checked)} />
-                  <label htmlFor="ignore-prerequisites" className="form-check-label">Ignore prerequisites <span className="text-muted small">(include courses I haven’t qualified for)</span></label>
-                </div>
                 {planYear !== 'graduate' && !graduationYear && <p className={styles.catalogNote}>
                   Set your expected graduation in <Link href="/profile">My Profile</Link> for a starting year.
                 </p>}
@@ -696,11 +696,6 @@ export default function ScheduleGenerator({
                     <input type="search" className="form-control" aria-label="Find a suggested course"
                       placeholder="Search courses" value={query} onChange={(event) => setQuery(event.target.value)} />
                   </div>
-                  <div className="form-check">
-                    <input id="generator-available-only" type="checkbox" className="form-check-input" checked={availableOnly}
-                      onChange={(event) => setAvailableOnly(event.target.checked)} />
-                    <label htmlFor="generator-available-only" className="form-check-label">Available only <span className="text-muted small">(hide courses with no open sections)</span></label>
-                  </div>
                   {group === 'Gen Eds' && <label className={builderStyles.designationPicker}>Designation
                     <select className="form-select" value={designation} onChange={(event) => setDesignation(event.target.value)}>
                       <option value="">All designations</option>
@@ -713,6 +708,11 @@ export default function ScheduleGenerator({
                   {group === 'Requirements' && <p className={builderStyles.requirementNotice}>
                     EBICSA only sees courses recorded in your <Link href="/profile">Profile</Link>. Check STAR for transfer credit, placement, and prerequisites.
                   </p>}
+                  <div className="form-check">
+                    <input id="generator-available-only" type="checkbox" className="form-check-input" checked={availableOnly}
+                      onChange={(event) => setAvailableOnly(event.target.checked)} />
+                    <label htmlFor="generator-available-only" className="form-check-label small">Available only</label>
+                  </div>
                   {matches.length > 0 ? <ul className={`${styles.results} ${builderStyles.suggestions}`} aria-label="Suggested courses" tabIndex={0}>
                     {matches.map((course) => {
                       const { code, title, reason, category, sections: courseSections, available, prerequisites,

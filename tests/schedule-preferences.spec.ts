@@ -125,6 +125,8 @@ test('the Generator uses Profile progress, target credits, and a preferred cours
     await dismissSkippedNotice(page);
     await page.getByRole('region', { name: 'Schedule preview' }).getByRole('button', { name: /^ICS 111 / }).click();
     await expect(page.getByRole('dialog', { name: 'ICS 111 section details' }).getByText(/^ICS 111 · Section/)).toBeVisible();
+    // The details panel opens over the preferences list; close it so the next clicks aren't covered.
+    await page.getByRole('dialog', { name: 'ICS 111 section details' }).getByRole('button', { name: 'Close section details' }).click();
     await preferences.getByRole('button', { name: 'Remove preference for ICS 111' }).click();
 
     await page.getByRole('button', { name: 'Recommended', exact: true }).click();
