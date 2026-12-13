@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import type { useRouter } from 'next/navigation';
 
+type PrefetchOptions = NonNullable<Parameters<ReturnType<typeof useRouter>['prefetch']>[1]>;
+
 // Ends the page-load fade-in once it has played, so blocks that appear later (results, alerts) show up without a delay.
 export function useRevealOnce() {
   useEffect(() => {
@@ -11,7 +13,6 @@ export function useRevealOnce() {
     return () => clearTimeout(timer);
   }, []);
 }
-import type { PrefetchOptions } from 'next/dist/shared/lib/app-router-context.shared-runtime';
 
 // Loads the next builder page (data included) on hover or focus, so the click can switch right away.
 export function prefetchBuilder(router: ReturnType<typeof useRouter>, href: string) {

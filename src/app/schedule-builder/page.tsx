@@ -5,6 +5,7 @@ import { getScheduleCourseProgress, getScheduleRecommendations } from '@/lib/sch
 import { ICS_COURSE_TERM, parseSection } from '@/lib/schedule-builder';
 import { planYearFromGraduation, samplePlanCourseYears } from '@/lib/schedule-plan';
 import { readScheduleDraft, type ScheduleDraftParams } from './schedule-draft';
+import { completedDesignations, multiCourseRequirementProgress } from '@/lib/multi-course-requirements';
 import ScheduleGenerator from './schedule-generator';
 
 export default async function ScheduleBuilderPage({ searchParams }: { searchParams: Promise<ScheduleDraftParams> }) {
@@ -38,6 +39,7 @@ export default async function ScheduleBuilderPage({ searchParams }: { searchPara
   const initialYear = graduationYear ?? profile.initialYear;
   return <ScheduleGenerator key={key} profile={{ ...profile, initialYear }} graduationYear={graduationYear}
     ownerId={userId} draftYear={planYear} completedPlanCourses={completedPlanCourses}
+    requirements={multiCourseRequirementProgress(completed)} designations={completedDesignations(completed)}
     initialSections={initialSections} initiallySaved={Boolean(saved)} draftNotice={draftNotice}
     prerequisiteDraft={prerequisiteDraft} />;
 }
